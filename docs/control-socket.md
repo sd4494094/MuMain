@@ -137,6 +137,41 @@ the highest 4 bits, number in the others) or the account coin (`0xFFF0` WCoin
 [personal-shop.md](personal-shop.md). `repair_mode` says whether a click
 repairs instead of picking up.
 
+The `guild` snapshot reports the hero's protocol role, mark index, name, 64 mark cells and the
+last member list received from the server. Opening the Members tab refreshes that list; observing
+it does not send a request. A hero without a guild has a null name and an empty member list.
+`ui` reports `guild_make` and `guild_info`, their visible buttons, editor palette/grid cells and
+member rows in `elements`, plus shown text in `guild_documents`. `command.guild` selects the
+ordinary join command. Use actual clicks and typing for creation, requests and membership actions.
+`selected_npc` is the object key of the NPC currently selected by the mouse, or null. It permits
+checking the actual hover target before clicking. Visible confirmation dialogs expose their
+input and button rectangles as `dialog.input` and `dialog.button.N`; input values, including
+passwords, are never included in this observation.
+
+The `social` snapshot reports the friend service's `server_enabled`, the current
+`friends` (name and raw server byte), and `letters` (id, sender, subject and read
+flag). A letter includes `body` only after the player opened it and the client
+cached its text. Reading the snapshot sends no request and does not mark mail
+read. Server bytes retain their wire values; a missing or unavailable friend
+service must not be inferred from an empty list alone.
+
+`ui` also reports the `friends` family and its visible `social_documents`, each
+with a `model` and `kind` (`friends`, `write`, `read`, `room`). Named rectangles
+use that model as a prefix: `friend_shell.add`, `.tab.0` (friends), `.tab.1`
+(mail), `.friends.0`, `.mail.0`, `.write_friend`, `.write`, `.read`,
+`.delete_friend`, `.delete_mail`, and `.close`; rows are numbered in their
+visible order. A writer such as `letter_write_42` exposes `.mailto`, `.subject`,
+`.body`, `.send`, `.close`. A reader exposes `.delete`, `.close` and
+`lines_rml`, the visible body lines' markup. Only shown controls have rectangles.
+A room exposes `.chat_field`, `.close`, `.btn_invite`, `.btn_invite_send`,
+`.btn_minimize`, `.btn_maximize`, its `draft` and `locked` state,
+`participants_rml` and `lines` with `speaker_rml`/`text_rml`. These are the
+shown document's DOM contents; a hidden participant pane may still hold names,
+and scrollback rows need not all fit on screen.
+These observations do not open, focus or refresh a document; use ordinary
+`click-ui` and `type` to exercise the feature. Several letter documents can
+coexist, so select their returned model rather than assuming a fixed id.
+
 For the quests and their rewards: `class_name` (e.g. `Blade Knight`; `class`
 is the client's number, e.g. 1 Dark Knight, 8 Blade Knight, 12 Blade Master),
 `level_up_points`, `stats` (`strength`, `agility`, `vitality`, `energy`,
@@ -147,6 +182,17 @@ these, as in the `quest` events), and `npc_quest`, the quest
 dialog on screen (`quest`, `page`, `text`, `need_zen`, and its `answers`, each
 with its `text` and `action`: `next` turns the page, `accept` takes the quest,
 `complete` hands it in, `close` ends the talk) or `null`.
+
+For newer quests, `ui.quest_documents` observes the visible `npc_dialogue`,
+`quest_progress`, `quest_progress_etc`, and `my_quest_info` panels. Entries contain
+`model`, shown `lines`/`answers`/`quests` with literal `rml`, and shown `buttons`
+with their `locked`/`disabled` classes. Row entries carry their `element` name,
+`selected`, and `unmet` class. Geometry in `ui.elements` uses `<model>.answer.N`,
+`.quest.N`, `.line.N`, and `.<button-id>`; indices follow DOM order (hidden rows
+can leave gaps). These observations never select a quest, request progress,
+change a list, or open a window. Open the quest list with ordinary `hotkey` T,
+then use the reported buttons and rows through `click-ui`. A disabled class is
+an observed UI state, not proof that the server would reject a crafted packet.
 
 An object's `kind` is `player`, `monster`, `npc`, `trap` or `other` (the
 Cherry Blossom Tree, and the players of the castle siege preview), `item` for
@@ -237,6 +283,13 @@ strictly increasing `seq`, a UTC `time` and its own fields:
 | `disconnect` | `reason` |
 | `error` | `command`, `error`, `message` |
 
+Deaths retain the killer id supplied by the server, including the extended
+experience packet. The extended packet also records `experience_gained` and the
+positive `damage_dealt` of the finishing hit, as the legacy experience packet
+does. A shorter legacy death packet without a killer field reports an unknown
+killer (`id: -1`). A death and an experience packet can describe the same kill;
+consumers should match object ids rather than count every record as another kill.
+
 The last 2,048 events are kept. Names and fields are plain lower snake case,
 so a test script can parse them next to a server-side event stream.
 
@@ -288,3 +341,12 @@ When one of those functions is rewritten:
   250 ms between automation steps). Do not remove that pacing.
 - Attacks are refused inside a safe zone; `state`'s `safe_zone` flag says when
   the character is in one, and `attack` answers `not_allowed` there.
+
+### Cash shop observation
+
+With the optional control socket enabled, `state.cash_shop` reports the received coin balances,
+current category/page and displayed catalog package identities. `ui` includes the `cash_shop`
+window and visible `shop_documents`, including wallet, catalog, options, storage, and modal
+button rectangles. These reads do not open windows, change selection, or execute transactions.
+Use the returned rectangles with `click-ui` to exercise the normal player interface.
+Gift recipient/message fields expose geometry only; input values are not inspected.

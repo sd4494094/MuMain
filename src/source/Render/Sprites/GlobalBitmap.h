@@ -3,6 +3,7 @@
 #pragma warning(disable : 4786)
 
 #include <array>
+#include <cstddef>
 #include <deque>
 #include <map>
 #include <optional>
@@ -273,8 +274,8 @@ protected:
     bool LoadJpegFile(GLuint uiBitmapIndex, const std::wstring& filename, const TextureFileBytes& file, GLuint uiFilter,
                       GLuint uiWrapMode, bool worldTexture, bool padToPowerOfTwo, bool keepPixels);
     bool LoadTgaFile(GLuint uiBitmapIndex, const std::wstring& filename, const TextureFileBytes& file, GLuint uiFilter,
-                     GLuint uiWrapMode, bool worldTexture, bool padToPowerOfTwo, bool premultiplyAlpha,
-                     bool keepPixels);
+                     GLuint uiWrapMode, bool worldTexture, bool padToPowerOfTwo, bool premultiplyAlpha, bool keepPixels,
+                     std::size_t tgaHeaderOffset);
     void RegisterFilteredSampler(const BITMAP_t& bitmap);
     SDL_GPUSampler* GetFilteredSampler(bool wrapRepeat);
     void ReleaseFilteredSamplers();

@@ -6,6 +6,7 @@
 #include "UI/Core/WindowObject.h"
 #include "Render/RmlUi/RmlUiRuntime.h"
 #include "UI/RmlBridge/RmlThemedView.h"
+#include "UI/RmlBridge/RmlTextInputActions.h"
 #include "UI/Inventory/ItemCameraTarget.h"
 
 #include <RmlUi/Core/EventListener.h>
@@ -189,6 +190,7 @@ namespace mu::ui::window
     private:
         void BuildRmlUi();
         void OnRmlBuilt();
+        bool HandleDialogKey(bool submitted, bool cancelled);
         void OnRmlReloaded();
         void SyncRmlModel();
         void ShowNext();            // pops m_Queue (if non-empty) and opens the document
@@ -273,6 +275,7 @@ namespace mu::ui::window
             bool hasTallPanel = false;
         };
         void BindRmlModel(Rml::DataModelConstructor& c, GenericDialogRmlModel& model);
+        UI::RmlBridge::TextInputActions m_InputActions;
         UI::RmlBridge::ThemedView<GenericDialogRmlModel> m_RmlView{"generic_confirm_dialog",
             [this](Rml::DataModelConstructor& c, GenericDialogRmlModel& model) { BindRmlModel(c, model); },
             {{"Data/Interface/RmlUi/generic_confirm_dialog.rml"}},

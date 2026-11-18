@@ -6,6 +6,7 @@
 #include "ServerListManager.h"
 #include "I18N/All.h"
 
+#include "Core/Platform/PathResolve.h"
 #include "Core/Text/Utf8.h"
 #include "Data/DataHandler/DataIssueReport.h"
 #include "Data/GameData/ServerListData/ChannelNameBuilder.h"
@@ -65,7 +66,7 @@ void CServerListManager::Release()
 
 bool CServerListManager::LoadServerListScript(std::string& errorMessage)
 {
-    const std::filesystem::path file = Data::ServerList::ServerListFile;
+    const std::filesystem::path file = MuResolvePath(Data::ServerList::ServerListFile);
     Data::ServerList::ServerListLoadResult result =
         Data::ServerList::LoadServerListFile(file, I18N::GetAvailableLocales());
     Data::LogDataIssues("Server list:", result.issues);

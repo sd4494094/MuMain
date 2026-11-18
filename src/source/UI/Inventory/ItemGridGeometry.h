@@ -60,4 +60,8 @@ struct PickupAnchor
 // The item's top-left under the pointer, in a grid of the given pitch.
 void AnchoredTopLeft(float pointerX, float pointerY, const PickupAnchor& anchor, float pitchX, float pitchY,
                      int& left, int& top);
+
+// Resolve the drop against the drawn grid before rounding to raster pixels.
+bool AnchoredCell(const GridGeometry& grid, float pointerX, float pointerY, const PickupAnchor& anchor, int& column,
+                  int& row);
 } // namespace UI::Items

@@ -107,6 +107,15 @@ from the server." appear, with **Reconnect** (back to the server list, which
 shows the servers that are up) and **Exit**. The original client showed this
 message with an OK button that closed the game.
 
+If the connection drops while playing, the client keeps the last game frame visible,
+checks for the server and automatically signs back into the same character when it
+becomes reachable. The progress text and Cancel button follow the UI language.
+Cancel stops automatic recovery and returns to the login screen. The server restores
+the character's saved state; a server crash can still lose unsaved progress.
+Each connection attempt waits at most three seconds before reporting failure, so
+returning to login during a network outage does not wait for the operating system's
+long TCP timeout. The native connection call still pauses the client during that attempt.
+
 ## The file
 
 ```json
@@ -437,3 +446,13 @@ or overloaded server says so.
 The original called a load of 128 and more "Now preparing", and a click on such
 a server did nothing; it is "Overloaded" now, and a click says that the server
 is full, as for a full one. Its gauge was one bar as long as the load.
+
+## Friend chat server
+
+Friend chat rooms use a separate TCP connection. In `config.ini`, set
+`ChatServerPort` under `[CONNECTION SETTINGS]` to match the OpenMU chat endpoint.
+The default is `45980`; deployments using the older port must set `55980`
+explicitly. Values outside 1–65535 fall back to the default. The room address
+comes from the game server; `ServerPort` continues to select the connect server.
+Two accepted, online friends can select a friend and press Chat, type a line
+and press Enter.

@@ -1,6 +1,7 @@
 #include "doctest.h"
 #include "UI/Inventory/ItemGridGeometry.h"
 
+using UI::Items::AnchoredCell;
 using UI::Items::AnchoredTopLeft;
 using UI::Items::GridGeometry;
 using UI::Items::PickupAnchor;
@@ -95,4 +96,58 @@ TEST_CASE("a dragged item keeps its hold across grid pitches")
         CHECK(left == 1000 - offset);
         CHECK(top == 1000 - offset);
     }
+}
+
+TEST_CASE("an equipment drop follows fractional drawn cell boundaries")
+{
+    const GridGeometry grid{744.000061f, 315.200012f, 32.f, 32.f, 8, 8};
+    const PickupAnchor centre{0.5f, 1.5f}; // a one-by-three weapon
+    int column = -1;
+    int row = -1;
+    REQUIRE(AnchoredCell(grid, 856.000061f, 491.200027f, centre, column, row));
+    CHECK(column == 3);
+    CHECK(row == 4);
+}
+
+TEST_CASE("anchored drops retain their cells across fractional origins and scales")
+{
+    const PickupAnchor centre{1.f, 1.5f}; // a two-by-three item
+    for (const float scale : {0.75f, 1.f, 1.25f, 1.5f})
+    {
+        for (const float fraction : {0.25f, 0.5f, 0.75f})
+        {
+            const GridGeometry grid{100.f + fraction, 200.f + fraction, 20.f * scale, 20.f * scale, 8, 8};
+            const auto area = grid.CellsRect(3, 4, 2, 3);
+            int column = -1;
+            int row = -1;
+            REQUIRE(AnchoredCell(grid, area.x + area.width / 2.f, area.y + area.height / 2.f, centre, column, row));
+            CHECK(column == 3);
+            CHECK(row == 4);
+            CHECK_FALSE(AnchoredCell(grid, grid.Left() - 1.f, grid.Top(), centre, column, row));
+        }
+    }
+}
+
+TEST_CASE("an equipment drop tolerates adjacent-frame layout roundoff")
+{
+    // Captured at AnchoredCell entry in a real GUI session; the geometry changed after slot-pixel.
+    const GridGeometry grid{744.000061f, 315.200073f, 31.9999924f, 31.9999924f, 8, 8};
+    const PickupAnchor centre{0.500000119f, 1.50000036f};
+    int column = -1;
+    int row = -1;
+    REQUIRE(AnchoredCell(grid, 856.000061f, 491.200012f, centre, column, row));
+    CHECK(column == 3);
+    CHECK(row == 4);
+
+    // Real pointer movement across the boundary must not be rounded into the next cell.
+    REQUIRE(AnchoredCell(grid, 856.000061f - 0.01f, 491.200012f - 0.01f, centre, column, row));
+    CHECK(column == 2);
+    CHECK(row == 3);
+    REQUIRE(AnchoredCell(grid, 856.000061f + 0.01f, 491.200012f + 0.01f, centre, column, row));
+    CHECK(column == 3);
+    CHECK(row == 4);
+
+    const auto bounds = grid.Bounds();
+    CHECK_FALSE(
+        AnchoredCell(grid, bounds.x + bounds.width + centre.column * grid.PitchX(), 491.200012f, centre, column, row));
 }

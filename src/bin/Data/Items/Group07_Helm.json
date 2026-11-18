@@ -1239,9 +1239,7 @@
         "pt": "Elmo de escamas",
         "zh-CN": "翡翠盔"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 2,
       "slot": "helm",
@@ -1274,9 +1272,7 @@
         "pt": "Elmo de seda",
         "zh-CN": "天蚕之盔"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 2,
       "slot": "helm",
@@ -1307,9 +1303,7 @@
         "pt": "Elmo de Esfinge",
         "zh-CN": "魔王之盔"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 2,
       "slot": "helm",
@@ -1340,9 +1334,7 @@
         "pt": "Elmo do vento violento",
         "zh-CN": "飓风之盔"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 2,
       "slot": "helm",
@@ -1373,9 +1365,7 @@
         "pt": "Máscara de adamantina",
         "zh-CN": "圣魂之盔"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 2,
       "slot": "helm",
@@ -1406,9 +1396,7 @@
         "pt": "Elmo de Dragão",
         "zh-CN": "龙王之盔"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 2,
       "slot": "helm",
@@ -1439,9 +1427,7 @@
         "pt": "Elmo de Guardião",
         "zh-CN": "女神之盔"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 2,
       "slot": "helm",
@@ -1472,9 +1458,7 @@
         "pt": "Elmo Lendário",
         "zh-CN": "传说之盔"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 2,
       "slot": "helm",
@@ -1505,9 +1489,7 @@
         "pt": "Elmo da asa vermelha",
         "zh-CN": "红翼之盔"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 2,
       "slot": "helm",
@@ -1538,9 +1520,7 @@
         "pt": "Elmo de Tempestade Zahard",
         "zh-CN": "暴风扎哈德之盔"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 2,
       "slot": "helm",

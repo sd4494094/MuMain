@@ -174,6 +174,9 @@ public:
     }
 
 private:
+    // Preparation runs before ClientDataScope in many tests. Keep its path
+    // helpers relative to this fixture throughout the folder's lifetime.
+    ScopedDataOverlay m_overlay;
     std::filesystem::path m_directory;
 };
 
@@ -227,6 +230,25 @@ const ItemDefinition* FindItem(const std::vector<ItemDefinition>& items, int ite
 }
 
 } // namespace
+
+TEST_CASE("Temporary item folders isolate preparation from an external overlay [data][items]")
+{
+    TemporaryClientFolder overlay;
+    const std::string fileName = GetItemGroupFileName(0);
+    overlay.WriteItemFile(fileName, "external sentinel");
+    const std::filesystem::path externalDirectory = overlay.Directory() / "Data" / "Items";
+    const std::string overlayPath = overlay.Directory().string();
+    ScopedDataOverlay external(overlayPath.c_str());
+    REQUIRE(GetItemDataDirectory() == externalDirectory);
+    {
+        TemporaryClientFolder fixture;
+        fixture.WriteItemFile(fileName, "fixture sentinel");
+        CHECK(TestFiles::ReadWholeFile(fixture.Directory() / "Data" / "Items" / fileName) == "fixture sentinel");
+        CHECK(TestFiles::ReadWholeFile(externalDirectory / fileName) == "external sentinel");
+    }
+    CHECK(GetItemDataDirectory() == externalDirectory);
+    CHECK(TestFiles::ReadWholeFile(externalDirectory / fileName) == "external sentinel");
+}
 
 TEST_CASE("Shipped item data loads without problems [data][items]")
 {
@@ -909,7 +931,8 @@ std::string PrintWithName(const wchar_t* format, const wchar_t* name)
 
 std::vector<std::optional<PrintedOldLine>> PrintedOldLevelLines(int group, int number, int level)
 {
-    const auto printed = [](const wchar_t* text) { return std::optional<PrintedOldLine>({Core::Text::ToUtf8(text)}); };
+    const auto printed = [](const wchar_t* text)
+    { return std::optional<PrintedOldLine>(PrintedOldLine{Core::Text::ToUtf8(text)}); };
     if (group == 13 && number == 15 && level <= 4)
     {
         const wchar_t* const stats[] = {I18N::Game::ENG, I18N::Game::STA, I18N::Game::AGI, I18N::Game::STR,

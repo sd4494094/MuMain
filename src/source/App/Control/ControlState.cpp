@@ -18,16 +18,21 @@
 #include "GameLogic/Items/InventoryUtils.h"
 #include "Character/CharacterManager.h"
 #include "GameLogic/Quests/CSQuest.h"
+#include "GameShop/InGameShopSystem.h"
 #include "GameLogic/Quests/DialogStructure.h"
 #include "GameLogic/Items/PersonalShopTitleImp.h"
 #include "GameLogic/Items/ShopRestrictions.h"
 #include "Network/Server/WSclient.h"
 #include "Scenes/SceneCore.h"
+#include "Guild/GuildCache.h"
+#include "Guild/GuildTypes.h"
 #include "UI/Core/WindowSystem.h"
+#include "UI/Social/FriendWindow.h"
 #include "World/MapInfra/MapManager.h"
 
 #include "json.hpp"
 
+#include <algorithm>
 #include <cmath>
 #include <cstdio>
 #include <optional>
@@ -46,6 +51,62 @@ using nlohmann::json;
 std::string ItemName(const ITEM& item)
 {
     return Core::Text::ToUtf8(App::Control::ItemDisplayName(item.Type, item.Level).c_str());
+}
+
+// Read the live catalog and balances; never mutate the shop or send a request.
+json CashShopState()
+{
+#ifdef KJH_ADD_INGAMESHOP_UI_SYSTEM
+    auto* shop = g_InGameShopSystem;
+    json state = {{"wcoin_c", shop->GetCashCreditCard()},
+                  {"wcoin_p", shop->GetCashPrepaid()},
+                  {"goblin_points", shop->GetTotalMileage()},
+                  {"zones", json::array()},
+                  {"categories", json::array()},
+                  {"page", shop->GetSelectPage()},
+                  {"total_pages", shop->GetTotalPages()},
+                  {"packages", json::array()}};
+    for (const auto& name : shop->GetZoneName())
+        state["zones"].push_back(Core::Text::ToUtf8(name.c_str()));
+    for (const auto& name : shop->GetCategoryName())
+        state["categories"].push_back(Core::Text::ToUtf8(name.c_str()));
+    for (int index = 0; index < shop->GetSizePackageAsDisplayPackage(); ++index)
+    {
+        if (auto* package = shop->GetDisplayPackage(index))
+            state["packages"].push_back({{"index", index},
+                                         {"id", package->PackageProductSeq},
+                                         {"name", Core::Text::ToUtf8(package->PackageProductName)},
+                                         {"price", package->Price},
+                                         {"sales_flag", package->SalesFlag},
+                                         {"gift_flag", package->GiftFlag}});
+    }
+    return state;
+#else
+    return nullptr;
+#endif
+}
+
+json GuildState()
+{
+    json state = {{"role", Hero->GuildStatus},
+                  {"mark_index", Hero->GuildMarkIndex},
+                  {"members", json::array()},
+                  {"name", nullptr},
+                  {"mark", json::array()}};
+    const int mark = Hero->GuildMarkIndex;
+    if (mark < 0 || mark >= MAX_MARKS || Hero->GuildStatus == G_NONE)
+        return state;
+    state["name"] = Core::Text::ToUtf8(GuildMark[mark].GuildName);
+    for (const BYTE cell : GuildMark[mark].Mark)
+        state["mark"].push_back(cell);
+    // This is the latest list received from the server, refreshed by the Members tab.
+    for (int index = 0; index < std::clamp(g_nGuildMemberCount, 0, MAX_GUILDS); ++index)
+    {
+        const auto& member = GuildList[index];
+        state["members"].push_back(
+            {{"name", Core::Text::ToUtf8(member.Name)}, {"role", member.GuildStatus}, {"server", member.Server}});
+    }
+    return state;
 }
 
 json DescribeItem(const ITEM& item, int slot)
@@ -362,6 +423,37 @@ json NpcQuestState()
     return dialog;
 }
 
+json SocialState()
+{
+    json social;
+    social["server_enabled"] = g_pWindowMgr->IsServerEnable() != FALSE;
+    social["friends"] = json::array();
+    // These existing list-copy operations only advance their owners' traversal cursors;
+    // they do not request, sort, select or change any friend or letter.
+    std::deque<GUILDLIST_TEXT> friends;
+    g_pFriendList->UpdateFriendList(friends, nullptr);
+    for (const auto& friendEntry : friends)
+    {
+        social["friends"].push_back(
+            {{"name", Core::Text::ToUtf8(friendEntry.m_szID)}, {"server", friendEntry.m_Server}});
+    }
+    social["letters"] = json::array();
+    std::deque<LETTERLIST_TEXT> letters;
+    g_pLetterList->UpdateLetterList(letters, 0);
+    for (const auto& letter : letters)
+    {
+        json entry = {{"id", letter.m_dwLetterID},
+                      {"sender", Core::Text::ToUtf8(letter.m_szID)},
+                      {"subject", Core::Text::ToUtf8(letter.m_szText)},
+                      {"read", letter.m_bIsRead != FALSE}};
+        // An unread letter has no body until the player actually opens it.
+        if (const auto* body = g_pLetterList->GetLetterText(letter.m_dwLetterID))
+            entry["body"] = Core::Text::ToUtf8(body->text.c_str());
+        social["letters"].push_back(std::move(entry));
+    }
+    return social;
+}
+
 json PartyArray()
 {
     json members = json::array();
@@ -535,12 +627,18 @@ std::string WorldStateObject()
     const bool hasTarget = SelectedCharacter >= 0 && SelectedCharacter < MAX_CHARACTERS_CLIENT &&
                            CharactersClient[SelectedCharacter].Object.Live;
     state["target"] = hasTarget ? json(CharactersClient[SelectedCharacter].Key) : json(nullptr);
+    const bool hasNpcTarget =
+        SelectedNpc >= 0 && SelectedNpc < MAX_CHARACTERS_CLIENT && CharactersClient[SelectedNpc].Object.Live;
+    state["selected_npc"] = hasNpcTarget ? json(CharactersClient[SelectedNpc].Key) : json(nullptr);
 
     state["equipment"] = EquipmentArray();
     state["inventory"] = InventoryArray();
     state["skills"] = SkillArray();
     state["buffs"] = BuffArray();
     state["party"] = PartyArray();
+    state["social"] = SocialState();
+    state["guild"] = GuildState();
+    state["cash_shop"] = CashShopState();
     state["trade"] = TradeState();
     state["npc_shop"] = NpcShopState();
     state["my_shop"] = MyShopState();

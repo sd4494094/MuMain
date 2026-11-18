@@ -79,6 +79,7 @@ private:
     UI::Items::ItemCameraTarget m_ItemTarget{[this](const Rml::Vector2f&, const Rml::Vector2f&) { RenderItem(); }};
 
     void SyncRmlModel();
+    std::vector<Rml::String> BuildDebugLines() const;
 
     int m_iPackageSeq;
     int m_iDisplaySeq;

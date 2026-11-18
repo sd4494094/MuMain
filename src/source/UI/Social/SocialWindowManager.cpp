@@ -5,6 +5,7 @@
 #include "UI/Social/SocialWindowManager.h"
 #include "UI/Social/FriendWindowViews.h"
 #include "UI/Social/SocialWorkspace.h"
+#include "Data/GameConfig/GameConfig.h"
 #include "Core/Time/FrameTimerScheduler.h"
 #include "Render/Renderer/MuRenderer.h"
 #include "Render/Textures/ZzzOpenglUtil.h"
@@ -989,9 +990,10 @@ void CUIChatWindow::HandlePacketS(int32_t handle, const BYTE* ReceiveBuffer, int
 
 void CUIChatWindow::ConnectToChatServer(const wchar_t* pszIP, DWORD dwRoomNumber, DWORD dwTicket)
 {
+    DisconnectToChatServer();
     m_dwRoomNumber = dwRoomNumber;
 
-    _connection = new Connection(MU_C16(pszIP), 55980, true, &HandlePacketS);
+    _connection = new Connection(MU_C16(pszIP), GameConfig::GetInstance().GetChatServerPort(), true, &HandlePacketS);
 
     if (!_connection->IsConnected())
     {

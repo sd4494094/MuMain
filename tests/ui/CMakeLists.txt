@@ -498,3 +498,19 @@ target_compile_definitions(reset_npc_menu_tests PRIVATE
     MU_RMLUI_DIR="${CMAKE_SOURCE_DIR}/src/bin/Data/Interface/RmlUi"
     MU_FONT_DIR="${CMAKE_SOURCE_DIR}/src/bin/fonts"
 )
+
+mu_add_test(
+    NAME rml_text_input_submit_tests
+    SOURCES
+        test_rml_text_input_submit.cpp
+        ${CMAKE_SOURCE_DIR}/src/source/App/Platform/Windows/Winmain.cpp
+    LINK_LIBS MuClient
+)
+
+mu_add_test(
+    NAME rml_ime_focus_tests
+    SOURCES
+        test_rml_ime_focus.cpp
+        ${CMAKE_SOURCE_DIR}/src/source/App/Platform/Windows/Winmain.cpp
+    LINK_LIBS MuClient
+)

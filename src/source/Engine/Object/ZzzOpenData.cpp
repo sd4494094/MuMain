@@ -2059,11 +2059,6 @@ void OpenBasicData(HDC hDC)
     LoadBitmap(L"effect\\wind01.jpg", BITMAP_CURSEDTEMPLE_EFFECT_WIND, GL_LINEAR, GL_CLAMP_TO_EDGE);
     ::LoadBitmap(L"Interface\\menu01_new2_SD.jpg", BITMAP_INTERFACE_EX + 46);
 
-#ifdef ASG_ADD_GENS_SYSTEM
-    std::wstring strFileName = L"Local\\" + g_strSelectedML + L"\\ImgsMapName\\MapNameAddStrife.tga";
-    ::LoadBitmap(strFileName.c_str(), BITMAP_INTERFACE_EX + 47);
-#endif	// ASG_ADD_GENS_SYSTEM
-
 #ifdef ASG_ADD_GENS_MARK
     ::LoadBitmap(L"Interface\\Gens_mark_D_new.tga", BITMAP_GENS_MARK_DUPRIAN);
     ::LoadBitmap(L"Interface\\Gens_mark_V_new.tga", BITMAP_GENS_MARK_BARNERT);

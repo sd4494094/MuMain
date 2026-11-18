@@ -119,7 +119,7 @@ bool ReadLocalizedString(const OrderedJson& json, const std::string& field, Loca
             valid = false;
             continue;
         }
-        text.Set(locale, entry.get<std::string>());
+        text.Set(locale, entry.template get<std::string>());
     }
     return valid;
 }

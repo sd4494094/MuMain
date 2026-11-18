@@ -17,6 +17,7 @@
 #include <algorithm>
 #include <string>
 #include <windows.h>
+#include "Core/Platform/PathResolve.h"
 #define MU_C16(s) reinterpret_cast<const char16_t*>(s)
 
 inline void mu_wchar_to_utf8(const wchar_t* text, std::string& result)
@@ -100,7 +101,7 @@ inline std::string mu_narrow_path(const char* path)
 // The file system ignores the case here, so the narrow path is the resolved one.
 inline std::string mu_resolved_narrow_path(const std::wstring& path)
 {
-    return mu_narrow_path(path);
+    return MuResolvePath(mu_narrow_path(path).c_str());
 }
 
 #else // ---- non-Windows: minimal Win32 type shims -------------------------

@@ -36,13 +36,16 @@
 	left: 13px;
 	top: 66px;
 	width: 164px;
+	height: 100px;
+	overflow: auto hidden;
 }
 #panel.qp-etc .qp-npc-lines { top: 59px; }
 .qp-line {
 	display: block;
 	color: token(text-primary);
 	font-size: 12px;
-	white-space: nowrap;
+	white-space: normal;
+	word-break: break-all;
 }
 
 .qp-divider {

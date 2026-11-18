@@ -2,6 +2,7 @@
 
 #include "MapObjectSoundStorage.h"
 
+#include "Core/Platform/PathResolve.h"
 #include "Core/Utilities/Log/MuLogger.h"
 #include "Data/DataHandler/DataIssueReport.h"
 #include "Data/DataHandler/TextFile.h"
@@ -21,7 +22,7 @@ constexpr std::string_view MapSoundsName = "map object sounds";
 
 std::filesystem::path GetMapObjectSoundsFile()
 {
-    return MapObjectSoundsFile;
+    return MuResolvePath(MapObjectSoundsFile);
 }
 
 MapObjectSoundsLoadResult LoadMapObjectSoundsFile(const std::filesystem::path& file)

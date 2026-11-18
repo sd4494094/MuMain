@@ -170,8 +170,15 @@ void CMsgBoxIGSBuySelectItem::SyncRmlModel()
                                                   {StringUtils::WideToNarrow(I18N::Game::Gift), m_bGiftEnabled},
                                                   {StringUtils::WideToNarrow(I18N::Game::Cancel), true}});
 
+    SyncField(binder, &BuySelectRmlModel::debugLines, "debug_lines", BuildDebugLines());
+
+    UI::RmlBridge::SyncDocumentVisibility(m_RmlView.Document(), true);
+}
+
+std::vector<Rml::String> CMsgBoxIGSBuySelectItem::BuildDebugLines() const
+{
     std::vector<Rml::String> debugLines;
-#ifdef FOR_WORK
+#ifdef MU_ENABLE_CONTROL_SOCKET
     wchar_t szText[256] = { 0, };
     if (m_wItemCode == 65535)
         mu_swprintf(szText, L"Bad item index.");
@@ -187,10 +194,8 @@ void CMsgBoxIGSBuySelectItem::SyncRmlModel()
     debugLines.push_back(StringUtils::WideToNarrow(szText));
     mu_swprintf(szText, L"Cash Type : %d", pDebugItem ? pDebugItem->m_iCashType : -1);
     debugLines.push_back(StringUtils::WideToNarrow(szText));
-#endif // FOR_WORK
-    SyncField(binder, &BuySelectRmlModel::debugLines, "debug_lines", std::move(debugLines));
-
-    UI::RmlBridge::SyncDocumentVisibility(m_RmlView.Document(), true);
+#endif // MU_ENABLE_CONTROL_SOCKET
+    return debugLines;
 }
 
 bool CMsgBoxIGSBuySelectItem::Render()

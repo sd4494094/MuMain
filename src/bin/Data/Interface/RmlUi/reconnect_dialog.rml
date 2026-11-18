@@ -20,7 +20,10 @@
 		<div id="box_bottom"></div>
 		<div id="progress_back"></div>
 		<div id="progress_bar" data-if="progress_width > 0" data-style-width="progress_width + 'px'"></div>
-		<div id="cancel" data-event-mousedown="reconnect_cancel"></div>
+		<div id="cancel" class="btn btn-cancel" data-event-mousedown="reconnect_cancel">
+			<span id="cancel_text" class="sharp-text sharp-centre sharp-middle"
+			      data-style-font-size="text_px + 'px'">{{cancel_text}}</span>
+		</div>
 		<!-- The three status lines; the theme gives each its row, and centres it across the
 		     panel where C++ used to measure the text and halve the remainder. -->
 		<span id="rc_title" class="sharp-text line"

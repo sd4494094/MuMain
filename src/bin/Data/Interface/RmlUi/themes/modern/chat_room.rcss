@@ -57,8 +57,7 @@ button { font-family: "token(font-body)"; font-size: 10dp; color: token(text-sec
 #invite_pane { width: 80dp; right: 0; }
 
 .line { padding: 1dp 5dp; }
-.speaker { display: inline-block; color: token(accent-gold); }
-.speaker:after { content: ": "; }
+.speaker, .speaker-separator { display: inline-block; color: token(accent-gold); }
 .say { display: inline-block; color: token(text-primary); }
 /* The same six roles CUISimpleChatListBox::RenderDataLine() coloured, in this theme's palette. */
 .say.t0 { color: token(accent-gold-hover); }

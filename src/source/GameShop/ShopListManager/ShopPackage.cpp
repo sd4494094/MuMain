@@ -12,6 +12,11 @@
 
 #include <iterator>
 
+namespace
+{
+constexpr std::size_t RequiredPackageFieldCount = 24;
+} // namespace
+
 // cppcheck-suppress uninitMemberVar
 CShopPackage::CShopPackage() // OK
 {
@@ -28,7 +33,7 @@ bool CShopPackage::SetPackage(std::wstring strdata)
 
     CStringToken token(strdata, L"@");
 
-    if (token.hasMoreTokens() == 0)
+    if (token.countTokens() < RequiredPackageFieldCount)
         return false;
 
     this->ProductDisplaySeq = _wtoi(token.nextToken().c_str());
@@ -55,11 +60,17 @@ bool CShopPackage::SetPackage(std::wstring strdata)
     this->ProductCashSeq = _wtoi(token.nextToken().c_str());
     this->PriceCount = _wtoi(token.nextToken().c_str());
     this->SetPriceSeqList(token.nextToken());
+    this->SetCashOptions(token);
+
+    return true;
+}
+
+void CShopPackage::SetCashOptions(CStringToken& token)
+{
+    // Preserve the existing zero defaults when a catalog omits the three trailing cash options.
     this->DeductMileageFlag = _wtoi(token.nextToken().c_str()) != 0;
     this->CashType = _wtoi(token.nextToken().c_str());
     this->CashTypeFlag = _wtoi(token.nextToken().c_str());
-
-    return true;
 }
 
 void CShopPackage::SetLeftCount(int nCount)

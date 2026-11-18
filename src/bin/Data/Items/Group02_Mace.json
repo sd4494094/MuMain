@@ -259,9 +259,7 @@
         "pt": "Cetro de batalha",
         "zh-CN": "战斗权杖"
       },
-      "tags": [
-        "sceptre"
-      ],
+      "tags": ["sceptre"],
       "width": 1,
       "height": 3,
       "slot": "mainHand",
@@ -292,9 +290,7 @@
         "pt": "Cetro do mestre",
         "zh-CN": "征服权杖"
       },
-      "tags": [
-        "sceptre"
-      ],
+      "tags": ["sceptre"],
       "width": 1,
       "height": 3,
       "slot": "mainHand",
@@ -325,9 +321,7 @@
         "pt": "Grande cetro",
         "zh-CN": "圣剑权杖"
       },
-      "tags": [
-        "sceptre"
-      ],
+      "tags": ["sceptre"],
       "width": 1,
       "height": 4,
       "slot": "mainHand",
@@ -358,9 +352,7 @@
         "pt": "Cetro do Lorde",
         "zh-CN": "王者权杖"
       },
-      "tags": [
-        "sceptre"
-      ],
+      "tags": ["sceptre"],
       "width": 1,
       "height": 4,
       "slot": "mainHand",
@@ -391,9 +383,7 @@
         "pt": "Grande cetro do Lorde",
         "zh-CN": "至尊权杖"
       },
-      "tags": [
-        "sceptre"
-      ],
+      "tags": ["sceptre"],
       "width": 1,
       "height": 4,
       "slot": "mainHand",
@@ -424,21 +414,14 @@
         "pt": "Cetro divino do arcanjo",
         "zh-CN": "大天使权杖"
       },
-      "tags": [
-        "divineArchangelWeapon",
-        "sceptre",
-        "valuable"
-      ],
+      "tags": ["divineArchangelWeapon", "sceptre", "valuable"],
       "nameLines": [
         {
           "text": {
             "en": "{name}"
           },
           "color": "purple",
-          "levels": [
-            0,
-            0
-          ]
+          "levels": [0, 0]
         },
         {
           "text": {
@@ -477,9 +460,7 @@
         "pt": "Cetro Soleil",
         "zh-CN": "太阳权杖"
       },
-      "tags": [
-        "sceptre"
-      ],
+      "tags": ["sceptre"],
       "width": 1,
       "height": 4,
       "slot": "mainHand",
@@ -511,9 +492,7 @@
         "pt": "Cetro brilhante",
         "zh-CN": "闪耀权杖"
       },
-      "tags": [
-        "sceptre"
-      ],
+      "tags": ["sceptre"],
       "width": 1,
       "height": 4,
       "slot": "mainHand",
@@ -572,9 +551,7 @@
         "pt": "Cetro absoluto",
         "zh-CN": "独裁权杖"
       },
-      "tags": [
-        "sceptre"
-      ],
+      "tags": ["sceptre"],
       "width": 1,
       "height": 4,
       "slot": "mainHand",
@@ -605,9 +582,7 @@
         "pt": "Cetro golpeador",
         "zh-CN": "前锋权杖"
       },
-      "tags": [
-        "sceptre"
-      ],
+      "tags": ["sceptre"],
       "width": 1,
       "height": 4,
       "slot": "mainHand",

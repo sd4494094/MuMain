@@ -11,6 +11,11 @@
 
 #include <iterator>
 
+namespace
+{
+constexpr std::size_t ProductFieldCount = 17;
+} // namespace
+
 // cppcheck-suppress uninitMemberVar
 CShopProduct::CShopProduct() {}
 CShopProduct::~CShopProduct() {}
@@ -22,7 +27,7 @@ bool CShopProduct::SetProduct(std::wstring strdata)
 
     CStringToken token(strdata, L"@");
 
-    if (token.hasMoreTokens() == 0)
+    if (token.countTokens() < ProductFieldCount)
         return false;
 
     this->ProductSeq = _wtoi(token.nextToken().c_str());

@@ -1742,7 +1742,7 @@
     {
       "number": 140,
       "file": "Data/Item/strengscroll.bmd",
-      "textureFolders": ["Item"],
+      "textureFolders": ["Item", "Item/partcharge4"],
       "inventory": {
         "anchor": [0.5, 0.95],
         "offset": [0, 0.09],

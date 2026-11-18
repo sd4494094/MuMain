@@ -86,6 +86,77 @@ void ReportTurboError(const wchar_t* context, const std::wstring& path)
     g_ErrorReport.Write(L"[TurboJPEG] %ls %ls: %hs", context, path.c_str(), message);
 }
 
+bool DecodeJpegRgb(const TextureFileBytes& file, int maxWidth, int maxHeight, int& jpegWidth, int& jpegHeight,
+                   std::vector<unsigned char>& decompressedBuffer)
+{
+    const std::vector<unsigned char>& jpegBuf = file.bytes;
+    if (jpegBuf.size() <= Render::Textures::Ozt::OzjHeaderOffset)
+    {
+        g_ErrorReport.Write(L"OpenJpegTurbo: file too small %ls (%zu bytes)\r\n", file.path.c_str(), jpegBuf.size());
+        return false;
+    }
+
+    // The OZJ prefix precedes the JPEG payload.
+    const unsigned char* jpegData = jpegBuf.data() + Render::Textures::Ozt::OzjHeaderOffset;
+    const auto jpegSize = static_cast<unsigned long>(jpegBuf.size() - Render::Textures::Ozt::OzjHeaderOffset);
+
+    int jpegSubsamp = TJSAMP_444;
+    int jpegColorspace = TJCS_RGB;
+
+    TurboJpegHandle tjHandle;
+    if (!tjHandle.valid())
+    {
+        ReportTurboError(L"tjInitDecompress", file.path);
+        return false;
+    }
+
+    auto headerResult =
+        tjDecompressHeader3(tjHandle.get(), jpegData, jpegSize, &jpegWidth, &jpegHeight, &jpegSubsamp, &jpegColorspace);
+    if (headerResult != 0 || jpegWidth <= 0 || jpegHeight <= 0)
+    {
+        ReportTurboError(L"tjDecompressHeader3", file.path);
+        return false;
+    }
+    if (jpegWidth > maxWidth || jpegHeight > maxHeight)
+    {
+        g_ErrorReport.Write(L"OpenJpegTurbo: image too large %ls (%dx%d, at most %dx%d)\r\n", file.path.c_str(),
+                            jpegWidth, jpegHeight, maxWidth, maxHeight);
+        return false;
+    }
+
+    decompressedBuffer.resize(static_cast<std::size_t>(jpegWidth) * static_cast<std::size_t>(jpegHeight) * 3u);
+    auto decompressResult = tjDecompress2(tjHandle.get(), jpegData, jpegSize, decompressedBuffer.data(), jpegWidth, 0,
+                                          jpegHeight, TJPF_RGB, TJFLAG_FASTDCT);
+    if (decompressResult != 0)
+    {
+        ReportTurboError(L"tjDecompress2", file.path);
+        return false;
+    }
+
+    return true;
+}
+
+bool ReadTgaHeader(const TextureFileBytes& file, int maxWidth, int maxHeight, std::size_t headerOffset,
+                   Render::Textures::Ozt::Header& header)
+{
+    namespace Ozt = Render::Textures::Ozt;
+    // A file cut off in its header or its pixels is too small.
+    header = Ozt::ReadHeader(file.bytes, maxWidth, maxHeight, headerOffset);
+    if (header.status == Ozt::Status::TooSmall)
+    {
+        g_ErrorReport.Write(L"OpenTga: file too small %ls (%zu bytes)\r\n", file.path.c_str(), file.bytes.size());
+        return false;
+    }
+    if (header.status == Ozt::Status::InvalidFormat)
+    {
+        g_ErrorReport.Write(L"OpenTga: invalid format %ls (bit=%d, %dx%d, at most %dx%d)\r\n", file.path.c_str(),
+                            header.bitsPerPixel, header.width, header.height, maxWidth, maxHeight);
+        return false;
+    }
+
+    return true;
+}
+
 int NextPowerOfTwo(int value, int maxValue)
 {
     int result = 1;
@@ -576,54 +647,21 @@ bool CGlobalBitmap::LoadJpegFile(GLuint uiBitmapIndex, const std::wstring& filen
                                  GLuint uiFilter, GLuint uiWrapMode, bool worldTexture, bool padToPowerOfTwo,
                                  bool keepPixels)
 {
-    const std::vector<unsigned char>& jpegBuf = file.bytes;
-    if (jpegBuf.size() <= 24)
+    namespace Ozt = Render::Textures::Ozt;
+    if (Ozt::IsUncompressedTga(file.bytes, Ozt::OzjHeaderOffset))
     {
-        g_ErrorReport.Write(L"OpenJpegTurbo: file too small %ls (%zu bytes)\r\n", file.path.c_str(), jpegBuf.size());
-        return false;
+        return LoadTgaFile(uiBitmapIndex, filename, file, uiFilter, uiWrapMode, worldTexture, padToPowerOfTwo, false,
+                           keepPixels, Ozt::OzjHeaderOffset);
     }
 
-    // A marked file holds an image up to its scale times the largest original.
+    const std::vector<unsigned char>& jpegBuf = file.bytes;
     const int markedScale = Render::Textures::Upscale::ReadMarkedScale(jpegBuf);
     const int maxWidth = Render::Sprites::kBitmapMaximumWidth * markedScale;
     const int maxHeight = Render::Sprites::kBitmapMaximumHeight * markedScale;
-
-    // Skip first 24 bytes (OZJ header)
-    const unsigned char* jpegData = jpegBuf.data() + 24;
-    const auto jpegSize = static_cast<unsigned long>(jpegBuf.size() - 24);
-
     int jpegWidth = 0, jpegHeight = 0;
-    int jpegSubsamp = TJSAMP_444;
-    int jpegColorspace = TJCS_RGB;
-
-    TurboJpegHandle tjHandle;
-    if (!tjHandle.valid())
+    std::vector<unsigned char> decompressedBuffer;
+    if (!DecodeJpegRgb(file, maxWidth, maxHeight, jpegWidth, jpegHeight, decompressedBuffer))
     {
-        ReportTurboError(L"tjInitDecompress", file.path);
-        return false;
-    }
-
-    auto headerResult =
-        tjDecompressHeader3(tjHandle.get(), jpegData, jpegSize, &jpegWidth, &jpegHeight, &jpegSubsamp, &jpegColorspace);
-    if (headerResult != 0 || jpegWidth <= 0 || jpegHeight <= 0)
-    {
-        ReportTurboError(L"tjDecompressHeader3", file.path);
-        return false;
-    }
-    if (jpegWidth > maxWidth || jpegHeight > maxHeight)
-    {
-        g_ErrorReport.Write(L"OpenJpegTurbo: image too large %ls (%dx%d, at most %dx%d)\r\n", file.path.c_str(),
-                            jpegWidth, jpegHeight, maxWidth, maxHeight);
-        return false;
-    }
-
-    std::vector<unsigned char> decompressedBuffer(static_cast<std::size_t>(jpegWidth) *
-                                                  static_cast<std::size_t>(jpegHeight) * 3u);
-    auto decompressResult = tjDecompress2(tjHandle.get(), jpegData, jpegSize, decompressedBuffer.data(), jpegWidth, 0,
-                                          jpegHeight, TJPF_RGB, TJFLAG_FASTDCT);
-    if (decompressResult != 0)
-    {
-        ReportTurboError(L"tjDecompress2", file.path);
         return false;
     }
 
@@ -705,13 +743,14 @@ bool CGlobalBitmap::OpenTga(GLuint uiBitmapIndex, const std::wstring& filename, 
                                   [&](const TextureFileBytes& file)
                                   {
                                       return LoadTgaFile(uiBitmapIndex, filename, file, uiFilter, uiWrapMode,
-                                                         worldTexture, padToPowerOfTwo, premultiplyAlpha, keepPixels);
+                                                         worldTexture, padToPowerOfTwo, premultiplyAlpha, keepPixels,
+                                                         Render::Textures::Ozt::DefaultHeaderOffset);
                                   });
 }
 
 bool CGlobalBitmap::LoadTgaFile(GLuint uiBitmapIndex, const std::wstring& filename, const TextureFileBytes& file,
                                 GLuint uiFilter, GLuint uiWrapMode, bool worldTexture, bool padToPowerOfTwo,
-                                bool premultiplyAlpha, bool keepPixels)
+                                bool premultiplyAlpha, bool keepPixels, std::size_t tgaHeaderOffset)
 {
     namespace Ozt = Render::Textures::Ozt;
 
@@ -722,17 +761,9 @@ bool CGlobalBitmap::LoadTgaFile(GLuint uiBitmapIndex, const std::wstring& filena
     const int maxWidth = Render::Sprites::kBitmapMaximumWidth * markedScale;
     const int maxHeight = Render::Sprites::kBitmapMaximumHeight * markedScale;
 
-    // A file cut off in its header or its pixels is too small.
-    const Ozt::Header header = Ozt::ReadHeader(pakBuffer, maxWidth, maxHeight);
-    if (header.status == Ozt::Status::TooSmall)
+    Ozt::Header header;
+    if (!ReadTgaHeader(file, maxWidth, maxHeight, tgaHeaderOffset, header))
     {
-        g_ErrorReport.Write(L"OpenTga: file too small %ls (%zu bytes)\r\n", file.path.c_str(), pakBuffer.size());
-        return false;
-    }
-    if (header.status == Ozt::Status::InvalidFormat)
-    {
-        g_ErrorReport.Write(L"OpenTga: invalid format %ls (bit=%d, %dx%d, at most %dx%d)\r\n", file.path.c_str(),
-                            header.bitsPerPixel, header.width, header.height, maxWidth, maxHeight);
         return false;
     }
 
@@ -1099,9 +1130,11 @@ bool CGlobalBitmap::ReadBitmapPixels(const BITMAP_t& bitmap, std::vector<std::ui
     const auto width = static_cast<int>(bitmap.Width);
     const auto height = static_cast<int>(bitmap.Height);
     rgba.assign(static_cast<std::size_t>(width) * static_cast<std::size_t>(height) * 4u, 0u);
-    if (!jpeg)
+    const bool tgaInOzj = jpeg && Ozt::IsUncompressedTga(file, Ozt::OzjHeaderOffset);
+    if (!jpeg || tgaInOzj)
     {
-        const Ozt::Header header = Ozt::ReadHeader(file, width, height);
+        const auto headerOffset = tgaInOzj ? Ozt::OzjHeaderOffset : Ozt::DefaultHeaderOffset;
+        const Ozt::Header header = Ozt::ReadHeader(file, width, height, headerOffset);
         if (header.status != Ozt::Status::Valid)
         {
             return false;
@@ -1110,25 +1143,18 @@ bool CGlobalBitmap::ReadBitmapPixels(const BITMAP_t& bitmap, std::vector<std::ui
         return true;
     }
 
-    TurboJpegHandle tjHandle;
-    int jpegWidth = 0, jpegHeight = 0, jpegSubsamp = 0, jpegColorspace = 0;
-    if (file.size() <= 24 || !tjHandle.valid())
-    {
-        return false;
-    }
-    const unsigned char* jpegData = file.data() + 24;
-    const auto jpegSize = static_cast<unsigned long>(file.size() - 24);
-    if (tjDecompressHeader3(tjHandle.get(), jpegData, jpegSize, &jpegWidth, &jpegHeight, &jpegSubsamp,
-                            &jpegColorspace) != 0 ||
-        jpegWidth <= 0 || jpegHeight <= 0 || jpegWidth > width || jpegHeight > height)
+    int jpegWidth = 0, jpegHeight = 0;
+    std::vector<unsigned char> decoded;
+    if (!DecodeJpegRgb(*read, width, height, jpegWidth, jpegHeight, decoded))
     {
         return false;
     }
     std::vector<unsigned char> rgb(static_cast<std::size_t>(width) * static_cast<std::size_t>(height) * 3u, 0u);
-    if (tjDecompress2(tjHandle.get(), jpegData, jpegSize, rgb.data(), jpegWidth, width * 3, jpegHeight, TJPF_RGB,
-                      TJFLAG_FASTDCT) != 0)
+    for (int row = 0; row < jpegHeight; ++row)
     {
-        return false;
+        std::memcpy(rgb.data() + static_cast<std::size_t>(row) * width * 3u,
+                    decoded.data() + static_cast<std::size_t>(row) * jpegWidth * 3u,
+                    static_cast<std::size_t>(jpegWidth) * 3u);
     }
     rgba = PadRGBToRGBA(rgb.data(), width, height);
     return true;

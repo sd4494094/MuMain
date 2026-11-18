@@ -4,13 +4,17 @@ namespace Render::Textures::Ozt
 {
 namespace
 {
-// The TGA header starts after the 4 bytes in front.
-constexpr std::size_t TgaHeaderOffset = 4;
-constexpr std::size_t WidthOffset = TgaHeaderOffset + 12;
-constexpr std::size_t HeightOffset = TgaHeaderOffset + 14;
-constexpr std::size_t DepthOffset = TgaHeaderOffset + 16;
+constexpr std::size_t WidthOffset = 12;
+constexpr std::size_t HeightOffset = 14;
+constexpr std::size_t DepthOffset = 16;
+constexpr std::size_t DescriptorOffset = 17;
+constexpr std::uint8_t UncompressedTrueColor = 2;
+constexpr std::uint8_t AlphaBits = 8;
 
-constexpr int ReadableBitsPerPixel = 32;
+constexpr int ColorBitsPerPixel = 24;
+constexpr int AlphaBitsPerPixel = 32;
+constexpr int BitsPerByte = 8;
+constexpr std::uint8_t OpaqueAlpha = 255;
 
 // TGA numbers are little endian.
 int ReadUInt16(std::span<const std::uint8_t> file, std::size_t offset)
@@ -20,23 +24,64 @@ int ReadUInt16(std::span<const std::uint8_t> file, std::size_t offset)
 
 bool IsReadableFormat(const Header& header, int maxWidth, int maxHeight)
 {
-    return header.bitsPerPixel == ReadableBitsPerPixel && header.width > 0 && header.height > 0 &&
-           header.width <= maxWidth && header.height <= maxHeight;
+    const bool readableDepth = header.bitsPerPixel == ColorBitsPerPixel || header.bitsPerPixel == AlphaBitsPerPixel;
+    return readableDepth && header.width > 0 && header.height > 0 && header.width <= maxWidth &&
+           header.height <= maxHeight;
+}
+
+void CopyRow(const std::uint8_t* source, std::uint8_t* target, int width, std::size_t sourcePixelBytes)
+{
+    for (int x = 0; x < width; ++x)
+    {
+        // The file stores BGR or BGRA; a BGR image has no transparency.
+        target[0] = source[2];
+        target[1] = source[1];
+        target[2] = source[0];
+        target[3] = sourcePixelBytes == BytesPerPixel ? source[3] : OpaqueAlpha;
+        source += sourcePixelBytes;
+        target += BytesPerPixel;
+    }
 }
 } // namespace
 
-Header ReadHeader(std::span<const std::uint8_t> file, int maxWidth, int maxHeight)
+bool IsUncompressedTga(std::span<const std::uint8_t> file, std::size_t headerOffset)
+{
+    if (headerOffset > file.size() || file.size() - headerOffset < TgaHeaderSize)
+    {
+        return false;
+    }
+    const auto tga = file.subspan(headerOffset, TgaHeaderSize);
+    if (tga[0] != 0 || tga[1] != 0 || tga[2] != UncompressedTrueColor)
+    {
+        return false;
+    }
+    // No color map origin, length, or entry size when no color map is present.
+    for (std::size_t offset = 3; offset < 8; ++offset)
+    {
+        if (tga[offset] != 0)
+        {
+            return false;
+        }
+    }
+    const bool rgb = tga[DepthOffset] == ColorBitsPerPixel && tga[DescriptorOffset] == 0;
+    const bool rgba =
+        tga[DepthOffset] == AlphaBitsPerPixel && (tga[DescriptorOffset] == 0 || tga[DescriptorOffset] == AlphaBits);
+    return (rgb || rgba) && ReadUInt16(tga, WidthOffset) > 0 && ReadUInt16(tga, HeightOffset) > 0;
+}
+
+Header ReadHeader(std::span<const std::uint8_t> file, int maxWidth, int maxHeight, std::size_t headerOffset)
 {
     Header header;
-    if (file.size() < HeaderSize)
+    if (headerOffset > file.size() || file.size() - headerOffset < TgaHeaderSize)
     {
         header.status = Status::TooSmall;
         return header;
     }
 
-    header.width = ReadUInt16(file, WidthOffset);
-    header.height = ReadUInt16(file, HeightOffset);
-    header.bitsPerPixel = file[DepthOffset];
+    header.pixelOffset = headerOffset + TgaHeaderSize;
+    header.width = ReadUInt16(file, headerOffset + WidthOffset);
+    header.height = ReadUInt16(file, headerOffset + HeightOffset);
+    header.bitsPerPixel = file[headerOffset + DepthOffset];
     if (!IsReadableFormat(header, maxWidth, maxHeight))
     {
         header.status = Status::InvalidFormat;
@@ -45,9 +90,10 @@ Header ReadHeader(std::span<const std::uint8_t> file, int maxWidth, int maxHeigh
 
     // The pixels follow the header directly; like the original client, the
     // reader skips no image ID field. No shipped file has one.
+    const auto sourcePixelBytes = static_cast<std::size_t>(header.bitsPerPixel / BitsPerByte);
     const std::size_t pixelBytes =
-        static_cast<std::size_t>(header.width) * static_cast<std::size_t>(header.height) * BytesPerPixel;
-    if (file.size() - HeaderSize < pixelBytes)
+        static_cast<std::size_t>(header.width) * static_cast<std::size_t>(header.height) * sourcePixelBytes;
+    if (file.size() - header.pixelOffset < pixelBytes)
     {
         header.status = Status::TooSmall;
         return header;
@@ -60,28 +106,28 @@ Header ReadHeader(std::span<const std::uint8_t> file, int maxWidth, int maxHeigh
 void CopyPixels(std::span<const std::uint8_t> file, const Header& header, std::span<std::uint8_t> texture,
                 int textureWidth)
 {
-    if (header.status != Status::Valid)
+    if (header.status != Status::Valid || textureWidth < header.width ||
+        !IsReadableFormat(header, textureWidth, header.height) || header.pixelOffset > file.size())
     {
         return;
     }
 
     const std::size_t textureRowBytes = static_cast<std::size_t>(textureWidth) * BytesPerPixel;
-    const std::uint8_t* source = file.data() + HeaderSize;
+    const auto sourcePixelBytes = static_cast<std::size_t>(header.bitsPerPixel / BitsPerByte);
+    const std::size_t sourceRowBytes = static_cast<std::size_t>(header.width) * sourcePixelBytes;
+    if (static_cast<std::size_t>(header.height) > (file.size() - header.pixelOffset) / sourceRowBytes ||
+        static_cast<std::size_t>(header.height) > texture.size() / textureRowBytes)
+    {
+        return;
+    }
+    const std::uint8_t* source = file.data() + header.pixelOffset;
     for (int y = 0; y < header.height; ++y)
     {
         // The file's rows go from the bottom up, the texture's from the top down.
         const auto textureRow = static_cast<std::size_t>(header.height - 1 - y);
         std::uint8_t* target = texture.data() + textureRow * textureRowBytes;
-        for (int x = 0; x < header.width; ++x)
-        {
-            // The file stores BGRA.
-            target[0] = source[2];
-            target[1] = source[1];
-            target[2] = source[0];
-            target[3] = source[3];
-            source += BytesPerPixel;
-            target += BytesPerPixel;
-        }
+        CopyRow(source, target, header.width, sourcePixelBytes);
+        source += sourceRowBytes;
     }
 }
 } // namespace Render::Textures::Ozt

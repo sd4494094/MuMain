@@ -2,7 +2,6 @@
 
 #include "doctest.h"
 
-#include "Data/DataHandler/MonsterData/MonsterJsonStorage.h"
 #include "Data/DataHandler/TextFile.h"
 
 #include <filesystem>
@@ -37,7 +36,8 @@ public:
 
     std::filesystem::path MonstersFile() const
     {
-        return m_path / Data::Monsters::GetMonstersFile();
+        // Fixture paths must never pass through the game's overlay resolver.
+        return m_path / "Data" / "Monsters" / "Monsters.json";
     }
 
     void WriteMonsters(const std::string& text) const

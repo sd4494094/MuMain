@@ -150,6 +150,7 @@
 	flex-direction: column;
 	justify-content: flex-start;
 	align-items: center;
+	min-width: 0;
 	max-height: 320dp;
 	flex: 1 1 auto;
 }
@@ -159,6 +160,8 @@
 	width: 100%;
 	text-align: center;
 	white-space: normal;
+	word-break: break-all;
+	flex-shrink: 0;
 	line-height: 1.6;
 	min-height: 1.6em; /* a blank line (" ") keeps its row, as native's AddMsg(L" ") does */
 	color: token(text-primary);

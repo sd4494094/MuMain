@@ -253,8 +253,9 @@
 .gcd-text-col {
 	display: flex;
 	flex-direction: column;
-	justify-content: center;
+	justify-content: flex-start;
 	align-items: center;
+	min-width: 0;
 	height: 100%;
 	flex: 1 1 auto;
 }
@@ -265,6 +266,8 @@
 	width: 100%;
 	text-align: center;
 	white-space: normal;
+	word-break: break-all;
+	flex-shrink: 0;
 	color: token(text-secondary);
 	font-size: 10dp;
 	line-height: 15dp;

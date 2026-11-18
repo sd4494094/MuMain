@@ -312,20 +312,14 @@
         "pt": "Bastão divino do arcanjo",
         "zh-CN": "大天使之杖"
       },
-      "tags": [
-        "divineArchangelWeapon",
-        "valuable"
-      ],
+      "tags": ["divineArchangelWeapon", "valuable"],
       "nameLines": [
         {
           "text": {
             "en": "{name}"
           },
           "color": "purple",
-          "levels": [
-            0,
-            0
-          ]
+          "levels": [0, 0]
         },
         {
           "text": {
@@ -649,9 +643,7 @@
         "pt": "Livro de Samut",
         "zh-CN": "撒姆特之书"
       },
-      "tags": [
-        "summonerBook"
-      ],
+      "tags": ["summonerBook"],
       "width": 1,
       "height": 2,
       "slot": "offHand",
@@ -679,9 +671,7 @@
         "pt": "Livro de Neil",
         "zh-CN": "异灵之书"
       },
-      "tags": [
-        "summonerBook"
-      ],
+      "tags": ["summonerBook"],
       "width": 1,
       "height": 2,
       "slot": "offHand",
@@ -709,9 +699,7 @@
         "pt": "Livro de Lagle",
         "zh-CN": "污灵之书"
       },
-      "tags": [
-        "summonerBook"
-      ],
+      "tags": ["summonerBook"],
       "width": 1,
       "height": 2,
       "slot": "offHand",
@@ -858,20 +846,14 @@
         "pt": "Bastão Divino do Arcanjo",
         "zh-CN": "大天使的神杖"
       },
-      "tags": [
-        "divineArchangelWeapon",
-        "valuable"
-      ],
+      "tags": ["divineArchangelWeapon", "valuable"],
       "nameLines": [
         {
           "text": {
             "en": "{name}"
           },
           "color": "purple",
-          "levels": [
-            0,
-            0
-          ]
+          "levels": [0, 0]
         },
         {
           "text": {

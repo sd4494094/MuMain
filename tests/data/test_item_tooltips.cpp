@@ -931,7 +931,9 @@ TEST_CASE("A ground label takes its look from the item's own style or else the s
     rapier.IsAncient = true;
     rapier.AncientDiscriminator = 1;
     const GroundItemLabel setItem = label(rapier);
-    CHECK(setItem.text == L"Ceto's Rapier");
+    // The reviewed legacy Eng set table supplies the Chinese prefix for Ceto's set.
+    const std::wstring expectedSetName = L"塞托的 Rapier";
+    CHECK(setItem.text == expectedSetName);
     CHECK(setItem.textColor == rgb(0, 0xff, 0));
     CHECK(setItem.backgroundColor == rgb(0x3c, 0x3c, 0xc8));
     CHECK(setItem.bold);
@@ -941,7 +943,7 @@ TEST_CASE("A ground label takes its look from the item's own style or else the s
     CHECK(label(kris).textColor == rgb(0xb2, 0xb2, 0xb2));
     // The set name is the item's, also for an item drawn as an event model, whose model names no item.
     const GroundItemLabel eventModelSetItem = label(rapier, MODEL_EVENT + 5);
-    CHECK(eventModelSetItem.text == L"Ceto's Rapier");
+    CHECK(eventModelSetItem.text == expectedSetName);
     CHECK(eventModelSetItem.textColor == rgb(0, 0xff, 0));
     // A tag is the drawn model's item's: the Weapon of Archangel at +0 is drawn as the divine staff.
     CHECK(label(at(13, 19, 0), MODEL_DIVINE_STAFF_OF_ARCHANGEL).textColor == rgb(0xff, 0x19, 0xff));

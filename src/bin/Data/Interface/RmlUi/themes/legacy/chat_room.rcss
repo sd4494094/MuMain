@@ -77,8 +77,7 @@ button { font-family: "token(font-body)"; font-size: 1rem; color: token(text-pri
 #invite_pane { width: 80dp; right: 0; }
 
 .line { padding: 0 4dp; }
-.speaker { display: inline-block; color: rgb(255, 200, 50); }
-.speaker:after { content: ": "; }
+.speaker, .speaker-separator { display: inline-block; color: rgb(255, 200, 50); }
 .say { display: inline-block; color: rgb(239, 220, 205); }
 /* CUISimpleChatListBox::RenderDataLine()'s own colour table. */
 .say.t0 { color: rgb(0, 0, 0); background-color: rgb(255, 200, 50); }

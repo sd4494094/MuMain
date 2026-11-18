@@ -6,7 +6,6 @@
 #include "UIMapName.h"
 #include "World/MapInfra/MapManager.h"
 #include "UI/HUD/MapNameOrnament.h"
-#include "Render/Sprites/GlobalBitmap.h"
 #include "UI/RmlBridge/RmlDocumentVisibility.h"
 #include "UI/RmlBridge/RmlSyncField.h"
 #include "Core/Utilities/StringUtils.h"
@@ -43,6 +42,8 @@ void CUIMapName::RefreshName()
     SyncField(m_RmlView.Binder(), &MapNameRmlModel::mapName, "map_name",
               name != nullptr ? StringUtils::WideToNarrow(name) : Rml::String());
     SyncField(m_RmlView.Binder(), &MapNameRmlModel::language, "language", Rml::String(I18N::GetCurrentLocale()));
+    SyncField(m_RmlView.Binder(), &MapNameRmlModel::strifeText, "strife_text",
+              StringUtils::WideToNarrow(I18N::Game::BattleZone));
 }
 
 void CUIMapName::RefreshIcon()
@@ -138,22 +139,6 @@ void CUIMapName::Render()
     SyncView();
 }
 
-namespace
-{
-// The loaded Gens warning is shared by every battle map. Retry a missing bitmap
-// without storing CGlobalBitmap's error sentinel as an image source.
-Rml::String BitmapSource(GLuint bitmapIndex)
-{
-    BITMAP_t* bitmap = Bitmaps.FindTexture(bitmapIndex);
-    if (bitmap == nullptr)
-        return {};
-    Rml::String source = "/";
-    for (const wchar_t* c = bitmap->FileName; *c != L'\0'; ++c)
-        source.push_back(*c == L'\\' ? '/' : static_cast<char>(*c));
-    return source;
-}
-} // namespace
-
 void CUIMapName::BindRmlModel(Rml::DataModelConstructor& c, UI::MapName::MapNameRmlModel& model)
 {
     c.Bind("alpha", &model.alpha);
@@ -163,7 +148,7 @@ void CUIMapName::BindRmlModel(Rml::DataModelConstructor& c, UI::MapName::MapName
     c.Bind("icon_source", &model.iconSource);
     c.Bind("icon_style", &model.iconStyle);
     c.Bind("strife", &model.strife);
-    c.Bind("strife_source", &model.strifeSource);
+    c.Bind("strife_text", &model.strifeText);
 }
 
 void CUIMapName::BuildRmlUi()
@@ -184,11 +169,6 @@ void CUIMapName::SyncView()
     using UI::MapName::MapNameRmlModel;
     SyncField(m_RmlView.Binder(), &MapNameRmlModel::alpha, "alpha", std::clamp(m_fAlpha, 0.0f, 1.0f));
 #ifdef ASG_ADD_GENS_SYSTEM
-    if (m_RmlView.GetModel().strife != m_bStrife || (m_bStrife && m_RmlView.GetModel().strifeSource.empty()))
-    {
-        SyncField(m_RmlView.Binder(), &MapNameRmlModel::strife, "strife", m_bStrife);
-        SyncField(m_RmlView.Binder(), &MapNameRmlModel::strifeSource, "strife_source",
-                  m_bStrife ? BitmapSource(BITMAP_INTERFACE_EX + 47) : Rml::String());
-    }
+    SyncField(m_RmlView.Binder(), &MapNameRmlModel::strife, "strife", m_bStrife);
 #endif // ASG_ADD_GENS_SYSTEM
 }

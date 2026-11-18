@@ -57,13 +57,17 @@
 	left: 13px;
 	top: 66px;
 	width: calc(164px * var(--root-scale));
+	/* Keep dialogue inside its frame when readable text is larger than the scaled panel. */
+	height: calc(100px * var(--root-scale));
+	overflow: auto hidden;
 }
 #panel.qp-etc .qp-npc-lines { top: 59px; }
 .qp-line {
 	display: block;
 	color: token(text-narrative);
 	font-size: 1em;
-	white-space: nowrap;
+	white-space: normal;
+	word-break: break-all;
 }
 
 /* Native 188x21 sprite at fixed size -- its own element rather than a stretched decorator, same
@@ -120,12 +124,16 @@
 	display: block;
 	color: token(text-narrative);
 	font-size: 1em;
+	white-space: normal;
+	word-break: break-all;
 	/* margin-bottom 15px, bound (the .qp-answers text layer is in physical px) */
 }
 .qp-answer-row {
 	display: block;
 	color: token(text-narrative);
 	font-size: 1em;
+	white-space: normal;
+	word-break: break-all;
 	cursor: pointer;
 	pointer-events: auto;
 }
@@ -206,9 +214,9 @@
 
 /* Lengths inside counter-scaled layers: reference px times the panel's --root-scale. */
 .qp-npc-name { width: calc(164px * var(--root-scale)); }
-.qp-npc-lines { line-height: calc(15px * var(--root-scale)); }
+.qp-npc-lines { line-height: max(calc(15px * var(--root-scale)), 1.1em); }
 .qp-player-name { width: calc(164px * var(--root-scale)); }
-.qp-answers { line-height: calc(15px * var(--root-scale)); }
+.qp-answers { line-height: max(calc(15px * var(--root-scale)), 1.1em); }
 .qp-player-words { margin-bottom: calc(15px * var(--root-scale)); }
 .qp-reward-row { padding: calc(1px * var(--root-scale)) calc(4px * var(--root-scale)); }
 #btn_complete { width: calc(108px * var(--root-scale)); height: calc(29px * var(--root-scale)); line-height: calc(29px * var(--root-scale)); }

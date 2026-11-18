@@ -83,6 +83,30 @@ void WriteTga(const std::filesystem::path& path, std::uint8_t shade = 0)
     std::ofstream out(path, std::ios::binary);
     out.write(reinterpret_cast<const char*>(bytes.data()), bytes.size());
 }
+// The seven MuEx OZJ exceptions carry a TGA at offset 24, including alpha.
+void WriteTgaOzj(const std::filesystem::path& path)
+{
+    constexpr std::size_t PrefixSize = 24;
+    constexpr std::size_t TgaHeaderSize = 18;
+    std::array<std::uint8_t, PrefixSize + TgaHeaderSize + 16> bytes{};
+    bytes[PrefixSize + 2] = 2;
+    bytes[PrefixSize + 12] = 2;
+    bytes[PrefixSize + 14] = 2;
+    bytes[PrefixSize + 16] = 32;
+    bytes[PrefixSize + 17] = 8;
+    constexpr std::array<std::uint8_t, 16> pixels{10, 20, 30, 0, 11, 21, 31, 255, 12, 22, 32, 140, 13, 23, 33, 255};
+    std::copy(pixels.begin(), pixels.end(), bytes.begin() + PrefixSize + TgaHeaderSize);
+    std::filesystem::create_directories(path.parent_path());
+    std::ofstream out(path, std::ios::binary);
+    out.write(reinterpret_cast<const char*>(bytes.data()), bytes.size());
+}
+
+class BitmapReadbackProbe : public CGlobalBitmap
+{
+public:
+    using CGlobalBitmap::ReadBitmapPixels;
+};
+
 // The same image, marked as upscaled 2x (Render/Textures/UpscaleMarker.h).
 void WriteMarkedTga(const std::filesystem::path& path)
 {
@@ -485,4 +509,52 @@ TEST_CASE("without a pack, or with a missing one, textures come from Data [textu
     REQUIRE(bitmaps.LoadImage(id, L"Data\\Interface\\frame.tga"));
     CHECK(record.pixels[0] == FirstPixel(0));
     bitmaps.UnloadAllImages();
+}
+
+TEST_CASE("TGA inside OZJ preserves alpha on upload and mip pixel reread")
+{
+    record = {};
+    const FixtureFolder fixture("tga_ozj");
+    WriteTgaOzj(fixture.path / "image.OZJ");
+    BitmapReadbackProbe bitmaps;
+    constexpr std::uint32_t id = 602u;
+    REQUIRE(bitmaps.LoadImage(id, (fixture.path / "image.jpg").wstring()));
+    const std::vector<std::uint8_t> expected{32, 22, 12, 140, 33, 23, 13, 255, 30, 20, 10, 0, 31, 21, 11, 255};
+    CHECK(record.pixels == expected);
+    REQUIRE(bitmaps.FindTexture(id) != nullptr);
+    CHECK(bitmaps.FindTexture(id)->Components == 4);
+    CHECK(bitmaps.FindTexture(id)->hasHoles);
+    CHECK(bitmaps.FindTexture(id)->Buffer == nullptr);
+    std::vector<std::uint8_t> reread;
+    REQUIRE(bitmaps.ReadBitmapPixels(*bitmaps.FindTexture(id), reread));
+    CHECK(reread == expected);
+    bitmaps.UnloadAllImages();
+}
+
+TEST_CASE("truncated and unsupported TGA in OZJ never upload")
+{
+    record = {};
+    const FixtureFolder fixture("invalid_tga_ozj");
+    const auto file = fixture.path / "image.OZJ";
+    CGlobalBitmap bitmaps;
+    constexpr std::uint32_t id = 603u;
+    constexpr std::uintmax_t CompleteSize = 24 + 18 + 16;
+    for (std::uintmax_t length = 0; length < CompleteSize; ++length)
+    {
+        WriteTgaOzj(file);
+        std::filesystem::resize_file(file, length);
+        CHECK_FALSE(bitmaps.LoadImage(id, (fixture.path / "image.jpg").wstring()));
+        CHECK(record.calls == 0);
+    }
+    WriteTgaOzj(file);
+    {
+        std::fstream output(file, std::ios::binary | std::ios::in | std::ios::out);
+        constexpr std::streamoff DescriptorOffset = 24 + 17;
+        output.seekp(DescriptorOffset);
+        output.put(0x28); // Top-down TGA is outside the supported fallback.
+    }
+    CHECK_FALSE(bitmaps.LoadImage(id, (fixture.path / "image.jpg").wstring()));
+    CHECK(record.calls == 0);
+    CHECK(bitmaps.GetNumberOfTexture() == 0);
+    CHECK(record.textures.empty());
 }

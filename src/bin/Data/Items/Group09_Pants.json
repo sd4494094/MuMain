@@ -1425,9 +1425,7 @@
         "pt": "Calças de escamas",
         "zh-CN": "翡翠护腿"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 2,
       "slot": "pants",
@@ -1461,9 +1459,7 @@
         "pt": "Calças de seda",
         "zh-CN": "天蚕护腿"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 2,
       "slot": "pants",
@@ -1494,9 +1490,7 @@
         "pt": "Calças de Esfinge",
         "zh-CN": "魔王护腿"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 2,
       "slot": "pants",
@@ -1528,9 +1522,7 @@
         "pt": "Calças do vento violento",
         "zh-CN": "飓风之护腿"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 2,
       "slot": "pants",
@@ -1561,9 +1553,7 @@
         "pt": "Calças de adamantina",
         "zh-CN": "圣魂护腿"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 2,
       "slot": "pants",
@@ -1594,9 +1584,7 @@
         "pt": "Calças de Dragão",
         "zh-CN": "龙王护腿"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 2,
       "slot": "pants",
@@ -1628,9 +1616,7 @@
         "pt": "Calças de Guardião",
         "zh-CN": "女神护腿"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 2,
       "slot": "pants",
@@ -1661,9 +1647,7 @@
         "pt": "Calças Lendárias",
         "zh-CN": "传说护腿"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 2,
       "slot": "pants",
@@ -1695,9 +1679,7 @@
         "pt": "Calças da asa vermelha",
         "zh-CN": "红翼之护腿"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 2,
       "slot": "pants",
@@ -1728,9 +1710,7 @@
         "pt": "Calças do corvo da tempestade",
         "zh-CN": "亚特兰蒂斯之护腿"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 2,
       "slot": "pants",
@@ -1761,9 +1741,7 @@
         "pt": "Calças de  Tempestade Zahard",
         "zh-CN": "暴风扎哈德之护腿"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 2,
       "slot": "pants",

@@ -1,6 +1,25 @@
 #include "doctest.h"
 
+#include <cstdlib>
+#include <filesystem>
+#include <fstream>
+#include <random>
 #include "Core/Platform/WinCompat.h"
+
+namespace
+{
+void SetOverlay(const char* value)
+{
+#ifdef _WIN32
+    _putenv_s("MU_DATA_OVERLAY", value ? value : "");
+#else
+    if (value)
+        setenv("MU_DATA_OVERLAY", value, 1);
+    else
+        unsetenv("MU_DATA_OVERLAY");
+#endif
+}
+}
 
 TEST_CASE("Narrow paths normalize Windows separators [core][platform]")
 {
@@ -33,4 +52,26 @@ TEST_CASE("Wide-to-UTF-8 validates edge scalars [core][platform]")
     std::string result = "stale";
     mu_wchar_to_utf8(L"\xD800", result);
     CHECK(result.empty());
+}
+
+TEST_CASE("Data paths prefer an existing developer overlay and keep other paths unchanged [core][platform]")
+{
+    const std::filesystem::path root =
+        std::filesystem::temp_directory_path() / ("mumain-path-overlay-" + std::to_string(std::random_device{}()));
+    std::filesystem::create_directories(root / "Data" / "Items");
+    const std::filesystem::path file = root / "Data" / "Items" / "probe.dat";
+    std::ofstream(file) << "overlay";
+
+    const char* previous = std::getenv("MU_DATA_OVERLAY");
+    const std::string saved = previous ? previous : "";
+    SetOverlay(root.generic_string().c_str());
+    CHECK(MuResolvePath("Data\\Items\\probe.dat") == file.generic_string());
+    CHECK(MuResolvePath("Config\\probe.ini") == "Config/probe.ini");
+
+    if (previous)
+        SetOverlay(saved.c_str());
+    else
+        SetOverlay(nullptr);
+    std::error_code ignored;
+    std::filesystem::remove_all(root, ignored);
 }

@@ -9,7 +9,7 @@
 
 class RmlUiRenderInterface;
 class RmlUiSystemInterface;
-class TextInputMethodEditor_SDL; // ThirdParty/RmlUi/Backends/RmlUi_Platform_SDL.h
+class RmlUiTextInputHandler;
 namespace Rml { class FileInterface; }
 union SDL_Event;
 struct SDL_Window;
@@ -149,12 +149,11 @@ private:
 
     // Installed globally via Rml::SetTextInputHandler() in Create() -- global, not per-Context,
     // per TextInputHandler.h's own doc comment, so one instance covers all three contexts below.
-    // Same class the vendored SDL_GPU/GL/DX/VK sample backends all install (grep
-    // ThirdParty/RmlUi/Backends for "text_input_method_editor"); this engine's own RmlUiRuntime
-    // never had an equivalent until now. Outlives every Rml::Context (reset only after
+    // Wraps the vendored SDL bridge so a previous field's composition range cannot
+    // overwrite text in a newly focused field. Outlives every Rml::Context (reset only after
     // Rml::Shutdown() in Destroy(), same contract as m_RenderInterface/m_SystemInterface above) --
     // a live WidgetTextInputContext can call back into it during document/element teardown.
-    std::unique_ptr<TextInputMethodEditor_SDL> m_TextInputMethodEditor;
+    std::unique_ptr<RmlUiTextInputHandler> m_TextInputMethodEditor;
 
     Rml::Context* m_Context = nullptr; // owned by Rml::Core, released via Rml::Shutdown()
     Rml::Context* m_DebugContext = nullptr; // likewise

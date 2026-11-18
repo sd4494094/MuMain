@@ -19,6 +19,7 @@
 #include <filesystem>
 #include <set>
 #include <string>
+#include <utility>
 #include <vector>
 
 using Data::Items::HasFatal;
@@ -149,7 +150,20 @@ TEST_CASE("Monster models: the shipped model list loads, its only warning is Mol
     REQUIRE(result.issues.size() == 1);
     CHECK(result.issues[0].severity == ItemDataIssueSeverity::Warning);
     CHECK(result.issues[0].field == "model MONSTER_MODEL_MOLT file");
-    CHECK(result.models.size() == 295);
+    CHECK(result.models.size() == 300); // Includes the five independent service NPC model slots.
+    for (const auto& [slot, file] : std::vector<std::pair<std::string, std::string>>{
+             {"MONSTER_MODEL_SERVICE_NOAH", "Data/NPC/Noah/Noah.bmd"},
+             {"MONSTER_MODEL_SERVICE_LEO", "Data/NPC/Leo/Leo.bmd"},
+             {"MONSTER_MODEL_SERVICE_ERIN", "Data/NPC/Erin/Erin.bmd"},
+             {"MONSTER_MODEL_SERVICE_ARIA", "Data/NPC/Aria/Aria.bmd"},
+             {"MONSTER_MODEL_SERVICE_ARIA_WINGS", "Data/NPC/Aria/AriaWings.bmd"}})
+    {
+        INFO(slot);
+        const auto found = std::find_if(result.models.begin(), result.models.end(),
+                                        [&](const MonsterModelDefinition& model) { return model.slot == slot; });
+        REQUIRE(found != result.models.end());
+        CHECK(found->load.file == file);
+    }
 }
 
 TEST_CASE("Monster models: the shipped model list is written as its writer writes it [data][monsters]")
@@ -236,4 +250,3 @@ TEST_CASE("Monster models: the game's load fills the model table [data][monsters
     CHECK(g_MonsterModelDatabase.Find(MODEL_SMITH) != nullptr);
     CHECK(g_MonsterModelDatabase.Find(MODEL_PLAYER) == nullptr);
 }
-

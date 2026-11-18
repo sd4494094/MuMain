@@ -473,6 +473,24 @@ Character names require at least four characters. Fruit names, attribute names
 and descriptions are translated; enable **Translate item names** to display the
 translated item names.
 
+Quest progress and the quest journal use the selected UI language for their
+window titles in both Legacy and Modern themes. Their text comes from the same
+translations as the quest tab, including `任务` in Simplified Chinese.
+Legacy and Modern quest dialogue and journal descriptions wrap long text within their
+panels. Dialogue text scrolls within its area when wrapping needs more space.
+
+Wing and pet damage percentages use the same Simplified Chinese wording in
+item descriptions and shared skill text: `伤害提高12%` and `吸收12%的伤害`.
+Their percentages and gameplay formulas are unchanged.
+
+Some legacy tables under `Data/Local/Eng` contain reviewed Chinese names for
+ancient sets, skills, socket options and Jewel of Harmony options. The folder
+name does not guarantee English text. For example, an ancient Ceto rapier
+can show `塞托的 Rapier` with English item names selected. These tables are
+shared with the current client data; changing the UI language does not replace
+them. An item tooltip snapshot therefore needs to match the installed legacy
+name tables as well as the JSON item definitions.
+
 Add future translations to `Game.zh-CN.resx` by screen or feature. Keep English
 resource keys, formatting arguments and command tokens unchanged.
 Missing translations intentionally use the existing English fallback.

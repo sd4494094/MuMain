@@ -27,6 +27,7 @@ WZResult CShopListManager::LoadScript(bool bDonwLoad)
 {
     if (this->m_ShopList)
     {
+        this->m_ShopList->Clear();
         std::wstring path = this->GetScriptPath();
 
         this->m_Result = this->m_ShopList->LoadCategroy(std::wstring(path + SHOPLIST_SCRIPT_CATEGORY).c_str());
@@ -40,6 +41,8 @@ WZResult CShopListManager::LoadScript(bool bDonwLoad)
                 this->m_Result = this->m_ShopList->LoadProduct(std::wstring(path + SHOPLIST_SCRIPT_PRODUCT).c_str());
             }
         }
+        if (!this->m_Result.IsSuccess())
+            this->m_ShopList->Clear();
     }
     else
     {

@@ -65,6 +65,11 @@ mu_add_test(
         MuClient
 )
 
+add_test(
+    NAME cash_shop_diagnostics_build
+    COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/test_cash_shop_diagnostics.py"
+        --client "$<TARGET_FILE:Main>" --enabled "${ENABLE_CONTROL_SOCKET}")
+
 # Control socket tests only exist in builds that enable it. Without it, the
 # control_socket_leak test proves that none of its sources were compiled into
 # the client (same mechanics as tests/editor's editor_leak).
@@ -149,6 +154,15 @@ if(DOTNET_EXECUTABLE)
             --configuration Release
     )
     set_tests_properties(outbound_flush_loop PROPERTIES TIMEOUT 30)
+
+    add_test(
+        NAME tcp_connector
+        COMMAND "${CMAKE_COMMAND}" -E env --unset=Platform
+            "${DOTNET_EXECUTABLE}" run
+            --project ${CMAKE_CURRENT_SOURCE_DIR}/tcp_connector_self_check/TcpConnectorSelfCheck.csproj
+            --configuration Release
+    )
+    set_tests_properties(tcp_connector PROPERTIES TIMEOUT 30)
 endif()
 
 mu_add_test(
@@ -164,3 +178,4 @@ mu_add_test(
         test_leveling_warp_dialog_packet.cpp
         ${CMAKE_SOURCE_DIR}/src/source/Network/Server/LevelingWarpDialogPacket.cpp
 )
+target_include_directories(test_leveling_warp_dialog_packet PRIVATE "${CMAKE_SOURCE_DIR}/src/ThirdParty")

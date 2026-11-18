@@ -194,6 +194,7 @@ private:
 
     void SyncRmlModel();
     void SyncStorageRows();
+    void SyncDebugVersions();
 };
 } // namespace mu::ui::window
 
