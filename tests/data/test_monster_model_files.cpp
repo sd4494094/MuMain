@@ -150,7 +150,7 @@ TEST_CASE("Monster models: the shipped model list loads, its only warning is Mol
     REQUIRE(result.issues.size() == 1);
     CHECK(result.issues[0].severity == ItemDataIssueSeverity::Warning);
     CHECK(result.issues[0].field == "model MONSTER_MODEL_MOLT file");
-    CHECK(result.models.size() == 311);
+    CHECK(result.models.size() == 316);
     for (const auto& [slot, file] : std::vector<std::pair<std::string, std::string>>{
              {"MONSTER_MODEL_SERVICE_NOAH", "Data/NPC/Noah/Noah.bmd"},
              {"MONSTER_MODEL_SERVICE_LEO", "Data/NPC/Leo/Leo.bmd"},
@@ -167,6 +167,11 @@ TEST_CASE("Monster models: the shipped model list loads, its only warning is Mol
              {"MONSTER_MODEL_ACHERON_ANCIENT_TWIN_PERI", "Data/Monster/Monster221.bmd"},
              {"MONSTER_MODEL_ACHERON_ANCIENT_ELEMENTAL_BEAST", "Data/Monster/monster222.bmd"},
              {"MONSTER_MODEL_ACHERON_ANCIENT_ELEMENTAL_KNIGHT", "Data/Monster/monster223.bmd"},
+             {"MONSTER_MODEL_ACHERON_UNDINE", "Data/Monster/monster224.bmd"},
+             {"MONSTER_MODEL_ACHERON_SALAMANDER", "Data/Monster/monster225.bmd"},
+             {"MONSTER_MODEL_ACHERON_SYLPHID", "Data/Monster/monster226.bmd"},
+             {"MONSTER_MODEL_ACHERON_GNOME", "Data/Monster/Monster227.bmd"},
+             {"MONSTER_MODEL_ACHERON_HILASHA", "Data/Monster/Monster228.bmd"},
              {"MONSTER_MODEL_SERVICE_ARIA_WINGS", "Data/NPC/Aria/AriaWings.bmd"}})
     {
         INFO(slot);

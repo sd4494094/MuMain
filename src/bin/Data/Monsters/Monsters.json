@@ -4204,6 +4204,36 @@
       "model": "MONSTER_MODEL_ACHERON_ANCIENT_ELEMENTAL_KNIGHT"
     },
     {
+      "number": 592,
+      "name": {"en": "Undine", "zh-CN": "水女神"},
+      "kind": "monster",
+      "model": "MONSTER_MODEL_ACHERON_UNDINE"
+    },
+    {
+      "number": 593,
+      "name": {"en": "Salamander", "zh-CN": "撒拉曼德"},
+      "kind": "monster",
+      "model": "MONSTER_MODEL_ACHERON_SALAMANDER"
+    },
+    {
+      "number": 594,
+      "name": {"en": "Sylphid", "zh-CN": "仙女"},
+      "kind": "monster",
+      "model": "MONSTER_MODEL_ACHERON_SYLPHID"
+    },
+    {
+      "number": 595,
+      "name": {"en": "Gnome", "zh-CN": "诺姆"},
+      "kind": "monster",
+      "model": "MONSTER_MODEL_ACHERON_GNOME"
+    },
+    {
+      "number": 596,
+      "name": {"en": "Hilasha", "zh-CN": "希拉斯"},
+      "kind": "monster",
+      "model": "MONSTER_MODEL_ACHERON_HILASHA"
+    },
+    {
       "number": 658,
       "name": {"en": "Cursed Statue", "zh-CN": "诅咒雕像"},
       "kind": "monster",

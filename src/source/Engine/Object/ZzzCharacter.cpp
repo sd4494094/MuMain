@@ -13744,6 +13744,27 @@ void Setting_Monster(CHARACTER* c, EMonsterType Type, int PositionX, int Positio
     }
 }
 
+static CHARACTER* CreateAcheronMonster(EMonsterType type, int x, int y, int key)
+{
+    static constexpr EMonsterModelType models[] = {
+        MONSTER_MODEL_ACHERON_TWIN_PERI,
+        MONSTER_MODEL_ACHERON_ELEMENTAL_BEAST,
+        MONSTER_MODEL_ACHERON_ELEMENTAL_KNIGHT,
+        MONSTER_MODEL_ACHERON_ANCIENT_TWIN_PERI,
+        MONSTER_MODEL_ACHERON_ANCIENT_ELEMENTAL_BEAST,
+        MONSTER_MODEL_ACHERON_ANCIENT_ELEMENTAL_KNIGHT,
+        MONSTER_MODEL_ACHERON_UNDINE,
+        MONSTER_MODEL_ACHERON_SALAMANDER,
+        MONSTER_MODEL_ACHERON_SYLPHID,
+        MONSTER_MODEL_ACHERON_GNOME,
+        MONSTER_MODEL_ACHERON_HILASHA,
+    };
+    static_assert(std::size(models) == MONSTER_ACHERON_HILASHA - MONSTER_ACHERON_TWIN_PERI + 1);
+    const auto model = models[type - MONSTER_ACHERON_TWIN_PERI];
+    OpenMonsterModel(model);
+    return CreateCharacter(key, MODEL_MONSTER01 + model, x, y);
+}
+
 CHARACTER* CreateMonster(EMonsterType Type, int PositionX, int PositionY, int Key)
 {
     CHARACTER* c = NULL;
@@ -14626,28 +14647,17 @@ CHARACTER* CreateMonster(EMonsterType Type, int PositionX, int PositionY, int Ke
         //c->Object.HiddenMesh = 2;
         break;
     case MONSTER_ACHERON_TWIN_PERI:
-        OpenMonsterModel(MONSTER_MODEL_ACHERON_TWIN_PERI);
-        c = CreateCharacter(Key, MODEL_MONSTER01 + MONSTER_MODEL_ACHERON_TWIN_PERI, PositionX, PositionY);
-        break;
     case MONSTER_ACHERON_ELEMENTAL_BEAST:
-        OpenMonsterModel(MONSTER_MODEL_ACHERON_ELEMENTAL_BEAST);
-        c = CreateCharacter(Key, MODEL_MONSTER01 + MONSTER_MODEL_ACHERON_ELEMENTAL_BEAST, PositionX, PositionY);
-        break;
     case MONSTER_ACHERON_ELEMENTAL_KNIGHT:
-        OpenMonsterModel(MONSTER_MODEL_ACHERON_ELEMENTAL_KNIGHT);
-        c = CreateCharacter(Key, MODEL_MONSTER01 + MONSTER_MODEL_ACHERON_ELEMENTAL_KNIGHT, PositionX, PositionY);
-        break;
     case MONSTER_ACHERON_ANCIENT_TWIN_PERI:
-        OpenMonsterModel(MONSTER_MODEL_ACHERON_ANCIENT_TWIN_PERI);
-        c = CreateCharacter(Key, MODEL_MONSTER01 + MONSTER_MODEL_ACHERON_ANCIENT_TWIN_PERI, PositionX, PositionY);
-        break;
     case MONSTER_ACHERON_ANCIENT_ELEMENTAL_BEAST:
-        OpenMonsterModel(MONSTER_MODEL_ACHERON_ANCIENT_ELEMENTAL_BEAST);
-        c = CreateCharacter(Key, MODEL_MONSTER01 + MONSTER_MODEL_ACHERON_ANCIENT_ELEMENTAL_BEAST, PositionX, PositionY);
-        break;
     case MONSTER_ACHERON_ANCIENT_ELEMENTAL_KNIGHT:
-        OpenMonsterModel(MONSTER_MODEL_ACHERON_ANCIENT_ELEMENTAL_KNIGHT);
-        c = CreateCharacter(Key, MODEL_MONSTER01 + MONSTER_MODEL_ACHERON_ANCIENT_ELEMENTAL_KNIGHT, PositionX, PositionY);
+    case MONSTER_ACHERON_UNDINE:
+    case MONSTER_ACHERON_SALAMANDER:
+    case MONSTER_ACHERON_SYLPHID:
+    case MONSTER_ACHERON_GNOME:
+    case MONSTER_ACHERON_HILASHA:
+        c = CreateAcheronMonster(Type, PositionX, PositionY, Key);
         break;
     case MONSTER_BULL_FIGHTER:
     case MONSTER_ELITE_BULL_FIGHTER:

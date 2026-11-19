@@ -2025,6 +2025,31 @@
       "textureFolders": ["Monster"]
     },
     {
+      "slot": "MONSTER_MODEL_ACHERON_UNDINE",
+      "file": "Data/Monster/monster224.bmd",
+      "textureFolders": ["Monster"]
+    },
+    {
+      "slot": "MONSTER_MODEL_ACHERON_SALAMANDER",
+      "file": "Data/Monster/monster225.bmd",
+      "textureFolders": ["Monster"]
+    },
+    {
+      "slot": "MONSTER_MODEL_ACHERON_SYLPHID",
+      "file": "Data/Monster/monster226.bmd",
+      "textureFolders": ["Monster"]
+    },
+    {
+      "slot": "MONSTER_MODEL_ACHERON_GNOME",
+      "file": "Data/Monster/Monster227.bmd",
+      "textureFolders": ["Monster"]
+    },
+    {
+      "slot": "MONSTER_MODEL_ACHERON_HILASHA",
+      "file": "Data/Monster/Monster228.bmd",
+      "textureFolders": ["Monster"]
+    },
+    {
       "slot": "MODEL_MERCHANT_FEMALE",
       "file": "Data/NPC/Female01.bmd",
       "textureFolders": ["NPC"],
