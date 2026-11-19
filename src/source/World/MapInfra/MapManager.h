@@ -73,6 +73,8 @@ enum ENUM_WORLD
 // own; the client loads it as Devil Square (WD_9DEVILSQUARE).
 constexpr int SecondDevilSquareMapId = 32;
 
+constexpr int AcheronMapId = 91;
+
 class CMapManager
 {
 public:

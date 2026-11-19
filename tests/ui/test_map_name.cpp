@@ -210,10 +210,39 @@ TEST_CASE("map names use the argument and bounded event aliases [ui][map-name]")
         CheckName(39, I18N::Game::RefineryTower);
         for (int id : {80, 81})
             CheckName(id, I18N::Game::Karutan);
-        for (int id : {INT_MIN, -1, 43, 54, 82, INT_MAX})
+        for (int id : {INT_MIN, -1, 43, 54, 82, 92, INT_MAX})
         {
             CheckName(id, I18N::Game::UnknownMap);
             CHECK(gMapManager.FindMapName(id) == nullptr);
+        }
+    }
+}
+
+TEST_CASE("Acheron uses the localized map banner in both themes [ui][map-name]")
+{
+    MapNameFixture fixture;
+    MapNameProbe banner;
+    banner.Init();
+    gMapManager.WorldActive = AcheronMapId;
+    banner.ShowMapName();
+    for (const char* theme : {"legacy", "modern"})
+    {
+        CAPTURE(std::string_view(theme));
+        UI::RmlBridge::SetActiveThemeName(theme);
+        UI::RmlBridge::ReloadAllThemedDocuments();
+        banner.Render();
+        for (const char* locale : {"en", "zh-CN"})
+        {
+            CAPTURE(std::string_view(locale));
+            I18N::SetLocale(locale);
+            fixture.Refresh();
+            REQUIRE(banner.Document() != nullptr);
+            CHECK(banner.Document()->IsVisible());
+            auto* text = banner.Document()->GetElementById("name_text");
+            REQUIRE(text != nullptr);
+            auto* label = rmlui_dynamic_cast<Rml::ElementText*>(text->GetFirstChild());
+            REQUIRE(label != nullptr);
+            CHECK(label->GetText() == (std::string_view(locale) == "zh-CN" ? "阿卡伦" : "Acheron"));
         }
     }
 }

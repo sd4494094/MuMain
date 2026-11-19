@@ -1512,6 +1512,8 @@ const wchar_t* CMapManager::FindMapName(int iMap)
     case WD_80KARUTAN1:
     case WD_81KARUTAN2:
         return I18N::Game::Karutan;
+    case AcheronMapId:
+        return I18N::Game::Acheron;
     default:
         return nullptr;
     }
