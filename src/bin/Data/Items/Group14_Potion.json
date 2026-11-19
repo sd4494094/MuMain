@@ -5641,6 +5641,195 @@
       },
       "width": 1,
       "height": 1
+    },
+    {
+      "number": 180,
+      "name": {
+        "en": "Ice Walker's Mane",
+        "zh-CN": "冰之魔犬的鬃毛"
+      },
+      "width": 1,
+      "height": 1
+    },
+    {
+      "number": 181,
+      "name": {
+        "en": "Mammoth Fur",
+        "zh-CN": "猛犸的毛片"
+      },
+      "width": 1,
+      "height": 1
+    },
+    {
+      "number": 182,
+      "name": {
+        "en": "Giant Ice",
+        "zh-CN": "巨人的冰块"
+      },
+      "width": 1,
+      "height": 2
+    },
+    {
+      "number": 183,
+      "name": {
+        "en": "Spider Venom",
+        "zh-CN": "魔蛛的猛毒"
+      },
+      "width": 1,
+      "height": 1
+    },
+    {
+      "number": 184,
+      "name": {
+        "en": "Iron Knight's Heart",
+        "zh-CN": "铁轮战士的心脏"
+      },
+      "width": 1,
+      "height": 1
+    },
+    {
+      "number": 185,
+      "name": {
+        "en": "Dark Mammoth's Horn",
+        "zh-CN": "黑暗魔象的角"
+      },
+      "width": 1,
+      "height": 1
+    },
+    {
+      "number": 186,
+      "name": {
+        "en": "Dark Giant's Axe",
+        "zh-CN": "黑暗巨人的斧头"
+      },
+      "width": 1,
+      "height": 2
+    },
+    {
+      "number": 187,
+      "name": {
+        "en": "Dark Spider Blood",
+        "zh-CN": "黑暗魔蛛的血"
+      },
+      "width": 1,
+      "height": 1
+    },
+    {
+      "number": 188,
+      "name": {
+        "en": "Dark Iron Knight's Sword",
+        "zh-CN": "黑暗钢铁骑士的剑"
+      },
+      "width": 1,
+      "height": 4
+    },
+    {
+      "number": 191,
+      "name": {
+        "en": "Gale Sword Crafting Note",
+        "zh-CN": "疾风之剑合成纸条"
+      },
+      "width": 1,
+      "height": 1
+    },
+    {
+      "number": 192,
+      "name": {
+        "en": "Whirlwind Sword Crafting Note",
+        "zh-CN": "旋风之剑合成纸条"
+      },
+      "width": 1,
+      "height": 1
+    },
+    {
+      "number": 193,
+      "name": {
+        "en": "Ice Crystal Sword Crafting Note",
+        "zh-CN": "冰晶之剑合成纸条"
+      },
+      "width": 1,
+      "height": 1
+    },
+    {
+      "number": 194,
+      "name": {
+        "en": "Lava Spear Crafting Note",
+        "zh-CN": "熔岩之矛合成纸条"
+      },
+      "width": 1,
+      "height": 1
+    },
+    {
+      "number": 195,
+      "name": {
+        "en": "Doom Hammer Crafting Note",
+        "zh-CN": "灭世之锤合成纸条"
+      },
+      "width": 1,
+      "height": 1
+    },
+    {
+      "number": 196,
+      "name": {
+        "en": "Archangel Bow Crafting Note",
+        "zh-CN": "圣天使之弓合成纸条"
+      },
+      "width": 1,
+      "height": 1
+    },
+    {
+      "number": 197,
+      "name": {
+        "en": "Demon Crossbow Crafting Note",
+        "zh-CN": "恶魔之弩合成纸条"
+      },
+      "width": 1,
+      "height": 1
+    },
+    {
+      "number": 198,
+      "name": {
+        "en": "Reincarnation Staff Crafting Note",
+        "zh-CN": "轮回之杖合成纸条"
+      },
+      "width": 1,
+      "height": 1
+    },
+    {
+      "number": 199,
+      "name": {
+        "en": "Resentment Staff Crafting Note",
+        "zh-CN": "怨恨之杖合成纸条"
+      },
+      "width": 1,
+      "height": 1
+    },
+    {
+      "number": 200,
+      "name": {
+        "en": "Asura Sword Crafting Note",
+        "zh-CN": "阿修罗之剑合成纸条"
+      },
+      "width": 1,
+      "height": 1
+    },
+    {
+      "number": 201,
+      "name": {
+        "en": "Thunder Scepter Crafting Note",
+        "zh-CN": "巨电权杖合成纸条"
+      },
+      "width": 1,
+      "height": 1
+    },
+    {
+      "number": 202,
+      "name": {
+        "en": "Holy Spirit Staff Crafting Note",
+        "zh-CN": "圣灵之杖合成纸条"
+      },
+      "width": 1,
+      "height": 1
     }
   ]
 }

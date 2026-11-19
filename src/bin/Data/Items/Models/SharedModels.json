@@ -162,6 +162,11 @@
       "textureFolders": ["Effect"]
     },
     {
+      "name": "socketWeaponCraftingNote",
+      "file": "Data/Item/doubt_paper.bmd",
+      "textureFolders": ["Item"]
+    },
+    {
       "name": "transformationRing",
       "file": "Data/Item/Ring01.bmd",
       "textureFolders": ["Item"]

@@ -1317,8 +1317,7 @@
     },
     {
       "number": 101,
-      "file": "Data/Item/doubt_paper.bmd",
-      "textureFolders": ["Item"],
+      "model": "socketWeaponCraftingNote",
       "inventory": {
         "anchor": [0.5, 0.95],
         "offset": [0.005, 0],
@@ -1939,6 +1938,159 @@
       "number": 179,
       "file": "Data/Item/deathsoul.bmd",
       "textureFolders": ["Item/Texture"]
+    },
+    {
+      "number": 180,
+      "file": "Data/Item/icewalker.bmd",
+      "textureFolders": ["Item/Texture"]
+    },
+    {
+      "number": 181,
+      "file": "Data/Item/MDfur.bmd",
+      "textureFolders": ["Item/Texture"]
+    },
+    {
+      "number": 182,
+      "file": "Data/Item/GiantIce.bmd",
+      "textureFolders": ["Item/Texture"]
+    },
+    {
+      "number": 183,
+      "file": "Data/Item/coulposion.bmd",
+      "textureFolders": ["Item/Texture"]
+    },
+    {
+      "number": 184,
+      "file": "Data/Item/inightheart.bmd",
+      "textureFolders": ["Item/Texture"]
+    },
+    {
+      "number": 185,
+      "file": "Data/Item/DMhorn.bmd",
+      "textureFolders": ["Item/Texture"]
+    },
+    {
+      "number": 186,
+      "file": "Data/Item/DarkGiantAx.bmd",
+      "textureFolders": ["Item/Texture"]
+    },
+    {
+      "number": 187,
+      "file": "Data/Item/dcoulblood.bmd",
+      "textureFolders": ["Item/Texture"]
+    },
+    {
+      "number": 188,
+      "file": "Data/Item/DarkIKsword.bmd",
+      "textureFolders": ["Item/Texture"]
+    },
+    {
+      "number": 191,
+      "model": "socketWeaponCraftingNote",
+      "inventory": {
+        "anchor": [0.5, 0.95],
+        "offset": [0.005, 0],
+        "scale": 0.004
+      }
+    },
+    {
+      "number": 192,
+      "model": "socketWeaponCraftingNote",
+      "inventory": {
+        "anchor": [0.5, 0.95],
+        "offset": [0.005, 0],
+        "scale": 0.004
+      }
+    },
+    {
+      "number": 193,
+      "model": "socketWeaponCraftingNote",
+      "inventory": {
+        "anchor": [0.5, 0.95],
+        "offset": [0.005, 0],
+        "scale": 0.004
+      }
+    },
+    {
+      "number": 194,
+      "model": "socketWeaponCraftingNote",
+      "inventory": {
+        "anchor": [0.5, 0.95],
+        "offset": [0.005, 0],
+        "scale": 0.004
+      }
+    },
+    {
+      "number": 195,
+      "model": "socketWeaponCraftingNote",
+      "inventory": {
+        "anchor": [0.5, 0.95],
+        "offset": [0.005, 0],
+        "scale": 0.004
+      }
+    },
+    {
+      "number": 196,
+      "model": "socketWeaponCraftingNote",
+      "inventory": {
+        "anchor": [0.5, 0.95],
+        "offset": [0.005, 0],
+        "scale": 0.004
+      }
+    },
+    {
+      "number": 197,
+      "model": "socketWeaponCraftingNote",
+      "inventory": {
+        "anchor": [0.5, 0.95],
+        "offset": [0.005, 0],
+        "scale": 0.004
+      }
+    },
+    {
+      "number": 198,
+      "model": "socketWeaponCraftingNote",
+      "inventory": {
+        "anchor": [0.5, 0.95],
+        "offset": [0.005, 0],
+        "scale": 0.004
+      }
+    },
+    {
+      "number": 199,
+      "model": "socketWeaponCraftingNote",
+      "inventory": {
+        "anchor": [0.5, 0.95],
+        "offset": [0.005, 0],
+        "scale": 0.004
+      }
+    },
+    {
+      "number": 200,
+      "model": "socketWeaponCraftingNote",
+      "inventory": {
+        "anchor": [0.5, 0.95],
+        "offset": [0.005, 0],
+        "scale": 0.004
+      }
+    },
+    {
+      "number": 201,
+      "model": "socketWeaponCraftingNote",
+      "inventory": {
+        "anchor": [0.5, 0.95],
+        "offset": [0.005, 0],
+        "scale": 0.004
+      }
+    },
+    {
+      "number": 202,
+      "model": "socketWeaponCraftingNote",
+      "inventory": {
+        "anchor": [0.5, 0.95],
+        "offset": [0.005, 0],
+        "scale": 0.004
+      }
     }
   ]
 }
