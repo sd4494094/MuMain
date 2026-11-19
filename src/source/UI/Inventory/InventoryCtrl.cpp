@@ -1006,6 +1006,9 @@ void mu::ui::window::CInventoryCtrl::UpdateProcess()
 
 namespace
 {
+constexpr int SpiritMapFragmentType = ITEM_HELPER + 145;
+constexpr int SpiritMapFragmentStackLimit = 5;
+
 // The stack count the original drew on an item (RenderNumberOfItem()), or 0 for none.
 int StackCount(const ITEM* pItem)
 {
@@ -1016,7 +1019,7 @@ int StackCount(const ITEM* pItem)
         || GameLogic::Items::IsElitePotionType(type) || type == ITEM_MEDIUM_ELITE_HEALING_POTION
         || GameLogic::Items::IsElixirType(type)
         || (type >= ITEM_CHERRY_BLOSSOM_WINE && type <= ITEM_GOLDEN_CHERRY_BLOSSOM_BRANCH)
-        || type == ITEM_ELITE_SD_POTION;
+        || type == ITEM_ELITE_SD_POTION || type == SpiritMapFragmentType;
     if (stack && pItem->Durability > 1)
         return pItem->Durability;
     if (COMGEM::isCompiledGem(pItem))
@@ -1744,6 +1747,11 @@ bool mu::ui::window::CInventoryCtrl::AreItemsStackable(ITEM* pSourceItem, ITEM* 
         (iSrcDurability < 5 && iTarDurability < 5))
     {
         return true;
+    }
+
+    if (iSrcType == SpiritMapFragmentType)
+    {
+        return iSrcLevel == iTarLevel && iTarDurability < SpiritMapFragmentStackLimit;
     }
 
     if (iSrcType == ITEM_ELITE_SD_POTION && (iSrcDurability < 50 && iTarDurability < 50))
