@@ -14625,6 +14625,30 @@ CHARACTER* CreateMonster(EMonsterType Type, int PositionX, int PositionY, int Ke
         //c->Weapon[1].Type = MODEL_MACE+2;
         //c->Object.HiddenMesh = 2;
         break;
+    case MONSTER_ACHERON_TWIN_PERI:
+        OpenMonsterModel(MONSTER_MODEL_ACHERON_TWIN_PERI);
+        c = CreateCharacter(Key, MODEL_MONSTER01 + MONSTER_MODEL_ACHERON_TWIN_PERI, PositionX, PositionY);
+        break;
+    case MONSTER_ACHERON_ELEMENTAL_BEAST:
+        OpenMonsterModel(MONSTER_MODEL_ACHERON_ELEMENTAL_BEAST);
+        c = CreateCharacter(Key, MODEL_MONSTER01 + MONSTER_MODEL_ACHERON_ELEMENTAL_BEAST, PositionX, PositionY);
+        break;
+    case MONSTER_ACHERON_ELEMENTAL_KNIGHT:
+        OpenMonsterModel(MONSTER_MODEL_ACHERON_ELEMENTAL_KNIGHT);
+        c = CreateCharacter(Key, MODEL_MONSTER01 + MONSTER_MODEL_ACHERON_ELEMENTAL_KNIGHT, PositionX, PositionY);
+        break;
+    case MONSTER_ACHERON_ANCIENT_TWIN_PERI:
+        OpenMonsterModel(MONSTER_MODEL_ACHERON_ANCIENT_TWIN_PERI);
+        c = CreateCharacter(Key, MODEL_MONSTER01 + MONSTER_MODEL_ACHERON_ANCIENT_TWIN_PERI, PositionX, PositionY);
+        break;
+    case MONSTER_ACHERON_ANCIENT_ELEMENTAL_BEAST:
+        OpenMonsterModel(MONSTER_MODEL_ACHERON_ANCIENT_ELEMENTAL_BEAST);
+        c = CreateCharacter(Key, MODEL_MONSTER01 + MONSTER_MODEL_ACHERON_ANCIENT_ELEMENTAL_BEAST, PositionX, PositionY);
+        break;
+    case MONSTER_ACHERON_ANCIENT_ELEMENTAL_KNIGHT:
+        OpenMonsterModel(MONSTER_MODEL_ACHERON_ANCIENT_ELEMENTAL_KNIGHT);
+        c = CreateCharacter(Key, MODEL_MONSTER01 + MONSTER_MODEL_ACHERON_ANCIENT_ELEMENTAL_KNIGHT, PositionX, PositionY);
+        break;
     case MONSTER_BULL_FIGHTER:
     case MONSTER_ELITE_BULL_FIGHTER:
     case MONSTER_POISON_BULL:

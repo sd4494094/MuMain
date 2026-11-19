@@ -1995,6 +1995,36 @@
       "textureFolders": ["NPC/Akeron"]
     },
     {
+      "slot": "MONSTER_MODEL_ACHERON_TWIN_PERI",
+      "file": "Data/Monster/Monster218.bmd",
+      "textureFolders": ["Monster"]
+    },
+    {
+      "slot": "MONSTER_MODEL_ACHERON_ELEMENTAL_BEAST",
+      "file": "Data/Monster/monster219.bmd",
+      "textureFolders": ["Monster"]
+    },
+    {
+      "slot": "MONSTER_MODEL_ACHERON_ELEMENTAL_KNIGHT",
+      "file": "Data/Monster/monster220.bmd",
+      "textureFolders": ["Monster"]
+    },
+    {
+      "slot": "MONSTER_MODEL_ACHERON_ANCIENT_TWIN_PERI",
+      "file": "Data/Monster/Monster221.bmd",
+      "textureFolders": ["Monster"]
+    },
+    {
+      "slot": "MONSTER_MODEL_ACHERON_ANCIENT_ELEMENTAL_BEAST",
+      "file": "Data/Monster/monster222.bmd",
+      "textureFolders": ["Monster"]
+    },
+    {
+      "slot": "MONSTER_MODEL_ACHERON_ANCIENT_ELEMENTAL_KNIGHT",
+      "file": "Data/Monster/monster223.bmd",
+      "textureFolders": ["Monster"]
+    },
+    {
       "slot": "MODEL_MERCHANT_FEMALE",
       "file": "Data/NPC/Female01.bmd",
       "textureFolders": ["NPC"],

@@ -4168,6 +4168,42 @@
       "soundSet": "Bull Fighter"
     },
     {
+      "number": 586,
+      "name": {"en": "Twin Peri", "zh-CN": "双子佩里"},
+      "kind": "monster",
+      "model": "MONSTER_MODEL_ACHERON_TWIN_PERI"
+    },
+    {
+      "number": 587,
+      "name": {"en": "Elemental Beast", "zh-CN": "元素野兽"},
+      "kind": "monster",
+      "model": "MONSTER_MODEL_ACHERON_ELEMENTAL_BEAST"
+    },
+    {
+      "number": 588,
+      "name": {"en": "Elemental Knight", "zh-CN": "元素骑士"},
+      "kind": "monster",
+      "model": "MONSTER_MODEL_ACHERON_ELEMENTAL_KNIGHT"
+    },
+    {
+      "number": 589,
+      "name": {"en": "Ancient Twin Peri", "zh-CN": "远古双子佩里"},
+      "kind": "monster",
+      "model": "MONSTER_MODEL_ACHERON_ANCIENT_TWIN_PERI"
+    },
+    {
+      "number": 590,
+      "name": {"en": "Ancient Elemental Beast", "zh-CN": "远古元素野兽"},
+      "kind": "monster",
+      "model": "MONSTER_MODEL_ACHERON_ANCIENT_ELEMENTAL_BEAST"
+    },
+    {
+      "number": 591,
+      "name": {"en": "Ancient Elemental Knight", "zh-CN": "远古元素骑士"},
+      "kind": "monster",
+      "model": "MONSTER_MODEL_ACHERON_ANCIENT_ELEMENTAL_KNIGHT"
+    },
+    {
       "number": 658,
       "name": {"en": "Cursed Statue", "zh-CN": "诅咒雕像"},
       "kind": "monster",
