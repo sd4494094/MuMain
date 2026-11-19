@@ -737,6 +737,30 @@ unsigned char BMPHeader[1080];
 // one (the OpenTerrainHeightNew path).
 unsigned char OZBPrefix[4] = { 0x42, 0x4D, 0x38, 0x04 };
 
+namespace
+{
+constexpr long ExtendedHeightHeaderSize = sizeof(BITMAPFILEHEADER) + sizeof(BITMAPINFOHEADER);
+constexpr long ExtendedHeightPixelOffset = 4 + ExtendedHeightHeaderSize;
+constexpr long ExtendedHeightFileSize = ExtendedHeightPixelOffset + 3 * TERRAIN_SIZE * TERRAIN_SIZE;
+
+bool HasExtendedHeightHeader(FILE* file)
+{
+    BITMAPFILEHEADER bitmap{};
+    BITMAPINFOHEADER info{};
+    return fseek(file, 4, SEEK_SET) == 0
+        && fread(&bitmap, sizeof(bitmap), 1, file) == 1
+        && fread(&info, sizeof(info), 1, file) == 1
+        && bitmap.bfType == 0x4D42
+        && bitmap.bfOffBits == ExtendedHeightHeaderSize
+        && info.biSize == sizeof(info)
+        && info.biWidth == TERRAIN_SIZE
+        && info.biHeight == TERRAIN_SIZE
+        && info.biPlanes == 1
+        && info.biBitCount == 24
+        && info.biCompression == 0;
+}
+}
+
 bool IsTerrainHeightExtMap(int iWorld)
 {
     return (iWorld == WD_42CHANGEUP3RD_2ND || gMapManager.IsPKField() || iWorld == WD_66DOPPLEGANGER2);
@@ -789,6 +813,12 @@ bool OpenTerrainHeight(wchar_t* filename)
 
     long fileSize = ftell(fp);
     const long RequiredSize = Size + 4;
+    if (HasExtendedHeightHeader(fp))
+    {
+        fclose(fp);
+        return OpenTerrainHeightNew(filename);
+    }
+
     if (fileSize < 0 || fileSize < RequiredSize)
     {
         fclose(fp);
@@ -937,28 +967,15 @@ bool OpenTerrainHeightNew(const wchar_t* strFilename)
 
     std::optional<std::vector<BYTE>> content = DataFileIO::ReadAll(file.get());
     file.reset();
-    if (!content || content->empty())
+    if (!content || content->size() < ExtendedHeightFileSize)
     {
         DataFileIO::ReportUnusableFile(FileName, L"File corrupted.");
         return false;
     }
-    BYTE* pbyData = content->data();
-
-    DWORD dwCurPos = 0;
-    dwCurPos += 4;
-
-    BITMAPINFOHEADER bmiHeader;
-    BITMAPFILEHEADER header;
-
-    memcpy(&header, &pbyData[dwCurPos], sizeof(BITMAPFILEHEADER));
-    dwCurPos += sizeof(BITMAPFILEHEADER);
-
-    memcpy(&bmiHeader, &pbyData[dwCurPos], sizeof(BITMAPINFOHEADER));
-    dwCurPos += sizeof(BITMAPINFOHEADER);
-
+    const auto* pixels = content->data() + ExtendedHeightPixelOffset;
     for (int i = 0; i < TERRAIN_SIZE * TERRAIN_SIZE; ++i)
     {
-        BYTE* pbysrc = &pbyData[dwCurPos + i * 3];
+        const auto* pbysrc = &pixels[i * 3];
 
         DWORD dwHeight = 0;
         BYTE* pbyHeight = (BYTE*)&dwHeight;
