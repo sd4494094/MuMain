@@ -16,8 +16,11 @@
 #endif
 #include <math.h>
 #include <iterator>
+#include <limits>
+#include <string_view>
 #include <vector>
 #include "Render/Textures/ZzzOpenglUtil.h"
+#include "Render/Models/BmdModulusCipher.h"
 #include "Render/Models/ZzzBMD.h"
 #include "ZzzLodTerrain.h"
 #include "Engine/Pathing/ZzzPath.h"
@@ -148,6 +151,43 @@ void ExitProgram()
     PostQuitMessage(0);
 }
 
+namespace
+{
+constexpr std::size_t TerrainCellCount = TERRAIN_SIZE * TERRAIN_SIZE;
+constexpr std::size_t TerrainAttributeHeaderBytes = 4;
+constexpr std::size_t TerrainMappingHeaderBytes = 2;
+constexpr std::size_t TerrainMappingBytes = TerrainMappingHeaderBytes + 3 * TerrainCellCount;
+constexpr std::string_view WrappedAttributes = "ATT\x01";
+constexpr std::string_view WrappedMapping = "MAP\x01";
+
+// The wrapped terrain files use the same two-stage payload as version 14 models.
+// The existing attribute Bux step still applies to the decoded attribute body.
+std::vector<BYTE> DecodeTerrainPayload(std::vector<BYTE> bytes, std::string_view signature)
+{
+    if (bytes.size() >= signature.size() && std::equal(signature.begin(), signature.end(), bytes.begin()))
+    {
+        const auto payloadSize = bytes.size() - signature.size();
+        if (!Render::Models::BmdModulusCipher::DecryptInPlace(bytes.data() + signature.size(), payloadSize))
+        {
+            return {};
+        }
+
+        const auto headerSize = signature.size() + Render::Models::BmdModulusCipher::BodyOffset;
+        bytes.erase(bytes.begin(), bytes.begin() + headerSize);
+        return bytes;
+    }
+
+    if (bytes.size() > static_cast<std::size_t>(std::numeric_limits<int>::max()))
+    {
+        return {};
+    }
+
+    std::vector<BYTE> decoded(bytes.size());
+    MapFileDecrypt(decoded.data(), bytes.data(), static_cast<int>(bytes.size()));
+    return decoded;
+}
+} // namespace
+
 
 int OpenTerrainAttribute(wchar_t* FileName)
 {
@@ -170,27 +210,17 @@ int OpenTerrainAttribute(wchar_t* FileName)
         DataFileIO::ReportUnusableFile(FileName, L"File corrupted.");
         return (-1);
     }
-    const int file_size = static_cast<int>(file_data->size());
-
-    // Decrypt file data
-    int iSize = MapFileDecrypt(NULL, file_data->data(), file_size);
-    std::vector<unsigned char> decrypted(static_cast<std::size_t>(iSize));
-    unsigned char* decrypted_data = decrypted.data();
-    MapFileDecrypt(decrypted_data, file_data->data(), file_size);
-
-    // Check file size
-    bool extAtt = false;
-    if (iSize != (TERRAIN_SIZE * TERRAIN_SIZE + 4) && iSize != (TERRAIN_SIZE * TERRAIN_SIZE * sizeof(WORD) + 4))
+    auto decrypted = DecodeTerrainPayload(std::move(*file_data), WrappedAttributes);
+    const bool extAtt = decrypted.size() == TerrainAttributeHeaderBytes + TerrainCellCount * sizeof(WORD);
+    if (!extAtt && decrypted.size() != TerrainAttributeHeaderBytes + TerrainCellCount)
     {
+        DataFileIO::ReportUnusableFile(FileName, L"File corrupted.");
         return (-1);
-    }
-    if (iSize == (TERRAIN_SIZE * TERRAIN_SIZE * sizeof(WORD) + 4))
-    {
-        extAtt = true;
     }
 
     // Extract file header
-    BuxConvert(decrypted_data, iSize);
+    auto* decrypted_data = decrypted.data();
+    BuxConvert(decrypted_data, static_cast<int>(decrypted.size()));
     BYTE Version = decrypted_data[0];
     int iMap = decrypted_data[1];
     BYTE Width = decrypted_data[2];
@@ -200,7 +230,7 @@ int OpenTerrainAttribute(wchar_t* FileName)
     if (!extAtt)
     {
         unsigned char TWall[TERRAIN_SIZE * TERRAIN_SIZE];
-        memcpy(TWall, &decrypted_data[4], TERRAIN_SIZE * TERRAIN_SIZE);
+        memcpy(TWall, &decrypted_data[TerrainAttributeHeaderBytes], TerrainCellCount);
 
         for (int i = 0; i < TERRAIN_SIZE * TERRAIN_SIZE; ++i)
         {
@@ -209,7 +239,7 @@ int OpenTerrainAttribute(wchar_t* FileName)
     }
     else
     {
-        memcpy(TerrainWall, &decrypted_data[4], TERRAIN_SIZE * TERRAIN_SIZE * sizeof(WORD));
+        memcpy(TerrainWall, &decrypted_data[TerrainAttributeHeaderBytes], TerrainCellCount * sizeof(WORD));
     }
 
     ++s_terrainHeightVersion;
@@ -360,17 +390,18 @@ int OpenTerrainMapping(wchar_t* FileName) {
     {
         return -1;
     }
-    const int EncBytes = static_cast<int>(EncData->size());
-
-    int DataBytes = MapFileDecrypt(NULL, EncData->data(), EncBytes);
-    std::vector<unsigned char> Decrypted(static_cast<std::size_t>(DataBytes));
-    unsigned char* Data = Decrypted.data();
-    MapFileDecrypt(Data, EncData->data(), EncBytes);
+    const auto decoded = DecodeTerrainPayload(std::move(*EncData), WrappedMapping);
+    if (decoded.size() < TerrainMappingBytes)
+    {
+        DataFileIO::ReportUnusableFile(FileName, L"File corrupted.");
+        return -1;
+    }
+    const auto* Data = decoded.data();
 
     int DataPtr = 0;
     DataPtr += 1;
 
-    int iMapNumber = static_cast<int>(*reinterpret_cast<BYTE*>(Data + DataPtr));
+    int iMapNumber = static_cast<int>(Data[DataPtr]);
     DataPtr += 1;
 
     memcpy(TerrainMappingLayer1, Data + DataPtr, 256 * 256);
