@@ -7311,6 +7311,42 @@
         "summoner": 1,
         "rageFighter": 1
       }
+    },
+    {
+      "number": 145,
+      "name": {
+        "en": "Spirit Map Fragment",
+        "zh-CN": "精灵地图碎片"
+      },
+      "description": [
+        {
+          "text": {
+            "en": "An entry item for Acheron. Combine five fragments to create a Spirit Map.",
+            "zh-CN": "阿卡伦入场道具。收集5个之后，可合成为精灵地图。"
+          }
+        }
+      ],
+      "width": 1,
+      "height": 1,
+      "durability": 1
+    },
+    {
+      "number": 146,
+      "name": {
+        "en": "Spirit Map",
+        "zh-CN": "精灵地图"
+      },
+      "description": [
+        {
+          "text": {
+            "en": "An entry item for Acheron. Speak to Captain Slough to enter.",
+            "zh-CN": "阿卡伦入场道具。通过斯洛普船长进入阿卡伦。"
+          }
+        }
+      ],
+      "width": 1,
+      "height": 1,
+      "durability": 255
     }
   ]
 }

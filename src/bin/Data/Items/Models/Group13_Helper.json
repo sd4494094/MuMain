@@ -1642,6 +1642,16 @@
         "rotation": [90, 0, -45],
         "scale": 0.2
       }
+    },
+    {
+      "number": 145,
+      "file": "Data/Item/SpiritMapPiece.bmd",
+      "textureFolders": ["Item/Texture"]
+    },
+    {
+      "number": 146,
+      "file": "Data/Item/SpiritMap.bmd",
+      "textureFolders": ["Item/Texture"]
     }
   ]
 }
