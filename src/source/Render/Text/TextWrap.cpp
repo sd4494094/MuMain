@@ -39,7 +39,9 @@ int CutStr(const wchar_t* pszSrcText, wchar_t* pTextOut, const int iTargetPixelW
         {
           // then remove the last word/token from the string and try next loop iteration again ...
           const auto iPosLastSpace = tempString.find_last_of(L' ');
-          iCharIndex = (iPosLastSpace == std::wstring::npos) ? tempString.length() - 1 : iPosLastSpace;
+          const bool hasWordBreak = iPosLastSpace != std::wstring::npos
+              && tempString.find_first_not_of(L' ') < iPosLastSpace;
+          iCharIndex = hasWordBreak ? iPosLastSpace : tempString.length() - 1;
           tempString = tempString.substr(0, iCharIndex);
         }
         else
