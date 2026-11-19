@@ -1652,6 +1652,11 @@
       "number": 146,
       "file": "Data/Item/SpiritMap.bmd",
       "textureFolders": ["Item/Texture"]
+    },
+    {
+      "number": 147,
+      "file": "Data/Item/trophy.bmd",
+      "textureFolders": ["Item/Texture"]
     }
   ]
 }

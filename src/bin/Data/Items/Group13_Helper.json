@@ -7347,6 +7347,24 @@
       "width": 1,
       "height": 1,
       "durability": 255
+    },
+    {
+      "number": 147,
+      "name": {
+        "en": "Battlefield Spoils",
+        "zh-CN": "战场战利品"
+      },
+      "description": [
+        {
+          "text": {
+            "en": "An Arka War reward. Exchange it at the event NPC.",
+            "zh-CN": "阿尔卡战争奖励道具。莱斯纳可以交换道具"
+          }
+        }
+      ],
+      "width": 1,
+      "height": 1,
+      "durability": 1
     }
   ]
 }
