@@ -1919,6 +1919,26 @@
         "rotation": [90, 0, -45],
         "scale": 0.2
       }
+    },
+    {
+      "number": 176,
+      "file": "Data/Item/DeathKingBone.bmd",
+      "textureFolders": ["Item/Texture"]
+    },
+    {
+      "number": 177,
+      "file": "Data/Item/hellmine.bmd",
+      "textureFolders": ["Item/Texture"]
+    },
+    {
+      "number": 178,
+      "file": "Data/Item/DarkPhoenixBz.bmd",
+      "textureFolders": ["Item/Texture"]
+    },
+    {
+      "number": 179,
+      "file": "Data/Item/deathsoul.bmd",
+      "textureFolders": ["Item/Texture"]
     }
   ]
 }

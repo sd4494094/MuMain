@@ -5605,6 +5605,42 @@
       "width": 1,
       "height": 1,
       "repairable": false
+    },
+    {
+      "number": 176,
+      "name": {
+        "en": "Skeleton King's Bone",
+        "zh-CN": "骷髅王骨头"
+      },
+      "width": 1,
+      "height": 1
+    },
+    {
+      "number": 177,
+      "name": {
+        "en": "Forest Summoner's Hide",
+        "zh-CN": "丛林召唤者的皮"
+      },
+      "width": 1,
+      "height": 1
+    },
+    {
+      "number": 178,
+      "name": {
+        "en": "Dark Phoenix's Spark",
+        "zh-CN": "天魔菲尼斯的火花"
+      },
+      "width": 1,
+      "height": 1
+    },
+    {
+      "number": 179,
+      "name": {
+        "en": "Hell Maine's Soul",
+        "zh-CN": "炽炎魔的灵魂"
+      },
+      "width": 1,
+      "height": 1
     }
   ]
 }
