@@ -4131,6 +4131,36 @@
       "model": "MODEL_LUCKYITEM_NPC"
     },
     {
+      "number": 580,
+      "name": {"en": "Captain Sloper", "zh-CN": "斯洛普船长"},
+      "kind": "npc",
+      "model": "MONSTER_MODEL_ACHERON_SLOPER"
+    },
+    {
+      "number": 581,
+      "name": {"en": "Deruvish", "zh-CN": "戴鲁西"},
+      "kind": "npc",
+      "model": "MONSTER_MODEL_ACHERON_DERUVISH"
+    },
+    {
+      "number": 582,
+      "name": {"en": "Adniel", "zh-CN": "艾德尼"},
+      "kind": "npc",
+      "model": "MONSTER_MODEL_ACHERON_ADNIEL"
+    },
+    {
+      "number": 583,
+      "name": {"en": "Jinn", "zh-CN": "真"},
+      "kind": "npc",
+      "model": "MONSTER_MODEL_ACHERON_JINN"
+    },
+    {
+      "number": 584,
+      "name": {"en": "Lesnar", "zh-CN": "莱斯纳"},
+      "kind": "npc",
+      "model": "MONSTER_MODEL_ACHERON_LESNAR"
+    },
+    {
       "number": 585,
       "name": {"en": "Scarecrow", "es": "Scarecrow", "pt": "Scarecrow", "zh-CN": "稻草人"},
       "kind": "monster",

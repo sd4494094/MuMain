@@ -15165,6 +15165,21 @@ CHARACTER* CreateMonster(EMonsterType Type, int PositionX, int PositionY, int Ke
         c->Object.EnableShadow = false;
         c->Object.m_bRenderShadow = false;
         break;
+    case MONSTER_ACHERON_SLOPER:
+        c = Engine::Object::ServiceNpcs::Create(Key, MONSTER_MODEL_ACHERON_SLOPER, PositionX, PositionY);
+        break;
+    case MONSTER_ACHERON_DERUVISH:
+        c = Engine::Object::ServiceNpcs::Create(Key, MONSTER_MODEL_ACHERON_DERUVISH, PositionX, PositionY);
+        break;
+    case MONSTER_ACHERON_ADNIEL:
+        c = Engine::Object::ServiceNpcs::Create(Key, MONSTER_MODEL_ACHERON_ADNIEL, PositionX, PositionY);
+        break;
+    case MONSTER_ACHERON_JINN:
+        c = Engine::Object::ServiceNpcs::Create(Key, MONSTER_MODEL_ACHERON_JINN, PositionX, PositionY);
+        break;
+    case MONSTER_ACHERON_LESNAR:
+        c = Engine::Object::ServiceNpcs::Create(Key, MONSTER_MODEL_ACHERON_LESNAR, PositionX, PositionY);
+        break;
     case MONSTER_CREATOR_GODDESS_ARIA:
         c = Engine::Object::ServiceNpcs::CreateAria(Key, PositionX, PositionY);
         break;

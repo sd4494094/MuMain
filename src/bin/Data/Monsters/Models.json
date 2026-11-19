@@ -1970,6 +1970,31 @@
       "headBone": -1
     },
     {
+      "slot": "MONSTER_MODEL_ACHERON_SLOPER",
+      "file": "Data/NPC/Akeron/slope.bmd",
+      "textureFolders": ["NPC/Akeron"]
+    },
+    {
+      "slot": "MONSTER_MODEL_ACHERON_DERUVISH",
+      "file": "Data/NPC/Akeron/deruvish.bmd",
+      "textureFolders": ["NPC/Akeron"]
+    },
+    {
+      "slot": "MONSTER_MODEL_ACHERON_ADNIEL",
+      "file": "Data/NPC/adniel.bmd",
+      "textureFolders": ["NPC"]
+    },
+    {
+      "slot": "MONSTER_MODEL_ACHERON_JINN",
+      "file": "Data/NPC/Akeron/jinn.bmd",
+      "textureFolders": ["NPC/Akeron"]
+    },
+    {
+      "slot": "MONSTER_MODEL_ACHERON_LESNAR",
+      "file": "Data/NPC/Akeron/lesnar.bmd",
+      "textureFolders": ["NPC/Akeron"]
+    },
+    {
       "slot": "MODEL_MERCHANT_FEMALE",
       "file": "Data/NPC/Female01.bmd",
       "textureFolders": ["NPC"],
