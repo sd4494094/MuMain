@@ -3,6 +3,7 @@
 +++++++++++++++++++++++++++++++++++++*/
 #include "stdafx.h"
 #include "Render/Textures/ZzzOpenglUtil.h"
+#include "Core/Text/Utf8.h"
 #include "Core/Utilities/FileHandle.h"
 #include "Data/DataHandler/DataFileIO.h"
 #include "Engine/Object/ZzzInfomation.h"
@@ -29,6 +30,8 @@
 #include <cwctype>
 #include <memory>
 #include <iterator>
+#include <limits>
+#include <optional>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -120,14 +123,6 @@ bool FulfillsClassRequirement(const ITEM_SET_OPTION& setOptions, int firstClass,
     return requirement != 0 && secondClass >= requirement - 1;
 }
 
-Core::Utilities::FileHandle OpenBinaryFile(const wchar_t* filename)
-{
-    return Core::Utilities::FileHandle(_wfopen(filename, L"rb"));
-}
-}
-
-static  CSItemOption csItemOption; // do not delete, required for singleton initialization.
-
 struct ITEM_SET_OPTION_FILE
 {
     char	strSetName[MAX_ITEM_SET_NAME];
@@ -141,132 +136,182 @@ struct ITEM_SET_OPTION_FILE
     std::array<std::uint8_t, MAX_CLASS> byRequireClass{};
 };
 
+static_assert(sizeof(ITEM_SET_TYPE) == 4);
+static_assert(sizeof(ITEM_SET_OPTION_FILE) == 110);
+constexpr std::size_t MuExSetTypeFileCount = 16384;
+constexpr std::size_t SeasonSixSetOptionFileCount = 64;
+constexpr std::uint32_t SetTypeChecksumKey = 0xE5F1;
+constexpr std::uint32_t SetOptionChecksumKey = 0xA2F1;
 
-bool CSItemOption::OpenItemSetScript()
+template<typename Record>
+std::optional<std::vector<Record>> ReadSetTable(const wchar_t* filename, std::size_t standardCount,
+                                                std::size_t expandedCount, std::uint32_t checksumKey)
 {
-    std::wstring strFileName = L"";
-    const std::wstring strTest = L"";
-
-    strFileName = L"Data\\Local\\ItemSetType" + strTest + L".bmd";
-    if (!OpenItemSetType(strFileName.c_str()))		return false;
-
-    strFileName = L"Data\\Local\\" + g_strSelectedML + L"\\ItemSetOption" + strTest + L"_" + g_strSelectedML + L".bmd";
-    if (!OpenItemSetOption(strFileName.c_str()))	 	return false;
-    return true;
-}
-
-bool CSItemOption::OpenItemSetType(const wchar_t* filename)
-{
-    auto file = OpenBinaryFile(filename);
+    Core::Utilities::FileHandle file(_wfopen(filename, L"rb"));
     if (!file)
     {
         DataFileIO::ReportUnusableFile(filename, L"File does not exist.");
-        return false;
+        return std::nullopt;
     }
 
-    const std::size_t entrySize = sizeof(ITEM_SET_TYPE);
-    std::vector<std::uint8_t> buffer(entrySize * MAX_ITEM);
-    if (std::fread(buffer.data(), buffer.size(), 1, file.get()) != 1)
+    if (std::fseek(file.get(), 0, SEEK_END) != 0)
     {
         DataFileIO::ReportUnusableFile(filename, L"Failed to read content.");
-        return false;
+        return std::nullopt;
     }
-
-    std::uint32_t checksum{};
-    if (std::fread(&checksum, sizeof(checksum), 1, file.get()) != 1)
-    {
-        DataFileIO::ReportUnusableFile(filename, L"Failed to read checksum.");
-        return false;
-    }
-
-    if (checksum != GenerateCheckSum2(buffer.data(), static_cast<int>(buffer.size()), 0xE5F1))
+    const auto length = std::ftell(file.get());
+    const auto standardSize = static_cast<long>(standardCount * sizeof(Record) + sizeof(std::uint32_t));
+    const auto expandedSize = static_cast<long>(expandedCount * sizeof(Record) + sizeof(std::uint32_t));
+    if (length != standardSize && length != expandedSize)
     {
         DataFileIO::ReportUnusableFile(filename, L"File corrupted.");
-        return false;
+        return std::nullopt;
     }
 
-    auto* pSeek = buffer.data();
-    for (int i = 0; i < MAX_ITEM; ++i)
+    std::vector<Record> rows(length == standardSize ? standardCount : expandedCount);
+    auto* bytes = reinterpret_cast<BYTE*>(rows.data());
+    const auto payloadLength = rows.size() * sizeof(Record);
+    std::uint32_t checksum{};
+    if (std::fseek(file.get(), 0, SEEK_SET) != 0 || !DataFileIO::ReadExact(file.get(), bytes, payloadLength)
+        || !DataFileIO::ReadExact(file.get(), &checksum, sizeof(checksum))
+        || checksum != GenerateCheckSum2(bytes, static_cast<int>(payloadLength), checksumKey))
     {
-        BuxConvert(pSeek, static_cast<int>(entrySize));
-        std::memcpy(&m_ItemSetType[i], pSeek, entrySize);
-        pSeek += entrySize;
+        DataFileIO::ReportUnusableFile(filename, L"File corrupted.");
+        return std::nullopt;
     }
 
-    return true;
+    for (auto& row : rows)
+    {
+        BuxConvert(reinterpret_cast<BYTE*>(&row), sizeof(Record));
+    }
+    return rows;
 }
 
-bool CSItemOption::OpenItemSetOption(const wchar_t* filename)
+std::string_view SetFileName(const ITEM_SET_OPTION_FILE& fileRow)
 {
-    auto file = OpenBinaryFile(filename);
-    if (!file)
+    const auto begin = std::begin(fileRow.strSetName);
+    const auto end = std::find(begin, std::end(fileRow.strSetName), '\0');
+    return {begin, static_cast<std::size_t>(end - begin)};
+}
+
+ITEM_SET_OPTION ToSetOption(const ITEM_SET_OPTION_FILE& fileRow)
+{
+    ITEM_SET_OPTION option{};
+    option.byOptionCount = fileRow.byOptionCount;
+    if (option.byOptionCount == EMPTY_OPTION)
     {
-        DataFileIO::ReportUnusableFile(filename, L"File does not exist.");
-        return false;
+        return option;
     }
 
-    const std::size_t entrySize = sizeof(ITEM_SET_OPTION_FILE);
-    std::vector<std::uint8_t> buffer(entrySize * MAX_SET_OPTION);
-    if (std::fread(buffer.data(), buffer.size(), 1, file.get()) != 1)
+    // Importers provide UTF-8 names in the MuMain language directory.
+    char source[MAX_ITEM_SET_NAME + 1]{};
+    const auto rawName = SetFileName(fileRow);
+    std::copy(rawName.begin(), rawName.end(), source);
+    wchar_t name[MAX_ITEM_SET_NAME + 1]{};
+    CMultiLanguage::ConvertFromUtf8(name, source);
+    // GetSetItemName appends a separating space and a terminator.
+    const auto nameLength = std::min(std::wcslen(name), static_cast<std::size_t>(MAX_ITEM_SET_NAME - 2));
+    std::copy_n(name, nameLength, option.strSetName);
+    option.byStandardOption = fileRow.byStandardOption;
+    option.byStandardOptionValue = fileRow.byStandardOptionValue;
+    option.byExtOption = fileRow.byExtOption;
+    option.byExtOptionValue = fileRow.byExtOptionValue;
+    option.byFullOption = fileRow.byFullOption;
+    option.byFullOptionValue = fileRow.byFullOptionValue;
+    option.byRequireClass = fileRow.byRequireClass;
+    return option;
+}
+
+void CountSetMembers(std::span<const ITEM_SET_TYPE> types, std::span<ITEM_SET_OPTION> options)
+{
+    for (const auto& type : types)
     {
-        DataFileIO::ReportUnusableFile(filename, L"Failed to read content.");
-        return false;
-    }
-
-    std::uint32_t checksum{};
-    if (std::fread(&checksum, sizeof(checksum), 1, file.get()) != 1)
-    {
-        DataFileIO::ReportUnusableFile(filename, L"Failed to read checksum.");
-        return false;
-    }
-
-    if (checksum != GenerateCheckSum2(buffer.data(), static_cast<int>(buffer.size()), 0xA2F1))
-    {
-        DataFileIO::ReportUnusableFile(filename, L"File corrupted.");
-        return false;
-    }
-
-    auto* pSeek = buffer.data();
-    for (int i = 0; i < MAX_SET_OPTION; ++i)
-    {
-        BuxConvert(pSeek, static_cast<int>(entrySize));
-
-        ITEM_SET_OPTION_FILE current{};
-        std::memcpy(&current, pSeek, entrySize);
-        auto* target = &m_ItemSetOption[i];
-
-        CMultiLanguage::ConvertFromUtf8(target->strSetName, current.strSetName);
-        target->byOptionCount = current.byOptionCount;
-        target->bySetItemCount = 0; // Is calculated below
-        target->byStandardOption = current.byStandardOption;
-        target->byStandardOptionValue = current.byStandardOptionValue;
-        target->byExtOption = current.byExtOption;
-        target->byExtOptionValue = current.byExtOptionValue;
-        target->byFullOption = current.byFullOption;
-        target->byFullOptionValue = current.byFullOptionValue;
-        target->byRequireClass = current.byRequireClass;
-
-        pSeek += entrySize;
-    }
-
-    for (int j = 0; j < MAX_ITEM; ++j)
-    {
-        const auto& temptype = m_ItemSetType[j];
-        for (int k = 0; k < MAX_ITEM_SETS_PER_ITEM; ++k)
+        for (const auto number : type.byOption)
         {
-            const auto optionNumber = temptype.byOption[k];
-            if (optionNumber < MAX_SET_OPTION)
+            if (number == 0 || number >= options.size() || options[number].byOptionCount == EMPTY_OPTION)
             {
-                m_ItemSetOption[optionNumber].bySetItemCount++;
+                continue;
+            }
+            auto& count = options[number].bySetItemCount;
+            if (count < std::numeric_limits<std::uint8_t>::max())
+            {
+                ++count;
             }
         }
     }
+}
+} // namespace
 
+static CSItemOption csItemOption; // Required for singleton initialization.
+
+bool CSItemOption::OpenItemSetScript()
+{
+    const std::wstring optionFilename = L"Data\\Local\\" + g_strSelectedML + L"\\ItemSetOption_" + g_strSelectedML + L".bmd";
+    return this->LoadItemSetTables(L"Data\\Local\\ItemSetType.bmd", optionFilename.c_str());
+}
+
+bool CSItemOption::LoadItemSetTables(const wchar_t* typeFilename, const wchar_t* optionFilename)
+{
+    const auto types = ReadSetTable<ITEM_SET_TYPE>(typeFilename, MAX_ITEM, MuExSetTypeFileCount, SetTypeChecksumKey);
+    if (!types)
+    {
+        return false;
+    }
+
+    // The MuEx file reserves more item slots than MuMain's item catalog can address.
+    const bool hasUnsupportedItems = std::any_of(types->begin() + MAX_ITEM, types->end(), [](const ITEM_SET_TYPE& row)
+    {
+        return row.byOption != ITEM_SET_TYPE{}.byOption || row.byMixItemLevel != ITEM_SET_TYPE{}.byMixItemLevel;
+    });
+    if (hasUnsupportedItems)
+    {
+        DataFileIO::ReportUnusableFile(typeFilename, L"File corrupted.");
+        return false;
+    }
+
+    const auto fileOptions = ReadSetTable<ITEM_SET_OPTION_FILE>(
+        optionFilename, SeasonSixSetOptionFileCount, MAX_SET_OPTION, SetOptionChecksumKey);
+    if (!fileOptions)
+    {
+        return false;
+    }
+
+    if (fileOptions->size() == MAX_SET_OPTION
+        && std::any_of(fileOptions->begin(), fileOptions->end(), [](const ITEM_SET_OPTION_FILE& row)
+        {
+            return row.byOptionCount != EMPTY_OPTION && !Core::Text::IsValidUtf8(SetFileName(row));
+        }))
+    {
+        DataFileIO::ReportUnusableFile(optionFilename, L"File corrupted.");
+        return false;
+    }
+
+    std::copy_n(types->begin(), MAX_ITEM, m_ItemSetType);
+    auto end = std::transform(fileOptions->begin(), fileOptions->end(), m_ItemSetOption, ToSetOption);
+    ITEM_SET_OPTION empty{};
+    empty.byOptionCount = EMPTY_OPTION;
+    std::fill(end, std::end(m_ItemSetOption), empty);
+    CountSetMembers(m_ItemSetType, m_ItemSetOption);
     return true;
+}
+
+std::uint8_t CSItemOption::GetSetNumber(int itemType, int ancientDiscriminator) const
+{
+    if (itemType < 0 || itemType >= MAX_ITEM || ancientDiscriminator < 1 || ancientDiscriminator > MAX_ITEM_SETS_PER_ITEM)
+    {
+        return 0;
+    }
+    const auto number = m_ItemSetType[itemType].byOption[ancientDiscriminator - 1];
+    return number > 0 && number < MAX_SET_OPTION && m_ItemSetOption[number].byOptionCount != EMPTY_OPTION ? number : 0;
 }
 
 std::uint8_t CSItemOption::IsChangeSetItem(const int Type, const int SubType)
 {
+    if (Type < 0 || Type >= MAX_ITEM || SubType < -1 || SubType >= MAX_ITEM_SETS_PER_ITEM)
+    {
+        return 0;
+    }
+
     const ITEM_SET_TYPE& itemSType = m_ItemSetType[Type];
 
     if (SubType == -1)
@@ -279,7 +324,10 @@ std::uint8_t CSItemOption::IsChangeSetItem(const int Type, const int SubType)
 
 std::uint16_t CSItemOption::GetMixItemLevel(const int Type) const
 {
-    if (Type < 0) return 0;
+    if (Type < 0 || Type >= MAX_ITEM)
+    {
+        return 0;
+    }
 
     const ITEM_SET_TYPE& itemSType = m_ItemSetType[Type];
 
@@ -288,64 +336,48 @@ std::uint16_t CSItemOption::GetMixItemLevel(const int Type) const
 
 bool CSItemOption::GetSetItemName(wchar_t* strName, const int iType, const int setType) const
 {
-    const int setItemType = (setType % 0x04);
-
-    if (setItemType > 0)
+    const auto number = GetSetNumber(iType, setType & 0x03);
+    if (number == 0)
     {
-        const ITEM_SET_TYPE& itemSType = m_ItemSetType[iType];
-        if (itemSType.byOption[setItemType - 1] != 255 && itemSType.byOption[setItemType - 1] != 0)
-        {
-            const ITEM_SET_OPTION& itemOption = m_ItemSetOption[itemSType.byOption[setItemType - 1]];
-
-            
-            memcpy(strName, itemOption.strSetName, sizeof itemOption.strSetName);
-
-            const int length = wcslen(strName);
-            strName[length] = ' ';
-            strName[length + 1] = 0;
-            return true;
-        }
+        return false;
     }
 
-    return false;
+    const auto& option = m_ItemSetOption[number];
+    std::wcscpy(strName, option.strSetName);
+    const auto length = std::wcslen(strName);
+    strName[length] = L' ';
+    strName[length + 1] = L'\0';
+    return true;
 }
-
 
 void CSItemOption::checkItemType(SET_SEARCH_RESULT* optionList, const int iType, const int ancientDiscriminator) const
 {
-    if (ancientDiscriminator <= 0)
+    const auto itemSetNumber = GetSetNumber(iType, ancientDiscriminator);
+    if (itemSetNumber == 0)
     {
         return;
     }
 
     const auto setTypeIndex = static_cast<std::uint8_t>(ancientDiscriminator - 1);
-
-    const ITEM_SET_TYPE& itemSetType = m_ItemSetType[iType];
-    const auto itemSetNumber = itemSetType.byOption[setTypeIndex];
-    
-    if (itemSetNumber != 255 && itemSetNumber != 0)
+    for (int i = 0; i < MAX_EQUIPPED_SET_ITEMS; ++i)
     {
-        // add set item to list
-        for (int i = 0; i < MAX_EQUIPPED_SET_ITEMS; ++i)
+        auto& current = optionList[i];
+        if (current.SetNumber == 0)
         {
-            const auto current = &optionList[i];
-            if (current->SetNumber == 0)
-            {
-                // The set wasn't found in another item yet, so add it
-                current->SetNumber = itemSetNumber;
-                current->CompleteSetItemCount = m_ItemSetOption[itemSetNumber].bySetItemCount;
-                current->ItemCount++;
-                current->SetTypeIndex = setTypeIndex;
-                wcscpy(current->SetName, m_ItemSetOption[itemSetNumber].strSetName);
-                break;
-            }
+            const auto& option = m_ItemSetOption[itemSetNumber];
+            current.SetNumber = itemSetNumber;
+            current.CompleteSetItemCount = option.bySetItemCount;
+            current.ItemCount++;
+            current.SetTypeIndex = setTypeIndex;
+            std::wcscpy(current.SetName, option.strSetName);
+            return;
+        }
 
-            if (current->SetNumber == itemSetNumber)
-            {
-                current->ItemCount++;
-                current->SetTypeIndex = setTypeIndex;
-                break;
-            }
+        if (current.SetNumber == itemSetNumber)
+        {
+            current.ItemCount++;
+            current.SetTypeIndex = setTypeIndex;
+            return;
         }
     }
 }
@@ -1061,26 +1093,14 @@ void CSItemOption::CheckRenderOptionHelper(const wchar_t* FilterName)
 
 int CSItemOption::RenderSetOptionListInItem(const ITEM* ip, int TextNum, bool bIsEquippedItem)
 {
-    if (ip->AncientDiscriminator == 0)
+    m_bySelectedItemOption = GetSetNumber(ip->Type, ip->AncientDiscriminator);
+    if (m_bySelectedItemOption == 0)
     {
         return TextNum;
     }
 
-    const ITEM_SET_TYPE& itemSType = m_ItemSetType[ip->Type];
-
-    m_bySelectedItemOption = itemSType.byOption[ip->AncientDiscriminator - 1];
-
-    if (m_bySelectedItemOption <= 0 || m_bySelectedItemOption == 255) return TextNum;
-
     int TNum = TextNum;
-
     const ITEM_SET_OPTION& setOption = m_ItemSetOption[m_bySelectedItemOption];
-    if (setOption.byOptionCount >= 255)
-    {
-        m_bySelectedItemOption = 0;
-        return TNum;
-    }
-
 
     mu_swprintf(TextList[TNum], L"\n"); TNum++;
     mu_swprintf(TextList[TNum], L"%ls %ls", I18N::Game::Set, I18N::Game::ItemOptionInfo);

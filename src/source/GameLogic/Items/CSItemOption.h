@@ -12,7 +12,7 @@
 struct tagITEM;
 typedef struct tagITEM ITEM;
 
-constexpr std::uint8_t MAX_SET_OPTION = 64; // Maximum number of possible ancient sets
+constexpr std::size_t MAX_SET_OPTION = 255; // Set IDs 0 through 254; 255 denotes an empty slot.
 // The first mastery option; the mastery options increase the damage of one element's skills.
 constexpr std::uint8_t MASTERY_OPTION = 29;
 
@@ -118,8 +118,8 @@ private:
     static bool getExplainText(wchar_t* text, std::uint8_t option, int value);
     static std::uint8_t RenderSetOptionList(const SET_SEARCH_RESULT_OPT& set, std::uint8_t textIndex, bool bIsEquippedItem, bool bShowInactive);
 
-    bool	OpenItemSetType(const wchar_t* filename);
-    bool	OpenItemSetOption(const wchar_t* filename);
+    bool LoadItemSetTables(const wchar_t* typeFilename, const wchar_t* optionFilename);
+    std::uint8_t GetSetNumber(int itemType, int ancientDiscriminator) const;
     void	checkItemType(SET_SEARCH_RESULT* optionList, const int iType, const int ancientDiscriminator) const;
     void	calcSetOptionList(const SET_SEARCH_RESULT* optionList);
     
