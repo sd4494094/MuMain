@@ -362,24 +362,22 @@ void CNPCDialogue::SetCurSelTexts()
     int npcLinesPerPage, answerLinesPerPage;
     ResolveDialogueWrapGeometry(npcWrapWidth, npcLinesPerPage, answerWrapWidth, answerLinesPerPage);
 
-    wchar_t szAnswer[2 * ND_WORDS_ROW_MAX];
-    const wchar_t* pszAnswer;
+    // Leave room for all table slots and keep each answer on one answer page.
+    constexpr int linesPerAnswerSlot = ND_SEL_TEXT_LINE_MAX / QM_MAX_ND_ANSWER;
+    const int answerLineLimit = std::min(linesPerAnswerSlot, answerLinesPerPage);
     int nSelTextLineSum = 0;
     int i;
     for (i = 0; i < QM_MAX_ND_ANSWER; ++i)
     {
-        ::mu_swprintf(szAnswer, L"%d. ", i + 1);
-        pszAnswer = g_QuestMng.GetNPCDlgAnswer(m_dwCurDlgIndex, i);
-        if (NULL == pszAnswer)
+        const wchar_t* answer = g_QuestMng.GetNPCDlgAnswer(m_dwCurDlgIndex, i);
+        if (answer == nullptr)
             break;
-        ::wcscat(szAnswer, pszAnswer);
-
-        m_anSelTextLine[i] = ::DivideStringByPixel(&m_aszSelTexts[nSelTextLineSum][0], 2, ND_WORDS_ROW_MAX, szAnswer, static_cast<int>(answerWrapWidth), false);
+        const std::wstring numberedAnswer = std::to_wstring(i + 1) + L". " + answer;
+        m_anSelTextLine[i] = ::DivideStringByPixel(
+            m_aszSelTexts[nSelTextLineSum], answerLineLimit, ND_WORDS_ROW_MAX,
+            numberedAnswer.c_str(), static_cast<int>(answerWrapWidth), false);
 
         nSelTextLineSum += m_anSelTextLine[i];
-
-        if (ND_SEL_TEXT_LINE_MAX <= nSelTextLineSum)
-            break;
     }
 
     m_nSelTextCount = i;
