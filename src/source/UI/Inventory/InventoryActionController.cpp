@@ -33,6 +33,8 @@ namespace
 {
 constexpr int LevelTwoLetterOfRequest = ITEM_POTION + 170;
 constexpr int LevelTwoCompletionCertificate = ITEM_POTION + 171;
+constexpr int FirstForgetfulnessScroll = ITEM_HELPER + 152;
+constexpr int LastSealedForgetfulnessScroll = ITEM_HELPER + 159;
 }
 
 CInventoryActionController::CInventoryActionController() : m_pContext(nullptr) {}
@@ -362,9 +364,10 @@ bool CInventoryActionController::HandleInventoryRightClickActions(CInventoryCtrl
         }
     }
 
-    // MuEx uses right-click to inspect the commission letter. Keep the scrolls
-    // in inventory until the original inspection behavior is implemented.
-    if (pItem->Type == LevelTwoLetterOfRequest || pItem->Type == LevelTwoCompletionCertificate)
+    // MuEx uses right-click to inspect commission letters and use forgetfulness
+    // scrolls. Keep them in inventory until those actions are implemented.
+    const bool isForgetfulnessScroll = pItem->Type >= FirstForgetfulnessScroll && pItem->Type <= LastSealedForgetfulnessScroll;
+    if (pItem->Type == LevelTwoLetterOfRequest || pItem->Type == LevelTwoCompletionCertificate || isForgetfulnessScroll)
     {
         return true;
     }
