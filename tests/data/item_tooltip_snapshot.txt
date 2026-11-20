@@ -486,6 +486,8 @@ bladeMaster 14/162 edf5babc6e81f340
 bladeMaster 14/163 732ca1976bc6f626
 bladeMaster 14/169 09fa3998b17f5642
 bladeMaster 14/17 a1f804252446fdd2
+bladeMaster 14/170 eb5a67201b5ada0a
+bladeMaster 14/171 93ac8f753592960c
 bladeMaster 14/176 59d0435b4e9c46ec
 bladeMaster 14/177 9102d3875b930358
 bladeMaster 14/178 78ab95f7373a2a40
@@ -1425,6 +1427,8 @@ newDarkWizard 14/162 edf5babc6e81f340
 newDarkWizard 14/163 732ca1976bc6f626
 newDarkWizard 14/169 09fa3998b17f5642
 newDarkWizard 14/17 a1f804252446fdd2
+newDarkWizard 14/170 eb5a67201b5ada0a
+newDarkWizard 14/171 93ac8f753592960c
 newDarkWizard 14/176 59d0435b4e9c46ec
 newDarkWizard 14/177 9102d3875b930358
 newDarkWizard 14/178 78ab95f7373a2a40
