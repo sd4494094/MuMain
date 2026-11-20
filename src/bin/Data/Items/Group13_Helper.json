@@ -7489,6 +7489,35 @@
       "height": 2,
       "tradable": false,
       "repairable": false
+    },
+    {
+      "number": 401,
+      "name": {
+        "en": "Pendant of Lightning (Dark)",
+        "zh-CN": "雷之项链(黑暗)"
+      },
+      "width": 1,
+      "height": 1,
+      "slot": "pendant",
+      "statProfile": "helper",
+      "level": 21,
+      "durability": 50,
+      "attackType": 3,
+      "requirements": {
+        "level": 21
+      },
+      "classRequirements": {
+        "darkWizard": 1,
+        "darkKnight": 1,
+        "fairyElf": 1,
+        "magicGladiator": 1,
+        "darkLord": 1,
+        "summoner": 1,
+        "rageFighter": 1
+      },
+      "resistances": {
+        "lightning": 1
+      }
     }
   ]
 }

@@ -106,8 +106,7 @@
     },
     {
       "number": 12,
-      "file": "Data/Item/Necklace01.bmd",
-      "textureFolders": ["Item"],
+      "model": "lightningPendant",
       "inventory": {
         "anchor": [0.5, 0.7],
         "rotation": [360, 0, 0]
@@ -1708,6 +1707,14 @@
     {
       "number": 159,
       "model": "forgetfulnessScrollGray"
+    },
+    {
+      "number": 401,
+      "model": "lightningPendant",
+      "inventory": {
+        "anchor": [0.5, 0.7],
+        "rotation": [360, 0, 0]
+      }
     }
   ]
 }

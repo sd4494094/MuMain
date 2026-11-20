@@ -470,6 +470,11 @@
       "ground": {
         "rotation": [0, 270, -45]
       }
+    },
+    {
+      "number": 51,
+      "file": "Data/Item/Darkangel_Staff.bmd",
+      "textureFolders": ["Item/Texture"]
     }
   ]
 }

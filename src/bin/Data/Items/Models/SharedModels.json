@@ -107,6 +107,11 @@
       "textureFolders": ["Item"]
     },
     {
+      "name": "lightningPendant",
+      "file": "Data/Item/Necklace01.bmd",
+      "textureFolders": ["Item"]
+    },
+    {
       "name": "lowerRefiningStone",
       "file": "Data/Item/LowRefineStone.bmd",
       "textureFolders": ["Item"]
