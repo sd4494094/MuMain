@@ -9476,4 +9476,31 @@ Press Enter again to send.</value></data>
   <data name="AriaGuideAnywhere" xml:space="preserve"><value>You can talk to me from other maps, too. Questions and replies appear only in your chat. Please wait for my reply before asking again.</value></data>
   <data name="AriaGuideAliasesHeading" xml:space="preserve"><value>You can also use:</value></data>
   <data name="AriaGuideAliases" xml:space="preserve"><value>/aria, /艾莉雅, /小助理</value></data>
+  <data name="TalismanOfWingsOfSatan" xml:space="preserve">
+    <value>Talisman of Wings of Satan</value>
+  </data>
+  <data name="TalismanOfWingsOfHeaven" xml:space="preserve">
+    <value>Talisman of Wings of Heaven</value>
+  </data>
+  <data name="TalismanOfWingsOfElf" xml:space="preserve">
+    <value>Talisman of Wings of Elf</value>
+  </data>
+  <data name="TalismanOfWingOfCurse" xml:space="preserve">
+    <value>Talisman of Wing of Curse</value>
+  </data>
+  <data name="TalismanOfWingsOfDragon" xml:space="preserve">
+    <value>Talisman of Wings of Dragon</value>
+  </data>
+  <data name="TalismanOfWingsOfSoul" xml:space="preserve">
+    <value>Talisman of Wings of Soul</value>
+  </data>
+  <data name="TalismanOfWingsOfSpirit" xml:space="preserve">
+    <value>Talisman of Wings of Spirits</value>
+  </data>
+  <data name="TalismanOfWingsOfDespair" xml:space="preserve">
+    <value>Talisman of Wing of Despair</value>
+  </data>
+  <data name="TalismanOfWingsOfDarkness" xml:space="preserve">
+    <value>Talisman of Wings of Darkness</value>
+  </data>
 </root>

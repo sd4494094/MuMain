@@ -9484,4 +9484,31 @@
   <data name="AriaGuideAnywhere" xml:space="preserve"><value>身在其他地图，也能与我交谈。问答只在你的聊天栏显示。请等我回答后，再继续提问。</value></data>
   <data name="AriaGuideAliasesHeading" xml:space="preserve"><value>也可使用：</value></data>
   <data name="AriaGuideAliases" xml:space="preserve"><value>/aria、/艾莉雅、/小助理</value></data>
+  <data name="TalismanOfWingsOfSatan" xml:space="preserve">
+    <value>恶魔之翼合成符咒</value>
+  </data>
+  <data name="TalismanOfWingsOfHeaven" xml:space="preserve">
+    <value>天使之翼合成符咒</value>
+  </data>
+  <data name="TalismanOfWingsOfElf" xml:space="preserve">
+    <value>精灵之翼合成符咒</value>
+  </data>
+  <data name="TalismanOfWingOfCurse" xml:space="preserve">
+    <value>灾难之翼合成符咒</value>
+  </data>
+  <data name="TalismanOfWingsOfDragon" xml:space="preserve">
+    <value>飞龙之翼合成符咒</value>
+  </data>
+  <data name="TalismanOfWingsOfSoul" xml:space="preserve">
+    <value>魔魂之翼合成符咒</value>
+  </data>
+  <data name="TalismanOfWingsOfSpirit" xml:space="preserve">
+    <value>圣灵之翼合成符咒</value>
+  </data>
+  <data name="TalismanOfWingsOfDespair" xml:space="preserve">
+    <value>绝望之翼合成符咒</value>
+  </data>
+  <data name="TalismanOfWingsOfDarkness" xml:space="preserve">
+    <value>暗黑之翼合成符咒</value>
+  </data>
 </root>
