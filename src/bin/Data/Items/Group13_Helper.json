@@ -7454,8 +7454,8 @@
       },
       "width": 2,
       "height": 2,
-      "repairable": false,
-      "tradable": false
+      "tradable": false,
+      "repairable": false
     },
     {
       "number": 157,
@@ -7465,8 +7465,8 @@
       },
       "width": 2,
       "height": 2,
-      "repairable": false,
-      "tradable": false
+      "tradable": false,
+      "repairable": false
     },
     {
       "number": 158,
@@ -7476,8 +7476,8 @@
       },
       "width": 2,
       "height": 2,
-      "repairable": false,
-      "tradable": false
+      "tradable": false,
+      "repairable": false
     },
     {
       "number": 159,
@@ -7487,8 +7487,8 @@
       },
       "width": 2,
       "height": 2,
-      "repairable": false,
-      "tradable": false
+      "tradable": false,
+      "repairable": false
     }
   ]
 }

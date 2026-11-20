@@ -32,6 +32,26 @@
       "textureFolders": ["Item/partCharge2"]
     },
     {
+      "name": "forgetfulnessScrollBlue",
+      "file": "Data/Item/MSIitemBlue.bmd",
+      "textureFolders": ["Item/Texture"]
+    },
+    {
+      "name": "forgetfulnessScrollGray",
+      "file": "Data/Item/MSIitemBlack.bmd",
+      "textureFolders": ["Item/Texture"]
+    },
+    {
+      "name": "forgetfulnessScrollGreen",
+      "file": "Data/Item/MSIitemGreen.bmd",
+      "textureFolders": ["Item/Texture"]
+    },
+    {
+      "name": "forgetfulnessScrollRed",
+      "file": "Data/Item/MSIitemRed.bmd",
+      "textureFolders": ["Item/Texture"]
+    },
+    {
       "name": "gemstone",
       "file": "Data/Item/rs.bmd",
       "textureFolders": ["Item"]

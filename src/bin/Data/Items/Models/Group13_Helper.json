@@ -1661,23 +1661,17 @@
     {
       "number": 148,
       "file": "Data/Item/FRpotionD.bmd",
-      "textureFolders": [
-        "Item/Texture"
-      ]
+      "textureFolders": ["Item/Texture"]
     },
     {
       "number": 149,
       "file": "Data/Item/FRpotionA.bmd",
-      "textureFolders": [
-        "Item/Texture"
-      ]
+      "textureFolders": ["Item/Texture"]
     },
     {
       "number": 150,
       "file": "Data/Item/FRpotionC.bmd",
-      "textureFolders": [
-        "Item/Texture"
-      ]
+      "textureFolders": ["Item/Texture"]
     },
     {
       "number": 151,
@@ -1685,59 +1679,35 @@
     },
     {
       "number": 152,
-      "file": "Data/Item/MSIitemGreen.bmd",
-      "textureFolders": [
-        "Item/Texture"
-      ]
+      "model": "forgetfulnessScrollGreen"
     },
     {
       "number": 153,
-      "file": "Data/Item/MSIitemBlue.bmd",
-      "textureFolders": [
-        "Item/Texture"
-      ]
+      "model": "forgetfulnessScrollBlue"
     },
     {
       "number": 154,
-      "file": "Data/Item/MSIitemRed.bmd",
-      "textureFolders": [
-        "Item/Texture"
-      ]
+      "model": "forgetfulnessScrollRed"
     },
     {
       "number": 155,
-      "file": "Data/Item/MSIitemBlack.bmd",
-      "textureFolders": [
-        "Item/Texture"
-      ]
+      "model": "forgetfulnessScrollGray"
     },
     {
       "number": 156,
-      "file": "Data/Item/MSIitemGreen.bmd",
-      "textureFolders": [
-        "Item/Texture"
-      ]
+      "model": "forgetfulnessScrollGreen"
     },
     {
       "number": 157,
-      "file": "Data/Item/MSIitemBlue.bmd",
-      "textureFolders": [
-        "Item/Texture"
-      ]
+      "model": "forgetfulnessScrollBlue"
     },
     {
       "number": 158,
-      "file": "Data/Item/MSIitemRed.bmd",
-      "textureFolders": [
-        "Item/Texture"
-      ]
+      "model": "forgetfulnessScrollRed"
     },
     {
       "number": 159,
-      "file": "Data/Item/MSIitemBlack.bmd",
-      "textureFolders": [
-        "Item/Texture"
-      ]
+      "model": "forgetfulnessScrollGray"
     }
   ]
 }
