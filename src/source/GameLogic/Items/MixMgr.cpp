@@ -89,6 +89,8 @@ constexpr MixRecipeText kMixRecipeTexts[] = {
     {2882, &I18N::Game::SilverBox},
     {3086, &I18N::Game::_14ItemCreation},
     {3087, &I18N::Game::_15ItemCreation},
+    {3755, &I18N::Game::MonsterWings},
+    {3758, &I18N::Game::Level400SocketWeaponCombination},
 };
 // GetMixRecipeText searches the table with std::lower_bound.
 static_assert(std::adjacent_find(std::begin(kMixRecipeTexts), std::end(kMixRecipeTexts),

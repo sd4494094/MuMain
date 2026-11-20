@@ -9165,6 +9165,9 @@
   <data name="Socket items" xml:space="preserve">
     <value>Socket items</value>
   </data>
+  <data name="Level 400 Socket Weapon Combination" xml:space="preserve">
+    <value>Level 400 Socket Weapon Combination</value>
+  </data>
   <data name="Item Refinement" xml:space="preserve">
     <value>Item Refinement</value>
   </data>

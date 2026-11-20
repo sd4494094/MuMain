@@ -9173,6 +9173,9 @@
   <data name="Socket items" xml:space="preserve">
     <value>镶嵌装备</value>
   </data>
+  <data name="Level 400 Socket Weapon Combination" xml:space="preserve">
+    <value>400级镶嵌武器合成</value>
+  </data>
   <data name="Item Refinement" xml:space="preserve">
     <value>物品提炼</value>
   </data>
