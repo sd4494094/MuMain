@@ -363,7 +363,7 @@ BOOL CMixRecipes::IsMixSource(ITEM* pItem)
 
     if (IsChaosCharmItem(mixitem))
     {
-        if ((GetCurRecipe() == NULL || GetCurRecipe()->m_bCharmOption == 'A') && m_wTotalChaosCharmCount < 1)
+        if ((GetCurRecipe() == NULL || GetCurRecipe()->m_bChaosCharmOption == 'A') && m_wTotalChaosCharmCount < 1)
         {
             return TRUE;
         }
