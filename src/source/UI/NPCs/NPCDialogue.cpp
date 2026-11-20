@@ -416,7 +416,8 @@ void CNPCDialogue::SetQuestListText(std::span<const std::uint32_t> questIndices)
     _ASSERT(0 <= nIndexCount && nIndexCount <= ND_QUEST_INDEX_MAX_COUNT);
 
     ::memset(m_adwQuestIndex, 0, sizeof(DWORD) * ND_QUEST_INDEX_MAX_COUNT);
-    ::memcpy(m_adwQuestIndex, questIndices.data(), sizeof(DWORD) * nIndexCount);
+    if (!questIndices.empty())
+        ::memcpy(m_adwQuestIndex, questIndices.data(), sizeof(DWORD) * nIndexCount);
 
     m_nSelTextCount = nIndexCount + 1;
 
@@ -530,6 +531,7 @@ void CNPCDialogue::ProcessSelTextResult()
 
 void CNPCDialogue::ProcessQuestListReceive(std::span<const std::uint32_t> questIndices)
 {
+    questIndices = questIndices.first(std::min(questIndices.size(), std::size(m_adwQuestIndex)));
     m_bQuestListMode = true;
     SetCurNPCWords(static_cast<int>(questIndices.size()));
     SetQuestListText(questIndices);

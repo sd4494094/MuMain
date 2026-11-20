@@ -10542,10 +10542,18 @@ void ReceiveQuestByEtcEPList(const BYTE* ReceiveBuffer)
                                       pData->m_wQuestCount);
 }
 
-void ReceiveQuestByNPCEPList(const BYTE* ReceiveBuffer)
+void ReceiveQuestByNPCEPList(const BYTE* ReceiveBuffer, int size)
 {
+    constexpr auto headerSize = static_cast<int>(sizeof(PMSG_NPCTALK_QUESTLIST));
+    if (size < headerSize)
+        return;
+
     auto pData = (LPPMSG_NPCTALK_QUESTLIST)ReceiveBuffer;
-    auto questIndices = reinterpret_cast<const std::uint32_t*>(ReceiveBuffer + sizeof(PMSG_NPCTALK_QUESTLIST));
+    const auto availableEntries = static_cast<std::size_t>(size - headerSize) / sizeof(std::uint32_t);
+    if (pData->m_wQuestCount > availableEntries)
+        return;
+
+    auto questIndices = reinterpret_cast<const std::uint32_t*>(ReceiveBuffer + headerSize);
     UI::Npc::ShowQuestList({ questIndices, pData->m_wQuestCount });
 }
 
@@ -14133,7 +14141,7 @@ static void ProcessPacket(const BYTE* ReceiveBuffer, int32_t Size)
             ReceiveQuestByItemUseEP(ReceiveBuffer);
 #endif // ASG_ADD_TIME_LIMIT_QUEST
         case 0x0A:
-            ReceiveQuestByNPCEPList(ReceiveBuffer);
+            ReceiveQuestByNPCEPList(ReceiveBuffer, Size);
             break;
         case 0x0B:
             ReceiveQuestQSSelSentence(ReceiveBuffer);
