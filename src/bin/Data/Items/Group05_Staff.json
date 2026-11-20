@@ -898,8 +898,8 @@
       "damageMax": 126,
       "attackSpeed": 30,
       "magicPower": 173,
-      "attackType": 3,
       "excellentRaisesLevel": false,
+      "attackType": 3,
       "requirements": {
         "level": 400,
         "strength": 47,
