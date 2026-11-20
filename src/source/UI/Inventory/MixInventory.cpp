@@ -1037,7 +1037,9 @@ bool CMixInventory::AcceptsHeldItem(CPickedItem* pPickedItem)
 bool CMixInventory::AutoMoveItem(CInventoryCtrl* srcCtrl, STORAGE_TYPE srcType,
     CInventoryCtrl* dstCtrl, STORAGE_TYPE dstType, bool requireMixSource)
 {
-    if (GetMixState() != MIX_READY)
+    const int state = GetMixState();
+    // A completed mix still holds its result until the player takes it out.
+    if (state != MIX_READY && (state != MIX_FINISHED || requireMixSource))
         return false;
 
     return UI::Items::Placement::AutoMoveItemAtCursor(
