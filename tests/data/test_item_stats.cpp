@@ -486,8 +486,7 @@ TEST_CASE("Item stats from an item's definition are those from the item database
 }
 
 // The items whose level requirement excellent options do not raise are item data: the
-// Dragon Knight to Sunlight and Storm Blitz armour, six weapons, the lucky items and the Horn
-// of Fenrir.
+// Dragon Knight to Sunlight and Storm Blitz armour, seven weapons, the lucky items and the Horn of Fenrir.
 TEST_CASE("The items excellent options do not raise the level requirement of [data][items]")
 {
     ShippedItemAttributes items;
@@ -496,11 +495,18 @@ TEST_CASE("The items excellent options do not raise the level requirement of [da
     {
         itemsWithoutRaise += definition.Exists() && !definition.excellentRaisesLevel ? 1 : 0;
     }
-    CHECK(itemsWithoutRaise == 89);
+    CHECK(itemsWithoutRaise == 90);
     CHECK_FALSE(g_ItemDatabase.Find(ITEM_HORN_OF_FENRIR)->excellentRaisesLevel);
     CHECK_FALSE(g_ItemDatabase.Find(ITEM_DRAGON_KNIGHT_HELM)->excellentRaisesLevel);
     CHECK_FALSE(g_ItemDatabase.Find(ITEM_BONE_BLADE)->excellentRaisesLevel);
     CHECK(g_ItemDatabase.Find(ITEM_KRIS)->excellentRaisesLevel);
+
+    const int darkangelStaff = MakeItemType(5, 51);
+    for (int level = 0; level <= 15; ++level)
+    {
+        CHECK(ComputeItem(darkangelStaff, level).RequireLevel == 400);
+        CHECK(ComputeItem(darkangelStaff, level, 0x01).RequireLevel == 400);
+    }
 }
 
 // The Orb of Summoning's energy and the Transformation Ring's level requirement by level are

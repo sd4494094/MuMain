@@ -899,6 +899,7 @@
       "attackSpeed": 30,
       "magicPower": 173,
       "attackType": 3,
+      "excellentRaisesLevel": false,
       "requirements": {
         "level": 400,
         "strength": 47,
