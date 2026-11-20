@@ -305,7 +305,7 @@ TEST_CASE("The items each shipped profile rule gives its profile [data][items]")
         ++counts[static_cast<size_t>(rule)];
     }
     CHECK(counts == expected);
-    CHECK(withoutRule == 358);
+    CHECK(withoutRule == 360);
 }
 
 // The fixed excellent bonus of the three chaos weapons is item data.
