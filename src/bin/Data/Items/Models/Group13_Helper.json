@@ -1657,6 +1657,87 @@
       "number": 147,
       "file": "Data/Item/trophy.bmd",
       "textureFolders": ["Item/Texture"]
+    },
+    {
+      "number": 148,
+      "file": "Data/Item/FRpotionD.bmd",
+      "textureFolders": [
+        "Item/Texture"
+      ]
+    },
+    {
+      "number": 149,
+      "file": "Data/Item/FRpotionA.bmd",
+      "textureFolders": [
+        "Item/Texture"
+      ]
+    },
+    {
+      "number": 150,
+      "file": "Data/Item/FRpotionC.bmd",
+      "textureFolders": [
+        "Item/Texture"
+      ]
+    },
+    {
+      "number": 151,
+      "model": "skillParchment"
+    },
+    {
+      "number": 152,
+      "file": "Data/Item/MSIitemGreen.bmd",
+      "textureFolders": [
+        "Item/Texture"
+      ]
+    },
+    {
+      "number": 153,
+      "file": "Data/Item/MSIitemBlue.bmd",
+      "textureFolders": [
+        "Item/Texture"
+      ]
+    },
+    {
+      "number": 154,
+      "file": "Data/Item/MSIitemRed.bmd",
+      "textureFolders": [
+        "Item/Texture"
+      ]
+    },
+    {
+      "number": 155,
+      "file": "Data/Item/MSIitemBlack.bmd",
+      "textureFolders": [
+        "Item/Texture"
+      ]
+    },
+    {
+      "number": 156,
+      "file": "Data/Item/MSIitemGreen.bmd",
+      "textureFolders": [
+        "Item/Texture"
+      ]
+    },
+    {
+      "number": 157,
+      "file": "Data/Item/MSIitemBlue.bmd",
+      "textureFolders": [
+        "Item/Texture"
+      ]
+    },
+    {
+      "number": 158,
+      "file": "Data/Item/MSIitemRed.bmd",
+      "textureFolders": [
+        "Item/Texture"
+      ]
+    },
+    {
+      "number": 159,
+      "file": "Data/Item/MSIitemBlack.bmd",
+      "textureFolders": [
+        "Item/Texture"
+      ]
     }
   ]
 }

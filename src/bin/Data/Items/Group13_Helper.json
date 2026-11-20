@@ -7365,6 +7365,126 @@
       "width": 1,
       "height": 1,
       "durability": 1
+    },
+    {
+      "number": 148,
+      "name": {
+        "en": "Green Ink",
+        "zh-CN": "绿色墨水"
+      },
+      "width": 1,
+      "height": 2,
+      "repairable": false
+    },
+    {
+      "number": 149,
+      "name": {
+        "en": "Blue Ink",
+        "zh-CN": "蓝色墨水"
+      },
+      "width": 1,
+      "height": 2,
+      "repairable": false
+    },
+    {
+      "number": 150,
+      "name": {
+        "en": "Red Ink",
+        "zh-CN": "红色墨水"
+      },
+      "width": 1,
+      "height": 2,
+      "repairable": false
+    },
+    {
+      "number": 151,
+      "name": {
+        "en": "Spirit Parchment",
+        "zh-CN": "精神的羊皮纸"
+      },
+      "width": 1,
+      "height": 2,
+      "repairable": false
+    },
+    {
+      "number": 152,
+      "name": {
+        "en": "Green Scroll of Forgetfulness",
+        "zh-CN": "绿色忘却卷轴"
+      },
+      "width": 2,
+      "height": 2,
+      "repairable": false
+    },
+    {
+      "number": 153,
+      "name": {
+        "en": "Blue Scroll of Forgetfulness",
+        "zh-CN": "蓝色忘却卷轴"
+      },
+      "width": 2,
+      "height": 2,
+      "repairable": false
+    },
+    {
+      "number": 154,
+      "name": {
+        "en": "Red Scroll of Forgetfulness",
+        "zh-CN": "红色忘却卷轴"
+      },
+      "width": 2,
+      "height": 2,
+      "repairable": false
+    },
+    {
+      "number": 155,
+      "name": {
+        "en": "Gray Scroll of Forgetfulness",
+        "zh-CN": "灰色忘却卷轴"
+      },
+      "width": 2,
+      "height": 2,
+      "repairable": false
+    },
+    {
+      "number": 156,
+      "name": {
+        "en": "Sealed Green Scroll of Forgetfulness",
+        "zh-CN": "封印的绿色忘却卷轴"
+      },
+      "width": 2,
+      "height": 2,
+      "repairable": false
+    },
+    {
+      "number": 157,
+      "name": {
+        "en": "Sealed Blue Scroll of Forgetfulness",
+        "zh-CN": "封印的蓝色忘却卷轴"
+      },
+      "width": 2,
+      "height": 2,
+      "repairable": false
+    },
+    {
+      "number": 158,
+      "name": {
+        "en": "Sealed Red Scroll of Forgetfulness",
+        "zh-CN": "封印的红色忘却卷轴"
+      },
+      "width": 2,
+      "height": 2,
+      "repairable": false
+    },
+    {
+      "number": 159,
+      "name": {
+        "en": "Sealed Gray Scroll of Forgetfulness",
+        "zh-CN": "封印的灰色忘却卷轴"
+      },
+      "width": 2,
+      "height": 2,
+      "repairable": false
     }
   ]
 }
