@@ -882,7 +882,32 @@
       }
     },
     {
-      "number": 51
+      "number": 51,
+      "name": {
+        "en": "Darkangel Staff",
+        "zh-CN": "黑暗天使魔杖"
+      },
+      "width": 1,
+      "height": 4,
+      "slot": "mainHand",
+      "weaponKind": "staff",
+      "statProfile": "weapon",
+      "level": 160,
+      "magicDurability": 100,
+      "damageMin": 120,
+      "damageMax": 126,
+      "attackSpeed": 30,
+      "magicPower": 173,
+      "attackType": 3,
+      "requirements": {
+        "level": 400,
+        "strength": 47,
+        "dexterity": 14
+      },
+      "classRequirements": {
+        "darkWizard": 3,
+        "magicGladiator": 3
+      }
     }
   ]
 }
