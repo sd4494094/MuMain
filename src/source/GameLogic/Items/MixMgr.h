@@ -3,6 +3,8 @@
 
 #pragma once
 
+#include <span>
+
 namespace SEASON3A
 {
     class CMixItem
@@ -188,6 +190,7 @@ namespace SEASON3A
 
         void Reset();
         void AddRecipe(MIX_RECIPE* pMixRecipe);
+        std::span<const MIX_RECIPE* const> Recipes() const { return m_Recipes; }
         void ClearCheckRecipeResult();
         int CheckRecipe(int iNumMixItems, CMixItem* pMixItems);
         int CheckRecipeSimilarity(int iNumMixItems, CMixItem* pMixItems);
@@ -278,6 +281,10 @@ namespace SEASON3A
         void LoadData();
         void SetMixType(int iMixType) { this->m_iMixType = iMixType; }
         int GetMixInventoryType();
+        std::span<const MIX_RECIPE* const> GetCurrentRecipes()
+        {
+            return m_MixRecipe[GetMixInventoryType()].Recipes();
+        }
         STORAGE_TYPE GetMixInventoryEquipmentIndex();
         void ResetMixItemInventory();
         void AddItemToMixItemInventory(ITEM* pItem);

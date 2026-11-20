@@ -9309,6 +9309,9 @@
   <data name="MixOptionRange" xml:space="preserve">
     <value>option +%d~%d</value>
   </data>
+  <data name="MixBranchCount" xml:space="preserve">
+    <value>%ls x%d</value>
+  </data>
   <data name="MixCount" xml:space="preserve">
     <value>x%d</value>
   </data>

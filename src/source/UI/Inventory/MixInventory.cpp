@@ -42,6 +42,30 @@ using namespace mu::ui::window;
 
 namespace
 {
+void DescribeCherryBlossomRequirements(const Rml::String& kind, const auto& describe)
+{
+    int row = 2;
+    for (const auto* recipe : g_MixRecipeMgr.GetCurrentRecipes())
+    {
+        if (recipe->m_iNumMixSoruces != 1)
+            continue;
+
+        const auto& material = recipe->m_MixSources[0];
+        if (material.m_sTypeMin != material.m_sTypeMax || material.m_iCountMin <= 0 ||
+            material.m_iCountMin != material.m_iCountMax)
+            continue;
+
+        wchar_t name[100];
+        wchar_t text[256];
+        GetItemName(material.m_sTypeMin, material.m_iLevelMin, name);
+        mu_swprintf(text, I18N::Game::MixBranchCount, name, material.m_iCountMin);
+        describe(text, kind, row++, true);
+    }
+
+    describe(I18N::Game::OnlyTheSameTypeOfCherryBlossomsBranchesCanBeUploaded, kind, row++, true);
+    describe(I18N::Game::MoreThan2X4SpaceInInventoryIsNeeded, kind, row, true);
+}
+
 // Native RenderText(x, y, text, boxWidth, ...) scales a line down to fit boxWidth
 // (UI::Scaling::FontScaleForBounds). The factor for a line measured in `probe`'s font (a bold
 // 1em element of this window); 1 = fits or no probe. `probeUnitsPerLayoutUnit` converts the
@@ -811,9 +835,7 @@ void CMixInventory::SyncMixContentModel()
         break;
     case SEASON3A::MIXTYPE_CHERRYBLOSSOM:
         describe(I18N::Game::Warning2223, warning, 0);
-        describe(I18N::Game::_255GoldenCherryBlossomBranches, white, 2, true);
-        describe(I18N::Game::OnlyTheSameTypeOfCherryBlossomsBranchesCanBeUploaded, white, 3, true);
-        describe(I18N::Game::MoreThan2X4SpaceInInventoryIsNeeded, white, 4, true);
+        DescribeCherryBlossomRequirements(white, describe);
         break;
     case SEASON3A::MIXTYPE_ATTACH_SOCKET:
         showSocketPrompt = true;

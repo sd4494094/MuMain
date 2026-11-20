@@ -9317,6 +9317,9 @@
   <data name="MixOptionRange" xml:space="preserve">
     <value>+%d~%d选项</value>
   </data>
+  <data name="MixBranchCount" xml:space="preserve">
+    <value>%ls %d个</value>
+  </data>
   <data name="MixCount" xml:space="preserve">
     <value>%d数量</value>
   </data>
