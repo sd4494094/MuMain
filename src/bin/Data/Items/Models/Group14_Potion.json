@@ -1993,6 +1993,16 @@
       "textureFolders": ["Item/Texture"]
     },
     {
+      "number": 189,
+      "file": "Data/Item/bujuck01_blue.bmd",
+      "textureFolders": ["Item/Texture"]
+    },
+    {
+      "number": 190,
+      "file": "Data/Item/StrengamuletBlue.bmd",
+      "textureFolders": ["Item/Texture"]
+    },
+    {
       "number": 191,
       "model": "socketWeaponCraftingNote",
       "inventory": {

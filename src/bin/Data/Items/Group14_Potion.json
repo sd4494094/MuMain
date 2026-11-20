@@ -5750,6 +5750,43 @@
       "height": 4
     },
     {
+      "number": 189,
+      "name": {
+        "en": "Elemental Talisman of Luck",
+        "zh-CN": "属性 幸运符咒"
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Increases the upgrade success rate of elemental items or Errtel by 10%.",
+            "zh-CN": "元素属性道具或艾斯特升级时，升级成功几率提高10%"
+          }
+        }
+      ],
+      "tooltipLayout": "noClassLines",
+      "width": 1,
+      "height": 1,
+      "level": 10
+    },
+    {
+      "number": 190,
+      "name": {
+        "en": "Elemental Talisman of Chaos Assembly",
+        "zh-CN": "属性 混沌合成符咒"
+      },
+      "description": [
+        {
+          "text": {
+            "en": "Prevents elemental items or Errtel from disappearing if the upgrade fails.",
+            "zh-CN": "元素道具或元素之魂升级失败时，防止元素道具或元素之魂消失的合成符咒"
+          }
+        }
+      ],
+      "tooltipLayout": "noClassLines",
+      "width": 1,
+      "height": 1
+    },
+    {
       "number": 191,
       "name": {
         "en": "Gale Sword Crafting Note",
