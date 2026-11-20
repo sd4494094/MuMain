@@ -29,6 +29,12 @@
 namespace mu::ui::window
 {
 
+namespace
+{
+constexpr int LevelTwoLetterOfRequest = ITEM_POTION + 170;
+constexpr int LevelTwoCompletionCertificate = ITEM_POTION + 171;
+}
+
 CInventoryActionController::CInventoryActionController() : m_pContext(nullptr) {}
 
 void CInventoryActionController::SetContext(SEASON3B::IInventoryActionContext* pContext)
@@ -356,12 +362,14 @@ bool CInventoryActionController::HandleInventoryRightClickActions(CInventoryCtrl
         }
     }
 
-    if (TryDropItem(targetControl, pItem))
+    // MuEx uses right-click to inspect the commission letter. Keep the scrolls
+    // in inventory until the original inspection behavior is implemented.
+    if (pItem->Type == LevelTwoLetterOfRequest || pItem->Type == LevelTwoCompletionCertificate)
     {
         return true;
     }
 
-    return false;
+    return TryDropItem(targetControl, pItem);
 }
 
 int CInventoryActionController::FindAlternateEquipSlot(int nOriginalSlot, ITEM* pItem) const
