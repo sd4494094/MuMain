@@ -18,6 +18,7 @@
 #include "Engine/Object/ZzzObject.h"
 #include "Core/Utilities/FrameProfiler.h"
 #include <array>
+#include <limits>
 #include <optional>
 #include <unordered_map>
 #include <unordered_set>
@@ -5906,6 +5907,26 @@ void DeleteObjectTile(int x, int y)
     }
 }
 
+namespace
+{
+constexpr std::size_t TerrainObjectHeaderSize = 2 + sizeof(short);
+constexpr std::size_t TerrainObjectPlacementSize = sizeof(short) + 2 * sizeof(vec3_t) + sizeof(float);
+constexpr std::size_t VersionOneObjectExtraSize = 2;
+
+void CreateTerrainObject(const BYTE* record)
+{
+    short type;
+    vec3_t position;
+    vec3_t angle;
+    float scale;
+    memcpy(&type, record, sizeof(type));
+    memcpy(position, record + sizeof(type), sizeof(position));
+    memcpy(angle, record + sizeof(type) + sizeof(position), sizeof(angle));
+    memcpy(&scale, record + sizeof(type) + sizeof(position) + sizeof(angle), sizeof(scale));
+    CreateObject(type, position, angle, scale);
+}
+} // namespace
+
 int OpenObjects(wchar_t* FileName)
 {
     Core::Utilities::FileHandle file(_wfopen(FileName, L"rb"));
@@ -5940,19 +5961,8 @@ int OpenObjects(wchar_t* FileName)
     DataPtr += sizeof(Count);
     for (int i = 0; i < Count; i++)
     {
-        vec3_t Position;
-        vec3_t Angle;
-        short Type = 0;
-        memcpy(&Type, Data + DataPtr, sizeof(Type));
-        DataPtr += sizeof(Type);
-        memcpy(Position, Data + DataPtr, sizeof(vec3_t));
-        DataPtr += sizeof(vec3_t);
-        memcpy(Angle, Data + DataPtr, sizeof(vec3_t));
-        DataPtr += sizeof(vec3_t);
-        float Scale = 0.f;
-        memcpy(&Scale, Data + DataPtr, sizeof(Scale));
-        DataPtr += sizeof(Scale);
-        CreateObject(Type, Position, Angle, Scale);
+        CreateTerrainObject(Data + DataPtr);
+        DataPtr += TerrainObjectPlacementSize;
     }
 
     return iMapNumber;
@@ -5971,44 +5981,37 @@ int OpenObjectsEnc(wchar_t* FileName)
     }
     std::optional<std::vector<BYTE>> EncData = DataFileIO::ReadAll(file.get());
     file.reset();
-    if (!EncData || EncData->empty())
+    if (!EncData || EncData->size() < TerrainObjectHeaderSize ||
+        EncData->size() > static_cast<std::size_t>(std::numeric_limits<int>::max()))
     {
         DataFileIO::ReportUnusableFile(FileName, L"File corrupted.");
         return (-1);
     }
     const int EncBytes = static_cast<int>(EncData->size());
 
-    int DataBytes = MapFileDecrypt(NULL, EncData->data(), EncBytes);
-    std::vector<unsigned char> Decrypted(static_cast<std::size_t>(DataBytes));
+    std::vector<BYTE> Decrypted(EncData->size());
     MapFileDecrypt(Decrypted.data(), EncData->data(), EncBytes);
-    const unsigned char* Data = Decrypted.data();
-
-    int DataPtr = 0;
-    DataPtr += 1;
-    int iMapNumber = static_cast<int>(Data[DataPtr]);
-    DataPtr += 1;
-    short Count = 0;
-    memcpy(&Count, Data + DataPtr, sizeof(Count));
-    DataPtr += sizeof(Count);
-    g_iTotalObj = Count;
-    for (int i = 0; i < Count; i++)
+    const BYTE version = Decrypted[0];
+    const BYTE mapNumber = Decrypted[1];
+    short count;
+    memcpy(&count, Decrypted.data() + 2, sizeof(count));
+    // Version 1 adds two bytes after each placement. The placement fields keep their offsets.
+    const auto stride = TerrainObjectPlacementSize + (version == 1 ? VersionOneObjectExtraSize : 0);
+    if (version > 1 || count < 0 ||
+        Decrypted.size() != TerrainObjectHeaderSize + static_cast<std::size_t>(count) * stride)
     {
-        vec3_t Position;
-        vec3_t Angle;
-        short Type = 0;
-        memcpy(&Type, Data + DataPtr, sizeof(Type));
-        DataPtr += sizeof(Type);
-        memcpy(Position, Data + DataPtr, sizeof(vec3_t));
-        DataPtr += sizeof(vec3_t);
-        memcpy(Angle, Data + DataPtr, sizeof(vec3_t));
-        DataPtr += sizeof(vec3_t);
-        float Scale = 0.f;
-        memcpy(&Scale, Data + DataPtr, sizeof(Scale));
-        DataPtr += sizeof(Scale);
-        CreateObject(Type, Position, Angle, Scale);
+        DataFileIO::ReportUnusableFile(FileName, L"File corrupted.");
+        return (-1);
     }
 
-    return iMapNumber;
+    g_iTotalObj = count;
+    const auto* records = Decrypted.data() + TerrainObjectHeaderSize;
+    for (int i = 0; i < count; ++i)
+    {
+        CreateTerrainObject(records + i * stride);
+    }
+
+    return mapNumber;
 }
 
 bool SaveObjects(wchar_t* FileName, int iMapNumber)
