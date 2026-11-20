@@ -5607,6 +5607,32 @@
       "repairable": false
     },
     {
+      "number": 170,
+      "name": {
+        "en": "Lv. 2 Letter of Request",
+        "de": "Auftragsschreiben Lv. 2",
+        "es": "Nivel 2 Carta de Petición",
+        "pt": "Nvl. 2 Carta de Requisição",
+        "zh-CN": "2级委托书"
+      },
+      "width": 1,
+      "height": 2,
+      "repairable": false
+    },
+    {
+      "number": 171,
+      "name": {
+        "en": "Lv. 2 Completion Certificate",
+        "de": "Abschlusszertifikat Lv. 2",
+        "es": "Nivel 2 Certificado",
+        "pt": "Nvl. 2 Completada",
+        "zh-CN": "2级委托完成卷轴"
+      },
+      "width": 1,
+      "height": 2,
+      "repairable": false
+    },
+    {
       "number": 176,
       "name": {
         "en": "Skeleton King's Bone",

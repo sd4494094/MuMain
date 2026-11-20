@@ -1920,6 +1920,14 @@
       }
     },
     {
+      "number": 170,
+      "model": "skillParchment"
+    },
+    {
+      "number": 171,
+      "model": "skillParchment"
+    },
+    {
       "number": 176,
       "file": "Data/Item/DeathKingBone.bmd",
       "textureFolders": ["Item/Texture"]
