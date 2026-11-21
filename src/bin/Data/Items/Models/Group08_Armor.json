@@ -1015,8 +1015,8 @@
     },
     {
       "number": 53,
-      "file": "Data/Player/ArmorMale54.bmd",
-      "textureFolders": ["Player"],
+      "file": "Data/Item/ArmorMail_succubus.bmd",
+      "textureFolders": ["Item/Texture", "Player"],
       "inventory": {
         "anchor": [0.5, 0.8],
         "scale": 0.0039,

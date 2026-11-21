@@ -407,8 +407,8 @@
     },
     {
       "number": 32,
-      "file": "Data/Item/Staff_33.bmd",
-      "textureFolders": ["Item"],
+      "file": "Data/Item/summonsprit.bmd",
+      "textureFolders": ["Item/Texture", "Item"],
       "inventory": {
         "anchor": [0.6, 0.55],
         "rotation": [180, 90, 10],

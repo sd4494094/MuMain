@@ -1155,7 +1155,28 @@
       }
     },
     {
-      "number": 53
+      "number": 53,
+      "name": {
+        "en": "Succubus Helm",
+        "zh-CN": "女妖之盔"
+      },
+      "width": 2,
+      "height": 2,
+      "slot": "helm",
+      "statProfile": "armor",
+      "level": 143,
+      "durability": 90,
+      "defense": 44,
+      "excellentRaisesLevel": false,
+      "requirements": {
+        "level": 400,
+        "strength": 56,
+        "dexterity": 19,
+        "energy": 157
+      },
+      "classRequirements": {
+        "summoner": 3
+      }
     },
     {
       "number": 59,

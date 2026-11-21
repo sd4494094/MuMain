@@ -778,7 +778,31 @@
       }
     },
     {
-      "number": 32
+      "number": 32,
+      "name": {
+        "en": "Holy Spirit Staff",
+        "zh-CN": "圣灵之杖"
+      },
+      "width": 1,
+      "height": 4,
+      "slot": "mainHand",
+      "weaponKind": "staff",
+      "statProfile": "weapon",
+      "level": 149,
+      "magicDurability": 130,
+      "damageMin": 59,
+      "damageMax": 61,
+      "attackSpeed": 30,
+      "magicPower": 110,
+      "excellentRaisesLevel": false,
+      "requirements": {
+        "level": 400,
+        "strength": 56,
+        "dexterity": 14
+      },
+      "classRequirements": {
+        "summoner": 3
+      }
     },
     {
       "number": 33,

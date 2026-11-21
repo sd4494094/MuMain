@@ -1354,7 +1354,28 @@
       }
     },
     {
-      "number": 53
+      "number": 53,
+      "name": {
+        "en": "Succubus Boots",
+        "zh-CN": "女妖之靴"
+      },
+      "width": 2,
+      "height": 2,
+      "slot": "boots",
+      "statProfile": "armor",
+      "level": 140,
+      "durability": 90,
+      "defense": 41,
+      "excellentRaisesLevel": false,
+      "requirements": {
+        "level": 400,
+        "strength": 56,
+        "dexterity": 19,
+        "energy": 157
+      },
+      "classRequirements": {
+        "summoner": 3
+      }
     },
     {
       "number": 59,

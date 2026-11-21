@@ -209,7 +209,7 @@ TEST_CASE("Every shipped item names the stat profile the profile rules give [dat
         itemsWithProfile += definition.statProfile.empty() || hornOfFenrir ? 0 : 1;
     }
     CHECK(DeriveStatProfile(g_ItemDatabase.GetStatProfiles(), *g_ItemDatabase.Find(ITEM_HORN_OF_FENRIR)) == "helper");
-    CHECK(itemsWithProfile == 580);
+    CHECK(itemsWithProfile == 586);
 }
 
 TEST_CASE("The shipped profile rules give each kind of item its profile [data][items]")
@@ -286,7 +286,7 @@ TEST_CASE("The items each shipped profile rule gives its profile [data][items]")
 {
     ShippedItemAttributes items;
     const ItemStatProfiles& profiles = g_ItemDatabase.GetStatProfiles();
-    const std::vector<int> expected = {2, 10, 3, 22, 114, 327, 6, 4, 2, 5, 7, 0, 12, 36, 33};
+    const std::vector<int> expected = {2, 10, 3, 22, 115, 332, 6, 4, 2, 5, 7, 0, 12, 36, 33};
     REQUIRE(profiles.GetRules().size() == expected.size());
     std::vector<int> counts(expected.size());
     int withoutRule = 0;
@@ -486,7 +486,8 @@ TEST_CASE("Item stats from an item's definition are those from the item database
 }
 
 // The items whose level requirement excellent options do not raise are item data: the
-// Dragon Knight to Sunlight and Storm Blitz armour, seven weapons, the lucky items and the Horn of Fenrir.
+// Dragon Knight to Sunlight and Storm Blitz armour, seven weapons, the lucky items, the Horn of Fenrir,
+// and the Holy Spirit Staff and Succubus equipment.
 TEST_CASE("The items excellent options do not raise the level requirement of [data][items]")
 {
     ShippedItemAttributes items;
@@ -495,7 +496,7 @@ TEST_CASE("The items excellent options do not raise the level requirement of [da
     {
         itemsWithoutRaise += definition.Exists() && !definition.excellentRaisesLevel ? 1 : 0;
     }
-    CHECK(itemsWithoutRaise == 90);
+    CHECK(itemsWithoutRaise == 96);
     CHECK_FALSE(g_ItemDatabase.Find(ITEM_HORN_OF_FENRIR)->excellentRaisesLevel);
     CHECK_FALSE(g_ItemDatabase.Find(ITEM_DRAGON_KNIGHT_HELM)->excellentRaisesLevel);
     CHECK_FALSE(g_ItemDatabase.Find(ITEM_BONE_BLADE)->excellentRaisesLevel);
@@ -506,6 +507,18 @@ TEST_CASE("The items excellent options do not raise the level requirement of [da
     {
         CHECK(ComputeItem(darkangelStaff, level).RequireLevel == 400);
         CHECK(ComputeItem(darkangelStaff, level, 0x01).RequireLevel == 400);
+    }
+
+    constexpr std::array muExEquipment = {MakeItemType(5, 32), MakeItemType(7, 53), MakeItemType(8, 53),
+                                          MakeItemType(9, 53), MakeItemType(10, 53), MakeItemType(11, 53)};
+    for (const int type : muExEquipment)
+    {
+        CAPTURE(type);
+        for (const int level : {0, 15})
+        {
+            CHECK(ComputeItem(type, level).RequireLevel == 400);
+            CHECK(ComputeItem(type, level, 0x01).RequireLevel == 400);
+        }
     }
 }
 
