@@ -67,8 +67,9 @@ std::filesystem::path MakeFixtureDir(const char* name)
 // `shade` is added to every channel, so two files can be told apart by their pixels.
 void WriteTga(const std::filesystem::path& path, std::uint8_t shade = 0)
 {
-    // OZT has sixteen prefix bytes followed by width/height, depth and pixels.
+    // OZT has a four-byte prefix followed by an uncompressed TGA.
     std::array<std::uint8_t, 22 + 16> bytes{};
+    bytes[6] = 2;
     bytes[16] = 2;
     bytes[18] = 2;
     bytes[20] = 32;

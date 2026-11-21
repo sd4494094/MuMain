@@ -8,6 +8,9 @@ constexpr std::size_t WidthOffset = 12;
 constexpr std::size_t HeightOffset = 14;
 constexpr std::size_t DepthOffset = 16;
 constexpr std::size_t DescriptorOffset = 17;
+constexpr std::size_t ColorMapOriginOffset = 3;
+constexpr std::size_t ColorMapLengthOffset = 5;
+constexpr std::size_t ColorMapDepthOffset = 7;
 constexpr std::uint8_t UncompressedTrueColor = 2;
 constexpr std::uint8_t AlphaBits = 8;
 
@@ -20,6 +23,20 @@ constexpr std::uint8_t OpaqueAlpha = 255;
 int ReadUInt16(std::span<const std::uint8_t> file, std::size_t offset)
 {
     return file[offset] | (file[offset + 1] << 8);
+}
+
+bool HasSupportedTgaLayout(std::span<const std::uint8_t> tga)
+{
+    if (tga[0] != 0 || tga[1] != 0 || tga[2] != UncompressedTrueColor || ReadUInt16(tga, ColorMapOriginOffset) != 0 ||
+        ReadUInt16(tga, ColorMapLengthOffset) != 0)
+    {
+        return false;
+    }
+
+    const bool rgb = tga[DepthOffset] == ColorBitsPerPixel && tga[DescriptorOffset] == 0;
+    const bool rgba =
+        tga[DepthOffset] == AlphaBitsPerPixel && (tga[DescriptorOffset] == 0 || tga[DescriptorOffset] == AlphaBits);
+    return rgb || rgba;
 }
 
 bool IsReadableFormat(const Header& header, int maxWidth, int maxHeight)
@@ -51,22 +68,9 @@ bool IsUncompressedTga(std::span<const std::uint8_t> file, std::size_t headerOff
         return false;
     }
     const auto tga = file.subspan(headerOffset, TgaHeaderSize);
-    if (tga[0] != 0 || tga[1] != 0 || tga[2] != UncompressedTrueColor)
-    {
-        return false;
-    }
-    // No color map origin, length, or entry size when no color map is present.
-    for (std::size_t offset = 3; offset < 8; ++offset)
-    {
-        if (tga[offset] != 0)
-        {
-            return false;
-        }
-    }
-    const bool rgb = tga[DepthOffset] == ColorBitsPerPixel && tga[DescriptorOffset] == 0;
-    const bool rgba =
-        tga[DepthOffset] == AlphaBitsPerPixel && (tga[DescriptorOffset] == 0 || tga[DescriptorOffset] == AlphaBits);
-    return (rgb || rgba) && ReadUInt16(tga, WidthOffset) > 0 && ReadUInt16(tga, HeightOffset) > 0;
+    // Require a zero color-map depth as part of identifying a TGA payload in an OZJ.
+    return HasSupportedTgaLayout(tga) && tga[ColorMapDepthOffset] == 0 && ReadUInt16(tga, WidthOffset) > 0 &&
+           ReadUInt16(tga, HeightOffset) > 0;
 }
 
 Header ReadHeader(std::span<const std::uint8_t> file, int maxWidth, int maxHeight, std::size_t headerOffset)
@@ -82,14 +86,16 @@ Header ReadHeader(std::span<const std::uint8_t> file, int maxWidth, int maxHeigh
     header.width = ReadUInt16(file, headerOffset + WidthOffset);
     header.height = ReadUInt16(file, headerOffset + HeightOffset);
     header.bitsPerPixel = file[headerOffset + DepthOffset];
-    if (!IsReadableFormat(header, maxWidth, maxHeight))
+    // Shipped OZT files can give a depth for the absent color map. Its depth
+    // consumes no bytes and is ignored when reading a known TGA payload.
+    if (!IsReadableFormat(header, maxWidth, maxHeight) ||
+        !HasSupportedTgaLayout(file.subspan(headerOffset, TgaHeaderSize)))
     {
         header.status = Status::InvalidFormat;
         return header;
     }
 
-    // The pixels follow the header directly; like the original client, the
-    // reader skips no image ID field. No shipped file has one.
+    // This layout stores its pixels directly after the header.
     const auto sourcePixelBytes = static_cast<std::size_t>(header.bitsPerPixel / BitsPerByte);
     const std::size_t pixelBytes =
         static_cast<std::size_t>(header.width) * static_cast<std::size_t>(header.height) * sourcePixelBytes;

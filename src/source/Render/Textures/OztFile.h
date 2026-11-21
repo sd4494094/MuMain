@@ -21,7 +21,7 @@ enum class Status
     Valid,
     // The file ends inside the header or before the last pixel.
     TooSmall,
-    // Not 24 or 32 bit, no pixels, or larger than the largest texture.
+    // Unsupported TGA layout, no pixels, or larger than the largest texture.
     InvalidFormat,
 };
 

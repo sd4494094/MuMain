@@ -138,6 +138,42 @@ TEST_CASE("the format of an OZT file is checked before its pixels [render][ozt_f
     CHECK(ReadStatus(file) == Ozt::Status::InvalidFormat);
 }
 
+TEST_CASE("OZT rejects layouts that would change the pixel interpretation [render][ozt_file]")
+{
+    constexpr auto tgaStart = Ozt::DefaultHeaderOffset;
+    const auto whole = MakeOzt(2, 2);
+    for (const auto offset : {0u, 1u, 3u, 4u, 5u, 6u})
+    {
+        auto file = whole;
+        file[tgaStart + offset] = 1;
+        CAPTURE(offset);
+        CHECK(ReadStatus(file) == Ozt::Status::InvalidFormat);
+    }
+
+    auto rle = whole;
+    rle[ImageTypeOffset] = 10;
+    CHECK(ReadStatus(rle) == Ozt::Status::InvalidFormat);
+
+    constexpr auto descriptorOffset = tgaStart + 17;
+    for (const std::uint8_t descriptor : {0x10, 0x20, 0x40, 0x80})
+    {
+        auto file = whole;
+        file[descriptorOffset] = descriptor;
+        CAPTURE(descriptor);
+        CHECK(ReadStatus(file) == Ozt::Status::InvalidFormat);
+    }
+}
+
+TEST_CASE("OZT ignores the depth of the absent color map [render][ozt_file]")
+{
+    for (const auto depth : {24, 32})
+    {
+        auto file = MakeOzt(2, 2, depth);
+        file[Ozt::DefaultHeaderOffset + 7] = 24;
+        CHECK(ReadStatus(file) == Ozt::Status::Valid);
+    }
+}
+
 TEST_CASE("24 bit OZT pixels become opaque RGBA with row padding preserved [render][ozt_file]")
 {
     const auto file = MakeOzt(3, 2, 24);
@@ -208,9 +244,7 @@ TEST_CASE("nothing is copied from an OZT file that is too small [render][ozt_fil
     CHECK(texture == std::vector<std::uint8_t>(texture.size(), 0));
 }
 
-// Every texture the game ships keeps loading: the size check turns away only
-// files that end before their last pixel. Other depths remain invalid.
-TEST_CASE("no shipped OZT file is too small [render][ozt_file]")
+TEST_CASE("shipped OZT files have a supported layout and complete pixels [render][ozt_file]")
 {
     int checked = 0;
     for (const auto& entry : std::filesystem::recursive_directory_iterator(DataDirectory))
@@ -221,7 +255,7 @@ TEST_CASE("no shipped OZT file is too small [render][ozt_file]")
         }
 
         const std::string name = entry.path().string();
-        CHECK_MESSAGE(ReadStatus(ReadFile(entry.path())) != Ozt::Status::TooSmall, name);
+        CHECK_MESSAGE(ReadStatus(ReadFile(entry.path())) == Ozt::Status::Valid, name);
         ++checked;
     }
     CHECK(checked > 0);
