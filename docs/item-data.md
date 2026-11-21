@@ -878,6 +878,10 @@ a profile no item names is a warning.
 
 ---
 
+## Monster wing combination
+
+When the monster wing recipe (56) is available, its preview counts the value of the second-tier wing or cape required by the recipe. With the MuEx table, every 9,000,000 Zen of wing value adds one percentage point, up to a base rate of 60%. The preview then applies eligible luck talismans and quotes 100,000 Zen per displayed percentage point. The server still determines the result and applies any tax.
+
 ## Ancient set options
 
 What an ancient set gives is not in the item files: `Data/Local/ItemSetType.bmd`

@@ -23,6 +23,8 @@ CMixRecipeMgr g_MixRecipeMgr;
 
 namespace
 {
+constexpr int kMonsterWingMixId = 56;
+
 struct MixRecipeText
 {
     int textId;
@@ -918,12 +920,16 @@ void CMixRecipes::EvaluateMixItems(int iNumMixItems, CMixItem* pMixItems)
     m_dwSetItemValue = 0;
     m_dwTotalNonJewelItemValue = 0;
 
+    // Recipe 56 uses second-tier wings and capes as its wing-value ingredient.
+    const auto* recipe = GetCurRecipe();
+    const bool countUpgradedWings = recipe && recipe->m_iMixID == kMonsterWingMixId;
     for (int i = 0; i < iNumMixItems; ++i)
     {
         if (pMixItems[i].m_bMixLuck == TRUE) m_bFindMixLuckItem = TRUE;
         if (pMixItems[i].m_dwSpecialItem & RCP_SP_EXCELLENT) m_dwExcellentItemValue += pMixItems[i].m_dwMixValue;
         if (pMixItems[i].m_bIsEquipment == TRUE) m_dwEquipmentItemValue += pMixItems[i].m_dwMixValue;
-        if (pMixItems[i].m_bIsWing == TRUE) m_dwWingItemValue += pMixItems[i].m_dwMixValue;
+        if (pMixItems[i].m_bIsWing || (countUpgradedWings && pMixItems[i].m_bIsUpgradedWing))
+            m_dwWingItemValue += pMixItems[i].m_dwMixValue;
         if (pMixItems[i].m_dwSpecialItem & RCP_SP_SETITEM) m_dwSetItemValue += pMixItems[i].m_dwMixValue;
         if (pMixItems[i].m_bIsJewelItem == FALSE) m_dwTotalNonJewelItemValue += pMixItems[i].m_dwMixValue;
         m_dwTotalItemValue += pMixItems[i].m_dwMixValue;
