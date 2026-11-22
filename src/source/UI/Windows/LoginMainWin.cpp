@@ -11,6 +11,7 @@
 #include "UI/Windows/CreditWin.h"
 #include "Network/Reconnect/LoginSceneReconnect.h"
 #include "Core/Globals/_enum.h"
+#include "I18N/All.h"
 
 #include "Render/RmlUi/RmlUiRuntime.h"
 #include "UI/RmlBridge/RmlNativeText.h"
@@ -21,6 +22,7 @@
 #include <RmlUi/Core/EventListener.h>
 #include <cmath>
 #include <functional>
+#include <string_view>
 
 extern unsigned int WindowWidth, WindowHeight;
 
@@ -35,6 +37,11 @@ namespace
         return static_cast<int>(
             std::lround(kBtnHeight * UI::RmlBridge::SceneWindowPixelRatio(static_cast<int>(WindowWidth),
                                                                           static_cast<int>(WindowHeight))));
+    }
+
+    void SyncButtonLocale(Rml::ElementDocument& document)
+    {
+        document.SetClass("original-buttons", std::string_view(I18N::GetCurrentLocale()) == "zh-CN");
     }
 
     // Self-owning click->callback listener; simpler than an RmlModelBinder for two click slots.
@@ -77,6 +84,7 @@ void CLoginMainWin::Create()
 void CLoginMainWin::OnRmlBuilt()
 {
     Rml::ElementDocument* document = m_RmlView.Document();
+    SyncButtonLocale(*document);
     if (Rml::Element* e = document->GetElementById("btn_menu"))
         e->AddEventListener(Rml::EventId::Click, new ClickCallbackListener([this] { RmlClickMenu(); }));
     if (Rml::Element* e = document->GetElementById("btn_credit"))
@@ -133,6 +141,13 @@ void CLoginMainWin::Show(bool bShow)
         if (bShow) m_RmlView.Document()->Show();
         else       m_RmlView.Document()->Hide();
     }
+}
+
+bool CLoginMainWin::Update()
+{
+    if (Rml::ElementDocument* document = m_RmlView.Document())
+        SyncButtonLocale(*document);
+    return true;
 }
 
 bool CLoginMainWin::UpdateMouseEvent()

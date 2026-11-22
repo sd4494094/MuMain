@@ -111,6 +111,7 @@ private:
 
     struct LoginRmlModel
     {
+        bool useOriginalButtons = false;
         bool rememberMeChecked = false;
         bool savePasswordChecked = false;
         Rml::String serverName;

@@ -2,6 +2,18 @@
    each button is reproduced. Sizes are the original's pixels in rem (login_main.rml's body is
    "scene-window-scale": 1rem = one original pixel, growing like the native text, RmlNativeText.h). */
 
+@spritesheet muex-login-main-menu-sheet
+{
+	src: "../../../muex_server_menu_b_all.tga";
+	muex-login-main-menu-icon: 0px 0px 54px 30px;
+}
+
+@spritesheet muex-login-main-credit-sheet
+{
+	src: "../../../muex_server_credit_b_all.tga";
+	muex-login-main-credit-icon: 0px 0px 54px 30px;
+}
+
 @spritesheet login-main-menu-sheet
 {
 	src: "../../../server_menu_b_all.tga";
@@ -73,3 +85,6 @@
 .btn-icon-caption {
 	display: none;
 }
+
+.original-buttons .btn-icon-menu { decorator: image(muex-login-main-menu-icon); }
+.original-buttons .btn-credit-icon { decorator: image(muex-login-main-credit-icon); }

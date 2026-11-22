@@ -3,6 +3,7 @@
 //*****************************************************************************
 
 #include "stdafx.h"
+#include "UI/RmlBridge/RmlSyncField.h"
 #include "UI/Windows/LoginWin.h"
 #include "Core/Input/Input.h"
 #include "UI/Core/SceneUICoordinator.h"
@@ -20,6 +21,7 @@
 #include "Network/Reconnect/ReconnectManager.h"
 #include "Scenes/SceneCore.h"
 #include "I18N/All.h"
+#include <string_view>
 
 #include "Audio/DSPlaySound.h"
 #include "UI/Core/WindowSystem.h"
@@ -136,6 +138,7 @@ void CLoginWin::Create()
 
 void CLoginWin::BindRmlModel(Rml::DataModelConstructor& c, LoginRmlModel& model)
 {
+    c.Bind("original_buttons", &model.useOriginalButtons);
     c.Bind("remember_me_checked", &model.rememberMeChecked);
     c.Bind("save_password_checked", &model.savePasswordChecked);
     c.Bind("server_name", &model.serverName);
@@ -464,6 +467,9 @@ void CLoginWin::FocusPassword(bool selectAll)
 void CLoginWin::SyncRmlModel()
 {
     if (!m_RmlView.Document()) return;
+
+    SyncField(m_RmlView.Binder(), &LoginRmlModel::useOriginalButtons, "original_buttons",
+                             std::string_view(I18N::GetCurrentLocale()) == "zh-CN");
 
     const bool rememberChecked = m_bRememberMeChecked;
     if (m_RmlView.GetModel().rememberMeChecked != rememberChecked)

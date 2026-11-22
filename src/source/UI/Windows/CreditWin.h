@@ -97,6 +97,7 @@ private:
 
 	struct CreditWinRmlModel
 	{
+		bool useOriginalButtons = false;
 		Rml::String department, team;
 		// Mirror m_aeTextState/m_anTextAlpha's 3 classes (DEPARTMENT/TEAM/NAME); pushed every frame while fading.
 		float departmentOpacity = 0.f, teamOpacity = 0.f, namesOpacity = 0.f;

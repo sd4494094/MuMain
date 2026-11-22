@@ -4,6 +4,22 @@
    rem (login.rml's body is "scene-window-scale": 1rem = one original pixel, growing like the native text,
    RmlNativeText.h); the text inside #panel ("native-text") is at the native text size. */
 
+@spritesheet muex-login-ok-sheet
+{
+	src: "../../../muex_message_ok_b_all.tga";
+	muex-login-ok-idle:   0px  0px 54px 30px;
+	muex-login-ok-hover:  0px 30px 54px 30px;
+	muex-login-ok-active: 0px 60px 54px 30px;
+}
+
+@spritesheet muex-login-cancel-sheet
+{
+	src: "../../../muex_loding_cancel_b_all.tga";
+	muex-login-cancel-idle:   0px  0px 54px 30px;
+	muex-login-cancel-hover:  0px 30px 54px 30px;
+	muex-login-cancel-active: 0px 60px 54px 30px;
+}
+
 @spritesheet login-back-sheet
 {
 	src: "../../../login_back.tga";
@@ -177,3 +193,10 @@ body {
    Editor's Events tab gives each kind its sound (interfaceClick). */
 .btn-ok { click-sound: confirm; }
 .btn-cancel { click-sound: cancel; }
+
+.original-buttons .btn-ok { decorator: image(muex-login-ok-idle); }
+.original-buttons .btn-ok:hover { decorator: image(muex-login-ok-hover); }
+.original-buttons .btn-ok:active { decorator: image(muex-login-ok-active); }
+.original-buttons .btn-cancel { decorator: image(muex-login-cancel-idle); }
+.original-buttons .btn-cancel:hover { decorator: image(muex-login-cancel-hover); }
+.original-buttons .btn-cancel:active { decorator: image(muex-login-cancel-active); }

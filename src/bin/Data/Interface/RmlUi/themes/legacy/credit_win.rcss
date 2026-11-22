@@ -5,6 +5,14 @@
    (CLRDW_BR_GRAY/CLRDW_BR_YELLOW); font is "NanumGothic", not the theme's shared body font
    convention, since these credit names aren't guaranteed ASCII. */
 
+@spritesheet muex-creditwin-close-sheet
+{
+	src: "../../../muex_message_close_b_all.tga";
+	muex-creditwin-close-idle:   0px  0px 54px 30px;
+	muex-creditwin-close-hover:  0px 30px 54px 30px;
+	muex-creditwin-close-active: 0px 60px 54px 30px;
+}
+
 @spritesheet creditwin-logo-sheet
 {
 	src: "../../../cr_mu_lo.tga";
@@ -149,3 +157,7 @@
 	margin-left: 20dp;
 	margin-right: 20dp;
 }
+
+.original-buttons .btn-close { decorator: image(muex-creditwin-close-idle); }
+.original-buttons .btn-close:hover { decorator: image(muex-creditwin-close-hover); }
+.original-buttons .btn-close:active { decorator: image(muex-creditwin-close-active); }

@@ -3,6 +3,7 @@
 //*****************************************************************************
 
 #include "stdafx.h"
+#include "UI/RmlBridge/RmlSyncField.h"
 #include "UI/Windows/CreditWin.h"
 #include "Core/Utilities/FileHandle.h"
 #include "Core/Input/Input.h"
@@ -15,6 +16,7 @@
 #include "Engine/Object/ZzzInterface.h"
 #include "App/Platform/Windows/Local.h"
 #include "Core/Platform/PathResolve.h"
+#include "I18N/All.h"
 
 #include "Render/RmlUi/RmlUiRuntime.h"
 #include "UI/RmlBridge/RmlTheme.h"
@@ -113,6 +115,7 @@ void CCreditWin::BindRmlModel(Rml::DataModelConstructor& c, CreditWinRmlModel& m
 	c.BindEventCallback("creditwin_close_click",
 		[this](Rml::DataModelHandle, Rml::Event&, const Rml::VariantList&) { RmlClickClose(); });
 
+	c.Bind("original_buttons", &model.useOriginalButtons);
 	c.Bind("department", &model.department);
 	c.Bind("team", &model.team);
 	c.Bind("department_opacity", &model.departmentOpacity);
@@ -369,6 +372,9 @@ void CCreditWin::AnimationText(int nClass, DurationMs deltaTime)
 void CCreditWin::SyncRmlModel()
 {
 	if (!m_RmlView.Document()) return;
+
+	SyncField(m_RmlView.Binder(), &CreditWinRmlModel::useOriginalButtons, "original_buttons",
+	                         std::string_view(I18N::GetCurrentLocale()) == "zh-CN");
 
 	auto syncText = [this](Rml::String CreditWinRmlModel::* field, const char* boundName, const wchar_t* text)
 	{

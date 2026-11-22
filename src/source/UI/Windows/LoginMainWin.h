@@ -51,10 +51,7 @@ public:
     {
         return true;
     }
-    bool Update() override
-    {
-        return true;
-    }
+    bool Update() override;
     // Claims any click within its own bounding box. Not modal.
     bool UpdateMouseEvent() override;
     bool UpdateKeyEvent() override

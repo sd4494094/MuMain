@@ -9,7 +9,7 @@
 	     credit text (each independently opacity-faded). Illustrations are declared first so they
 	     paint behind the rest, matching the original CSprite order, and use data-style-decorator
 	     (matching credit_win.rcss's spritesheet blocks) rather than <img> -- see CreditWin.h. -->
-	<div id="panel" data-model="credit_win">
+	<div id="panel" data-model="credit_win" data-class-original-buttons="original_buttons">
 		<div id="illust_left" class="illust illust-left" data-style-decorator="illust_left_decorator" data-style-opacity="illust_opacity"></div>
 		<div id="illust_right" class="illust illust-right" data-style-decorator="illust_right_decorator" data-style-opacity="illust_opacity"></div>
 
