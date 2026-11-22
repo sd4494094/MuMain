@@ -9511,4 +9511,76 @@
   <data name="TalismanOfWingsOfDarkness" xml:space="preserve">
     <value>暗黑之翼合成符咒</value>
   </data>
+  <data name="BuffPentagramHalfSdName" xml:space="preserve">
+    <value>火焰</value>
+  </data>
+  <data name="BuffPentagramHalfSdDescription" xml:space="preserve">
+    <value>降低一半SD。</value>
+  </data>
+  <data name="BuffPentagramHalfMpName" xml:space="preserve">
+    <value>寒气</value>
+  </data>
+  <data name="BuffPentagramHalfMpDescription" xml:space="preserve">
+    <value>降低一半MP。</value>
+  </data>
+  <data name="BuffPentagramHalfSpeedName" xml:space="preserve">
+    <value>台风</value>
+  </data>
+  <data name="BuffPentagramHalfSpeedDescription" xml:space="preserve">
+    <value>降低一半攻击速度。</value>
+  </data>
+  <data name="BuffPentagramHalfHpName" xml:space="preserve">
+    <value>约束</value>
+  </data>
+  <data name="BuffPentagramHalfHpDescription" xml:space="preserve">
+    <value>降低一半HP。</value>
+  </data>
+  <data name="BuffPentagramStunName" xml:space="preserve">
+    <value>黑暗</value>
+  </data>
+  <data name="BuffPentagramStunDescription" xml:space="preserve">
+    <value>眩晕状态，无法进行任何操作。</value>
+  </data>
+  <data name="BuffArcaFireTowerName" xml:space="preserve">
+    <value>火之塔</value>
+  </data>
+  <data name="BuffArcaFireTowerDescription" xml:space="preserve">
+    <value>提高技能攻击力+20/ 提高20% 的经验值/ 可掉落套装道具。</value>
+  </data>
+  <data name="BuffArcaWaterTowerName" xml:space="preserve">
+    <value>水之塔</value>
+  </data>
+  <data name="BuffArcaWaterTowerDescription" xml:space="preserve">
+    <value>提高防御力+30/ 提高20% 的经验值/ 可掉落套装道具。</value>
+  </data>
+  <data name="BuffArcaEarthTowerName" xml:space="preserve">
+    <value>土之塔</value>
+  </data>
+  <data name="BuffArcaEarthTowerDescription" xml:space="preserve">
+    <value>提高致命一击几率5%/ 提高20% 的经验值/ 可掉落套装道具。</value>
+  </data>
+  <data name="BuffArcaWindTowerName" xml:space="preserve">
+    <value>风之塔</value>
+  </data>
+  <data name="BuffArcaWindTowerDescription" xml:space="preserve">
+    <value>提高攻击力 +20/提高20% 的经验值/ 可掉落套装道具。</value>
+  </data>
+  <data name="BuffArcaDarknessTowerName" xml:space="preserve">
+    <value>暗之塔</value>
+  </data>
+  <data name="BuffArcaDarknessTowerDescription" xml:space="preserve">
+    <value>减少10%的伤害/提高20% 的经验值/ 可掉落套装道具。</value>
+  </data>
+  <data name="BuffArcaDeathPenaltyName" xml:space="preserve">
+    <value>复活惩罚</value>
+  </data>
+  <data name="BuffArcaDeathPenaltyDescription" xml:space="preserve">
+    <value>一定时间内，减少移动速度。</value>
+  </data>
+  <data name="BuffPentagramSlowName" xml:space="preserve">
+    <value>混乱</value>
+  </data>
+  <data name="BuffPentagramSlowDescription" xml:space="preserve">
+    <value>受到属性攻击时，一定几率减少移动速度。</value>
+  </data>
 </root>

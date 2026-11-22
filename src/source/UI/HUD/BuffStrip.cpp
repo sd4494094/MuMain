@@ -136,13 +136,18 @@ namespace
         }
     }
 
-    // One @spritesheet rect per 20x28 tile, 10 columns wide (generated in buff_strip.rcss). The
-    // real art is 200x224 (10x8 tiles) padded to a 256x256 texture, so tile indices are clamped to
-    // 89 (rows 0-8) -- ids beyond that already go out of UV [0,1] range in the original too.
+    // Tile indices in the first two sheets follow the existing MuMain HUD mapping.
     const int kMaxTileIndex = 89; // rows 0-8, 10 cols
+    constexpr int kThirdAtlasFirstEffectId = 161;
     Rml::String BuildIconDecorator(eBuffState buff)
     {
         const int buffId = static_cast<int>(buff);
+        // The MuEx asset alignment is provisional until observed on its native client.
+        const bool hasThirdAtlasArt = (buff >= EFFECT_PENTAGRAM_JEWEL_HALF_SD && buff <= EFFECT_ARCA_DEATHPENALTY)
+            || buff == EFFECT_PENTAGRAM_JEWEL_SLOW;
+        if (hasThirdAtlasArt)
+            return "image(atlas3-" + std::to_string(buffId - kThirdAtlasFirstEffectId) + ")";
+
         const bool isAtlas1 = (buffId < 81); // eBuff_Berserker, matches RenderBuffIcon()'s own branch
         const int rawIndex = isAtlas1 ? (buffId - 1) : (buffId - 81);
         const int tileIndex = std::min(std::max(rawIndex, 0), kMaxTileIndex);

@@ -228,3 +228,20 @@
 	atlas2-88: 160px 224px 20px 28px;
 	atlas2-89: 180px 224px 20px 28px;
 }
+
+@spritesheet buff-atlas-3
+{
+	src: "../../../newui_statusicon3.jpg";
+	atlas3-13: 60px 28px 20px 28px;
+	atlas3-14: 80px 28px 20px 28px;
+	atlas3-15: 100px 28px 20px 28px;
+	atlas3-16: 120px 28px 20px 28px;
+	atlas3-17: 140px 28px 20px 28px;
+	atlas3-18: 160px 28px 20px 28px;
+	atlas3-19: 180px 28px 20px 28px;
+	atlas3-20: 0px 56px 20px 28px;
+	atlas3-21: 20px 56px 20px 28px;
+	atlas3-22: 40px 56px 20px 28px;
+	atlas3-23: 60px 56px 20px 28px;
+	atlas3-25: 100px 56px 20px 28px;
+}

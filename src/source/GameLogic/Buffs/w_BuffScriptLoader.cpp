@@ -8,6 +8,9 @@
 #include "w_BuffScriptLoader.h"
 #include "Core/Platform/WinCompat.h"
 #include "Core/Utilities/Log/MuLogger.h"
+#include "I18N/Game.h"
+
+#include <algorithm>
 
 //////////////////////////////////////////////////////////////////////
 // Construction/Destruction
@@ -37,6 +40,46 @@ void CutTokenString(wchar_t* pcCuttoken, std::list<std::wstring>& out)
                 return;
         }
     }
+}
+
+struct LocalizedBuffText
+{
+    eBuffState effect;
+    const wchar_t* const* name;
+    const wchar_t* const* description;
+};
+
+using namespace I18N::Game;
+
+// These table records supply the effect metadata. Resolve their text when it is read
+// so a UI language change also updates states already active on the character.
+constexpr LocalizedBuffText LocalizedBuffs[] = {
+    { EFFECT_PENTAGRAM_JEWEL_HALF_SD, &BuffPentagramHalfSdName, &BuffPentagramHalfSdDescription },
+    { EFFECT_PENTAGRAM_JEWEL_HALF_MP, &BuffPentagramHalfMpName, &BuffPentagramHalfMpDescription },
+    { EFFECT_PENTAGRAM_JEWEL_HALF_SPEED, &BuffPentagramHalfSpeedName, &BuffPentagramHalfSpeedDescription },
+    { EFFECT_PENTAGRAM_JEWEL_HALF_HP, &BuffPentagramHalfHpName, &BuffPentagramHalfHpDescription },
+    { EFFECT_PENTAGRAM_JEWEL_STUN, &BuffPentagramStunName, &BuffPentagramStunDescription },
+    { EFFECT_ARCA_FIRETOWER, &BuffArcaFireTowerName, &BuffArcaFireTowerDescription },
+    { EFFECT_ARCA_WATERTOWER, &BuffArcaWaterTowerName, &BuffArcaWaterTowerDescription },
+    { EFFECT_ARCA_EARTHTOWER, &BuffArcaEarthTowerName, &BuffArcaEarthTowerDescription },
+    { EFFECT_ARCA_WINDTOWER, &BuffArcaWindTowerName, &BuffArcaWindTowerDescription },
+    { EFFECT_ARCA_DARKNESSTOWER, &BuffArcaDarknessTowerName, &BuffArcaDarknessTowerDescription },
+    { EFFECT_ARCA_DEATHPENALTY, &BuffArcaDeathPenaltyName, &BuffArcaDeathPenaltyDescription },
+    { EFFECT_PENTAGRAM_JEWEL_SLOW, &BuffPentagramSlowName, &BuffPentagramSlowDescription },
+};
+
+void ApplyLocalizedBuffText(eBuffState effect, BuffInfo& info)
+{
+    if (info.s_BuffName[0] || info.s_BuffDescript[0])
+        return;
+
+    const auto entry = std::ranges::find(LocalizedBuffs, effect, &LocalizedBuffText::effect);
+    if (entry == std::end(LocalizedBuffs))
+        return;
+
+    wcsncpy_s(info.s_BuffName, *entry->name, _TRUNCATE);
+    wcsncpy_s(info.s_BuffDescript, *entry->description, _TRUNCATE);
+    CutTokenString(info.s_BuffDescript, info.s_BuffDescriptlist);
 }
 } // namespace
 
@@ -154,14 +197,13 @@ const BuffInfo BuffScriptLoader::GetBuffinfo(eBuffState type) const
     if (type >= eBuff_Count)
         return BuffInfo();
 
-    auto iter = m_Info.find(type);
+    const auto iter = m_Info.find(type);
+    if (iter == m_Info.end())
+        return BuffInfo();
 
-    if (iter != m_Info.end())
-    {
-        return (*iter).second;
-    }
-
-    return BuffInfo();
+    BuffInfo info = iter->second;
+    ApplyLocalizedBuffText(type, info);
+    return info;
 }
 
 eBuffClass BuffScriptLoader::IsBuffClass(eBuffState type) const

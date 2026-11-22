@@ -9503,4 +9503,76 @@ Press Enter again to send.</value></data>
   <data name="TalismanOfWingsOfDarkness" xml:space="preserve">
     <value>Talisman of Wings of Darkness</value>
   </data>
+  <data name="BuffPentagramHalfSdName" xml:space="preserve">
+    <value>Flame</value>
+  </data>
+  <data name="BuffPentagramHalfSdDescription" xml:space="preserve">
+    <value>Halves SD.</value>
+  </data>
+  <data name="BuffPentagramHalfMpName" xml:space="preserve">
+    <value>Chill</value>
+  </data>
+  <data name="BuffPentagramHalfMpDescription" xml:space="preserve">
+    <value>Halves MP.</value>
+  </data>
+  <data name="BuffPentagramHalfSpeedName" xml:space="preserve">
+    <value>Typhoon</value>
+  </data>
+  <data name="BuffPentagramHalfSpeedDescription" xml:space="preserve">
+    <value>Halves attack speed.</value>
+  </data>
+  <data name="BuffPentagramHalfHpName" xml:space="preserve">
+    <value>Restraint</value>
+  </data>
+  <data name="BuffPentagramHalfHpDescription" xml:space="preserve">
+    <value>Halves HP.</value>
+  </data>
+  <data name="BuffPentagramStunName" xml:space="preserve">
+    <value>Darkness</value>
+  </data>
+  <data name="BuffPentagramStunDescription" xml:space="preserve">
+    <value>Stunned and unable to act.</value>
+  </data>
+  <data name="BuffArcaFireTowerName" xml:space="preserve">
+    <value>Fire Tower</value>
+  </data>
+  <data name="BuffArcaFireTowerDescription" xml:space="preserve">
+    <value>Skill attack +20/Increases EXP by 20%/Ancient items can drop.</value>
+  </data>
+  <data name="BuffArcaWaterTowerName" xml:space="preserve">
+    <value>Water Tower</value>
+  </data>
+  <data name="BuffArcaWaterTowerDescription" xml:space="preserve">
+    <value>Defense +30/Increases EXP by 20%/Ancient items can drop.</value>
+  </data>
+  <data name="BuffArcaEarthTowerName" xml:space="preserve">
+    <value>Earth Tower</value>
+  </data>
+  <data name="BuffArcaEarthTowerDescription" xml:space="preserve">
+    <value>Critical hit chance +5%/Increases EXP by 20%/Ancient items can drop.</value>
+  </data>
+  <data name="BuffArcaWindTowerName" xml:space="preserve">
+    <value>Wind Tower</value>
+  </data>
+  <data name="BuffArcaWindTowerDescription" xml:space="preserve">
+    <value>Attack +20/Increases EXP by 20%/Ancient items can drop.</value>
+  </data>
+  <data name="BuffArcaDarknessTowerName" xml:space="preserve">
+    <value>Darkness Tower</value>
+  </data>
+  <data name="BuffArcaDarknessTowerDescription" xml:space="preserve">
+    <value>Reduces damage by 10%/Increases EXP by 20%/Ancient items can drop.</value>
+  </data>
+  <data name="BuffArcaDeathPenaltyName" xml:space="preserve">
+    <value>Resurrection Penalty</value>
+  </data>
+  <data name="BuffArcaDeathPenaltyDescription" xml:space="preserve">
+    <value>Temporarily reduces movement speed.</value>
+  </data>
+  <data name="BuffPentagramSlowName" xml:space="preserve">
+    <value>Confusion</value>
+  </data>
+  <data name="BuffPentagramSlowDescription" xml:space="preserve">
+    <value>Elemental attacks received can reduce movement speed.</value>
+  </data>
 </root>
