@@ -22,8 +22,9 @@ body { pointer-events: none; }
 #name { color: #8e8b86; font-effect: outline(2px #100f0e); }
 /* em keeps the silver gradient aligned when the shared fitter reduces the font size. */
 #name_shine { color: #fafafa; mask-image: linear-gradient(to bottom, #ffffff 0.415em, #ffffff00 0.81em); }
+#strife, #strife_original { top: -28dp; width: 166dp; height: 28dp; }
 #strife {
-    top: -28dp; width: 166dp; height: 28dp; line-height: 28dp;
+    line-height: 28dp;
     font-family: token(font-title); font-size: 20dp; font-style: normal;
     color: #e5c4b8; font-effect: outline(1px #100f0e);
 }

@@ -325,7 +325,7 @@ TEST_CASE("map-name live binding survives locale and theme changes as plain text
     }
 }
 
-TEST_CASE("map-name Gens warning follows the locale without artwork [ui][map-name]")
+TEST_CASE("map-name Gens warning switches between the Chinese bitmap and localized text [ui][map-name]")
 {
     MapNameFixture fixture;
     MapNameProbe banner;
@@ -347,19 +347,45 @@ TEST_CASE("map-name Gens warning follows the locale without artwork [ui][map-nam
             REQUIRE(banner.Model().strife);
             REQUIRE(banner.Document() != nullptr);
             auto* warning = banner.Document()->GetElementById("strife");
+            auto* original = banner.Document()->GetElementById("strife_original");
             REQUIRE(warning != nullptr);
-            auto* text = rmlui_dynamic_cast<Rml::ElementText*>(warning->GetFirstChild());
-            REQUIRE(text != nullptr);
-            CHECK(text->GetText() == (std::string_view(locale) == "zh-CN" ? "战区" : "Battle Zone"));
-            CHECK(warning->IsVisible());
+            REQUIRE(original != nullptr);
+            const bool chinese = std::string_view(locale) == "zh-CN";
+            CHECK(warning->IsVisible() == !chinese);
+            CHECK(original->IsVisible() == chinese);
+            if (chinese)
+            {
+                CHECK(original->GetAttribute<Rml::String>("src", "") == "/Data/Interface/MapNameAddStrife.tga");
+                Rml::Vector2f bitmapPosition, bitmapSize, bannerPosition, bannerSize;
+                REQUIRE(UI::RmlBridge::DrawnBox(*original, Rml::BoxArea::Border, bitmapPosition, bitmapSize));
+                REQUIRE(UI::RmlBridge::DrawnBox(*banner.Document()->GetElementById("banner"), Rml::BoxArea::Border,
+                                                bannerPosition, bannerSize));
+                CHECK(std::abs(bitmapPosition.y + bitmapSize.y - bannerPosition.y) <= PixelTolerance);
+                CHECK(bitmapSize.x / bitmapSize.y == doctest::Approx(166.f / 28.f).epsilon(.02));
+            }
+            else
+            {
+                auto* text = rmlui_dynamic_cast<Rml::ElementText*>(warning->GetFirstChild());
+                REQUIRE(text != nullptr);
+                CHECK(text->GetText() == "Battle Zone");
+            }
         }
     }
+    I18N::SetLocale("zh-CN");
+    fixture.Refresh();
+    CHECK(banner.Document()->GetElementById("strife_original")->IsVisible());
+    g_ServerListManager->m_selectChannel.pvp = false;
+    banner.ShowMapName();
+    banner.Render();
+    fixture.Refresh();
+    CHECK_FALSE(banner.Document()->GetElementById("strife_original")->IsVisible());
     gMapManager.WorldActive = WD_0LORENCIA;
     banner.ShowMapName();
     banner.Render();
     fixture.Refresh();
     CHECK_FALSE(banner.Model().strife);
     CHECK_FALSE(banner.Document()->GetElementById("strife")->IsVisible());
+    CHECK_FALSE(banner.Document()->GetElementById("strife_original")->IsVisible());
 }
 
 TEST_CASE("map-name text uses final-size rasters without deformation across themes and scales [ui][map-name]")
