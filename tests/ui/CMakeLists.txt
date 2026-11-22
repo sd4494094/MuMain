@@ -521,3 +521,10 @@ mu_add_test(
         test_jewel_mix_materials.cpp
         ${CMAKE_SOURCE_DIR}/src/source/GameLogic/Items/JewelMixMaterials.cpp
 )
+
+mu_add_test(
+    NAME potion_stacking_tests
+    SOURCES
+        test_potion_stacking.cpp
+        ${CMAKE_SOURCE_DIR}/src/source/GameLogic/Items/PotionStacking.cpp
+)

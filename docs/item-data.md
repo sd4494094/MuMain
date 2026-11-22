@@ -1862,3 +1862,11 @@ Names that are not valid UTF-8 are read as Windows-1252, the encoding of
 the Portuguese and Spanish files; the original client showed their
 accented letters as `�`. The byte pair `A1 AF` (a right quote on Korean
 systems) becomes an apostrophe (*Gaion's Order*).
+
+## Normal consumable stacks
+
+With the matching server configuration, apples, ordinary healing and mana potions,
+and antidotes stack up to 100. Potion girl Amy sells 100-piece packs alongside the
+single and three-piece offers. Only matching item types and levels merge. Moving a
+large pack onto a partly filled stack transfers the available capacity and leaves
+the remainder on the source item.

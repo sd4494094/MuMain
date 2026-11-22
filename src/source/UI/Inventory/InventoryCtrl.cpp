@@ -15,6 +15,7 @@
 #include "World/MapInfra/MapManager.h"
 #include "GameLogic/Items/MixMgr.h"
 #include "GameLogic/Items/ItemCategories.h"
+#include "GameLogic/Items/PotionStacking.h"
 #include "UI/RmlBridge/RmlTooltip.h"
 #include "UI/Tooltip/LegacyTextListTooltip.h"
 
@@ -1615,9 +1616,8 @@ bool mu::ui::window::CInventoryCtrl::AreItemsStackable(ITEM* pSourceItem, ITEM* 
         return true;
     }
 
-    if ((iSrcType >= ITEM_POTION && iSrcType <= ITEM_ANTIDOTE && iSrcType != ITEM_SIEGE_POTION) &&
-        (iTarType >= ITEM_POTION && iTarType <= ITEM_ANTIDOTE && iTarType != ITEM_SIEGE_POTION) &&
-        (iSrcDurability < 3 && iTarDurability < 3))
+    if (GameLogic::Items::CanStackNormalPotions(iSrcType - ITEM_POTION, iSrcLevel, iSrcDurability,
+                                                iTarType - ITEM_POTION, iTarLevel, iTarDurability))
     {
         return true;
     }
