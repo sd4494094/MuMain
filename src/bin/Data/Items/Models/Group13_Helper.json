@@ -1503,6 +1503,31 @@
       "renderStyle": "openAccessTicketToVarka7"
     },
     {
+      "number": 128,
+      "file": "Data/Item/HawkStatue.bmd",
+      "textureFolders": ["Item"]
+    },
+    {
+      "number": 129,
+      "file": "Data/Item/SheepStatue.bmd",
+      "textureFolders": ["Item"]
+    },
+    {
+      "number": 130,
+      "file": "Data/Item/ork_cham.bmd",
+      "textureFolders": ["Item"]
+    },
+    {
+      "number": 132,
+      "file": "Data/Item/goldenork_cham.bmd",
+      "textureFolders": ["Item"]
+    },
+    {
+      "number": 134,
+      "file": "Data/Item/horseshoe.bmd",
+      "textureFolders": ["Item"]
+    },
+    {
       "number": 135,
       "model": "luckyTicketGreen",
       "inventory": {

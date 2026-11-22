@@ -6731,7 +6731,7 @@
         "de": "Falkenfigur",
         "es": "Figura de Halcón",
         "pt": "Estatueta de falcão",
-        "zh-CN": "鹰雕像"
+        "zh-CN": "神鹰雕像"
       },
       "groundLabels": [{"style": "charm"}],
       "width": 1,
@@ -6779,7 +6779,7 @@
         "de": "Eichen-Glücksbringer",
         "es": "Amuleto de Roble",
         "pt": "Amuleto de carvalho",
-        "zh-CN": "橡木护符"
+        "zh-CN": "兽人符文"
       },
       "groundLabels": [{"style": "charm"}],
       "width": 1,
@@ -6803,7 +6803,7 @@
         "de": "Ahorn-Glücksbringer",
         "es": "Amuleto de Arce",
         "pt": "Amuleto de bordo",
-        "zh-CN": "枫木护符"
+        "zh-CN": "枫叶符文"
       },
       "groundLabels": [{"style": "charm"}],
       "width": 1,
@@ -6827,7 +6827,7 @@
         "de": "Goldener Eichen-Glücksbringer",
         "es": "Amuleto Dorado de Roble",
         "pt": "Amuleto de carvalho dourado",
-        "zh-CN": "金橡木吊饰"
+        "zh-CN": "黄金兽人符文"
       },
       "groundLabels": [{"style": "charm"}],
       "width": 1,
@@ -6851,7 +6851,7 @@
         "de": "Goldener Ahorn-Glücksbringer",
         "es": "Amuleto Dorado de Arce",
         "pt": "Amuleto de bordo dourado",
-        "zh-CN": "金色枫叶吊饰"
+        "zh-CN": "黄金枫叶符文"
       },
       "groundLabels": [{"style": "charm"}],
       "width": 1,
@@ -6875,7 +6875,7 @@
         "de": "Abgenutztes Hufeisen",
         "es": "Herradura usada",
         "pt": "Ferradura gasta",
-        "zh-CN": "磨损的马蹄铁"
+        "zh-CN": "破旧铁蹄"
       },
       "groundLabels": [{"style": "charm"}],
       "width": 1,
