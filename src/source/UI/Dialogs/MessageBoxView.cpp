@@ -3,6 +3,7 @@
 #include "UI/Dialogs/MessageBoxView.h"
 
 #include "Core/Utilities/StringUtils.h"
+#include "I18N/All.h"
 #include "Render/RmlUi/RmlUiRuntime.h"
 #include "Render/Text/CUIRenderTextSDLTtf.h"
 #include "UI/RmlBridge/RmlSyncField.h"
@@ -15,6 +16,7 @@
 #include <RmlUi/Core/ElementDocument.h>
 
 #include <algorithm>
+#include <string_view>
 
 using namespace mu::ui::window;
 
@@ -36,6 +38,7 @@ mu::ui::window::MessageBoxView::~MessageBoxView()
 void mu::ui::window::MessageBoxView::BindModel(Rml::DataModelConstructor& c, MessageBoxViewRmlModel& model)
 {
     c.Bind("kind", &model.kind);
+    c.Bind("original_buttons", &model.useOriginalButtons);
     c.Bind("text_px", &model.textPx);
     c.Bind("bold_text_px", &model.boldTextPx);
     c.Bind("line_height", &model.lineHeight);
@@ -146,6 +149,8 @@ void mu::ui::window::MessageBoxView::Sync(const std::vector<Line>& lines, const 
     // Message boxes draw over every window: in front of the other documents.
     UI::RmlBridge::SyncDocumentVisibilityInFront(m_View.Document(), true);
     UI::RmlBridge::SyncNativeTextSize(m_View.Binder());
+    SyncField(m_View.Binder(), &MessageBoxViewRmlModel::useOriginalButtons, "original_buttons",
+              std::string_view(I18N::GetCurrentLocale()) == "zh-CN");
 
     MessageBoxViewRmlModel& model = m_View.GetModel();
     const float boldPx = UI::RmlBridge::NativeTextPx(UI::Scaling::FontRole::Bold);

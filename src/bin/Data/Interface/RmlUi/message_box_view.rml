@@ -12,7 +12,7 @@
 	     the 640x480 .stage, spaces and aligns its lines by their roles, and places its buttons, all
 	     by that kind. Everything inside is reference px from the box's top-left; text is at the
 	     native size in one counter-scaled .sharp-flow. -->
-	<div id="stage" class="stage" data-model="message_box_view">
+	<div id="stage" class="stage" data-model="message_box_view" data-class-original-buttons="original_buttons">
 		<div id="panel" data-attr-data-kind="kind">
 			<div id="back"></div>
 			<!-- The frame's strips stack in flow inside #frame, which gives the box its height; only

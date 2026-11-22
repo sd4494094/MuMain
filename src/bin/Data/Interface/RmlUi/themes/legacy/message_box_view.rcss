@@ -61,9 +61,19 @@
 	box-btn-ok-over: 0px 30px 54px 30px;
 	box-btn-ok-down: 0px 60px 54px 30px;
 }
+@spritesheet muex-box-btn-ok-sheet
+{
+	src: "../../../muex_newui_button_ok.tga";
+	muex-box-btn-ok-up: 0px 0px 54px 30px;
+	muex-box-btn-ok-over: 0px 30px 54px 30px;
+	muex-box-btn-ok-down: 0px 60px 54px 30px;
+}
 .box-btn.ok-art { decorator: image(box-btn-ok-up); }
 .box-btn.ok-art:hover { decorator: image(box-btn-ok-over); }
 .box-btn.ok-art:active { decorator: image(box-btn-ok-down); }
+.original-buttons .box-btn.ok-art { decorator: image(muex-box-btn-ok-up); }
+.original-buttons .box-btn.ok-art:hover { decorator: image(muex-box-btn-ok-over); }
+.original-buttons .box-btn.ok-art:active { decorator: image(muex-box-btn-ok-down); }
 .box-btn.ok-art .box-label { display: none; }
 
 /* The jewel list keeps native text metrics while RmlUi handles scrolling. */

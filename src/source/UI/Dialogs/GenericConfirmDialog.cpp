@@ -18,8 +18,11 @@
 #include "UI/RmlBridge/RmlDraggable.h"
 #include "UI/RmlBridge/RmlElementBox.h"
 #include "UI/RmlBridge/RmlNumericInputFilter.h"
+#include "UI/RmlBridge/RmlSyncField.h"
 #include "UI/RmlBridge/RmlTheme.h"
 #include "UI/Scaling/UITransform.h"
+
+#include <string_view>
 
 #include <RmlUi/Core/Context.h>
 #include <RmlUi/Core/ComputedValues.h>
@@ -56,6 +59,7 @@ void CGenericConfirmDialog::BindRmlModel(Rml::DataModelConstructor& c, GenericDi
 
     c.Bind("primary_label", &model.primaryLabel);
     c.Bind("primary_is_stock_ok", &model.primaryIsStockOk);
+    c.Bind("original_buttons", &model.useOriginalButtons);
     c.Bind("has_secondary", &model.hasSecondary);
     c.Bind("secondary_label", &model.secondaryLabel);
     c.Bind("secondary_is_stock_max", &model.secondaryIsStockMax);
@@ -552,6 +556,8 @@ void CGenericConfirmDialog::SyncRmlModel()
 
     SyncCanvasTop();
     auto& model = m_RmlView.GetModel();
+    SyncField(m_RmlView.Binder(), &GenericDialogRmlModel::useOriginalButtons, "original_buttons",
+              std::string_view(I18N::GetCurrentLocale()) == "zh-CN");
 
     std::vector<LineEntry> newLines;
     newLines.reserve(m_Active.lines.size());

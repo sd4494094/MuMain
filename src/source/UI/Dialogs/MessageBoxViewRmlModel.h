@@ -74,6 +74,7 @@ struct MessageBoxViewRmlModel
     bool progressShown = false;
     float progressWidth = 0.f;
     std::vector<MessageBoxViewButtonEntry> buttons;
+    bool useOriginalButtons = false;
 
     bool listShown = false;
     std::vector<MessageBoxViewListRowEntry> listRows;

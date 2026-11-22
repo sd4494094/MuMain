@@ -223,6 +223,7 @@ namespace mu::ui::window
             Rml::String primaryLabel;
             // The label is the stock "OK"/"Cancel": a theme may draw native's lettered button art.
             bool primaryIsStockOk = false;
+            bool useOriginalButtons = false;
 
             bool hasSecondary = false;
             Rml::String secondaryLabel;
