@@ -513,6 +513,8 @@ void mu::ui::window::CMoveCommandWindow::RebuildRowModel()
     const int iLevel = CharacterAttribute->Level;
     const DWORD iZen = CharacterMachine->Gold;
     const Rml::String strifeMark = StringUtils::WideToNarrow(I18N::Game::Battle2987);
+    const std::string_view locale = I18N::GetCurrentLocale();
+    const auto& moveData = *SEASON3B::CMoveCommandData::GetInstance();
 
     wchar_t szText[24];
     int index = 0;
@@ -531,7 +533,7 @@ void mu::ui::window::CMoveCommandWindow::RebuildRowModel()
 
         MoveCommandRowEntry entry;
         entry.strifeText = moveInfo->_bStrife ? strifeMark : Rml::String();
-        entry.mapName = StringUtils::WideToNarrow(moveInfo->_ReqInfo.szMainMapName);
+        entry.mapName = StringUtils::WideToNarrow(moveData.GetDisplayMapName(moveInfo->_ReqInfo, locale));
         _itow(iReqLevel, szText, 10);
         entry.reqLevel = StringUtils::WideToNarrow(szText);
         _itow(moveInfo->_ReqInfo.iReqZen, szText, 10);

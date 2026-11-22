@@ -2,6 +2,11 @@
 //////////////////////////////////////////////////////////////////////
 #pragma once
 
+#include <map>
+#include <string>
+#include <string_view>
+#include <utility>
+
 namespace SEASON3B
 {
     class CMoveCommandData
@@ -32,6 +37,7 @@ namespace SEASON3B
         } MOVEINFODATA;
     private:
         std::list<MOVEINFODATA*>	m_listMoveInfoData;
+        std::map<std::pair<int, int>, std::wstring> m_simplifiedChineseNames;
 
     protected:
         CMoveCommandData();
@@ -45,9 +51,13 @@ namespace SEASON3B
         int GetNumMoveMap();
         const MOVEINFODATA* GetMoveCommandDataByIndex(int iIndex);
         const std::list<MOVEINFODATA*>& GetMoveCommandDatalist();
+        const wchar_t* GetDisplayMapName(const MOVEREQINFO& route, std::string_view locale) const;
 
     protected:
         bool Create(const std::wstring& filename);
         void Release();
+
+    private:
+        void LoadSimplifiedChineseNames();
     };
 }

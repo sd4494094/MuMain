@@ -5,6 +5,13 @@ What a map does besides its terrain is moving into data, step by step
 The first part is the sounds of map objects; the light mood of the maps has
 its own page ([light-mood.md](light-mood.md)).
 
+## Move menu labels
+
+The simplified Chinese move menu uses the MuEx destination labels when the active route has a
+matching route index and gate number in `Data/Local/Chs/MoveReq_chs.bmd`. The active move table
+continues to supply route order, access requirements, fees, and the labels of custom routes
+without a matching entry.
+
 ## Object sounds
 
 `Data/Maps/ObjectSounds.json` says which object types of which maps play a

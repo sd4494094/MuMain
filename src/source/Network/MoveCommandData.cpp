@@ -73,17 +73,55 @@ bool CMoveCommandData::Create(const std::wstring& filename)
     return true;
 }
 
+void CMoveCommandData::LoadSimplifiedChineseNames()
+{
+    Core::Utilities::FileHandle file(_wfopen(L"Data\\Local\\Chs\\MoveReq_chs.bmd", L"rb"));
+    int count = 0;
+    if (!file || !DataFileIO::ReadExact(file.get(), &count, sizeof(count)) || count <= 0 || count > MAX_GATES)
+    {
+        return;
+    }
+
+    decltype(m_simplifiedChineseNames) names;
+    for (int index = 0; index < count; ++index)
+    {
+        MOVEREQINFO_FILE row{};
+        if (!DataFileIO::ReadExact(file.get(), &row, sizeof(row)))
+        {
+            return;
+        }
+
+        BuxConvert(reinterpret_cast<BYTE*>(&row), sizeof(row));
+        wchar_t name[32]{};
+        CMultiLanguage::ConvertFromUtf8(name, row.szMainMapName, sizeof(row.szMainMapName));
+        if (name[0] == L'\0' || !names.try_emplace({row.index, row.iGateNum}, name).second)
+        {
+            return;
+        }
+    }
+
+    m_simplifiedChineseNames = std::move(names);
+}
+
 void CMoveCommandData::Release()
 {
     auto li = m_listMoveInfoData.begin();
     for (; li != m_listMoveInfoData.end(); li++)
         delete (*li);
     m_listMoveInfoData.clear();
+    m_simplifiedChineseNames.clear();
 }
 
 bool CMoveCommandData::OpenMoveReqScript(const std::wstring& filename)
 {
-    return CMoveCommandData::GetInstance()->Create(filename);
+    auto& data = *GetInstance();
+    if (!data.Create(filename))
+    {
+        return false;
+    }
+
+    data.LoadSimplifiedChineseNames();
+    return true;
 }
 
 int CMoveCommandData::GetNumMoveMap()
@@ -110,4 +148,18 @@ const CMoveCommandData::MOVEINFODATA* CMoveCommandData::GetMoveCommandDataByInde
 const std::list<CMoveCommandData::MOVEINFODATA*>& CMoveCommandData::GetMoveCommandDatalist()
 {
     return m_listMoveInfoData;
+}
+
+const wchar_t* CMoveCommandData::GetDisplayMapName(const MOVEREQINFO& route, std::string_view locale) const
+{
+    if (locale == "zh-CN")
+    {
+        const auto name = m_simplifiedChineseNames.find({route.index, route.iGateNum});
+        if (name != m_simplifiedChineseNames.end())
+        {
+            return name->second.c_str();
+        }
+    }
+
+    return route.szMainMapName;
 }
