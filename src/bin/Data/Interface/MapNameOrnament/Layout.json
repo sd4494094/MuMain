@@ -72,7 +72,8 @@
       "y": 0,
       "width": 166,
       "height": 90,
-      "includesSwirls": true
+      "includesSwirls": true,
+      "originalTitleZhCn": "冰风谷"
     },
     "devilsquare": {
       "x": 60,
@@ -156,7 +157,8 @@
       "y": 0,
       "width": 166,
       "height": 90,
-      "includesSwirls": true
+      "includesSwirls": true,
+      "originalTitleZhCn": "勇者大陆"
     },
     "lostkalima": {
       "x": 0,
@@ -170,7 +172,8 @@
       "y": 0,
       "width": 166,
       "height": 90,
-      "includesSwirls": true
+      "includesSwirls": true,
+      "originalTitleZhCn": "失落之塔"
     },
     "mapname_karutan": {
       "x": 0,
@@ -184,7 +187,8 @@
       "y": 0,
       "width": 166,
       "height": 90,
-      "includesSwirls": true
+      "includesSwirls": true,
+      "originalTitleZhCn": "罗兰市场"
     },
     "mapname_raklion": {
       "x": 0,
@@ -205,7 +209,8 @@
       "y": 0,
       "width": 166,
       "height": 90,
-      "includesSwirls": true
+      "includesSwirls": true,
+      "originalTitleZhCn": "仙踪林"
     },
     "ordeal": {
       "x": 55,
