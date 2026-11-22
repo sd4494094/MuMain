@@ -1,0 +1,893 @@
+{
+  "sources": [
+    "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_attack.js",
+    "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_defend.js",
+    "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_property.js",
+    "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_suit.js",
+    "https://mu.zhaouc.com/01_news/updatecn/s5/s5_4.htm",
+    "https://mu.zhaouc.com/01_news/updatecn/s4_5/s4_5_3.htm",
+    "https://mu.zhaouc.com/01_news/updatecn/newitem/newitem.htm"
+  ],
+  "items": [
+    {
+      "key": "0/3",
+      "resource": "ItemNames/Katache",
+      "old": "武士刀",
+      "name": "东洋刀",
+      "english": "Katana",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_attack.js#items[4]"
+      ]
+    },
+    {
+      "key": "0/26",
+      "resource": "ItemNames/Flamberge",
+      "old": "弗拉姆伯格",
+      "name": "虚伪之剑",
+      "english": "Flameberge",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_attack.js#items[116]"
+      ]
+    },
+    {
+      "key": "0/28",
+      "resource": "ItemNames/ImperialSword",
+      "old": "符文巨剑",
+      "name": "双子之剑",
+      "english": "Rune Bastard Sword",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_attack.js#items[118]"
+      ]
+    },
+    {
+      "key": "0/33",
+      "resource": "ItemNames/StormHardGlove",
+      "old": "神圣风暴爪",
+      "name": "暴风毁灭拳刃",
+      "english": "Holy Storm Claw",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_attack.js#items[111]"
+      ]
+    },
+    {
+      "key": "1/6",
+      "resource": "ItemNames/NikkeaAxe",
+      "old": "妮基娅斧头",
+      "name": "斗士之斧",
+      "english": "Nikea Axe",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_attack.js#items[33]"
+      ]
+    },
+    {
+      "key": "2/14",
+      "resource": "ItemNames/SoleilScepter",
+      "old": "太阳权杖",
+      "name": "圣尊天使之杖",
+      "english": "Soleil Sceptor",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_attack.js#items[91]"
+      ]
+    },
+    {
+      "key": "2/15",
+      "resource": "ItemNames/ShiningScepter",
+      "old": "闪耀权杖",
+      "name": "弹奏权杖",
+      "english": "Shining Scepter",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_attack.js#items[153]"
+      ]
+    },
+    {
+      "key": "2/18",
+      "resource": "ItemNames/StrykerScepter",
+      "old": "前锋权杖",
+      "name": "圣光权杖",
+      "english": "Striker Scepter",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_attack.js#items[155]"
+      ]
+    },
+    {
+      "key": "3/11",
+      "resource": "ItemNames/Beuroba",
+      "old": "布罗瓦",
+      "name": "铰刀",
+      "english": "Brova",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_attack.js#items[128]"
+      ]
+    },
+    {
+      "key": "4/23",
+      "resource": "ItemNames/StingerBow",
+      "old": "黑暗毒刺",
+      "name": "傲视魔弓",
+      "english": "Dark Stinger",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_attack.js#items[125]"
+      ]
+    },
+    {
+      "key": "4/24",
+      "resource": "ItemNames/AirLynBow",
+      "old": "艾琳之弓",
+      "name": "圣天使之弓",
+      "english": "Aileen Bowr",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_attack.js#items[126]"
+      ]
+    },
+    {
+      "key": "5/14",
+      "resource": "ItemNames/MisteryStick",
+      "old": "神秘棒",
+      "name": "迷之杖",
+      "english": "Mystery Stick",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_attack.js#items[137]"
+      ]
+    },
+    {
+      "key": "5/21",
+      "resource": "ItemNames/BookOfSahamutt",
+      "old": "撒姆特之书",
+      "name": "火龙兽之书",
+      "english": "Book of Samut",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/GameIntro/01_character06.html"
+      ]
+    },
+    {
+      "key": "5/36",
+      "resource": "ItemNames/DivineStickOfArchangel",
+      "old": "大天使的神杖",
+      "name": "大天使绝对魔杖",
+      "english": "Divine Stick of the Archangel",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_attack.js#items[151]"
+      ]
+    },
+    {
+      "key": "6/10",
+      "resource": "ItemNames/BigRoundShield",
+      "old": "大圆盾",
+      "name": "自由之盾",
+      "english": "Large Round Shield",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_attack.js#items[97]"
+      ]
+    },
+    {
+      "key": "7/42",
+      "resource": "ItemNames/BlackRoseHelm",
+      "old": "恶魔头盔",
+      "name": "魔灵之盔",
+      "english": "Demonic Helm",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_defend.js#items[174]"
+      ]
+    },
+    {
+      "key": "7/43",
+      "resource": "ItemNames/AuraHelm",
+      "old": "风暴闪电头盔",
+      "name": "风影之盔",
+      "english": "Storm Blitz Helm",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_defend.js#items[175]"
+      ]
+    },
+    {
+      "key": "7/44",
+      "resource": "ItemNames/LiliumHelm",
+      "old": "永恒之翼头盔",
+      "name": "恒翼之盔",
+      "english": "Eternal Wing Helm",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_defend.js#items[176]"
+      ]
+    },
+    {
+      "key": "7/50",
+      "resource": "ItemNames/FaithHelm",
+      "old": "信仰头盔",
+      "name": "灵光之盔",
+      "english": "Faith Helm",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_defend.js#items[180]"
+      ]
+    },
+    {
+      "key": "7/51",
+      "resource": "ItemNames/PaewangMask",
+      "old": "皇家面具",
+      "name": "霸王之盔",
+      "english": "Royal Mask",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_defend.js#items[181]"
+      ]
+    },
+    {
+      "key": "7/59",
+      "resource": "ItemNames/SacredHelm",
+      "old": "圣火头盔",
+      "name": "神圣火焰之盔",
+      "english": "Sacred Fire Helm",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_defend.js#items[190]"
+      ]
+    },
+    {
+      "key": "7/60",
+      "resource": "ItemNames/StormHardHelm",
+      "old": "暴风扎哈德之盔",
+      "name": "暴风毁灭之盔",
+      "english": "Storm Jahad Helm",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_defend.js#items[191]"
+      ]
+    },
+    {
+      "key": "7/61",
+      "resource": "ItemNames/PiercingHelm",
+      "old": "刺骨之盔",
+      "name": "刀锋之盔",
+      "english": "Piercing Groove Helm",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_defend.js#items[192]"
+      ]
+    },
+    {
+      "key": "8/42",
+      "resource": "ItemNames/BlackRoseArmor",
+      "old": "恶魔铠甲",
+      "name": "魔灵之铠",
+      "english": "Demonic Armor",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_defend.js#items[207]"
+      ]
+    },
+    {
+      "key": "8/43",
+      "resource": "ItemNames/AuraArmor",
+      "old": "风暴闪电战甲",
+      "name": "风影之铠",
+      "english": "Storm Blitz Armor",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_defend.js#items[208]"
+      ]
+    },
+    {
+      "key": "8/44",
+      "resource": "ItemNames/LiliumArmor",
+      "old": "永恒之翼铠甲",
+      "name": "恒翼之铠",
+      "english": "Eternal Wing Armor",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_defend.js#items[209]"
+      ]
+    },
+    {
+      "key": "8/47",
+      "resource": "ItemNames/DestoryArmor",
+      "old": "破灭之铠",
+      "name": "巨石之铠",
+      "english": "Phantom  Armor",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_defend.js#items[212]"
+      ]
+    },
+    {
+      "key": "8/48",
+      "resource": "ItemNames/PhantomArmor",
+      "old": "毁灭之铠",
+      "name": "破灭之铠",
+      "english": "Destroy Armor",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_defend.js#items[213]"
+      ]
+    },
+    {
+      "key": "8/50",
+      "resource": "ItemNames/FaithArmor",
+      "old": "信仰铠甲",
+      "name": "灵光之铠",
+      "english": "Faith Armor",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_defend.js#items[215]"
+      ]
+    },
+    {
+      "key": "8/51",
+      "resource": "ItemNames/PaewangArmor",
+      "old": "皇家盔甲",
+      "name": "霸王之铠",
+      "english": "Royal Armor",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_defend.js#items[216]"
+      ]
+    },
+    {
+      "key": "8/59",
+      "resource": "ItemNames/SacredArmor",
+      "old": "圣火铠甲",
+      "name": "神圣火焰之铠",
+      "english": "Sacred Fire Armor",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_defend.js#items[224]"
+      ]
+    },
+    {
+      "key": "8/60",
+      "resource": "ItemNames/StormHardArmor",
+      "old": "暴风扎哈德之铠",
+      "name": "暴风毁灭之铠",
+      "english": "Storm Jahad Armor",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_defend.js#items[225]"
+      ]
+    },
+    {
+      "key": "8/61",
+      "resource": "ItemNames/PiercingArmor",
+      "old": "刺骨之铠",
+      "name": "刀锋之铠",
+      "english": "Piercing Groove Armor",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_defend.js#items[226]"
+      ]
+    },
+    {
+      "key": "9/42",
+      "resource": "ItemNames/BlackRosePants",
+      "old": "恶魔裤",
+      "name": "魔灵护腿",
+      "english": "Demonic Pants",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_defend.js#items[277]"
+      ]
+    },
+    {
+      "key": "9/43",
+      "resource": "ItemNames/AuraPants",
+      "old": "风暴闪电战裤",
+      "name": "风影护腿",
+      "english": "Storm Blitz Pants",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_defend.js#items[278]"
+      ]
+    },
+    {
+      "key": "9/44",
+      "resource": "ItemNames/LiliumPants",
+      "old": "永恒之翼裤",
+      "name": "恒翼护腿",
+      "english": "Eternal Wing Pants",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_defend.js#items[279]"
+      ]
+    },
+    {
+      "key": "9/47",
+      "resource": "ItemNames/DestoryPants",
+      "old": "破灭之护腿",
+      "name": "巨石之护腿",
+      "english": "Phantom  Pants",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_defend.js#items[282]"
+      ]
+    },
+    {
+      "key": "9/48",
+      "resource": "ItemNames/PhantomPants",
+      "old": "毁灭护腿",
+      "name": "破灭之护腿",
+      "english": "Destroy Pants",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_defend.js#items[283]"
+      ]
+    },
+    {
+      "key": "9/50",
+      "resource": "ItemNames/FaithPants",
+      "old": "信仰护腿",
+      "name": "灵光之护腿",
+      "english": "Faith Pants",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_defend.js#items[285]"
+      ]
+    },
+    {
+      "key": "9/51",
+      "resource": "ItemNames/PaewangPants",
+      "old": "皇家裤",
+      "name": "霸王之护腿",
+      "english": "Royal Pants",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_defend.js#items[286]"
+      ]
+    },
+    {
+      "key": "9/59",
+      "resource": "ItemNames/SacredPants",
+      "old": "圣火裤",
+      "name": "神圣火焰护腿",
+      "english": "Sacred Fire Pants",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_defend.js#items[288]"
+      ]
+    },
+    {
+      "key": "9/60",
+      "resource": "ItemNames/StormHardPants",
+      "old": "暴风扎哈德之护腿",
+      "name": "暴风毁灭护腿",
+      "english": "Storm Jahad Pants",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_defend.js#items[289]"
+      ]
+    },
+    {
+      "key": "9/61",
+      "resource": "ItemNames/PiercingPants",
+      "old": "刺骨护腿",
+      "name": "刀锋护腿",
+      "english": "Piercing Groove Pants",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_defend.js#items[290]"
+      ]
+    },
+    {
+      "key": "10/42",
+      "resource": "ItemNames/BlackRoseGloves",
+      "old": "恶魔手套",
+      "name": "魔灵之护手",
+      "english": "Demonic Gloves",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_defend.js#items[244]"
+      ]
+    },
+    {
+      "key": "10/43",
+      "resource": "ItemNames/AuraGloves",
+      "old": "风暴闪电手套",
+      "name": "风影护手",
+      "english": "Storm Blitz Gloves",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_defend.js#items[245]"
+      ]
+    },
+    {
+      "key": "10/44",
+      "resource": "ItemNames/LiliumGloves",
+      "old": "永恒之翼手套",
+      "name": "恒翼护手",
+      "english": "Eternal Wing Gloves",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_defend.js#items[246]"
+      ]
+    },
+    {
+      "key": "10/47",
+      "resource": "ItemNames/DestroyGloves",
+      "old": "破灭之护手",
+      "name": "巨石之护手",
+      "english": "Phantom  Gloves",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_defend.js#items[249]"
+      ]
+    },
+    {
+      "key": "10/48",
+      "resource": "ItemNames/PhantomGloves",
+      "old": "毁灭护手",
+      "name": "破灭之护手",
+      "english": "Destroy Gloves",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_defend.js#items[250]"
+      ]
+    },
+    {
+      "key": "10/50",
+      "resource": "ItemNames/FaithGloves",
+      "old": "信仰护手",
+      "name": "灵光之护手",
+      "english": "Faith Gloves",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_defend.js#items[252]"
+      ]
+    },
+    {
+      "key": "10/51",
+      "resource": "ItemNames/PaewangGloves",
+      "old": "皇家手套",
+      "name": "霸王之护手",
+      "english": "Royal Gloves",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_defend.js#items[253]"
+      ]
+    },
+    {
+      "key": "11/42",
+      "resource": "ItemNames/BlackRoseBoots",
+      "old": "恶魔靴子",
+      "name": "魔灵之靴",
+      "english": "Demonic Boots",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_defend.js#items[314]"
+      ]
+    },
+    {
+      "key": "11/43",
+      "resource": "ItemNames/AuraBoots",
+      "old": "风暴闪电战靴",
+      "name": "风影之靴",
+      "english": "Storm Blitz Boots",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_defend.js#items[315]"
+      ]
+    },
+    {
+      "key": "11/44",
+      "resource": "ItemNames/LiliumBoots",
+      "old": "永恒之翼靴子",
+      "name": "恒翼之靴",
+      "english": "Eternal Wing Boots",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_defend.js#items[316]"
+      ]
+    },
+    {
+      "key": "11/47",
+      "resource": "ItemNames/DestoryBoots",
+      "old": "破灭之靴",
+      "name": "巨石之靴",
+      "english": "Phantom Boots",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_defend.js#items[319]"
+      ]
+    },
+    {
+      "key": "11/48",
+      "resource": "ItemNames/PhantomBoots",
+      "old": "毁灭之靴",
+      "name": "破灭之靴",
+      "english": "Destroy Boots",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_defend.js#items[320]"
+      ]
+    },
+    {
+      "key": "11/50",
+      "resource": "ItemNames/FaithBoots",
+      "old": "信仰之靴",
+      "name": "灵光之靴",
+      "english": "Faith Boots",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_defend.js#items[322]"
+      ]
+    },
+    {
+      "key": "11/51",
+      "resource": "ItemNames/PhaewangBoots",
+      "old": "皇家靴子",
+      "name": "霸王之靴",
+      "english": "Royal Boots",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_defend.js#items[323]"
+      ]
+    },
+    {
+      "key": "11/59",
+      "resource": "ItemNames/SacredBoots",
+      "old": "神圣火靴",
+      "name": "神圣火焰之靴",
+      "english": "Sacred Fire Boots",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_defend.js#items[331]"
+      ]
+    },
+    {
+      "key": "11/60",
+      "resource": "ItemNames/StormHardBoots",
+      "old": "暴风扎哈德之靴",
+      "name": "暴风毁灭之靴",
+      "english": "Storm Jahad Boots",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_defend.js#items[332]"
+      ]
+    },
+    {
+      "key": "11/61",
+      "resource": "ItemNames/PiercingBoots",
+      "old": "刺骨之靴",
+      "name": "刀锋之靴",
+      "english": "Piercing Groove Boots",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_defend.js#items[333]"
+      ]
+    },
+    {
+      "key": "12/41",
+      "resource": "ItemNames/WingsOfCurse",
+      "old": "诅咒之翼",
+      "name": "灾难之翼",
+      "english": "Wing of Curse",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_property.js#items[74]"
+      ]
+    },
+    {
+      "key": "12/42",
+      "resource": "ItemNames/WingsOfDespair",
+      "old": "绝望之风",
+      "name": "绝望之翼",
+      "english": "Wind of Despair",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_property.js#items[73]"
+      ]
+    },
+    {
+      "key": "13/20",
+      "resource": "ItemNames/WizardSRing",
+      "old": "巫师戒指",
+      "name": "战士指环",
+      "english": "Wizards Ring",
+      "sources": [
+        "https://mu.zhaouc.com/Guide/M_Guide/S_Dictionary/js/item_property.js#items[27]"
+      ]
+    },
+    {
+      "key": "13/76",
+      "resource": "ItemNames/PandaTransformationRing",
+      "old": "熊猫戒指",
+      "name": "熊猫变身指环",
+      "english": "Panda Ring",
+      "sources": [
+        "https://mu.zhaouc.com/Season6/Activity/1588.html"
+      ]
+    },
+    {
+      "key": "13/123",
+      "resource": "ItemNames/PetSkeleton",
+      "old": "小骷髅宠物",
+      "name": "幼龙骨架",
+      "english": "Pet Skeleton",
+      "sources": [
+        "https://mu.zhaouc.com/01_news/updatecn/s5/s5_4.htm"
+      ]
+    }
+  ],
+  "ancientPrefixes": {
+    "1": {
+      "resource": "ItemSetNames/Warrior",
+      "name": "汉斯的",
+      "serverName": "汉斯的皮套装",
+      "basis": "官网套装前缀"
+    },
+    "2": {
+      "resource": "ItemSetNames/Anonymous",
+      "name": "汉斯的强化",
+      "serverName": "汉斯的强化皮套装",
+      "basis": "服务端现用套装名；同族前缀规范，官网未单列"
+    },
+    "3": {
+      "resource": "ItemSetNames/Hyperion",
+      "name": "汉斯的",
+      "serverName": "汉斯的青铜套装",
+      "basis": "官网套装前缀"
+    },
+    "4": {
+      "resource": "ItemSetNames/Mist",
+      "name": "汉斯的强化",
+      "serverName": "汉斯的强化青铜套装",
+      "basis": "服务端现用套装名；同族前缀规范，官网未单列"
+    },
+    "5": {
+      "resource": "ItemSetNames/Eplete",
+      "name": "汉斯的",
+      "serverName": "汉斯的翡翠套装",
+      "basis": "官网套装前缀"
+    },
+    "6": {
+      "resource": "ItemSetNames/Berserker",
+      "name": "汉斯的强化",
+      "serverName": "汉斯的强化翡翠套装",
+      "basis": "服务端现用套装名；同族前缀规范，官网未单列"
+    },
+    "7": {
+      "resource": "ItemSetNames/Garuda",
+      "name": "汉斯的",
+      "serverName": "汉斯的黄金套装",
+      "basis": "官网套装前缀"
+    },
+    "8": {
+      "resource": "ItemSetNames/Cloud",
+      "name": "汉斯的强化",
+      "serverName": "汉斯的强化黄金套装",
+      "basis": "服务端现用套装名；同族前缀规范，官网未单列"
+    },
+    "9": {
+      "resource": "ItemSetNames/Kantata",
+      "name": "汉斯的",
+      "serverName": "汉斯的白金套装",
+      "basis": "官网套装前缀"
+    },
+    "10": {
+      "resource": "ItemSetNames/Rave",
+      "name": "汉斯的强化",
+      "serverName": "汉斯的强化白金套装",
+      "basis": "服务端现用套装名；同族前缀规范，官网未单列"
+    },
+    "11": {
+      "resource": "ItemSetNames/Hyon",
+      "name": "汉斯的",
+      "serverName": "汉斯的龙王套装",
+      "basis": "官网套装前缀"
+    },
+    "12": {
+      "resource": "ItemSetNames/Vicious",
+      "name": "汉斯的强化",
+      "serverName": "汉斯的强化龙王套装",
+      "basis": "服务端现用套装名；同族前缀规范，官网未单列"
+    },
+    "13": {
+      "resource": "ItemSetNames/Apollo",
+      "name": "帕西的",
+      "serverName": "帕西的革套装",
+      "basis": "S6之前旧版官方套装公告；道具辞典另写帕希，按版本采用帕西"
+    },
+    "14": {
+      "resource": "ItemSetNames/Barnake",
+      "name": "帕西的强化",
+      "serverName": "帕西的强化革套装",
+      "basis": "S6之前旧版官方套装公告；道具辞典另写帕希，按版本采用帕西"
+    },
+    "15": {
+      "resource": "ItemSetNames/Evis",
+      "name": "帕西的",
+      "serverName": "帕西的骷髅套装",
+      "basis": "S6之前旧版官方套装公告；道具辞典另写帕希，按版本采用帕西"
+    },
+    "16": {
+      "resource": "ItemSetNames/Sylion",
+      "name": "帕西的强化",
+      "serverName": "帕西的强化骷髅套装",
+      "basis": "S6之前旧版官方套装公告；道具辞典另写帕希，按版本采用帕西"
+    },
+    "17": {
+      "resource": "ItemSetNames/Heras",
+      "name": "帕西的",
+      "serverName": "帕西的魔王套装",
+      "basis": "S6之前旧版官方套装公告；道具辞典另写帕希，按版本采用帕西"
+    },
+    "18": {
+      "resource": "ItemSetNames/Minet",
+      "name": "帕西的强化",
+      "serverName": "帕西的强化魔王套装",
+      "basis": "S6之前旧版官方套装公告；道具辞典另写帕希，按版本采用帕西"
+    },
+    "19": {
+      "resource": "ItemSetNames/Anubis",
+      "name": "帕西的",
+      "serverName": "帕西的传说套装",
+      "basis": "S6之前旧版官方套装公告；道具辞典另写帕希，按版本采用帕西"
+    },
+    "20": {
+      "resource": "ItemSetNames/Enis",
+      "name": "帕西的强化",
+      "serverName": "帕西的强化传说套装",
+      "basis": "S6之前旧版官方套装公告；道具辞典另写帕希，按版本采用帕西"
+    },
+    "21": {
+      "resource": "ItemSetNames/Ceto",
+      "name": "安吉拉的",
+      "serverName": "安吉拉的藤套装",
+      "basis": "官网套装前缀"
+    },
+    "22": {
+      "resource": "ItemSetNames/Drake",
+      "name": "安吉拉的强化",
+      "serverName": "安吉拉的强化藤套装",
+      "basis": "服务端现用套装名；同族前缀规范，官网未单列"
+    },
+    "23": {
+      "resource": "ItemSetNames/Gaia",
+      "name": "安吉拉的",
+      "serverName": "安吉拉的天蚕套装",
+      "basis": "官网套装前缀"
+    },
+    "24": {
+      "resource": "ItemSetNames/Fase",
+      "name": "安吉拉的强化",
+      "serverName": "安吉拉的强化天蚕套装",
+      "basis": "服务端现用套装名；同族前缀规范，官网未单列"
+    },
+    "25": {
+      "resource": "ItemSetNames/Odin",
+      "name": "安吉拉的",
+      "serverName": "安吉拉的风套装",
+      "basis": "官网套装前缀"
+    },
+    "26": {
+      "resource": "ItemSetNames/Elvian",
+      "name": "安吉拉的强化",
+      "serverName": "安吉拉的强化风套装",
+      "basis": "服务端现用套装名；同族前缀规范，官网未单列"
+    },
+    "27": {
+      "resource": "ItemSetNames/Argo",
+      "name": "安吉拉的",
+      "serverName": "安吉拉的精灵套装",
+      "basis": "官网套装前缀"
+    },
+    "28": {
+      "resource": "ItemSetNames/Karis",
+      "name": "安吉拉的强化",
+      "serverName": "安吉拉的强化精灵套装",
+      "basis": "服务端现用套装名；同族前缀规范，官网未单列"
+    },
+    "29": {
+      "resource": "ItemSetNames/Gywen",
+      "name": "安吉拉的",
+      "serverName": "安吉拉的女神套装",
+      "basis": "官网套装前缀"
+    },
+    "30": {
+      "resource": "ItemSetNames/Aruan",
+      "name": "安吉拉的强化",
+      "serverName": "安吉拉的强化女神套装",
+      "basis": "服务端现用套装名；同族前缀规范，官网未单列"
+    },
+    "31": {
+      "resource": "ItemSetNames/Gaion",
+      "name": "凯文的",
+      "serverName": "凯文的亚特兰蒂斯套装",
+      "basis": "官网套装前缀"
+    },
+    "32": {
+      "resource": "ItemSetNames/Muren",
+      "name": "凯文的强化",
+      "serverName": "凯文的强化亚特兰蒂斯套装",
+      "basis": "服务端现用套装名；同族前缀规范，官网未单列"
+    },
+    "33": {
+      "resource": "ItemSetNames/Agnis",
+      "name": "阿莱斯的",
+      "serverName": "阿莱斯的圣魂套装",
+      "basis": "服务端现用套装名；同族前缀规范，官网未单列"
+    },
+    "34": {
+      "resource": "ItemSetNames/Broy",
+      "name": "阿莱斯的强化",
+      "serverName": "阿莱斯的强化圣魂套装",
+      "basis": "服务端现用套装名；同族前缀规范，官网未单列"
+    },
+    "35": {
+      "resource": "ItemSetNames/Chrono",
+      "name": "露茜的",
+      "serverName": "露茜的红翼套装",
+      "basis": "服务端现用套装名；同族前缀规范，官网未单列"
+    },
+    "36": {
+      "resource": "ItemSetNames/Semeden",
+      "name": "露茜的强化",
+      "serverName": "露茜的强化红翼套装",
+      "basis": "服务端现用套装名；同族前缀规范，官网未单列"
+    },
+    "37": {
+      "resource": "ItemSetNames/Vega",
+      "name": "维加的",
+      "serverName": "维加套装",
+      "basis": "服务端现用套装名；同族前缀规范，官网未单列"
+    },
+    "38": {
+      "resource": "ItemSetNames/Chamer",
+      "name": "卡默的",
+      "serverName": "卡默套装",
+      "basis": "服务端现用套装名；同族前缀规范，官网未单列"
+    }
+  }
+}

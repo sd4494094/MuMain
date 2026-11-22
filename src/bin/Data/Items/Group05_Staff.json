@@ -448,7 +448,7 @@
         "de": "Mysterienstock",
         "es": "Vara del Misterio",
         "pt": "Cajado misterioso",
-        "zh-CN": "神秘棒"
+        "zh-CN": "迷之杖"
       },
       "width": 1,
       "height": 4,
@@ -647,7 +647,7 @@
         "de": "Buch von Samut",
         "es": "Libro de Samut",
         "pt": "Livro de Samut",
-        "zh-CN": "撒姆特之书"
+        "zh-CN": "火龙兽之书"
       },
       "tags": [
         "summonerBook"
@@ -856,7 +856,7 @@
         "de": "Göttlicher Stock des Erzengels",
         "es": "Bastón Divino de Arcángel",
         "pt": "Bastão Divino do Arcanjo",
-        "zh-CN": "大天使的神杖"
+        "zh-CN": "大天使绝对魔杖"
       },
       "tags": [
         "divineArchangelWeapon",

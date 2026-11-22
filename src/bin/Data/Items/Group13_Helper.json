@@ -1884,7 +1884,7 @@
         "de": "Ring des Zauberers",
         "es": "Anillo de los Magos",
         "pt": "Anel dos magos",
-        "zh-CN": "巫师戒指"
+        "zh-CN": "战士指环"
       },
       "description": [
         {
@@ -5065,7 +5065,7 @@
         "de": "Panda-Verwandlungsring",
         "es": "Anillo Panda",
         "pt": "Anel do Panda",
-        "zh-CN": "熊猫戒指"
+        "zh-CN": "熊猫变身指环"
       },
       "tags": [
         "pandaOrSkeleton",
@@ -7067,7 +7067,7 @@
         "de": "Haustier Skelett",
         "es": "Mascota Esqueleto",
         "pt": "Mascote esqueleto",
-        "zh-CN": "小骷髅宠物"
+        "zh-CN": "幼龙骨架"
       },
       "tags": [
         "pandaOrSkeleton",
