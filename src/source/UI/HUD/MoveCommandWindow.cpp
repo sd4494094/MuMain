@@ -6,6 +6,7 @@
 #include "GameLogic/Items/ItemCategories.h"
 #include "Core/Utilities/KeyGenerator.h"
 #include "Network/Server/ServerListManager.h"
+#include "Engine/Object/ZzzInfomation.h"
 #include "Engine/Object/ZzzOpenData.h"
 #include "World/MapInfra/MapManager.h"
 #include "Character/CharacterManager.h"
@@ -53,6 +54,29 @@ namespace
             }
         }
         return false;
+    }
+
+    bool MeetsDestinationRestrictions(int gateNumber)
+    {
+        if (GateAttribute == nullptr || gateNumber < 0 || gateNumber >= MAX_GATES)
+            return true;
+
+        const auto& equipment = CharacterMachine->Equipment;
+        const int helper = equipment[EQUIPMENT_HELPER].Type;
+        switch (GateAttribute[gateNumber].Map)
+        {
+        case WD_10HEAVEN:
+            return GameLogic::Items::HasFlightEquipment(&equipment[EQUIPMENT_HELPER], &equipment[EQUIPMENT_WING])
+                && helper != ITEM_HORN_OF_UNIRIA
+                && !g_ChangeRingMgr->CheckBanMoveIcarusMap(equipment[EQUIPMENT_RING_RIGHT].Type,
+                                                         equipment[EQUIPMENT_RING_LEFT].Type);
+        case WD_7ATLANSE:
+            return helper != ITEM_HORN_OF_UNIRIA && helper != ITEM_HORN_OF_DINORANT;
+        case WD_63PK_FIELD:
+            return !g_ServerListManager->IsNonPvP();
+        default:
+            return true;
+        }
     }
 };
 
@@ -264,8 +288,6 @@ void mu::ui::window::CMoveCommandWindow::SetStrifeMap()
 
 void mu::ui::window::CMoveCommandWindow::SettingCanMoveMap()
 {
-    int a = gMapManager.WorldActive;
-
     DWORD iZen;
     int iLevel, iReqLevel, iReqZen;
 
@@ -286,48 +308,8 @@ void mu::ui::window::CMoveCommandWindow::SettingCanMoveMap()
             iReqLevel = int(float(iReqLevel) * 2.f / 3.f);
         }
 
-        if (iLevel >= iReqLevel && (int)iZen >= iReqZen && (int)Hero->PK < PVP_MURDERER1)
-        {
-            ITEM* pEquipedRightRing = &CharacterMachine->Equipment[EQUIPMENT_RING_RIGHT];
-            ITEM* pEquipedLeftRing = &CharacterMachine->Equipment[EQUIPMENT_RING_LEFT];
-            ITEM* pEquipedHelper = &CharacterMachine->Equipment[EQUIPMENT_HELPER];
-            ITEM* pEquipedWing = &CharacterMachine->Equipment[EQUIPMENT_WING];
-
-            if (wcscmp(moveInfo->_ReqInfo.szMainMapName, I18N::Game::Icarus) == 0)
-            {
-                if (
-                    GameLogic::Items::HasFlightEquipment(pEquipedHelper, pEquipedWing)
-                    && !(pEquipedHelper->Type == ITEM_HORN_OF_UNIRIA)
-                    && (g_ChangeRingMgr->CheckBanMoveIcarusMap(pEquipedRightRing->Type, pEquipedLeftRing->Type) == false)
-                    )
-                {
-                    moveInfo->_bCanMove = true;
-                }
-                else
-                {
-                    moveInfo->_bCanMove = false;
-                }
-            }
-            else if (wcsncmp(moveInfo->_ReqInfo.szMainMapName, I18N::Game::Atlans, wcslen(I18N::Game::Atlans)) == 0)
-            {
-                if (pEquipedHelper->Type == ITEM_HORN_OF_UNIRIA || pEquipedHelper->Type == ITEM_HORN_OF_DINORANT)
-                {
-                    moveInfo->_bCanMove = false;
-                }
-                else
-                {
-                    moveInfo->_bCanMove = true;
-                }
-            }
-            else if ((g_ServerListManager->IsNonPvP() == true) && (wcscmp(moveInfo->_ReqInfo.szMainMapName, I18N::Game::Vulcanus) == 0))
-            {
-                moveInfo->_bCanMove = false;
-            }
-            else
-            {
-                moveInfo->_bCanMove = true;
-            }
-        }
+        moveInfo->_bCanMove = iLevel >= iReqLevel && (int)iZen >= iReqZen && (int)Hero->PK < PVP_MURDERER1
+            && MeetsDestinationRestrictions(moveInfo->_ReqInfo.iGateNum);
 
         if (moveInfo->_bCanMove && moveInfo->_bStrife && 0 == Hero->m_byGensInfluence)
             moveInfo->_bCanMove = false;
