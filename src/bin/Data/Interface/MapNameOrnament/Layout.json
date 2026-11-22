@@ -121,10 +121,11 @@
       "height": 44
     },
     "Kalima": {
-      "x": 56,
-      "y": 45,
-      "width": 56,
-      "height": 24
+      "x": 0,
+      "y": 0,
+      "width": 166,
+      "height": 90,
+      "includesSwirls": true
     },
     "kantru": {
       "x": 0,
@@ -134,10 +135,11 @@
       "includesSwirls": true
     },
     "loren": {
-      "x": 56,
-      "y": 43,
-      "width": 50,
-      "height": 47
+      "x": 0,
+      "y": 0,
+      "width": 166,
+      "height": 90,
+      "includesSwirls": true
     },
     "lorencia": {
       "x": 0,
@@ -147,10 +149,11 @@
       "includesSwirls": true
     },
     "lostkalima": {
-      "x": 56,
-      "y": 45,
-      "width": 56,
-      "height": 24
+      "x": 0,
+      "y": 0,
+      "width": 166,
+      "height": 90,
+      "includesSwirls": true
     },
     "losttower": {
       "x": 0,
