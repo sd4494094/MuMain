@@ -7205,15 +7205,19 @@ void ReceiveSummonLife(const BYTE* ReceiveBuffer)
     auto Data = (LPPHEADER_DEFAULT_SUBCODE)ReceiveBuffer;
     SummonLife = Data->Value;
 }
-BOOL ReceiveTrade(const BYTE* ReceiveBuffer, BOOL bEncrypted)
+void ReceiveTrade(std::span<const BYTE> packet)
 {
-    auto Data = (LPPCHATING)ReceiveBuffer;
-    wchar_t requester[MAX_USERNAME_SIZE + 1]{};
-    CMultiLanguage::ConvertFromUtf8(requester, Data->ID);
-    const bool asked = UI::Trade::RequestReceived(requester);
-    App::Control::Events::RecordTradeRequested(Data->ID, asked);
+    constexpr std::size_t nameOffset = offsetof(PCHATING, ID);
+    constexpr std::size_t nameLength = sizeof(PCHATING::ID);
+    if (packet.size() < nameOffset + nameLength)
+        return;
 
-    return (TRUE);
+    char name[nameLength + 1]{};
+    std::memcpy(name, packet.data() + nameOffset, nameLength);
+    wchar_t requester[nameLength + 1]{};
+    CMultiLanguage::ConvertFromUtf8(requester, name);
+    const bool asked = UI::Trade::RequestReceived(requester);
+    App::Control::Events::RecordTradeRequested(name, asked);
 }
 
 void ReceiveTradeResult(const BYTE* ReceiveBuffer)
@@ -13857,10 +13861,7 @@ static void ProcessPacket(const BYTE* ReceiveBuffer, int32_t Size)
         ReceiveRepair(ReceiveBuffer);
         break;
     case 0x36:
-        if (!ReceiveTrade(ReceiveBuffer, bEncrypted))
-        {
-            // return ( FALSE);
-        }
+        ReceiveTrade(received_span);
         break;
     case 0x37:
         // AddDebugText(ReceiveBuffer,Size);
