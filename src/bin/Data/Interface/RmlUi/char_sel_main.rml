@@ -12,7 +12,7 @@
 
 	     Labels use DejaVu Sans Unicode glyphs (base.rcss's .btn-icon-label) except Create's "+",
 	     which is plain ASCII since DejaVu lacks the reference's fullwidth U+FF0B glyph. -->
-	<div id="panel">
+	<div id="panel" data-class-original-buttons="original_buttons">
 		<div id="deco" class="deco anchor-bottom-right"></div>
 		<div id="info_bar" class="info-bar stretch-x"></div>
 		<div id="btn_create_item" class="btn-icon-item">

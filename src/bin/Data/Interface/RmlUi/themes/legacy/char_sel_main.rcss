@@ -1,5 +1,30 @@
-/* Character-selection controls retain their anchors and click targets. Shared blank frames
-   and fitted captions support translated labels in the existing scene-bar dimensions. */
+/* Character-selection controls retain their anchors and click targets. The original
+   Simplified Chinese sheets include their captions. Other locales use shared blank frames. */
+
+@spritesheet charsel-create-sheet
+{
+	src: "../../../b_create.tga";
+	charsel-create-idle: 0px 0px 54px 30px;
+	charsel-create-hover: 0px 30px 54px 30px;
+	charsel-create-pressed: 0px 60px 54px 30px;
+	charsel-create-disabled: 0px 90px 54px 30px;
+}
+@spritesheet charsel-connect-sheet
+{
+	src: "../../../b_connect.tga";
+	charsel-connect-idle: 0px 0px 54px 30px;
+	charsel-connect-hover: 0px 30px 54px 30px;
+	charsel-connect-pressed: 0px 60px 54px 30px;
+	charsel-connect-disabled: 0px 90px 54px 30px;
+}
+@spritesheet charsel-delete-sheet
+{
+	src: "../../../b_delete.tga";
+	charsel-delete-idle: 0px 0px 54px 30px;
+	charsel-delete-hover: 0px 30px 54px 30px;
+	charsel-delete-pressed: 0px 60px 54px 30px;
+	charsel-delete-disabled: 0px 90px 54px 30px;
+}
 
 @spritesheet charsel-orange-sheet
 {
@@ -70,6 +95,22 @@
 #btn_create_item .btn-icon-caption.disabled,
 #btn_connect_item .btn-icon-caption.disabled,
 #btn_delete_item .btn-icon-caption.disabled { color: #d6d6d6; }
+
+.original-buttons #btn_create { decorator: image(charsel-create-idle); }
+.original-buttons #btn_create:hover { decorator: image(charsel-create-hover); }
+.original-buttons #btn_create:active { decorator: image(charsel-create-pressed); }
+.original-buttons #btn_create.disabled { decorator: image(charsel-create-disabled); }
+.original-buttons #btn_connect { decorator: image(charsel-connect-idle); }
+.original-buttons #btn_connect:hover { decorator: image(charsel-connect-hover); }
+.original-buttons #btn_connect:active { decorator: image(charsel-connect-pressed); }
+.original-buttons #btn_connect.disabled { decorator: image(charsel-connect-disabled); }
+.original-buttons #btn_delete { decorator: image(charsel-delete-idle); }
+.original-buttons #btn_delete:hover { decorator: image(charsel-delete-hover); }
+.original-buttons #btn_delete:active { decorator: image(charsel-delete-pressed); }
+.original-buttons #btn_delete.disabled { decorator: image(charsel-delete-disabled); }
+.original-buttons #btn_create_item .btn-icon-caption,
+.original-buttons #btn_connect_item .btn-icon-caption,
+.original-buttons #btn_delete_item .btn-icon-caption { display: none; }
 
 /* Flat, semi-transparent backing strip behind the (rarely shown) account-block message. */
 .info-bar {

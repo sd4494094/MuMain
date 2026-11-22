@@ -254,6 +254,7 @@ private:
         bool connectDisabled = false;
         bool deleteDisabled = false;
         bool accountBlockHidden = true;
+        bool useOriginalButtons = false;
         Rml::String createLabel, menuLabel, connectLabel, deleteLabel;
         Rml::String accountBlockLine1;
         Rml::String accountBlockLine2;

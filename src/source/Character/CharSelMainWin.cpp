@@ -153,6 +153,7 @@ void CCharSelMainWin::Create()
 
 void CCharSelMainWin::BindRmlModel(Rml::DataModelConstructor& c, CharSelMainRmlModel& model)
 {
+    c.Bind("original_buttons", &model.useOriginalButtons);
     c.Bind("create_label", &model.createLabel);
     c.Bind("menu_label", &model.menuLabel);
     c.Bind("connect_label", &model.connectLabel);
@@ -353,6 +354,9 @@ void CCharSelMainWin::SyncRmlModel()
     syncBool(&CharSelMainRmlModel::connectDisabled, "connect_disabled", !m_bConnectEnabled);
     syncBool(&CharSelMainRmlModel::deleteDisabled, "delete_disabled", !m_bDeleteEnabled);
     syncBool(&CharSelMainRmlModel::accountBlockHidden, "account_block_hidden", !m_bAccountBlockItem);
+
+    syncBool(&CharSelMainRmlModel::useOriginalButtons, "original_buttons",
+             std::string_view(I18N::GetCurrentLocale()) == "zh-CN");
 
     SyncRmlLabels();
 }
