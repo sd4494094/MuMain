@@ -15276,6 +15276,15 @@ void InsertBuffLogicalEffect(eBuffState buff, OBJECT* o, const int bufftime)
             UI::Windows::Show(mu::ui::window::INTERFACE_DUELWATCH_USERLIST);
         }
         break;
+        case EFFECT_HAWK_FIGURINE:
+        case EFFECT_GOAT_FIGURINE:
+        case EFFECT_OAK_CHARM:
+        case EFFECT_MAPLE_CHARM:
+        case EFFECT_GOLDEN_OAK_CHARM:
+        case EFFECT_GOLDEN_MAPLE_CHARM:
+        case EFFECT_WORN_HORSESHOE:
+            TheBuffTimeControl().SetServerBuffDuration(buff, bufftime);
+            break;
         case eBuff_HonorOfGladiator:
         {
             g_RegisterBuffTime(buff, bufftime);
@@ -15434,6 +15443,15 @@ void ClearBuffLogicalEffect(eBuffState buff, OBJECT* o)
             UI::Windows::Show(mu::ui::window::INTERFACE_BUFF_WINDOW);
         }
         break;
+        case EFFECT_HAWK_FIGURINE:
+        case EFFECT_GOAT_FIGURINE:
+        case EFFECT_OAK_CHARM:
+        case EFFECT_MAPLE_CHARM:
+        case EFFECT_GOLDEN_OAK_CHARM:
+        case EFFECT_GOLDEN_MAPLE_CHARM:
+        case EFFECT_WORN_HORSESHOE:
+            TheBuffTimeControl().SetServerBuffDuration(buff, 0);
+            break;
         case eBuff_HonorOfGladiator:
         {
             g_UnRegisterBuffTime(buff);

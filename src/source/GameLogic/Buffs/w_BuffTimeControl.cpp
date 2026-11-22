@@ -135,8 +135,32 @@ bool BuffTimeControl::UnRegisterBuffTime(eBuffState bufftype)
     return false;
 }
 
+void BuffTimeControl::SetServerBuffDuration(eBuffState bufftype, int remainingSeconds)
+{
+    if (remainingSeconds <= 0)
+    {
+        m_ServerBuffDeadlines.erase(bufftype);
+        return;
+    }
+
+    // Each packet names one effect. Two icons in the same data-table group can receive different durations.
+    m_ServerBuffDeadlines.insert_or_assign(bufftype,
+        std::chrono::steady_clock::now() + std::chrono::seconds(remainingSeconds));
+}
+
 void BuffTimeControl::GetBuffStringTime(eBuffState bufftype, std::wstring& timeText)
 {
+    if (const auto deadline = m_ServerBuffDeadlines.find(bufftype); deadline != m_ServerBuffDeadlines.end())
+    {
+        timeText.clear();
+        const auto remaining = deadline->second - std::chrono::steady_clock::now();
+        if (remaining > std::chrono::steady_clock::duration::zero())
+        {
+            GetStringTime(static_cast<DWORD>(std::chrono::ceil<std::chrono::seconds>(remaining).count()), timeText, true);
+        }
+        return;
+    }
+
     for (BuffTimeInfoMap::iterator iter = m_BuffTimeList.begin(); iter != m_BuffTimeList.end(); ++iter)
     {
         BuffTimeInfo& bufftimeinfo = (*iter).second;

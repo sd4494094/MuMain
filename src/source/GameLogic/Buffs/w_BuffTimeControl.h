@@ -1,5 +1,7 @@
 #pragma once
 
+#include <chrono>
+
 SmartPointer(BuffTimeControl);
 
 class BuffTimeControl
@@ -12,6 +14,7 @@ public:
     void RegisterBuffTime(eBuffState bufftype, DWORD curbufftime);
     bool UnRegisterBuffTime(eBuffState bufftype);
     bool IsBuffTime(eBuffTimeType bufftype);
+    void SetServerBuffDuration(eBuffState bufftype, int remainingSeconds);
 
 public:
     void GetBuffStringTime(eBuffState bufftype, std::wstring& timeText);
@@ -39,4 +42,5 @@ private:
 
 private:
     BuffTimeInfoMap m_BuffTimeList;
+    std::map<eBuffState, std::chrono::steady_clock::time_point> m_ServerBuffDeadlines;
 };
