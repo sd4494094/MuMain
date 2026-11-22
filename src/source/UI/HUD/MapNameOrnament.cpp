@@ -77,7 +77,10 @@ std::optional<MapIcon> ReadPlacement(const std::string& image, const Json& place
     const auto includesSwirls = placement.find("includesSwirls");
     const bool fullOrnament = includesSwirls != placement.end() && includesSwirls->is_boolean()
         && includesSwirls->get<bool>();
-    return MapIcon{image, *x, *y, *width, *height, fullOrnament};
+    const auto title = placement.find("originalTitleZhCn");
+    const auto originalTitle = title != placement.end() && title->is_string()
+        ? title->get<std::string>() : std::string{};
+    return MapIcon{image, *x, *y, *width, *height, fullOrnament, originalTitle};
 }
 
 std::string ReadFileText(const char* name)

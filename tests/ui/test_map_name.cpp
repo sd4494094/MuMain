@@ -563,6 +563,58 @@ TEST_CASE("map-name ornament files leave out what they do not describe [ui][map-
     CHECK_FALSE(ornament.Read(layout, "[]"));
 }
 
+TEST_CASE("map-name switches the original Chinese bitmap with the locale and map [ui][map-name]")
+{
+    MapNameFixture fixture;
+    MapNameProbe banner;
+    banner.Init();
+    for (const char* theme : {"legacy", "modern"})
+    {
+        CAPTURE(theme);
+        UI::RmlBridge::SetActiveThemeName(theme);
+        UI::RmlBridge::ReloadAllThemedDocuments();
+        gMapManager.WorldActive = WD_7ATLANSE;
+        banner.ShowMapName();
+        banner.Render();
+        REQUIRE(banner.Document() != nullptr);
+        auto& document = *banner.Document();
+        auto* raw = document.GetElementById("original_title");
+        auto* name = document.GetElementById("name_room");
+        REQUIRE(raw != nullptr);
+        REQUIRE(name != nullptr);
+        I18N::SetLocale("zh-CN");
+        fixture.Refresh();
+        CHECK(raw->IsVisible());
+        CHECK_FALSE(name->IsVisible());
+        CHECK_FALSE(banner.Model().sharedSwirls);
+        CHECK(raw->GetAttribute<Rml::String>("src", "") == "/Data/Interface/atlans.tga");
+        CHECK(raw->GetAttribute<Rml::String>("alt", "") == "亚特兰蒂斯");
+        CheckBounds(*raw, *document.GetElementById("banner"));
+
+        I18N::SetLocale("ja");
+        fixture.Refresh();
+        CHECK_FALSE(raw->IsVisible());
+        CHECK(name->IsVisible());
+        CHECK(banner.Model().sharedSwirls);
+        CHECK(banner.Model().mapName == StringUtils::WideToNarrow(I18N::Game::Atlans));
+
+        I18N::SetLocale("zh-CN");
+        gMapManager.WorldActive = WD_33AIDA;
+        banner.ShowMapName();
+        fixture.Refresh();
+        CHECK_FALSE(raw->IsVisible());
+        CHECK(name->IsVisible());
+        CHECK_FALSE(banner.Model().sharedSwirls);
+        gMapManager.WorldActive = WD_35CRYWOLF_2ND;
+        banner.ShowMapName();
+        fixture.Refresh();
+        CHECK(raw->IsVisible());
+        CHECK_FALSE(name->IsVisible());
+        CHECK(raw->GetAttribute<Rml::String>("src", "") == "/Data/Interface/crywolffortress.tga");
+        I18N::SetLocale("en");
+    }
+}
+
 TEST_CASE("map-name bundled italic family and missing-font fallback stay paired [ui][map-name]")
 {
     for (const char* name : {"legacy", "modern"})

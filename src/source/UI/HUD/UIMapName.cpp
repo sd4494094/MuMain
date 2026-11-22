@@ -44,6 +44,7 @@ void CUIMapName::RefreshName()
     SyncField(m_RmlView.Binder(), &MapNameRmlModel::language, "language", Rml::String(I18N::GetCurrentLocale()));
     SyncField(m_RmlView.Binder(), &MapNameRmlModel::strifeText, "strife_text",
               StringUtils::WideToNarrow(I18N::Game::BattleZone));
+    RefreshIcon();
 }
 
 void CUIMapName::RefreshIcon()
@@ -51,10 +52,21 @@ void CUIMapName::RefreshIcon()
     using UI::MapName::MapNameRmlModel;
     const auto* icon = UI::MapName::GetMapNameOrnament().FindIcon(gMapManager.WorldActive);
     auto& binder = m_RmlView.Binder();
-    SyncField(binder, &MapNameRmlModel::icon, "icon", icon != nullptr);
-    SyncField(binder, &MapNameRmlModel::sharedSwirls, "shared_swirls", icon == nullptr || !icon->includesSwirls);
+    const auto originalTitle = icon != nullptr && m_RmlView.GetModel().language == "zh-CN"
+        ? icon->originalTitleZhCn : Rml::String{};
+    const bool useOriginalTitle = !originalTitle.empty();
+    SyncField(binder, &MapNameRmlModel::originalTitle, "original_title", originalTitle);
+    SyncField(binder, &MapNameRmlModel::icon, "icon", icon != nullptr && !useOriginalTitle);
+    SyncField(binder, &MapNameRmlModel::sharedSwirls, "shared_swirls",
+              !useOriginalTitle && (icon == nullptr || !icon->includesSwirls));
     if (icon == nullptr)
         return;
+    if (useOriginalTitle)
+    {
+        SyncField(binder, &MapNameRmlModel::originalTitleSource, "original_title_source",
+                  Rml::CreateString("/%s/%s.tga", UI::MapName::OriginalTitleDirectory, icon->image.c_str()));
+        return;
+    }
     SyncField(binder, &MapNameRmlModel::iconSource, "icon_source",
               Rml::CreateString("/%s/%s.tga", UI::MapName::OrnamentDirectory, icon->image.c_str()));
     SyncField(binder, &MapNameRmlModel::iconStyle, "icon_style",
@@ -80,7 +92,6 @@ void CUIMapName::ShowMapName()
     m_dwDeltaTickSum = 0;
 
     RefreshName();
-    RefreshIcon();
     if (gMapManager.WorldActive == WD_40AREA_FOR_GM || m_RmlView.GetModel().mapName.empty())
     {
         m_eState = HIDE;
@@ -149,6 +160,8 @@ void CUIMapName::BindRmlModel(Rml::DataModelConstructor& c, UI::MapName::MapName
     c.Bind("shared_swirls", &model.sharedSwirls);
     c.Bind("icon_source", &model.iconSource);
     c.Bind("icon_style", &model.iconStyle);
+    c.Bind("original_title", &model.originalTitle);
+    c.Bind("original_title_source", &model.originalTitleSource);
     c.Bind("strife", &model.strife);
     c.Bind("strife_text", &model.strifeText);
 }

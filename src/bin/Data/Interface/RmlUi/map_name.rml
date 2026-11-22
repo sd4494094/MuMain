@@ -14,8 +14,10 @@
 			<img id="swirl_left" class="ornament" data-if="shared_swirls" src="/Data/Interface/MapNameOrnament/SwirlLeft.tga"/>
 			<img id="swirl_right" class="ornament" data-if="shared_swirls" src="/Data/Interface/MapNameOrnament/SwirlRight.tga"/>
 			<img id="icon" class="ornament" data-if="icon" data-attr-src="icon_source" data-attr-style="icon_style"/>
+			<img id="original_title" class="ornament" data-if="original_title != ''" data-attr-src="original_title_source"
+			     data-attr-alt="original_title"/>
 		</div>
-		<div id="name_room" data-class-lang-ja="language == 'ja'">
+		<div id="name_room" data-if="original_title == ''" data-class-lang-ja="language == 'ja'">
 			<div id="name" class="name-layer"><span id="name_text" class="text-fit">{{map_name}}</span></div>
 			<div id="name_shine_host" class="name-layer"><span id="name_shine" class="text-fit">{{map_name}}</span></div>
 		</div>

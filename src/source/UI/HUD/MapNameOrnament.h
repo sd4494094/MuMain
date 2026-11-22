@@ -10,6 +10,7 @@ namespace UI::MapName
 // out of the original map-name images and wrote where each piece sat in them (Layout.json).
 // MapIcons.json says which icon each map shows.
 inline constexpr const char* OrnamentDirectory = "Data/Interface/MapNameOrnament";
+inline constexpr const char* OriginalTitleDirectory = "Data/Interface";
 
 // A map's icon: its image's file name without extension, and where it sits on the banner in the
 // original 166 x 90 image's pixels.
@@ -21,6 +22,7 @@ struct MapIcon
     float width = 0.f;
     float height = 0.f;
     bool includesSwirls = false;
+    std::string originalTitleZhCn;
 };
 
 class MapNameOrnament

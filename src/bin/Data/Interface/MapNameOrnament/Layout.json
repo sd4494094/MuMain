@@ -19,46 +19,53 @@
   },
   "icons": {
     "aida": {
-      "x": 63,
-      "y": 45,
-      "width": 42,
-      "height": 34
+      "x": 0,
+      "y": 0,
+      "width": 166,
+      "height": 90,
+      "includesSwirls": true
     },
     "atlans": {
       "x": 55,
       "y": 44,
       "width": 55,
-      "height": 33
+      "height": 33,
+      "originalTitleZhCn": "亚特兰蒂斯"
     },
     "BalgasBarrack": {
       "x": 60,
       "y": 43,
       "width": 47,
-      "height": 42
+      "height": 42,
+      "originalTitleZhCn": "巴卡斯兵营"
     },
     "BalgasRefuge": {
-      "x": 60,
-      "y": 43,
-      "width": 47,
-      "height": 42
+      "x": 0,
+      "y": 0,
+      "width": 166,
+      "height": 90,
+      "includesSwirls": true
     },
     "bloodcastle": {
       "x": 65,
       "y": 36,
       "width": 42,
-      "height": 50
+      "height": 50,
+      "originalTitleZhCn": "血色城堡"
     },
     "chaoscastle": {
       "x": 61,
       "y": 43,
       "width": 47,
-      "height": 39
+      "height": 39,
+      "originalTitleZhCn": "赤色要塞"
     },
     "crywolffortress": {
       "x": 55,
       "y": 39,
       "width": 56,
-      "height": 45
+      "height": 45,
+      "originalTitleZhCn": "狼魂要塞"
     },
     "devias": {
       "x": 0,
@@ -71,7 +78,8 @@
       "x": 60,
       "y": 43,
       "width": 46,
-      "height": 35
+      "height": 35,
+      "originalTitleZhCn": "恶魔广场"
     },
     "Doppelganger": {
       "x": 0,
@@ -91,7 +99,8 @@
       "x": 56,
       "y": 45,
       "width": 54,
-      "height": 32
+      "height": 32,
+      "originalTitleZhCn": "地下城"
     },
     "Elbeland": {
       "x": 0,
@@ -118,7 +127,8 @@
       "x": 56,
       "y": 42,
       "width": 50,
-      "height": 44
+      "height": 44,
+      "originalTitleZhCn": "幻影寺院"
     },
     "Kalima": {
       "x": 0,
@@ -201,7 +211,8 @@
       "x": 55,
       "y": 42,
       "width": 53,
-      "height": 35
+      "height": 35,
+      "originalTitleZhCn": "魔炼之地"
     },
     "pkfield": {
       "x": 0,
@@ -221,7 +232,8 @@
       "x": 57,
       "y": 45,
       "width": 48,
-      "height": 38
+      "height": 38,
+      "originalTitleZhCn": "竞技场"
     },
     "SwampOfCalmness": {
       "x": 0,
@@ -234,7 +246,8 @@
       "x": 57,
       "y": 42,
       "width": 49,
-      "height": 41
+      "height": 41,
+      "originalTitleZhCn": "死亡沙漠"
     }
   }
 }

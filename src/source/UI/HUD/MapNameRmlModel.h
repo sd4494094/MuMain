@@ -14,6 +14,8 @@ struct MapNameRmlModel
     bool sharedSwirls = true;
     Rml::String iconSource; // Data/Interface/MapNameOrnament/<image>
     Rml::String iconStyle;  // where the icon sits on the banner
+    Rml::String originalTitle;
+    Rml::String originalTitleSource;
     bool strife = false;    // a Gens battle map: the strife banner above the name
     Rml::String strifeText; // localized battle-zone warning
 };
