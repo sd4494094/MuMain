@@ -52,6 +52,7 @@ void CUIMapName::RefreshIcon()
     const auto* icon = UI::MapName::GetMapNameOrnament().FindIcon(gMapManager.WorldActive);
     auto& binder = m_RmlView.Binder();
     SyncField(binder, &MapNameRmlModel::icon, "icon", icon != nullptr);
+    SyncField(binder, &MapNameRmlModel::sharedSwirls, "shared_swirls", icon == nullptr || !icon->includesSwirls);
     if (icon == nullptr)
         return;
     SyncField(binder, &MapNameRmlModel::iconSource, "icon_source",
@@ -145,6 +146,7 @@ void CUIMapName::BindRmlModel(Rml::DataModelConstructor& c, UI::MapName::MapName
     c.Bind("map_name", &model.mapName);
     c.Bind("language", &model.language);
     c.Bind("icon", &model.icon);
+    c.Bind("shared_swirls", &model.sharedSwirls);
     c.Bind("icon_source", &model.iconSource);
     c.Bind("icon_style", &model.iconStyle);
     c.Bind("strife", &model.strife);

@@ -11,8 +11,8 @@
 	<div id="banner" data-style-opacity="alpha">
 		<span id="strife" class="center-x text-fit" data-if="strife">{{strife_text}}</span>
 		<div id="ornaments" class="center-x">
-			<img id="swirl_left" class="ornament" src="/Data/Interface/MapNameOrnament/SwirlLeft.tga"/>
-			<img id="swirl_right" class="ornament" src="/Data/Interface/MapNameOrnament/SwirlRight.tga"/>
+			<img id="swirl_left" class="ornament" data-if="shared_swirls" src="/Data/Interface/MapNameOrnament/SwirlLeft.tga"/>
+			<img id="swirl_right" class="ornament" data-if="shared_swirls" src="/Data/Interface/MapNameOrnament/SwirlRight.tga"/>
 			<img id="icon" class="ornament" data-if="icon" data-attr-src="icon_source" data-attr-style="icon_style"/>
 		</div>
 		<div id="name_room" data-class-lang-ja="language == 'ja'">

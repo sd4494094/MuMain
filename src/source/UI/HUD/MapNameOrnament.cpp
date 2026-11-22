@@ -74,7 +74,10 @@ std::optional<MapIcon> ReadPlacement(const std::string& image, const Json& place
     const auto height = ReadFiniteFloat(placement, "height");
     if (!x || !y || !width || !height || *width <= 0.f || *height <= 0.f)
         return std::nullopt;
-    return MapIcon{image, *x, *y, *width, *height};
+    const auto includesSwirls = placement.find("includesSwirls");
+    const bool fullOrnament = includesSwirls != placement.end() && includesSwirls->is_boolean()
+        && includesSwirls->get<bool>();
+    return MapIcon{image, *x, *y, *width, *height, fullOrnament};
 }
 
 std::string ReadFileText(const char* name)

@@ -11,6 +11,7 @@ struct MapNameRmlModel
     Rml::String mapName;
     Rml::String language;   // the game's locale ("ja"): a theme can draw a language in its own face
     bool icon = false;      // the map's icon between the swirls
+    bool sharedSwirls = true;
     Rml::String iconSource; // Data/Interface/MapNameOrnament/<image>
     Rml::String iconStyle;  // where the icon sits on the banner
     bool strife = false;    // a Gens battle map: the strife banner above the name

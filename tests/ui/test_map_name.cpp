@@ -416,12 +416,15 @@ TEST_CASE("map-name text uses final-size rasters without deformation across them
                         CHECK(position.x + size.x / 2.f == doctest::Approx(viewport.x / 2.f).epsilon(0.002));
                         CHECK(std::abs(size.x - std::min(384.f * dp, viewport.x * 0.9f)) <= PixelTolerance);
                         CHECK(std::abs(size.y - 90.f * dp) <= PixelTolerance);
-                        for (const char* piece : {"swirl_left", "swirl_right", "icon"})
+                        for (const char* id : {"swirl_left", "swirl_right"})
                         {
-                            CAPTURE(piece);
-                            REQUIRE(document->GetElementById(piece) != nullptr);
-                            CheckBounds(*document->GetElementById(piece), *frame);
+                            CAPTURE(id);
+                            auto* swirl = document->GetElementById(id);
+                            REQUIRE(swirl != nullptr);
+                            CHECK_FALSE(swirl->IsVisible());
                         }
+                        REQUIRE(document->GetElementById("icon") != nullptr);
+                        CheckBounds(*document->GetElementById("icon"), *frame);
                         // Fitting changes the raster font size; the drawn glyph geometry stays at 1:1.
                         Rml::Vector2f textPosition, textSize;
                         REQUIRE(UI::RmlBridge::DrawnBox(*text, Rml::BoxArea::Border, textPosition, textSize));
@@ -516,18 +519,31 @@ TEST_CASE("map-name icon follows the map from the ornament files [ui][map-name]"
     gMapManager.WorldActive = WD_0LORENCIA;
     banner.ShowMapName();
     CHECK(banner.Model().icon);
+    CHECK_FALSE(banner.Model().sharedSwirls);
     CHECK(banner.Model().iconSource == "/Data/Interface/MapNameOrnament/lorencia.tga");
-    CHECK(banner.Model().iconStyle == "left: 59dp; top: 46dp; width: 43dp; height: 36dp;");
+    CHECK(banner.Model().iconStyle == "left: 0dp; top: 0dp; width: 166dp; height: 90dp;");
     for (int map : {static_cast<int>(WD_11BLOODCASTLE1), 17, 52})
     {
         CAPTURE(map);
         gMapManager.WorldActive = map;
         banner.ShowMapName();
+        CHECK(banner.Model().sharedSwirls);
         CHECK(banner.Model().iconSource == "/Data/Interface/MapNameOrnament/bloodcastle.tga");
+    }
+    banner.Render();
+    fixture.Refresh();
+    REQUIRE(banner.Document() != nullptr);
+    for (const char* id : {"swirl_left", "swirl_right", "icon"})
+    {
+        CAPTURE(id);
+        auto* art = banner.Document()->GetElementById(id);
+        REQUIRE(art != nullptr);
+        CHECK(art->IsVisible());
     }
     gMapManager.WorldActive = 43;
     banner.ShowMapName();
     CHECK_FALSE(banner.Model().icon);
+    CHECK(banner.Model().sharedSwirls);
 }
 
 TEST_CASE("map-name ornament files leave out what they do not describe [ui][map-name]")
