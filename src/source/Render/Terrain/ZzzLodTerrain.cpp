@@ -813,7 +813,8 @@ bool OpenTerrainHeight(wchar_t* filename)
 
     long fileSize = ftell(fp);
     const long RequiredSize = Size + 4;
-    if (HasExtendedHeightHeader(fp))
+    const bool hasExtendedHeader = HasExtendedHeightHeader(fp);
+    if (hasExtendedHeader && fileSize != RequiredSize)
     {
         fclose(fp);
         return OpenTerrainHeightNew(filename);
@@ -857,6 +858,20 @@ bool OpenTerrainHeight(wchar_t* filename)
         MessageBox(g_hWnd, Text, NULL, MB_OK);
         SendMessage(g_hWnd, WM_DESTROY, 0, 0);
         return false;
+    }
+
+    // Some legacy flat height fields have a 24-bit BMP header but store a single
+    // repeated height byte after it. Keep rejecting short extended files with non-flat data.
+    if (hasExtendedHeader)
+    {
+        const auto* body = Buffer + ExtendedHeightHeaderSize;
+        const auto* bodyEnd = Buffer + Size;
+        if (!std::all_of(body, bodyEnd, [value = *body](unsigned char byte) { return byte == value; }))
+        {
+            delete[] Buffer;
+            DataFileIO::ReportUnusableFile(FileName, L"File corrupted.");
+            return false;
+        }
     }
 
     memcpy(BMPHeader, Buffer, Index);
