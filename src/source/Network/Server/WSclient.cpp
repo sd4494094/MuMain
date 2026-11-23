@@ -20,6 +20,7 @@
 #include "UI/NPCs/LevelingWarpDialogue.h"
 #include "Network/Server/LevelingWarpDialogPacket.h"
 #include "Network/Server/ResetNpcDialogPacket.h"
+#include "Network/Server/ChatPacket.h"
 #include "UI/Quests/QuestUpdates.h"
 #include "UI/Options/OptionUpdates.h"
 #include "UI/MuHelper/MuHelperUpdates.h"
@@ -1851,7 +1852,7 @@ void ReceiveTradeInventoryExtended(std::span<const BYTE> ReceiveBuffer)
     g_ConsoleDebug->Write(MCD_RECEIVE, L"0x31 [ReceiveTradeInventoryExtended]");
 }
 
-void ReceiveChat(const BYTE* ReceiveBuffer)
+void ReceiveChat(std::span<const BYTE> packet)
 {
     if (SceneFlag == LOG_IN_SCENE)
     {
@@ -1860,21 +1861,17 @@ void ReceiveChat(const BYTE* ReceiveBuffer)
     }
     else
     {
-        auto Data = (LPPCHATING)ReceiveBuffer;
-
-        wchar_t ID[MAX_USERNAME_SIZE + 1]{};
-        CMultiLanguage::ConvertFromUtf8(ID, Data->ID, MAX_USERNAME_SIZE);
-        ID[MAX_USERNAME_SIZE] = L'\0';
-
-        const auto messageSize = Data->Header.Size - MAX_USERNAME_SIZE - sizeof(PBMSG_HEADER);
-        wchar_t Text[MAX_CHAT_SIZE + 1]{};
-        CMultiLanguage::ConvertFromUtf8(Text, Data->ChatText);
-        Text[MAX_CHAT_SIZE] = L'\0';
+        auto chat = Network::ChatPacket::Parse(packet);
+        if (!chat)
+            return;
+        auto* ID = chat->sender.data();
+        auto& text = chat->text;
+        const wchar_t* Text = text.c_str();
 
         // The prefix the branches below consume is what says which channel
         // this line belongs to; it is read before they shift it away.
         const char* chatKind = Text[0] == L'~'                        ? "party"
-                               : (Text[0] == L'@' && Text[1] == L'@') ? "union"
+                               : text.starts_with(L"@@")             ? "union"
                                : Text[0] == L'@'                      ? "guild"
                                : Text[0] == L'$'                      ? "gens"
                                : Text[0] == L'#'                      ? "gm"
@@ -1882,32 +1879,28 @@ void ReceiveChat(const BYTE* ReceiveBuffer)
 
         if (Text[0] == L'~')
         {
-            for (int i = 0; i < messageSize - 1; i++)
-                Text[i] = Text[i + 1];
+            Text += 1;
             UI::Chat::PostChat(ID, Text, mu::ui::window::TYPE_PARTY_MESSAGE);
         }
-        else if (Text[0] == L'@' && Text[1] == L'@')
+        else if (text.starts_with(L"@@"))
         {
-            for (int i = 0; i < messageSize - 2; i++)
-                Text[i] = Text[i + 2];
+            Text += 2;
             UI::Chat::PostChat(ID, Text, mu::ui::window::TYPE_UNION_MESSAGE);
         }
         else if (Text[0] == L'@')
         {
-            for (int i = 0; i < messageSize - 1; i++)
-                Text[i] = Text[i + 1];
+            Text += 1;
             UI::Chat::PostChat(ID, Text, mu::ui::window::TYPE_GUILD_MESSAGE);
         }
         else if (Text[0] == L'$')
         {
-            for (int i = 0; i < messageSize - 1; i++)
-                Text[i] = Text[i + 2];
+            // The server emits a two-character prefix for gens chat.
+            Text += std::min<std::size_t>(2, text.size());
             UI::Chat::PostChat(ID, Text, mu::ui::window::TYPE_GENS_MESSAGE);
         }
         else if (Text[0] == L'#')
         {
-            for (int i = 0; i < messageSize - 1; i++)
-                Text[i] = Text[i + 1];
+            Text += 1;
 
             CHARACTER* pFindGm = nullptr;
 
@@ -1969,23 +1962,18 @@ void ReceiveChat(const BYTE* ReceiveBuffer)
     }
 }
 
-void ReceiveChatWhisper(const BYTE* ReceiveBuffer)
+void ReceiveChatWhisper(std::span<const BYTE> packet)
 {
     if (UI::Chat::IsWhisperBlocked())
     {
         return;
     }
 
-    auto Data = (LPPCHATING)ReceiveBuffer;
-
-    wchar_t ID[MAX_USERNAME_SIZE + 1]{};
-    CMultiLanguage::ConvertFromUtf8(ID, Data->ID, MAX_USERNAME_SIZE);
-    ID[MAX_USERNAME_SIZE] = L'\0';
-
-    const auto messageSize = Data->Header.Size - MAX_USERNAME_SIZE - sizeof(PBMSG_HEADER);
-    wchar_t Text[MAX_CHAT_SIZE + 1]{};
-    CMultiLanguage::ConvertFromUtf8(Text, Data->ChatText, messageSize);
-    Text[messageSize] = L'\0';
+    auto chat = Network::ChatPacket::Parse(packet);
+    if (!chat)
+        return;
+    auto* ID = chat->sender.data();
+    const auto* Text = chat->text.c_str();
 
     UI::Chat::Whisper::Register(10, ID);
 
@@ -13418,6 +13406,9 @@ void ReceiveDarkside(const BYTE* ReceiveBuffer)
 
 static void ProcessPacket(const BYTE* ReceiveBuffer, int32_t Size)
 {
+    if (Size < 3 || (Size < 4 && ReceiveBuffer[0] % 2 == 0))
+        return;
+
     auto received_span = std::span<const BYTE>(ReceiveBuffer, Size);
     BYTE HeadCode = 0;
     BOOL bEncrypted = ReceiveBuffer[0] >= 0xC3;
@@ -13695,13 +13686,13 @@ static void ProcessPacket(const BYTE* ReceiveBuffer, int32_t Size)
         break;
     }
     case 0x00: // chat
-        ReceiveChat(ReceiveBuffer);
+        ReceiveChat(received_span);
         break;
     case 0x01: // chat
         ReceiveChatKey(ReceiveBuffer);
         break;
     case 0x02: // chat whisper
-        ReceiveChatWhisper(ReceiveBuffer);
+        ReceiveChatWhisper(received_span);
         break;
     case 0x03:
         ReceiveCheckSumRequest(ReceiveBuffer);
