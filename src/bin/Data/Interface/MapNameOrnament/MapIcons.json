@@ -37,7 +37,7 @@
     { "map": 34, "icon": "crywolffortress" },
     { "map": 35, "icon": "crywolffortress" },
     { "map": 36, "icon": "lostkalima" },
-    { "map": 37, "icon": "kantru" },
+    { "map": 37, "icon": "kantru", "originalTitleZhCn": "坎特鲁" },
     { "map": 38, "icon": "kantru" },
     { "map": 39, "icon": "kantru" },
     { "map": 41, "icon": "BalgasBarrack" },

@@ -77,7 +77,13 @@ std::optional<MapArtRect> ReadRect(const Json& placement)
     return MapArtRect{*x, *y, *width, *height};
 }
 
-std::optional<MapIcon> ReadPlacement(const std::string& image, const Json& placement)
+const std::string* ReadOriginalTitle(const Json& object)
+{
+    const auto title = object.find("originalTitleZhCn");
+    return title != object.end() ? title->get_ptr<const std::string*>() : nullptr;
+}
+
+std::optional<MapIcon> ReadPlacement(const std::string& image, const Json& placement, const Json& mapping)
 {
     const auto rect = ReadRect(placement);
     if (!rect)
@@ -86,12 +92,12 @@ std::optional<MapIcon> ReadPlacement(const std::string& image, const Json& place
     const auto includesSwirls = placement.find("includesSwirls");
     const bool fullOrnament =
         includesSwirls != placement.end() && includesSwirls->is_boolean() && includesSwirls->get<bool>();
-    const auto title = placement.find("originalTitleZhCn");
-    const auto originalTitle =
-        title != placement.end() && title->is_string() ? title->get<std::string>() : std::string{};
+    const auto* title = ReadOriginalTitle(mapping);
+    if (title == nullptr)
+        title = ReadOriginalTitle(placement);
     const auto titleRect = placement.find("originalTitleRect");
     const auto originalRect = titleRect != placement.end() ? ReadRect(*titleRect) : std::nullopt;
-    return MapIcon{image, *rect, fullOrnament, originalTitle, originalRect};
+    return MapIcon{image, *rect, fullOrnament, title != nullptr ? *title : std::string{}, originalRect};
 }
 
 std::string ReadFileText(const char* name)
@@ -130,7 +136,7 @@ bool MapNameOrnament::Read(std::string_view layoutJson, std::string_view mapIcon
         const auto placement = icons.find(image);
         if (placement == icons.end())
             continue;
-        if (auto icon = ReadPlacement(image, *placement))
+        if (auto icon = ReadPlacement(image, *placement, entry))
             m_Icons[*map] = std::move(*icon);
     }
     return true;

@@ -574,16 +574,27 @@ TEST_CASE("map-name icon follows the map from the ornament files [ui][map-name]"
 
 TEST_CASE("map-name ornament files leave out what they do not describe [ui][map-name]")
 {
-    constexpr const char* layout = R"({"icons": {"lorencia": {"x": 59, "y": 46, "width": 43, "height": 36},
+    constexpr const char* layout = R"({"icons": {"lorencia": {"x": 59, "y": 46, "width": 43, "height": 36,
+                                                              "originalTitleZhCn": "勇者大陆"},
                                                  "broken": {"x": 1}}})";
     UI::MapName::MapNameOrnament ornament;
     REQUIRE(ornament.Read(layout, R"({"maps": [{"map": 0, "icon": "lorencia"}, {"map": 1, "icon": "missing"},
-                                              {"map": 2, "icon": "broken"}, {"map": "3", "icon": "lorencia"}]})"));
+                                              {"map": 2, "icon": "broken"}, {"map": "3", "icon": "lorencia"},
+                                              {"map": 4, "icon": "lorencia", "originalTitleZhCn": "地图标题"},
+                                              {"map": 5, "icon": "lorencia", "originalTitleZhCn": ""},
+                                              {"map": 6, "icon": "lorencia", "originalTitleZhCn": false}]})"));
     REQUIRE(ornament.FindIcon(0) != nullptr);
     CHECK(ornament.FindIcon(0)->image == "lorencia");
     CHECK(ornament.FindIcon(0)->ornamentRect.width == doctest::Approx(43.f));
+    CHECK(ornament.FindIcon(0)->originalTitleZhCn == "勇者大陆");
     for (int map : {1, 2, 3})
         CHECK(ornament.FindIcon(map) == nullptr);
+    REQUIRE(ornament.FindIcon(4) != nullptr);
+    REQUIRE(ornament.FindIcon(5) != nullptr);
+    REQUIRE(ornament.FindIcon(6) != nullptr);
+    CHECK(ornament.FindIcon(4)->originalTitleZhCn == "地图标题");
+    CHECK(ornament.FindIcon(5)->originalTitleZhCn.empty());
+    CHECK(ornament.FindIcon(6)->originalTitleZhCn == "勇者大陆");
     CHECK_FALSE(ornament.Read("{", R"({"maps": []})"));
     CHECK(ornament.FindIcon(0) == nullptr);
     CHECK_FALSE(ornament.Read(layout, "[]"));
@@ -667,6 +678,50 @@ TEST_CASE("map-name switches the original Chinese bitmap with the locale and map
             CHECK(raw->GetLocalStyleProperties().count(property) == 0);
         I18N::SetLocale("en");
     }
+}
+
+TEST_CASE("map-name only uses a shared Chinese bitmap where it represents the map [ui][map-name]")
+{
+    struct Group
+    {
+        int first;
+        int last;
+        const char* title;
+        const char* art;
+    };
+    constexpr Group groups[] = {{24, 29, "卡利玛", "Kalima"},
+                                {37, 37, "坎特鲁", "kantru"},
+                                {65, 68, "生魂广场", "Doppelganger"},
+                                {69, 72, "巴尔卡", "EmpireGuardian"},
+                                {80, 81, "卡伦特", "mapname_karutan"}};
+    MapNameFixture fixture;
+    MapNameProbe banner;
+    banner.Init();
+    I18N::SetLocale("zh-CN");
+    for (const auto& group : groups)
+    {
+        for (int map = group.first; map <= group.last; ++map)
+        {
+            CAPTURE(map);
+            gMapManager.WorldActive = map;
+            banner.ShowMapName();
+            CHECK(banner.Model().originalTitle == group.title);
+            CHECK(banner.Model().originalTitleSource == Rml::CreateString("/Data/Interface/%s.tga", group.art));
+        }
+    }
+    for (int map : {WD_38KANTURU_2ND, WD_39KANTURU_3RD})
+    {
+        gMapManager.WorldActive = map;
+        banner.ShowMapName();
+        CHECK(banner.Model().originalTitle.empty());
+        CHECK(banner.Model().mapName == StringUtils::WideToNarrow(gMapManager.FindMapName(map)));
+        CHECK(banner.Model().iconSource == "/Data/Interface/MapNameOrnament/kantru.tga");
+    }
+    gMapManager.WorldActive = WD_37KANTURU_1ST;
+    banner.ShowMapName();
+    I18N::SetLocale("en");
+    CHECK(banner.Model().originalTitle.empty());
+    CHECK(banner.Model().iconSource == "/Data/Interface/MapNameOrnament/kantru.tga");
 }
 
 TEST_CASE("map-name bundled italic family and missing-font fallback stay paired [ui][map-name]")

@@ -9,7 +9,7 @@ namespace UI::MapName
 {
 // The banner's ornament files: tools/MapNameFont/ornament.py cut the swirls and one icon per map
 // out of the original map-name images and wrote where each piece sat in them (Layout.json).
-// MapIcons.json says which icon each map shows.
+// MapIcons.json says which icon each map shows and can override its Chinese bitmap title.
 inline constexpr const char* OrnamentDirectory = "Data/Interface/MapNameOrnament";
 inline constexpr const char* OriginalTitleDirectory = "Data/Interface";
 

@@ -89,7 +89,8 @@
       "y": 0,
       "width": 166,
       "height": 90,
-      "includesSwirls": true
+      "includesSwirls": true,
+      "originalTitleZhCn": "生魂广场"
     },
     "duelarena": {
       "x": 0,
@@ -119,7 +120,8 @@
       "y": 0,
       "width": 166,
       "height": 90,
-      "includesSwirls": true
+      "includesSwirls": true,
+      "originalTitleZhCn": "巴尔卡"
     },
     "Icarus": {
       "x": 0,
@@ -141,7 +143,8 @@
       "y": 0,
       "width": 166,
       "height": 90,
-      "includesSwirls": true
+      "includesSwirls": true,
+      "originalTitleZhCn": "卡利玛"
     },
     "kantru": {
       "x": 0,
@@ -187,7 +190,8 @@
       "y": 0,
       "width": 166,
       "height": 90,
-      "includesSwirls": true
+      "includesSwirls": true,
+      "originalTitleZhCn": "卡伦特"
     },
     "MapName_MarketRolen": {
       "x": 0,
