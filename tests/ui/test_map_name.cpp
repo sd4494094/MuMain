@@ -628,9 +628,19 @@ TEST_CASE("map-name switches the original Chinese bitmap with the locale and map
         gMapManager.WorldActive = WD_33AIDA;
         banner.ShowMapName();
         fixture.Refresh();
+        CHECK(raw->IsVisible());
+        CHECK_FALSE(name->IsVisible());
+        CHECK(raw->GetAttribute<Rml::String>("src", "") == "/Data/Interface/aida.tga");
+        CHECK(raw->GetAttribute<Rml::String>("alt", "") == "幽暗森林");
+
+        I18N::SetLocale("en");
+        fixture.Refresh();
         CHECK_FALSE(raw->IsVisible());
         CHECK(name->IsVisible());
         CHECK_FALSE(banner.Model().sharedSwirls);
+        CHECK(banner.Model().iconSource == "/Data/Interface/MapNameOrnament/aida.tga");
+
+        I18N::SetLocale("zh-CN");
         gMapManager.WorldActive = WD_35CRYWOLF_2ND;
         banner.ShowMapName();
         fixture.Refresh();

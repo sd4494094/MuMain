@@ -23,7 +23,8 @@
       "y": 0,
       "width": 166,
       "height": 90,
-      "includesSwirls": true
+      "includesSwirls": true,
+      "originalTitleZhCn": "幽暗森林"
     },
     "atlans": {
       "x": 55,
@@ -44,7 +45,8 @@
       "y": 0,
       "width": 166,
       "height": 90,
-      "includesSwirls": true
+      "includesSwirls": true,
+      "originalTitleZhCn": "巴卡斯休息处"
     },
     "bloodcastle": {
       "x": 65,
@@ -94,7 +96,8 @@
       "y": 0,
       "width": 166,
       "height": 90,
-      "includesSwirls": true
+      "includesSwirls": true,
+      "originalTitleZhCn": "角斗场"
     },
     "dungeun": {
       "x": 56,
@@ -122,7 +125,8 @@
       "y": 0,
       "width": 166,
       "height": 90,
-      "includesSwirls": true
+      "includesSwirls": true,
+      "originalTitleZhCn": "天空之城"
     },
     "IllusionTemple": {
       "x": 56,
@@ -150,7 +154,8 @@
       "y": 0,
       "width": 166,
       "height": 90,
-      "includesSwirls": true
+      "includesSwirls": true,
+      "originalTitleZhCn": "罗兰峡谷"
     },
     "lorencia": {
       "x": 0,

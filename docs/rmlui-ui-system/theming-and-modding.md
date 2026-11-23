@@ -150,7 +150,9 @@ scenes from that table.
 The world-entry banner shows localized map names in both maintained themes. Its original
 166 x 90 ornament uses a swirl on each side and the map's own icon between them. Text has a
 separate, wider field (up to 384dp and 90% of the viewport) so long names keep their proportions.
-Adding a map name no longer needs an individual name image. Unrecognized maps and the GM area do
+Adding a map name no longer needs an individual name image. In Simplified Chinese, a map with
+`originalTitleZhCn` uses its complete MuEx title image, including the original lettering and ornament.
+Other locales use their translated name and the ornament configured for the same map. Unrecognized maps and the GM area do
 not show a banner; other map-name displays use “Unknown map” when no name is defined. The Gens
 warning stays centered immediately above the name on eligible battle maps, shares its fade,
 and lets pointer input pass through. Its 166dp by 28dp field scales with the UI and now shows
