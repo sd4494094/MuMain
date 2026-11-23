@@ -111,7 +111,8 @@
       "y": 0,
       "width": 166,
       "height": 90,
-      "includesSwirls": true
+      "includesSwirls": true,
+      "originalTitleZhCn": "幻术园"
     },
     "EmpireGuardian": {
       "x": 0,
@@ -170,7 +171,8 @@
       "y": 0,
       "width": 166,
       "height": 90,
-      "includesSwirls": true
+      "includesSwirls": true,
+      "originalTitleZhCn": "卡利玛"
     },
     "losttower": {
       "x": 0,
@@ -200,14 +202,16 @@
       "y": 0,
       "width": 166,
       "height": 90,
-      "includesSwirls": true
+      "includesSwirls": true,
+      "originalTitleZhCn": "冰霜之城"
     },
     "mapname_raklionboss": {
       "x": 0,
       "y": 0,
       "width": 166,
       "height": 90,
-      "includesSwirls": true
+      "includesSwirls": true,
+      "originalTitleZhCn": "孵化魔地"
     },
     "noria": {
       "x": 0,
@@ -229,14 +233,17 @@
       "y": 0,
       "width": 166,
       "height": 90,
-      "includesSwirls": true
+      "includesSwirls": true,
+      "originalTitleZhCn": "囚禁之岛"
     },
     "santatown": {
       "x": 0,
       "y": 0,
       "width": 166,
       "height": 90,
-      "includesSwirls": true
+      "includesSwirls": true,
+      "originalTitleZhCn": "圣诞之地",
+      "originalTitleRect": { "x": 2, "y": 10, "width": 162, "height": 74 }
     },
     "stadium": {
       "x": 57,
@@ -250,7 +257,8 @@
       "y": 0,
       "width": 166,
       "height": 90,
-      "includesSwirls": true
+      "includesSwirls": true,
+      "originalTitleZhCn": "安宁池"
     },
     "tarcan": {
       "x": 57,

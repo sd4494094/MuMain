@@ -581,7 +581,7 @@ TEST_CASE("map-name ornament files leave out what they do not describe [ui][map-
                                               {"map": 2, "icon": "broken"}, {"map": "3", "icon": "lorencia"}]})"));
     REQUIRE(ornament.FindIcon(0) != nullptr);
     CHECK(ornament.FindIcon(0)->image == "lorencia");
-    CHECK(ornament.FindIcon(0)->width == doctest::Approx(43.f));
+    CHECK(ornament.FindIcon(0)->ornamentRect.width == doctest::Approx(43.f));
     for (int map : {1, 2, 3})
         CHECK(ornament.FindIcon(map) == nullptr);
     CHECK_FALSE(ornament.Read("{", R"({"maps": []})"));
@@ -641,12 +641,30 @@ TEST_CASE("map-name switches the original Chinese bitmap with the locale and map
         CHECK(banner.Model().iconSource == "/Data/Interface/MapNameOrnament/aida.tga");
 
         I18N::SetLocale("zh-CN");
+        gMapManager.WorldActive = WD_62SANTA_TOWN;
+        banner.ShowMapName();
+        fixture.Refresh();
+        CHECK(raw->IsVisible());
+        CHECK(raw->GetAttribute<Rml::String>("alt", "") == "圣诞之地");
+        CHECK(raw->GetAttribute<Rml::String>("src", "") == "/Data/Interface/santatown.tga");
+        CHECK(banner.Model().originalTitleLeft == "2dp");
+        CHECK(banner.Model().originalTitleTop == "10dp");
+        CHECK(banner.Model().originalTitleWidth == "162dp");
+        CHECK(banner.Model().originalTitleHeight == "74dp");
+        const Rml::PropertyId geometry[] = {Rml::PropertyId::Left, Rml::PropertyId::Top,
+                                            Rml::PropertyId::Width, Rml::PropertyId::Height};
+        for (const auto property : geometry)
+            CHECK(raw->GetLocalStyleProperties().count(property) == 1);
+        CheckBounds(*raw, *document.GetElementById("banner"));
+
         gMapManager.WorldActive = WD_35CRYWOLF_2ND;
         banner.ShowMapName();
         fixture.Refresh();
         CHECK(raw->IsVisible());
         CHECK_FALSE(name->IsVisible());
         CHECK(raw->GetAttribute<Rml::String>("src", "") == "/Data/Interface/crywolffortress.tga");
+        for (const auto property : geometry)
+            CHECK(raw->GetLocalStyleProperties().count(property) == 0);
         I18N::SetLocale("en");
     }
 }

@@ -166,7 +166,9 @@ The pieces are in `Data/Interface/MapNameOrnament`, cut out of the original imag
 
 - `SwirlLeft.OZT`, `SwirlRight.OZT` and one icon per original image (`lorencia.OZT`, ...).
 - `Layout.json`: where each piece sat in the 166 x 90 image, in its pixels; the banner places
-  each map's icon there.
+  each map's icon there. If a complete Simplified Chinese title has a different native size,
+  set `originalTitleRect` to its offset and dimensions in the same coordinate space. This
+  preserves the bitmap's aspect ratio.
 - `MapIcons.json`: which icon each map shows, by map number. Give a new map an icon by adding
   `{ "map": <number>, "icon": "<icon file name>" }`; a map without an entry shows only the swirls.
 

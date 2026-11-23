@@ -47,13 +47,22 @@ void CUIMapName::RefreshName()
     RefreshIcon();
 }
 
+namespace
+{
+Rml::String ArtStyle(const UI::MapName::MapArtRect& rect)
+{
+    return Rml::CreateString("left: %gdp; top: %gdp; width: %gdp; height: %gdp;", rect.x, rect.y, rect.width,
+                             rect.height);
+}
+} // namespace
+
 void CUIMapName::RefreshIcon()
 {
     using UI::MapName::MapNameRmlModel;
     const auto* icon = UI::MapName::GetMapNameOrnament().FindIcon(gMapManager.WorldActive);
     auto& binder = m_RmlView.Binder();
-    const auto originalTitle = icon != nullptr && m_RmlView.GetModel().language == "zh-CN"
-        ? icon->originalTitleZhCn : Rml::String{};
+    const auto originalTitle =
+        icon != nullptr && m_RmlView.GetModel().language == "zh-CN" ? icon->originalTitleZhCn : Rml::String{};
     const bool useOriginalTitle = !originalTitle.empty();
     SyncField(binder, &MapNameRmlModel::originalTitle, "original_title", originalTitle);
     SyncField(binder, &MapNameRmlModel::icon, "icon", icon != nullptr && !useOriginalTitle);
@@ -65,13 +74,18 @@ void CUIMapName::RefreshIcon()
     {
         SyncField(binder, &MapNameRmlModel::originalTitleSource, "original_title_source",
                   Rml::CreateString("/%s/%s.tga", UI::MapName::OriginalTitleDirectory, icon->image.c_str()));
+        const auto dimension = [hasRect = icon->originalTitleRect.has_value()](float value)
+        { return hasRect ? Rml::CreateString("%gdp", value) : Rml::String{}; };
+        const auto rect = icon->originalTitleRect.value_or(UI::MapName::MapArtRect{});
+        SyncField(binder, &MapNameRmlModel::originalTitleLeft, "original_title_left", dimension(rect.x));
+        SyncField(binder, &MapNameRmlModel::originalTitleTop, "original_title_top", dimension(rect.y));
+        SyncField(binder, &MapNameRmlModel::originalTitleWidth, "original_title_width", dimension(rect.width));
+        SyncField(binder, &MapNameRmlModel::originalTitleHeight, "original_title_height", dimension(rect.height));
         return;
     }
     SyncField(binder, &MapNameRmlModel::iconSource, "icon_source",
               Rml::CreateString("/%s/%s.tga", UI::MapName::OrnamentDirectory, icon->image.c_str()));
-    SyncField(binder, &MapNameRmlModel::iconStyle, "icon_style",
-              Rml::CreateString("left: %gdp; top: %gdp; width: %gdp; height: %gdp;", icon->x, icon->y, icon->width,
-                                icon->height));
+    SyncField(binder, &MapNameRmlModel::iconStyle, "icon_style", ArtStyle(icon->ornamentRect));
 }
 
 void CUIMapName::Init()
@@ -162,6 +176,10 @@ void CUIMapName::BindRmlModel(Rml::DataModelConstructor& c, UI::MapName::MapName
     c.Bind("icon_style", &model.iconStyle);
     c.Bind("original_title", &model.originalTitle);
     c.Bind("original_title_source", &model.originalTitleSource);
+    c.Bind("original_title_left", &model.originalTitleLeft);
+    c.Bind("original_title_top", &model.originalTitleTop);
+    c.Bind("original_title_width", &model.originalTitleWidth);
+    c.Bind("original_title_height", &model.originalTitleHeight);
     c.Bind("strife", &model.strife);
     c.Bind("strife_text", &model.strifeText);
 }

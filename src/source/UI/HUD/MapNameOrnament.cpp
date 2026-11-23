@@ -64,7 +64,7 @@ std::optional<int> ReadMapNumber(const Json& entry)
 }
 
 // Layout.json's "icons": { "<image>": { "x": 59, "y": 46, "width": 43, "height": 36 }, ... }
-std::optional<MapIcon> ReadPlacement(const std::string& image, const Json& placement)
+std::optional<MapArtRect> ReadRect(const Json& placement)
 {
     if (!placement.is_object())
         return std::nullopt;
@@ -74,13 +74,24 @@ std::optional<MapIcon> ReadPlacement(const std::string& image, const Json& place
     const auto height = ReadFiniteFloat(placement, "height");
     if (!x || !y || !width || !height || *width <= 0.f || *height <= 0.f)
         return std::nullopt;
+    return MapArtRect{*x, *y, *width, *height};
+}
+
+std::optional<MapIcon> ReadPlacement(const std::string& image, const Json& placement)
+{
+    const auto rect = ReadRect(placement);
+    if (!rect)
+        return std::nullopt;
+
     const auto includesSwirls = placement.find("includesSwirls");
-    const bool fullOrnament = includesSwirls != placement.end() && includesSwirls->is_boolean()
-        && includesSwirls->get<bool>();
+    const bool fullOrnament =
+        includesSwirls != placement.end() && includesSwirls->is_boolean() && includesSwirls->get<bool>();
     const auto title = placement.find("originalTitleZhCn");
-    const auto originalTitle = title != placement.end() && title->is_string()
-        ? title->get<std::string>() : std::string{};
-    return MapIcon{image, *x, *y, *width, *height, fullOrnament, originalTitle};
+    const auto originalTitle =
+        title != placement.end() && title->is_string() ? title->get<std::string>() : std::string{};
+    const auto titleRect = placement.find("originalTitleRect");
+    const auto originalRect = titleRect != placement.end() ? ReadRect(*titleRect) : std::nullopt;
+    return MapIcon{image, *rect, fullOrnament, originalTitle, originalRect};
 }
 
 std::string ReadFileText(const char* name)

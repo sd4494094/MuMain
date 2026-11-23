@@ -18,5 +18,9 @@ struct MapNameRmlModel
     Rml::String originalTitleSource;
     bool strife = false;    // a Gens battle map: the strife banner above the name
     Rml::String strifeText; // localized battle-zone warning
+    Rml::String originalTitleLeft;
+    Rml::String originalTitleTop;
+    Rml::String originalTitleWidth;
+    Rml::String originalTitleHeight;
 };
 } // namespace UI::MapName

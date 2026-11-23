@@ -1,5 +1,6 @@
 #pragma once
 
+#include <optional>
 #include <string>
 #include <string_view>
 #include <unordered_map>
@@ -12,17 +13,22 @@ namespace UI::MapName
 inline constexpr const char* OrnamentDirectory = "Data/Interface/MapNameOrnament";
 inline constexpr const char* OriginalTitleDirectory = "Data/Interface";
 
-// A map's icon: its image's file name without extension, and where it sits on the banner in the
-// original 166 x 90 image's pixels.
-struct MapIcon
+// Placement on the banner in the original 166 x 90 image's pixels.
+struct MapArtRect
 {
-    std::string image;
     float x = 0.f;
     float y = 0.f;
     float width = 0.f;
     float height = 0.f;
+};
+
+struct MapIcon
+{
+    std::string image;
+    MapArtRect ornamentRect;
     bool includesSwirls = false;
     std::string originalTitleZhCn;
+    std::optional<MapArtRect> originalTitleRect;
 };
 
 class MapNameOrnament
