@@ -963,6 +963,19 @@ static void StopInactiveAmbientSounds()
 #endif	// ASG_ADD_MAP_KARUTAN
 }
 
+static void UpdateAcheronMusic()
+{
+    constexpr auto AcheronMusic = "Data\\Music\\Acheron.mp3";
+    if (gMapManager.GetServerMap() == AcheronMapId)
+    {
+        PlayMp3(AcheronMusic);
+    }
+    else
+    {
+        StopMp3(AcheronMusic);
+    }
+}
+
 /**
  * @brief Manages background music playback for the current world/map.
  *
@@ -1117,6 +1130,7 @@ static void ManageBackgroundMusic()
 #ifdef ASG_ADD_MAP_KARUTAN
     g_Karutan1.PlayBGM();
 #endif	// ASG_ADD_MAP_KARUTAN
+    UpdateAcheronMusic();
 }
 
 /**
