@@ -35,6 +35,18 @@ constexpr int LevelTwoLetterOfRequest = ITEM_POTION + 170;
 constexpr int LevelTwoCompletionCertificate = ITEM_POTION + 171;
 constexpr int FirstForgetfulnessScroll = ITEM_HELPER + 152;
 constexpr int LastSealedForgetfulnessScroll = ITEM_HELPER + 159;
+
+void RequestInventoryEffectToggle(const ITEM& item, int slot)
+{
+    using namespace GameLogic::Items;
+    if (!IsInventoryEffectSlot(slot) || item.Durability == 0)
+    {
+        return;
+    }
+
+    const auto state = item.Durability == InventoryEffectInactive ? InventoryEffectActive : InventoryEffectInactive;
+    SocketClient->ToGameServer()->SendInventoryItemEquipRequest(static_cast<BYTE>(slot), static_cast<BYTE>(state));
+}
 }
 
 CInventoryActionController::CInventoryActionController() : m_pContext(nullptr) {}
@@ -335,26 +347,11 @@ bool CInventoryActionController::HandleInventoryRightClickActions(CInventoryCtrl
         return true;
     }
 
-#ifdef LJH_ADD_SYSTEM_OF_EQUIPPING_ITEM_FROM_INVENTORY
-    if (g_pMyInventory->IsInvenItem(pItem->Type))
+    if (GameLogic::Items::IsInventoryEffectItemType(pItem->Type))
     {
-#ifdef LJH_FIX_APP_SHUTDOWN_WEQUIPPING_INVENITEM_WITH_CLICKING_MOUSELBTN
-        if (MouseLButton || MouseLButtonPop || MouseLButtonPush)
-        {
-            return false;
-        }
-#endif
-        if (pItem->Durability == 0)
-        {
-            return false;
-        }
-
-        int iChangeInvenItemStatus = 0;
-        (pItem->Durability == 255) ? iChangeInvenItemStatus = 254 : iChangeInvenItemStatus = 255;
-        SendRequestEquippingInventoryItem(iIndex, iChangeInvenItemStatus);
+        RequestInventoryEffectToggle(*pItem, iIndex);
         return true;
     }
-#endif
 
     if (!EquipmentItem)
     {

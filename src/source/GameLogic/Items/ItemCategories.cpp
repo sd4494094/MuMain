@@ -242,6 +242,19 @@ namespace GameLogic::Items
         return HasTag(itemType, ItemTag::Elixir);
     }
 
+    bool IsInventoryEffectItemType(int itemType)
+    {
+        constexpr int FirstFigurine = ITEM_HELPER + 128;
+        constexpr int WornHorseshoe = ITEM_HELPER + 134;
+        return itemType >= FirstFigurine && itemType <= WornHorseshoe;
+    }
+
+    bool IsInventoryEffectSlot(int slot)
+    {
+        // The packet indexes the main grid after the equipped slots.
+        return slot >= MAX_EQUIPMENT_INDEX && slot < MAX_MY_INVENTORY_INDEX;
+    }
+
     bool IsBuffScroll(const ITEM* pItem)
     {
         return HasTag(pItem, ItemTag::BuffScroll);

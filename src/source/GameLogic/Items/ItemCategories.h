@@ -58,6 +58,10 @@ namespace GameLogic::Items
     bool IsElixir(const ITEM* pItem);
     bool IsElixirType(int itemType);
     bool IsBuffScroll(const ITEM* pItem);
+    bool IsInventoryEffectItemType(int itemType);
+    bool IsInventoryEffectSlot(int slot);
+    inline constexpr int InventoryEffectActive = 254;
+    inline constexpr int InventoryEffectInactive = 255;
     bool IsBattleOrStrengthScroll(const ITEM* pItem);
     bool IsAmmunition(const ITEM* pItem);
     bool IsAmmunitionType(int itemType);

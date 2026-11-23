@@ -13280,30 +13280,29 @@ bool ReceiveFatigueTime(const BYTE* pReceiveBuffer)
 }
 #endif // PBG_ADD_SECRETBUFF
 
-#ifdef LJH_ADD_SYSTEM_OF_EQUIPPING_ITEM_FROM_INVENTORY
-bool ReceiveEquippingInventoryItem(const BYTE* pReceiveBuffer)
+static void ReceiveEquippingInventoryItem(std::span<const BYTE> packet)
 {
-    LPPMSG_ANS_INVENTORY_EQUIPMENT_ITEM Data = (LPPMSG_ANS_INVENTORY_EQUIPMENT_ITEM)pReceiveBuffer;
+    using namespace GameLogic::Items;
+    constexpr size_t SlotOffset = 4;
+    constexpr size_t StateOffset = 5;
+    if (packet.size() != StateOffset + 1 || packet.front() != 0xC1)
+    {
+        return;
+    }
 
-    int iResult = (int)Data->btResult;
-    int iItemPos = (int)Data->btItemPos;
+    const auto slot = packet[SlotOffset];
+    const auto state = packet[StateOffset];
+    if (!IsInventoryEffectSlot(slot) || (state != InventoryEffectActive && state != InventoryEffectInactive))
+    {
+        return;
+    }
 
-    if (!(iResult == 254 || iResult == 255))
-        return false;
-
-    if (iItemPos < MAX_EQUIPMENT || iItemPos >= MAX_INVENTORY)
-        return false;
-
-    ITEM* pItem = UI::Inventory::FindMainInventoryItem(iItemPos);
-    pItem->Durability = iResult;
-
-#ifdef CONSOLE_DEBUG
-    g_ConsoleDebug->Write(MCD_RECEIVE, L"[0xBF][0x20]  [ReceiveEquippingInventoryItem]");
-#endif // CONSOLE_DEBUG
-
-    return true;
+    auto* item = UI::Inventory::FindPlayerItem(slot);
+    if (item != nullptr && IsInventoryEffectItemType(item->Type))
+    {
+        item->Durability = state;
+    }
 }
-#endif // LJH_ADD_SYSTEM_OF_EQUIPPING_ITEM_FROM_INVENTORY
 
 #ifdef KJH_ADD_PERIOD_ITEM_SYSTEM
 
@@ -14824,11 +14823,9 @@ static void ProcessPacket(const BYTE* ReceiveBuffer, int32_t Size)
             ReceiveFatigueTime(ReceiveBuffer);
             break;
 #endif // PBG_ADD_SECRETBUFF
-#ifdef LJH_ADD_SYSTEM_OF_EQUIPPING_ITEM_FROM_INVENTORY
         case 0x20:
-            ReceiveEquippingInventoryItem(ReceiveBuffer);
+            ReceiveEquippingInventoryItem(received_span);
             break;
-#endif // LJH_ADD_SYSTEM_OF_EQUIPPING_ITEM_FROM_INVENTORY
         case 0x51:
             ReceiveMuHelperStatusUpdate(received_span);
             break;
