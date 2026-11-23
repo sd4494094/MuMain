@@ -6733,6 +6733,22 @@
         "pt": "Estatueta de falcão",
         "zh-CN": "神鹰雕像"
       },
+      "description": [
+        {
+          "text": {
+            "en": "Idol",
+            "zh-CN": "雕像道具"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Increases critical damage by 10",
+            "zh-CN": "致命一击伤害提高 +10"
+          },
+          "color": "blue"
+        }
+      ],
       "groundLabels": [{"style": "charm"}],
       "width": 1,
       "height": 1,
@@ -6757,6 +6773,22 @@
         "pt": "Estatueta de bode",
         "zh-CN": "山羊雕像"
       },
+      "description": [
+        {
+          "text": {
+            "en": "Idol",
+            "zh-CN": "雕像道具"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Increases excellent damage by +10",
+            "zh-CN": "卓越一击伤害提高 +10"
+          },
+          "color": "blue"
+        }
+      ],
       "groundLabels": [{"style": "charm"}],
       "width": 1,
       "height": 1,
@@ -6781,6 +6813,22 @@
         "pt": "Amuleto de carvalho",
         "zh-CN": "兽人符文"
       },
+      "description": [
+        {
+          "text": {
+            "en": "Charm",
+            "zh-CN": "符文道具"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Increases maximum HP by 50",
+            "zh-CN": "最大HP提高 +50"
+          },
+          "color": "blue"
+        }
+      ],
       "groundLabels": [{"style": "charm"}],
       "width": 1,
       "height": 1,
@@ -6805,6 +6853,22 @@
         "pt": "Amuleto de bordo",
         "zh-CN": "枫叶符文"
       },
+      "description": [
+        {
+          "text": {
+            "en": "Charm",
+            "zh-CN": "符文道具"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Increases maximum MP by 50",
+            "zh-CN": "最大MP提高 +50"
+          },
+          "color": "blue"
+        }
+      ],
       "groundLabels": [{"style": "charm"}],
       "width": 1,
       "height": 1,
@@ -6829,6 +6893,29 @@
         "pt": "Amuleto de carvalho dourado",
         "zh-CN": "黄金兽人符文"
       },
+      "description": [
+        {
+          "text": {
+            "en": "Charm",
+            "zh-CN": "符文道具"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Increases maximum HP by 100",
+            "zh-CN": "最大HP提高 +100"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Increases maximum SD by 500",
+            "zh-CN": "最大SD提高 +500"
+          },
+          "color": "blue"
+        }
+      ],
       "groundLabels": [{"style": "charm"}],
       "width": 1,
       "height": 2,
@@ -6853,6 +6940,29 @@
         "pt": "Amuleto de bordo dourado",
         "zh-CN": "黄金枫叶符文"
       },
+      "description": [
+        {
+          "text": {
+            "en": "Charm",
+            "zh-CN": "符文道具"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Increases maximum MP by 150",
+            "zh-CN": "最大MP提高 +150"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Increases maximum AG by 50",
+            "zh-CN": "最大AG提高 +50"
+          },
+          "color": "blue"
+        }
+      ],
       "groundLabels": [{"style": "charm"}],
       "width": 1,
       "height": 2,
@@ -6877,6 +6987,22 @@
         "pt": "Ferradura gasta",
         "zh-CN": "破旧铁蹄"
       },
+      "description": [
+        {
+          "text": {
+            "en": "Relic",
+            "zh-CN": "遗物道具"
+          },
+          "color": "blue"
+        },
+        {
+          "text": {
+            "en": "Increases item drop rate by 20%",
+            "zh-CN": "道具追加获得几率提高  +20%"
+          },
+          "color": "blue"
+        }
+      ],
       "groundLabels": [{"style": "charm"}],
       "width": 1,
       "height": 1,
