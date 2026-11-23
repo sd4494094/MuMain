@@ -6735,6 +6735,11 @@
       },
       "description": [
         {
+          "text": "@inventoryEffectInUse",
+          "color": "blue",
+          "when": ["durability=254"]
+        },
+        {
           "text": {
             "en": "Idol",
             "zh-CN": "雕像道具"
@@ -6747,6 +6752,11 @@
             "zh-CN": "致命一击伤害提高 +10"
           },
           "color": "blue"
+        },
+        {
+          "text": "@inventoryEffectRightClick",
+          "color": "blue",
+          "when": ["durability>=254"]
         }
       ],
       "groundLabels": [{"style": "charm"}],
@@ -6775,6 +6785,11 @@
       },
       "description": [
         {
+          "text": "@inventoryEffectInUse",
+          "color": "blue",
+          "when": ["durability=254"]
+        },
+        {
           "text": {
             "en": "Idol",
             "zh-CN": "雕像道具"
@@ -6787,6 +6802,11 @@
             "zh-CN": "卓越一击伤害提高 +10"
           },
           "color": "blue"
+        },
+        {
+          "text": "@inventoryEffectRightClick",
+          "color": "blue",
+          "when": ["durability>=254"]
         }
       ],
       "groundLabels": [{"style": "charm"}],
@@ -6815,6 +6835,11 @@
       },
       "description": [
         {
+          "text": "@inventoryEffectInUse",
+          "color": "blue",
+          "when": ["durability=254"]
+        },
+        {
           "text": {
             "en": "Charm",
             "zh-CN": "符文道具"
@@ -6827,6 +6852,11 @@
             "zh-CN": "最大HP提高 +50"
           },
           "color": "blue"
+        },
+        {
+          "text": "@inventoryEffectRightClick",
+          "color": "blue",
+          "when": ["durability>=254"]
         }
       ],
       "groundLabels": [{"style": "charm"}],
@@ -6855,6 +6885,11 @@
       },
       "description": [
         {
+          "text": "@inventoryEffectInUse",
+          "color": "blue",
+          "when": ["durability=254"]
+        },
+        {
           "text": {
             "en": "Charm",
             "zh-CN": "符文道具"
@@ -6867,6 +6902,11 @@
             "zh-CN": "最大MP提高 +50"
           },
           "color": "blue"
+        },
+        {
+          "text": "@inventoryEffectRightClick",
+          "color": "blue",
+          "when": ["durability>=254"]
         }
       ],
       "groundLabels": [{"style": "charm"}],
@@ -6895,6 +6935,11 @@
       },
       "description": [
         {
+          "text": "@inventoryEffectInUse",
+          "color": "blue",
+          "when": ["durability=254"]
+        },
+        {
           "text": {
             "en": "Charm",
             "zh-CN": "符文道具"
@@ -6914,6 +6959,11 @@
             "zh-CN": "最大SD提高 +500"
           },
           "color": "blue"
+        },
+        {
+          "text": "@inventoryEffectRightClick",
+          "color": "blue",
+          "when": ["durability>=254"]
         }
       ],
       "groundLabels": [{"style": "charm"}],
@@ -6942,6 +6992,11 @@
       },
       "description": [
         {
+          "text": "@inventoryEffectInUse",
+          "color": "blue",
+          "when": ["durability=254"]
+        },
+        {
           "text": {
             "en": "Charm",
             "zh-CN": "符文道具"
@@ -6961,6 +7016,11 @@
             "zh-CN": "最大AG提高 +50"
           },
           "color": "blue"
+        },
+        {
+          "text": "@inventoryEffectRightClick",
+          "color": "blue",
+          "when": ["durability>=254"]
         }
       ],
       "groundLabels": [{"style": "charm"}],
@@ -6989,6 +7049,11 @@
       },
       "description": [
         {
+          "text": "@inventoryEffectInUse",
+          "color": "blue",
+          "when": ["durability=254"]
+        },
+        {
           "text": {
             "en": "Relic",
             "zh-CN": "遗物道具"
@@ -7001,6 +7066,11 @@
             "zh-CN": "道具追加获得几率提高  +20%"
           },
           "color": "blue"
+        },
+        {
+          "text": "@inventoryEffectRightClick",
+          "color": "blue",
+          "when": ["durability>=254"]
         }
       ],
       "groundLabels": [{"style": "charm"}],

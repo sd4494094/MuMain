@@ -36,16 +36,17 @@ constexpr int LevelTwoCompletionCertificate = ITEM_POTION + 171;
 constexpr int FirstForgetfulnessScroll = ITEM_HELPER + 152;
 constexpr int LastSealedForgetfulnessScroll = ITEM_HELPER + 159;
 
-void RequestInventoryEffectToggle(const ITEM& item, int slot)
+bool RequestInventoryEffectToggle(const ITEM& item, int slot)
 {
     using namespace GameLogic::Items;
-    if (!IsInventoryEffectSlot(slot) || item.Durability == 0)
+    if (!IsInventoryEffectSlot(slot) || !IsInventoryEffectMarker(item.Durability))
     {
-        return;
+        return false;
     }
 
     const auto state = item.Durability == InventoryEffectInactive ? InventoryEffectActive : InventoryEffectInactive;
     SocketClient->ToGameServer()->SendInventoryItemEquipRequest(static_cast<BYTE>(slot), static_cast<BYTE>(state));
+    return true;
 }
 }
 
@@ -347,9 +348,8 @@ bool CInventoryActionController::HandleInventoryRightClickActions(CInventoryCtrl
         return true;
     }
 
-    if (GameLogic::Items::IsInventoryEffectItemType(pItem->Type))
+    if (GameLogic::Items::IsInventoryEffectItemType(pItem->Type) && RequestInventoryEffectToggle(*pItem, iIndex))
     {
-        RequestInventoryEffectToggle(*pItem, iIndex);
         return true;
     }
 

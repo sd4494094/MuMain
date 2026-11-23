@@ -62,6 +62,10 @@ namespace GameLogic::Items
     bool IsInventoryEffectSlot(int slot);
     inline constexpr int InventoryEffectActive = 254;
     inline constexpr int InventoryEffectInactive = 255;
+    constexpr bool IsInventoryEffectMarker(int value)
+    {
+        return value == InventoryEffectActive || value == InventoryEffectInactive;
+    }
     bool IsBattleOrStrengthScroll(const ITEM* pItem);
     bool IsAmmunition(const ITEM* pItem);
     bool IsAmmunitionType(int itemType);

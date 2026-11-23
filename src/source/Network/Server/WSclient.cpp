@@ -13292,13 +13292,13 @@ static void ReceiveEquippingInventoryItem(std::span<const BYTE> packet)
 
     const auto slot = packet[SlotOffset];
     const auto state = packet[StateOffset];
-    if (!IsInventoryEffectSlot(slot) || (state != InventoryEffectActive && state != InventoryEffectInactive))
+    if (!IsInventoryEffectSlot(slot) || !IsInventoryEffectMarker(state))
     {
         return;
     }
 
     auto* item = UI::Inventory::FindPlayerItem(slot);
-    if (item != nullptr && IsInventoryEffectItemType(item->Type))
+    if (item != nullptr && IsInventoryEffectItemType(item->Type) && IsInventoryEffectMarker(item->Durability))
     {
         item->Durability = state;
     }

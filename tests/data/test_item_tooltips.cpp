@@ -355,6 +355,44 @@ bool HasLine(const std::vector<ItemTooltipLine>& lines, const std::wstring& text
 }
 } // namespace
 
+TEST_CASE("Inventory effect tooltips distinguish active, inactive and ordinary durability [data][items][tooltip]")
+{
+    ProcessLocaleScope locale;
+    ClientDataScope client(ClientDirectory);
+    std::string errorMessage;
+    REQUIRE(g_ItemDataHandler.Load(errorMessage));
+    TooltipDataScope data;
+    TooltipHeroScope hero;
+    MakeBladeMaster(hero.Hero());
+    TextMeasureScope measure(&FixedWidthMeasure);
+
+    for (const char* language : {"en", "zh-CN"})
+    {
+        UiLocaleScope uiLocale(language);
+        const bool chinese = std::string_view(language) == "zh-CN";
+        const std::wstring active = chinese ? L"(使用中)" : L"(in use)";
+        const std::wstring hintStart = chinese ? L"在背包内，右键点击使用。" : L"Right click on this item";
+        for (int number = 128; number <= 134; ++number)
+        {
+            auto item = Engine::Items::TooltipSnapshot::FullItemParameters(13, number);
+            CHECK(item.Durability == 255);
+            for (const BYTE durability : {BYTE{254}, BYTE{255}, BYTE{1}})
+            {
+                INFO(language);
+                INFO(number);
+                INFO(static_cast<int>(durability));
+                item.Durability = durability;
+                const auto lines = Engine::Items::TooltipSnapshot::TooltipOfParameters(item);
+                CHECK(HasLine(lines, active, TEXT_COLOR_BLUE) == (durability == 254));
+                const auto hint = std::find_if(lines.begin(), lines.end(),
+                    [&](const ItemTooltipLine& line)
+                    { return line.color == TEXT_COLOR_BLUE && line.text.starts_with(hintStart); });
+                CHECK((hint != lines.end()) == (durability >= 254));
+            }
+        }
+    }
+}
+
 // The lines that depend on the durability or the expiry, which the snapshot's full items don't show apart, in English.
 TEST_CASE("A tooltip's durability, count and expiry lines follow the item [data][items][tooltip]")
 {
