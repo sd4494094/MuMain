@@ -6736,8 +6736,8 @@
       "description": [
         {
           "text": "@inventoryEffectInUse",
-          "color": "blue",
-          "when": ["durability=254"]
+          "when": ["durability=254"],
+          "color": "blue"
         },
         {
           "text": {
@@ -6755,8 +6755,8 @@
         },
         {
           "text": "@inventoryEffectRightClick",
-          "color": "blue",
-          "when": ["durability>=254"]
+          "when": ["durability>=254"],
+          "color": "blue"
         }
       ],
       "groundLabels": [{"style": "charm"}],
@@ -6786,8 +6786,8 @@
       "description": [
         {
           "text": "@inventoryEffectInUse",
-          "color": "blue",
-          "when": ["durability=254"]
+          "when": ["durability=254"],
+          "color": "blue"
         },
         {
           "text": {
@@ -6805,8 +6805,8 @@
         },
         {
           "text": "@inventoryEffectRightClick",
-          "color": "blue",
-          "when": ["durability>=254"]
+          "when": ["durability>=254"],
+          "color": "blue"
         }
       ],
       "groundLabels": [{"style": "charm"}],
@@ -6836,8 +6836,8 @@
       "description": [
         {
           "text": "@inventoryEffectInUse",
-          "color": "blue",
-          "when": ["durability=254"]
+          "when": ["durability=254"],
+          "color": "blue"
         },
         {
           "text": {
@@ -6855,8 +6855,8 @@
         },
         {
           "text": "@inventoryEffectRightClick",
-          "color": "blue",
-          "when": ["durability>=254"]
+          "when": ["durability>=254"],
+          "color": "blue"
         }
       ],
       "groundLabels": [{"style": "charm"}],
@@ -6886,8 +6886,8 @@
       "description": [
         {
           "text": "@inventoryEffectInUse",
-          "color": "blue",
-          "when": ["durability=254"]
+          "when": ["durability=254"],
+          "color": "blue"
         },
         {
           "text": {
@@ -6905,8 +6905,8 @@
         },
         {
           "text": "@inventoryEffectRightClick",
-          "color": "blue",
-          "when": ["durability>=254"]
+          "when": ["durability>=254"],
+          "color": "blue"
         }
       ],
       "groundLabels": [{"style": "charm"}],
@@ -6936,8 +6936,8 @@
       "description": [
         {
           "text": "@inventoryEffectInUse",
-          "color": "blue",
-          "when": ["durability=254"]
+          "when": ["durability=254"],
+          "color": "blue"
         },
         {
           "text": {
@@ -6962,8 +6962,8 @@
         },
         {
           "text": "@inventoryEffectRightClick",
-          "color": "blue",
-          "when": ["durability>=254"]
+          "when": ["durability>=254"],
+          "color": "blue"
         }
       ],
       "groundLabels": [{"style": "charm"}],
@@ -6993,8 +6993,8 @@
       "description": [
         {
           "text": "@inventoryEffectInUse",
-          "color": "blue",
-          "when": ["durability=254"]
+          "when": ["durability=254"],
+          "color": "blue"
         },
         {
           "text": {
@@ -7019,8 +7019,8 @@
         },
         {
           "text": "@inventoryEffectRightClick",
-          "color": "blue",
-          "when": ["durability>=254"]
+          "when": ["durability>=254"],
+          "color": "blue"
         }
       ],
       "groundLabels": [{"style": "charm"}],
@@ -7050,8 +7050,8 @@
       "description": [
         {
           "text": "@inventoryEffectInUse",
-          "color": "blue",
-          "when": ["durability=254"]
+          "when": ["durability=254"],
+          "color": "blue"
         },
         {
           "text": {
@@ -7069,8 +7069,8 @@
         },
         {
           "text": "@inventoryEffectRightClick",
-          "color": "blue",
-          "when": ["durability>=254"]
+          "when": ["durability>=254"],
+          "color": "blue"
         }
       ],
       "groundLabels": [{"style": "charm"}],
