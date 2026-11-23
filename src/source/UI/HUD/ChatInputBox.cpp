@@ -2,6 +2,7 @@
 #include "UI/Chat/ChatInput.h"
 #include "UI/HUD/ChatInputBox.h"
 #include "Core/Input/SyntheticInput.h"
+#include "Core/Text/Utf8.h"
 #include "I18N/All.h"
 
 #include "Audio/DSPlaySound.h"
@@ -38,6 +39,19 @@ using namespace mu::ui::window;
 
 namespace
 {
+void LimitChatPacketText(std::wstring& message)
+{
+    // C1 chat packets use a one-byte length, a three-byte header, a
+    // ten-byte name and a terminating null byte.
+    constexpr std::size_t MaxChatPacketBytes = 255;
+    constexpr std::size_t ChatPacketOverhead = 3 + MAX_USERNAME_SIZE + 1;
+    std::string utf8 = Core::Text::ToUtf8(message.c_str());
+    if (Core::Text::CutToUtf8Length(utf8, MaxChatPacketBytes - ChatPacketOverhead))
+    {
+        message = Core::Text::FromUtf8(utf8);
+    }
+}
+
 // Native's string table for the buttons' hints (RenderTooltip()), in the button row's order.
 const wchar_t* const* const kButtonHints[] = {
     &I18N::Game::RegularChat,        &I18N::Game::PartyChat,
@@ -383,8 +397,11 @@ bool mu::ui::window::CChatInputBox::UpdateKeyEvent()
 
                     if (m_bWhisperSend && wcslen(szChatText) && wcslen(szWhisperID) > 0)
                     {
+                        const std::size_t channelPrefixLength = wstrText.size() - wcslen(szChatText);
+                        LimitChatPacketText(wstrText);
                         SocketClient->ToGameServer()->SendWhisperMessage(MU_C16(szWhisperID), MU_C16(wstrText.c_str()));
-                        g_pChatListBox->AddText(Hero->ID, szChatText, mu::ui::window::TYPE_WHISPER_MESSAGE);
+                        g_pChatListBox->AddText(Hero->ID, wstrText.c_str() + channelPrefixLength,
+                                              mu::ui::window::TYPE_WHISPER_MESSAGE);
                         AddWhsprIDHistory(szWhisperID);
                     }
                     else if (wcsncmp(szChatText, I18N::Game::Warp, wcslen(I18N::Game::Warp)) == 0)
@@ -406,6 +423,7 @@ bool mu::ui::window::CChatInputBox::UpdateKeyEvent()
                             UI::Chat::CheckChatText(szChatText);
                         }
 
+                        LimitChatPacketText(wstrText);
                         SocketClient->ToGameServer()->SendPublicChatMessage(MU_C16(Hero->ID), MU_C16(wstrText.c_str()));
                         AddChatHistory(wstrText);
                     }
@@ -699,7 +717,17 @@ void mu::ui::window::CChatInputBox::ClosingProcess()
 
 void mu::ui::window::CChatInputBox::GetChatText(type_string& strText)
 {
-    strText = StringUtils::NarrowToWide(m_RmlView.GetModel().chatText);
+    if constexpr (sizeof(wchar_t) == 2)
+    {
+        // The submission buffer on this platform counts UTF-16 units.
+        auto text = m_RmlView.GetModel().chatText;
+        Core::Text::CutToUtf16Length(text, MAX_CHAT_SIZE);
+        strText = StringUtils::NarrowToWide(text);
+    }
+    else
+    {
+        strText = StringUtils::NarrowToWide(m_RmlView.GetModel().chatText);
+    }
 }
 
 void mu::ui::window::CChatInputBox::GetWhsprID(type_string& strWhsprID)

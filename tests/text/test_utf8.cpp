@@ -4,6 +4,23 @@
 
 using Core::Text::IsValidUtf8;
 
+TEST_CASE("CutToUtf8Length preserves complete characters at the byte limit [text][utf8]")
+{
+    const std::string prefix(238, 'a');
+    const std::string text = prefix + "\xE4\xB8\xAD";
+    std::string exact = text;
+    CHECK_FALSE(Core::Text::CutToUtf8Length(exact, 241));
+    CHECK(exact == text);
+
+    std::string shortened = text;
+    CHECK(Core::Text::CutToUtf8Length(shortened, 240));
+    CHECK(shortened == prefix);
+
+    std::string supplementary = "\xF0\x9F\x98\x80";
+    CHECK(Core::Text::CutToUtf8Length(supplementary, 3));
+    CHECK(supplementary.empty());
+}
+
 TEST_CASE("IsValidUtf8 accepts ASCII and characters of two, three and four bytes [text][utf8]")
 {
     CHECK(IsValidUtf8(""));

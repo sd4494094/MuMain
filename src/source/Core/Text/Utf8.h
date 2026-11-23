@@ -23,6 +23,9 @@ namespace Core::Text
 // hold the text on Windows, the same on every platform: an emoji counts as two.
 bool CutToUtf16Length(std::string& text, std::size_t maxUnits);
 
+// Cuts valid UTF-8 text to a byte limit at a character boundary.
+bool CutToUtf8Length(std::string& text, std::size_t maxBytes);
+
 // Whether the text is UTF-8 as RFC 3629 allows it: each character a lead byte
 // followed by as many continuation bytes as it announces, in its shortest
 // form, and neither a UTF-16 surrogate nor above U+10FFFF. Text in a code page

@@ -174,6 +174,20 @@ bool Core::Text::CutToUtf16Length(std::string& text, std::size_t maxUnits)
     return false;
 }
 
+bool Core::Text::CutToUtf8Length(std::string& text, std::size_t maxBytes)
+{
+    if (text.size() <= maxBytes)
+    {
+        return false;
+    }
+    while (maxBytes > 0 && IsContinuationByte(text[maxBytes]))
+    {
+        --maxBytes;
+    }
+    text.resize(maxBytes);
+    return true;
+}
+
 bool Core::Text::IsValidUtf8(std::string_view text)
 {
     while (!text.empty())
