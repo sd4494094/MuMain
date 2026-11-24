@@ -205,9 +205,11 @@ float CGuardWindow::GetLayerDepth()
 
 bool CGuardWindow::ProclaimLocked() const
 {
-    // RenderRegisterTab(): the owner guild (or its alliance) cannot announce.
-    return !wcscmp(GuildMark[Hero->GuildMarkIndex].UnionName, m_szOwnerGuild) ||
-           !wcscmp(GuildMark[Hero->GuildMarkIndex].GuildName, m_szOwnerGuild);
+    if (m_szOwnerGuild[0] == L'\0')
+        return false;
+
+    const auto& guild = GuildMark[Hero->GuildMarkIndex];
+    return !wcscmp(guild.UnionName, m_szOwnerGuild) || !wcscmp(guild.GuildName, m_szOwnerGuild);
 }
 
 void CGuardWindow::UpdateRegisterTab(GUARD_BUTTON button)
