@@ -536,7 +536,8 @@ enum ActionSkillType
     AT_SKILL_RecoverHPfromMonsterKills = 606,
     AT_SKILL_IncreaseMinimumAttackPower = 607,
     AT_SKILL_RecoverManaMonsterKills = 608,
-    AT_SKILL_MASTER_END = 608,
+    // The MuEx Rage Fighter master tree includes skill IDs 609 through 616.
+    AT_SKILL_MASTER_END = 616,
 };
 
 inline const std::map<ActionSkillType, ActionSkillType> SKILL_REPLACEMENTS = {

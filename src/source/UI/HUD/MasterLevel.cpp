@@ -27,6 +27,7 @@
 #include "UI/RmlBridge/RmlTooltip.h"
 #include "UI/Tooltip/LegacyTextListTooltip.h"
 #include <RmlUi/Core/ElementDocument.h>
+#include <limits>
 
 // The class name and, per category column, the format of the points spent in that column.
 struct MasterTreeHeaderTexts
@@ -39,6 +40,11 @@ namespace
 {
     _MASTER_SKILLTREE_DATA m_stMasterSkillTreeData[MAX_MASTER_SKILL_DATA];
     _MASTER_SKILL_TOOLTIP m_stMasterSkillTooltip[MAX_MASTER_SKILL_DATA];
+
+    constexpr bool IsSupportedMasterSkill(ActionSkillType skill)
+    {
+        return skill >= AT_SKILL_MASTER_BEGIN && skill <= AT_SKILL_MASTER_END;
+    }
 
     // Distinct Tooltip::Owner tokens: each hint hides only itself, so whichever of the three is
     // re-shown this frame is never clobbered by another's Hide().
@@ -343,17 +349,19 @@ void mu::ui::window::CMasterLevel::SetMasterSkillTreeData()
 
     for (int i = 0; i < MAX_MASTER_SKILL_DATA; i++)
     {
-        if (m_stMasterSkillTreeData[i].Index == 0)
+        const auto& node = m_stMasterSkillTreeData[i];
+        if (node.Index == 0)
         {
             break;
         }
 
-        if ((this->classCode & m_stMasterSkillTreeData[i].ClassCode) == 0)
+        if ((this->classCode & node.ClassCode) == 0 || !IsSupportedMasterSkill(node.Skill)
+            || node.Group >= MAX_MASTER_SKILL_CATEGORY || node.Index > std::numeric_limits<BYTE>::max())
         {
             continue;
         }
 
-        if (!this->map_masterData.insert(std::pair<BYTE, _MASTER_SKILLTREE_DATA>(m_stMasterSkillTreeData[i].Index, m_stMasterSkillTreeData[i])).second)
+        if (!this->map_masterData.emplace(static_cast<BYTE>(node.Index), node).second)
         {
             break;
         }
@@ -876,7 +884,7 @@ int mu::ui::window::CMasterLevel::BuildNodeHintLines(const _MASTER_SKILLTREE_DAT
         {
             const auto RequireSkill = skillData.RequireSkill[i];
 
-            if (RequireSkill >= AT_SKILL_MASTER_BEGIN && RequireSkill <= AT_SKILL_MASTER_END)
+            if (IsSupportedMasterSkill(RequireSkill))
             {
                 auto requiredSkill = CharacterAttribute->MasterSkillInfo[RequireSkill];
                 iTextColor = requiredSkill.GetSkillValue() < 10 ? 2 : 0;
@@ -1005,7 +1013,7 @@ bool mu::ui::window::CMasterLevel::CheckParentSkill(const _MASTER_SKILLTREE_DATA
             return true;
         }
 
-        if (requiredSkill < AT_SKILL_MASTER_BEGIN || requiredSkill > AT_SKILL_MASTER_END)
+        if (!IsSupportedMasterSkill(requiredSkill))
         {
             return true;
         }
