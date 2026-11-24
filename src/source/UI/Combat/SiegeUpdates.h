@@ -68,6 +68,7 @@ enum class CrownNotice
 
 void ResetMiniMap();
 void ShowMiniMap();
+void UpdateAfterTeleport(bool wasInBattleCastle, int appearanceMarker);
 void EnsureLocalPlayerMiniMap();
 void SetBattleSkillsActive(bool active);
 void SetCommanderMapInfo(std::uint8_t team, std::uint8_t x, std::uint8_t y, std::uint8_t command);

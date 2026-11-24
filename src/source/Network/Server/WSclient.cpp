@@ -2234,7 +2234,8 @@ BOOL ReceiveTeleport(const BYTE* ReceiveBuffer, BOOL bEncrypted)
         }
     }
 
-    int iEtcPart = Hero->EtcPart;
+    const bool wasInBattleCastle = gMapManager.InBattleCastle();
+    const int appearanceMarker = Hero->EtcPart;
 
     o->Angle[2] = ((float)(Data->Angle) - 1.f) * 45.f;
     if (Data->Flag == 0)
@@ -2360,10 +2361,7 @@ BOOL ReceiveTeleport(const BYTE* ReceiveBuffer, BOOL bEncrypted)
 
     CreateMyGensInfluenceGroundEffect();
 
-    if (gMapManager.InBattleCastle() && battleCastle::IsBattleCastleStart())
-    {
-        Hero->EtcPart = iEtcPart;
-    }
+    UI::Siege::UpdateAfterTeleport(wasInBattleCastle, appearanceMarker);
 
     g_ConsoleDebug->Write(MCD_RECEIVE, L"0x1C [ReceiveTeleport(%d)]", Data->Flag);
 

@@ -8,6 +8,8 @@
 #include "UI/Combat/GuardWindow.h"
 #include "UI/Dialogs/CustomMessageBox.h"
 #include "UI/NPCs/UIGateKeeper.h"
+#include "World/GameMaps/GMBattleCastle.h"
+#include "World/MapInfra/MapManager.h"
 #include "I18N/All.h"
 
 namespace UI::Siege
@@ -22,6 +24,18 @@ void ShowMiniMap()
 {
     if (g_pSiegeWarfare)
         g_pSiegeWarfare->CreateMiniMapUI();
+}
+
+void UpdateAfterTeleport(bool wasInBattleCastle, int appearanceMarker)
+{
+    if (!gMapManager.InBattleCastle())
+        return;
+
+    if (battleCastle::IsBattleCastleStart())
+        Hero->EtcPart = appearanceMarker;
+
+    if (!wasInBattleCastle)
+        ShowMiniMap();
 }
 
 void EnsureLocalPlayerMiniMap()

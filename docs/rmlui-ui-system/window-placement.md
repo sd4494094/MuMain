@@ -86,6 +86,8 @@ part, inside **regions** the theme defines with ordinary RCSS:
   The party list also clears the reserved header in both themes, keeping the complete five-member
   list above the bottom HUD when its preferred dock offset would reach above the content area.
 
+The siege minimap opens when entering the Valley of Loren. Press Tab to hide or reopen it.
+
 ## 3. The placement service
 
 On a change, not every frame:
