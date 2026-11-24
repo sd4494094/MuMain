@@ -276,6 +276,7 @@ namespace mu::ui::window
             bool hasTallPanel = false;
         };
         void BindRmlModel(Rml::DataModelConstructor& c, GenericDialogRmlModel& model);
+        void SyncButtons();
         UI::RmlBridge::TextInputActions m_InputActions;
         UI::RmlBridge::ThemedView<GenericDialogRmlModel> m_RmlView{"generic_confirm_dialog",
             [this](Rml::DataModelConstructor& c, GenericDialogRmlModel& model) { BindRmlModel(c, model); },

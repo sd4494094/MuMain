@@ -550,6 +550,29 @@ void CGenericConfirmDialog::SyncCanvasTop()
     m_RmlView.MarkDirty("canvas_top");
 }
 
+void CGenericConfirmDialog::SyncButtons()
+{
+    auto& binder = m_RmlView.Binder();
+    const GenericDialogConfig defaults;
+    const bool primaryIsStockOk = m_Active.primaryLabel == defaults.primaryLabel;
+    const wchar_t* primaryLabel = primaryIsStockOk ? I18N::Game::OK : m_Active.primaryLabel.c_str();
+    SyncField(binder, &GenericDialogRmlModel::primaryLabel, "primary_label", StringUtils::WideToNarrow(primaryLabel));
+    SyncField(binder, &GenericDialogRmlModel::primaryIsStockOk, "primary_is_stock_ok", primaryIsStockOk);
+
+    const bool hasSecondary = m_Active.secondaryLabel.has_value();
+    const std::string secondaryLabel = hasSecondary
+        ? StringUtils::WideToNarrow(m_Active.secondaryLabel->c_str()) : std::string();
+    SyncField(binder, &GenericDialogRmlModel::hasSecondary, "has_secondary", hasSecondary);
+    SyncField(binder, &GenericDialogRmlModel::secondaryLabel, "secondary_label", secondaryLabel);
+    SyncField(binder, &GenericDialogRmlModel::secondaryIsStockMax, "secondary_is_stock_max", HasMaxButton(m_Active));
+
+    const bool cancelIsStockCancel = m_Active.cancelLabel == defaults.cancelLabel;
+    const wchar_t* cancelLabel = cancelIsStockCancel ? I18N::Game::Cancel : m_Active.cancelLabel.c_str();
+    SyncField(binder, &GenericDialogRmlModel::showCancel, "show_cancel", m_Active.showCancel);
+    SyncField(binder, &GenericDialogRmlModel::cancelLabel, "cancel_label", StringUtils::WideToNarrow(cancelLabel));
+    SyncField(binder, &GenericDialogRmlModel::cancelIsStockCancel, "cancel_is_stock_cancel", cancelIsStockCancel);
+}
+
 void CGenericConfirmDialog::SyncRmlModel()
 {
     if (!m_RmlView.Document()) return;
@@ -575,56 +598,7 @@ void CGenericConfirmDialog::SyncRmlModel()
         m_RmlView.MarkDirty("lines");
     }
 
-    const std::string primaryLabel = StringUtils::WideToNarrow(m_Active.primaryLabel.c_str());
-    if (model.primaryLabel != primaryLabel)
-    {
-        model.primaryLabel = primaryLabel;
-        m_RmlView.MarkDirty("primary_label");
-    }
-    const bool primaryIsStockOk = m_Active.primaryLabel == GenericDialogConfig{}.primaryLabel;
-    if (model.primaryIsStockOk != primaryIsStockOk)
-    {
-        model.primaryIsStockOk = primaryIsStockOk;
-        m_RmlView.MarkDirty("primary_is_stock_ok");
-    }
-
-    const bool hasSecondary = m_Active.secondaryLabel.has_value();
-    if (model.hasSecondary != hasSecondary)
-    {
-        model.hasSecondary = hasSecondary;
-        m_RmlView.MarkDirty("has_secondary");
-    }
-    const std::string secondaryLabel = hasSecondary
-        ? StringUtils::WideToNarrow(m_Active.secondaryLabel->c_str()) : std::string();
-    if (model.secondaryLabel != secondaryLabel)
-    {
-        model.secondaryLabel = secondaryLabel;
-        m_RmlView.MarkDirty("secondary_label");
-    }
-    const bool secondaryIsStockMax = HasMaxButton(m_Active);
-    if (model.secondaryIsStockMax != secondaryIsStockMax)
-    {
-        model.secondaryIsStockMax = secondaryIsStockMax;
-        m_RmlView.MarkDirty("secondary_is_stock_max");
-    }
-
-    if (model.showCancel != m_Active.showCancel)
-    {
-        model.showCancel = m_Active.showCancel;
-        m_RmlView.MarkDirty("show_cancel");
-    }
-    const std::string cancelLabel = StringUtils::WideToNarrow(m_Active.cancelLabel.c_str());
-    if (model.cancelLabel != cancelLabel)
-    {
-        model.cancelLabel = cancelLabel;
-        m_RmlView.MarkDirty("cancel_label");
-    }
-    const bool cancelIsStockCancel = m_Active.cancelLabel == GenericDialogConfig{}.cancelLabel;
-    if (model.cancelIsStockCancel != cancelIsStockCancel)
-    {
-        model.cancelIsStockCancel = cancelIsStockCancel;
-        m_RmlView.MarkDirty("cancel_is_stock_cancel");
-    }
+    SyncButtons();
 
     const bool hasTitle = !m_Active.title.empty();
     if (model.hasTitle != hasTitle)
