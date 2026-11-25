@@ -44,6 +44,7 @@ FrameTimingState g_frameTiming;
 #include "LoginSceneOverlay.h"
 #include "ScreenshotCaptureState.h"
 #include "Audio/DSPlaySound.h"
+#include "Core/Platform/IPlatformAudio.h"
 #include "Core/Utilities/BuildInfo.h"
 #include "Render/Renderer/MuRenderer.h"
 #include "Render/Renderer/RenderUtils.h"
@@ -970,9 +971,10 @@ static void UpdateAcheronMusic()
     {
         PlayMp3(AcheronMusic);
     }
-    else
+    else if (g_platformAudio != nullptr)
     {
-        StopMp3(AcheronMusic);
+        // Release the track when leaving the map even if the player muted it.
+        g_platformAudio->StopMusic(AcheronMusic, false);
     }
 }
 
