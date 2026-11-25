@@ -104,10 +104,13 @@ void CSMServer::ConnectChangeMapServer(MServerInfo sInfo)
         return;
     }
 
-    DeleteSocket();
-    SaveOptions();
+    if (SocketClient != nullptr && SocketClient->IsConnected())
+    {
+        SaveOptions();
+    }
     SaveMacro(L"Data\\Macro.txt");
 
+    DeleteSocket();
     std::this_thread::sleep_for(kReconnectDelay);
 
     std::array<wchar_t, kIpAddressLength> ipAddress{};
