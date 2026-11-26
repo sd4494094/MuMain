@@ -1,6 +1,7 @@
 #pragma once
 
 #include "UI/RmlBridge/RmlThemedView.h"
+#include "UI/RmlBridge/RmlTextInputActions.h"
 #include "UI/Social/ChatRoomModel.h"
 #include <RmlUi/Core/EventListener.h>
 #include <string>
@@ -37,8 +38,7 @@ public:
     // byIndex is the server's participant index; 255 is a system line with no speaker.
     void AddLine(BYTE byIndex, const wchar_t* text, int type);
     void SetLocked(bool locked);
-    // Enter arrives through the native key path, as every other RmlUi field in this client takes
-    // it (CChatInputBox, CGenericConfirmDialog); the owner gates it on this room's own field.
+    // Enter is deferred from this room's RmlUi field to ProcessActions().
     bool FieldHasFocus() const;
     void SubmitDraft();
     // Opening the invitation column widens the window and closing it narrows it again, as
@@ -82,11 +82,12 @@ private:
     Rml::Element* Field() const;
 
     CUIChatWindow& m_Owner;
-    UI::RmlBridge::ThemedView<Model> m_View{"", [this](auto& c, auto& m) { RegisterModel(c, m); },
+    UI::RmlBridge::TextInputActions m_TextActions;
+    UI::RmlBridge::ThemedView<Model> m_View{
+        "",
+        [this](auto& c, auto& m) { RegisterModel(c, m); },
         {{"Data/Interface/RmlUi/chat_room.rml"}},
-        {.modelPlaceholder = "chat_room",
-         .afterBuild = [this] { OnBuilt(); },
-         .beforeUnload = [this] { OnUnload(); }}};
+        {.modelPlaceholder = "chat_room", .afterBuild = [this] { OnBuilt(); }, .beforeUnload = [this] { OnUnload(); }}};
     std::vector<Action> m_Actions;
     Rml::Vector2i m_Viewport{};
     float m_DpRatio = 0;

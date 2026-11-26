@@ -18,6 +18,7 @@
 #include "Data/GameConfig/GameConfigConstants.h"
 #include "Data/GameConfig/GameConfigValidation.h"
 #include "Core/Platform/WinIni.h"
+#include "Core/Text/Utf8Path.h"
 #include "Render/Look/LookPreset.h"
 #include "UI/Social/SocialWorkspace.h"
 #include "Engine/Object/ZzzInventory.h"
@@ -874,7 +875,7 @@ public:
     {
         wchar_t executable[MAX_PATH] = {};
         GetModuleFileNameW(nullptr, executable, MAX_PATH);
-        m_path = std::filesystem::path(executable).parent_path() / L"config.ini";
+        m_path = Core::Text::PathFromWide(executable).parent_path() / L"config.ini";
         std::ifstream file(m_path, std::ios::binary);
         m_existed = file.is_open();
         m_content.assign(std::istreambuf_iterator<char>(file), std::istreambuf_iterator<char>());
@@ -905,7 +906,7 @@ public:
     [[nodiscard]] int ReadRender(const std::string& key) const
     {
         const std::wstring wideKey(key.begin(), key.end());
-        return static_cast<int>(GetPrivateProfileIntW(L"Render", wideKey.c_str(), 2, m_path.wstring().c_str()));
+        return static_cast<int>(GetPrivateProfileIntW(L"Render", wideKey.c_str(), 2, Core::Text::PathToWide(m_path).c_str()));
     }
 
 private:
@@ -1042,4 +1043,24 @@ TEST_CASE(
     CHECK_FALSE(classic.lightMood);
     CHECK_FALSE(classic.postProcessing);
     CHECK_FALSE(classic.antialiasing);
+}
+
+TEST_CASE("render Look reads a config file under a Unicode directory [config][path]")
+{
+    const auto directory = std::filesystem::temp_directory_path() /
+        (std::string("mumain-config-") + std::to_string(GetCurrentProcessId())) /
+        Core::Text::PathFromUtf8("玩家 配置-😀");
+    std::filesystem::create_directories(directory);
+    const auto file = directory / "config.ini";
+    {
+        std::ofstream output(file);
+        output << "[Render]\nLook=Enhanced\n";
+        REQUIRE(output.good());
+    }
+    LookPreset actual = LookPreset::Classic;
+    CHECK_NOTHROW(actual = ReadLookPreset(file));
+    CHECK(actual == LookPreset::Enhanced);
+    std::filesystem::remove(file);
+    std::filesystem::remove(directory);
+    std::filesystem::remove(directory.parent_path());
 }

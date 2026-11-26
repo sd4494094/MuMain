@@ -7,7 +7,7 @@
 
 // What the cash shop's dialogs (CMsgBoxIGSBuyPackageItem, CMsgBoxIGSBuySelectItem,
 // CMsgBoxIGSSendGift) share in their documents: the row of buttons, whose clicks a dialog takes in
-// its Update() and sends as its own message box event, and the developer lines (FOR_WORK) right of
+// its Update() and sends as its own message box event, and the developer lines (MU_ENABLE_CONTROL_SOCKET) right of
 // the dialog.
 namespace GameShop
 {

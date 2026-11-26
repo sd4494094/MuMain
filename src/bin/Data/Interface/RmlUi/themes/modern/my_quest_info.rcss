@@ -116,6 +116,9 @@
 .quest-content-row {
 	display: block;
 	width: 100%;
+	box-sizing: border-box;
+	white-space: normal;
+	word-break: break-all;
 	padding: 1px 4px;
 	font-size: 12px;
 	color: token(text-primary);

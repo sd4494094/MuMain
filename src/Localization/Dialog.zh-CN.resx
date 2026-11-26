@@ -304,7 +304,7 @@
     <value>授予召唤导师称号</value>
   </data>
   <data name="Text_100" xml:space="preserve">
-    <value>想要获得穆伦的祝福与力量，需要传说中的宝物“荣誉戒指”。它已再次出现在这片大陆。但你还没有准备好，请积累更多经验再来。</value>
+    <value>想要获得穆伦的祝福与力量，需要传说中的宝物“荣誉之戒”。它已再次出现在这片大陆。但你还没有准备好，请积累更多经验再来。</value>
   </data>
   <data name="Answer_100_Slot_0" xml:space="preserve">
     <value>那我需要做什么？</value>
@@ -316,13 +316,13 @@
     <value>时机成熟我会回来。</value>
   </data>
   <data name="Text_102" xml:space="preserve">
-    <value>想要获得穆伦的祝福与力量，需要传说中的宝物“荣誉戒指”。它已再次出现在这片大陆。</value>
+    <value>想要获得穆伦的祝福与力量，需要传说中的宝物“荣誉之戒”。它已再次出现在这片大陆。</value>
   </data>
   <data name="Answer_102_Slot_0" xml:space="preserve">
     <value>我希望听到更多。</value>
   </data>
   <data name="Text_103" xml:space="preserve">
-    <value>拥有“荣誉戒指”者将得到穆伦的祝福。据说它藏在大海彼岸的死亡沙漠。</value>
+    <value>拥有“荣誉之戒”者将得到穆伦的祝福。据说它藏在大海彼岸的死亡沙漠。</value>
   </data>
   <data name="Answer_103_Slot_0" xml:space="preserve">
     <value>这是为什么？</value>
@@ -340,13 +340,13 @@
     <value>我还没准备好。</value>
   </data>
   <data name="Text_105" xml:space="preserve">
-    <value>‘荣耀之环’可能比你想象的更近。当你得到它之后，你一定会感受到自己力量的变化。但这并不是一件容易的事。</value>
+    <value>‘荣誉之戒’可能比你想象的更近。当你得到它之后，你一定会感受到自己力量的变化。但这并不是一件容易的事。</value>
   </data>
   <data name="Answer_105_Slot_0" xml:space="preserve">
     <value>我会带着它回来。</value>
   </data>
   <data name="Text_108" xml:space="preserve">
-    <value>这确实是‘荣耀之戒’。它散发着神秘的气息，比我想象的还要神秘。这枚戒指有着你无法理解的传说。这是你手中真正的祝福。</value>
+    <value>这确实是‘荣誉之戒’。它散发着神秘的气息，比我想象的还要神秘。这枚戒指有着你无法理解的传说。这是你手中真正的祝福。</value>
   </data>
   <data name="Answer_108_Slot_0" xml:space="preserve">
     <value>我明白了。</value>
@@ -364,13 +364,13 @@
     <value>是这样吗？</value>
   </data>
   <data name="Text_111" xml:space="preserve">
-    <value>当预言希克拉用不朽金属创造时，就创造出了“荣耀之戒”。这两处一直被认为是神圣的，但在副司令盖恩叛乱期间被夺走后，下落不明。</value>
+    <value>当预言希克拉用不朽金属创造时，就创造出了“荣誉之戒”。这两处一直被认为是神圣的，但在副司令盖恩叛乱期间被夺走后，下落不明。</value>
   </data>
   <data name="Answer_111_Slot_0" xml:space="preserve">
     <value>是这样吗？！</value>
   </data>
   <data name="Text_112" xml:space="preserve">
-    <value>既然已经找到了“荣耀之戒”，你将能够作为一名战士获得更大的成长。</value>
+    <value>既然已经找到了“荣誉之戒”，你将能够作为一名战士获得更大的成长。</value>
   </data>
   <data name="Answer_112_Slot_0" xml:space="preserve">
     <value>我的力量增强了！</value>
@@ -400,7 +400,7 @@
     <value>准备好后我就会回来。</value>
   </data>
   <data name="Text_117" xml:space="preserve">
-    <value>您未能成为骑士。通过“荣耀之环”获得新的力量后返回。</value>
+    <value>您未能成为骑士。通过“荣誉之戒”获得新的力量后返回。</value>
   </data>
   <data name="Answer_117_Slot_0" xml:space="preserve">
     <value>准备好后我就会回来。</value>
@@ -418,7 +418,7 @@
     <value>我会带着2,000,000金币回来</value>
   </data>
   <data name="Text_130" xml:space="preserve">
-    <value>确实是‘荣耀之戒’。看看它闪闪发光的样子。这枚戒指蕴藏着你无法理解的时间和传说。您找到它真是一件幸事！</value>
+    <value>确实是‘荣誉之戒’。看看它闪闪发光的样子。这枚戒指蕴藏着你无法理解的时间和传说。您找到它真是一件幸事！</value>
   </data>
   <data name="Answer_130_Slot_0" xml:space="preserve">
     <value>听到这个我很惊讶！</value>
@@ -436,13 +436,13 @@
     <value>是这样吗！</value>
   </data>
   <data name="Text_133" xml:space="preserve">
-    <value>当预言希克拉用不朽金属创造时，就创造出了“荣耀之戒”。这两处一直被认为是神圣的，但在副司令盖恩叛乱期间被夺走后，下落不明。</value>
+    <value>当预言希克拉用不朽金属创造时，就创造出了“荣誉之戒”。这两处一直被认为是神圣的，但在副司令盖恩叛乱期间被夺走后，下落不明。</value>
   </data>
   <data name="Answer_133_Slot_0" xml:space="preserve">
     <value>是这样吗！</value>
   </data>
   <data name="Text_134" xml:space="preserve">
-    <value>既然已经找到了“荣耀之戒”，你将能够作为一名战士获得更大的成长。</value>
+    <value>既然已经找到了“荣誉之戒”，你将能够作为一名战士获得更大的成长。</value>
   </data>
   <data name="Answer_134_Slot_0" xml:space="preserve">
     <value>我的力量增强了！</value>
@@ -454,7 +454,7 @@
     <value>我想听更多。</value>
   </data>
   <data name="Text_136" xml:space="preserve">
-    <value>有了‘黑暗之石’，你可以掌握新的能力。这不是一件容易的事，但既然你能够获得“荣耀之戒”，这对你来说也许是可能的。</value>
+    <value>有了‘黑暗之石’，你可以掌握新的能力。这不是一件容易的事，但既然你能够获得“荣誉之戒”，这对你来说也许是可能的。</value>
   </data>
   <data name="Answer_136_Slot_0" xml:space="preserve">
     <value>我需要做什么？</value>
@@ -496,13 +496,13 @@
     <value>我被赋予了新的力量！</value>
   </data>
   <data name="Text_142" xml:space="preserve">
-    <value>你通过“荣耀之戒”获得了新的力量。但有一些事情你不知道。</value>
+    <value>你通过“荣誉之戒”获得了新的力量。但有一些事情你不知道。</value>
   </data>
   <data name="Answer_142_Slot_0" xml:space="preserve">
     <value>那是什么？</value>
   </data>
   <data name="Text_143" xml:space="preserve">
-    <value>你有可能获得新的力量。与“荣耀之戒”一起被视为神圣的传奇宝藏“黑暗之石”正在向你召唤。</value>
+    <value>你有可能获得新的力量。与“荣誉之戒”一起被视为神圣的传奇宝藏“黑暗之石”正在向你召唤。</value>
   </data>
   <data name="Answer_143_Slot_0" xml:space="preserve">
     <value>这很难相信！</value>

@@ -46,6 +46,11 @@ working with the original size: its first 4 bytes are `M`, `U`, `X` and the scal
 loaders skip those bytes, so they carry no image data. Without the marker the client takes the
 larger image for the original size, which breaks how it is drawn.
 
+OZT textures may contain uncompressed 24-bit BGR or 32-bit BGRA images. The client displays
+24-bit images as fully opaque; use 32-bit images when the texture needs transparency.
+OZJ files containing an uncompressed, bottom-up TGA image after their 24-byte prefix are
+also supported, including their alpha channel. They do not need conversion to JPEG.
+
 - A marked image must be exactly the scale times the original in both directions.
 - A marked image may be up to the scale times 1024 pixels on each side.
 - Textures the game draws on at runtime (`Interface/guild.tga` for guild marks and

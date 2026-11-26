@@ -89,6 +89,20 @@ document build. It rejects typed characters without rewriting the caret. Clipboa
 `textinput`, so also use `KeepDigitsOnly()` when reading numeric input and validate its range.
 Consumers need no separate IME integration.
 
+Switching between text fields starts a new IME composition range at the new field's caret.
+An unfinished composition in another field must not replace the new field's existing text.
+Leaving a field cancels its unfinished composition and keeps its committed text. Reopening a
+window must not restore a discarded candidate string.
+
+For single-line Enter submission and Escape cancellation, attach
+[`TextInputActions`](../../src/source/UI/RmlBridge/RmlTextInputActions.h) to the owning document
+after each build and consume its pending actions in the owner's key update. RmlUi may consume
+Enter while emitting `change(linebreak=true)` and consume Escape in the focused field, so legacy
+key polling alone can miss these actions. The listener observes Escape during capture without
+changing its propagation. Reset pending actions when hiding or dismissing the window. Keep the listener alive until
+the view is destroyed (declare it before the view member); do not globally propagate consumed keys.
+`ChatInputBox` and `GenericConfirmDialog` demonstrate this pattern.
+
 References: `login.rml` for password and Tab navigation, `my_shop.rml` for a name field,
 `chat_input.rml` for focused-window key handling, and `GenericConfirmDialog.cpp` for a field
 reconfigured per invocation. Keep overlapping frame art earlier than editable controls in

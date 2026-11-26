@@ -75,6 +75,7 @@ private:
         {{"Data/Interface/RmlUi/igs_send_gift.rml"}}};
 
     void SyncRmlModel();
+    std::vector<Rml::String> BuildDebugLines() const;
     bool FieldHasFocus(const char* id) const;
     int m_PressedButton = -1;
 

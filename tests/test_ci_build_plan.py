@@ -145,13 +145,13 @@ class BuildPlanTests(unittest.TestCase):
         return dict(line.split("=", 1) for line in output.read_text(encoding="utf-8").splitlines())
 
     def test_git_diff_uses_both_sides_of_a_rename_and_keeps_deletions(self):
-        with tempfile.TemporaryDirectory(dir=ROOT) as temporary:
+        with tempfile.TemporaryDirectory() as temporary:
             repo = Path(temporary)
             base = self.prepare_renamed_repository(repo)
             self.assertEqual(self.run_plan(repo, "push", {"before": base})["linux"], "true")
 
     def test_pull_request_diffs_against_current_main_not_stale_base_sha(self):
-        with tempfile.TemporaryDirectory(dir=ROOT) as temporary:
+        with tempfile.TemporaryDirectory() as temporary:
             repo = Path(temporary)
             stale = self.prepare_renamed_repository(repo)
             main = self.git(repo, "rev-parse", "HEAD")
@@ -166,7 +166,7 @@ class BuildPlanTests(unittest.TestCase):
             self.assertEqual(plan["linux"], "false")
 
     def test_nightly_skips_idle_and_non_release_commits_but_manual_forces_build(self):
-        with tempfile.TemporaryDirectory(dir=ROOT) as temporary:
+        with tempfile.TemporaryDirectory() as temporary:
             repo = Path(temporary)
             self.prepare_renamed_repository(repo)
             self.git(repo, "tag", "v1.2.3")
@@ -178,7 +178,7 @@ class BuildPlanTests(unittest.TestCase):
             self.assertEqual(self.run_plan(repo, "workflow_dispatch", {})["release"], "true")
 
     def test_nightly_checks_entire_release_range_and_scoped_changes(self):
-        with tempfile.TemporaryDirectory(dir=ROOT) as temporary:
+        with tempfile.TemporaryDirectory() as temporary:
             repo = Path(temporary)
             self.prepare_renamed_repository(repo)
             self.git(repo, "tag", "v1.2.3")
@@ -189,7 +189,7 @@ class BuildPlanTests(unittest.TestCase):
             self.assertEqual(self.run_plan(repo, "schedule", {})["release"], "false")
 
     def test_nightly_builds_breaking_changes_and_initial_release(self):
-        with tempfile.TemporaryDirectory(dir=ROOT) as temporary:
+        with tempfile.TemporaryDirectory() as temporary:
             repo = Path(temporary)
             self.prepare_renamed_repository(repo)
             self.assertEqual(self.run_plan(repo, "schedule", {})["release"], "true")
@@ -203,7 +203,7 @@ class BuildPlanTests(unittest.TestCase):
                 self.assertEqual(self.run_plan(repo, "schedule", {})["release"], "true")
 
     def test_unpublished_release_rejects_main_advancing_during_build(self):
-        with tempfile.TemporaryDirectory(dir=ROOT) as temporary:
+        with tempfile.TemporaryDirectory() as temporary:
             repo = Path(temporary)
             base = self.prepare_renamed_repository(repo)
             latest = self.git(repo, "rev-parse", "HEAD")
@@ -233,7 +233,7 @@ class BuildPlanTests(unittest.TestCase):
             function git { $global:LASTEXITCODE=0; $env:TEST_VCPKG_REVISION }
             & $env:TEST_CACHE_SCRIPT
         """
-        with tempfile.TemporaryDirectory(dir=ROOT) as temporary:
+        with tempfile.TemporaryDirectory() as temporary:
             compiler = Path(temporary) / "cl.exe"
             output = Path(temporary) / "output.txt"
             identities = set()

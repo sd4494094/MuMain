@@ -110,8 +110,7 @@ WZResult CListManager::LoadScriptList(bool bDonwLoad) // OK
     JUMP:
         this->m_Result = this->LoadScript(bDonwLoad);
 
-        if (!this->m_Result.IsSuccess())
-            this->DeleteScriptFiles();
+        // Keep a rejected local catalog available for diagnosis and correction.
     }
     else
     {

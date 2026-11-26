@@ -17,6 +17,14 @@ Documents cover the context. The 640x480 reference used by shared transforms, `.
 In this guide, **window coordinates** mean the space used by the context and drawn-box helpers;
 source APIs often call these window pixels. Framebuffer pixels are a separate display metric.
 
+Item dragging follows the drawn grid's fractional positions and cell sizes. Dropping an item
+centred over a free area keeps it in that area when a theme or UI scale places a cell edge
+between physical pixels; rounding the drag position must not move the target to an adjacent cell.
+
+Item drops and their highlighted cells use the same grid calculation. At an exact cell boundary,
+the calculation tolerates only floating-point layout roundoff between frames; ordinary pointer
+movement into a neighbouring cell still selects that cell.
+
 ## Global UI scale: `dp`, not a custom calculator
 
 `10dp` occupies `10 * context dp ratio` window-coordinate units. The runtime's ratio hook uses

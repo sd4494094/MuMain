@@ -120,6 +120,14 @@ mu_add_test(
         test_terrain_height_grid.cpp
 )
 
+mu_add_test(
+    NAME bmd_empty_placeholder_tests
+    SOURCES
+        test_bmd_empty_placeholder.cpp
+        ${CMAKE_SOURCE_DIR}/src/source/App/Platform/Windows/Winmain.cpp
+    LINK_LIBS MuClient
+)
+
 # The decryption of version 14 BMD models, round-tripped against an encryption built the way the files are.
 mu_add_test(
     NAME bmd_modulus_cipher_tests

@@ -30,6 +30,8 @@ constexpr int UIMAX_TEXT_LINE = 150;
 #include "Include.h"
 #include <time.h>
 
+class CStringToken;
+
 class CShopPackage
 {
 public:
@@ -83,6 +85,7 @@ public:
     int LeftCount; // �ܿ� ����
 
 private:
+    void SetCashOptions(CStringToken& token);
     void SetProductSeqList(std::wstring strdata);
     void SetPriceSeqList(std::wstring strdata);
 

@@ -2,6 +2,7 @@
 
 #include "MonsterModelJsonStorage.h"
 
+#include "Core/Platform/PathResolve.h"
 #include "Data/DataHandler/TextFile.h"
 #include "Data/GameData/MonsterData/MonsterModelValidation.h"
 #include "Data/GameData/MonsterData/MonsterModelsJson.h"
@@ -18,7 +19,7 @@ constexpr const char* MonsterModelsFile = "Data/Monsters/Models.json";
 
 std::filesystem::path GetMonsterModelsFile()
 {
-    return MonsterModelsFile;
+    return MuResolvePath(MonsterModelsFile);
 }
 
 MonsterModelsLoadResult LoadMonsterModelsFile(const std::filesystem::path& file)

@@ -111,7 +111,7 @@ on also means fetching SDL_image with that library; the comment above
 |--------------|--------|---------|
 | `CMAKE_BUILD_TYPE` | `Release` / `Debug` / `RelWithDebInfo` | Build configuration for single-config generators. With Ninja Multi-Config, select it through a build preset or `--config` instead. |
 | `ENABLE_EDITOR` | `ON` / `OFF` | Builds the in-app ImGui editor (admin tooling). When `OFF`, nothing under `src/MuEditor/` is compiled in - enforced by the `editor_leak` test. |
-| `ENABLE_CONTROL_SOCKET` | `ON` / `OFF` | Builds the developer control socket that lets test scripts drive the client (see [`control-socket.md`](../control-socket.md)). Default `OFF`; never for player builds. When `OFF`, nothing under `src/source/App/Control/` and no local-socket transport is compiled in, and the `MU_CONTROL_SOCKET` variable is ignored - enforced by the `control_socket_leak` test. The `-mueditor` and `-in-game-tests` presets turn it `ON`, and so does `ENABLE_IN_GAME_TESTS`. |
+| `ENABLE_CONTROL_SOCKET` | `ON` / `OFF` | Builds the developer control socket that lets test scripts drive the client (see [`control-socket.md`](../control-socket.md)). Default `OFF`; never for player builds. Cash-shop diagnostic fields and script/banner version labels are also restricted to this developer build. When `OFF`, nothing under `src/source/App/Control/` and no local-socket transport is compiled in, and the `MU_CONTROL_SOCKET` variable is ignored - enforced by the `control_socket_leak` test. The `-mueditor` and `-in-game-tests` presets turn it `ON`, and so does `ENABLE_IN_GAME_TESTS`. |
 | `ENABLE_IN_GAME_TESTS` | `ON` / `OFF` | Publishes the in-game tester next to `Main` and adds the `InGameTests` / `InGameTestsGui` targets (see [`in-game-tests.md`](../in-game-tests.md)); both need the .NET SDK, like the client's network library. Default `OFF`; while `ON`, it turns `ENABLE_CONTROL_SOCKET` on too, which the tester drives the client through. The `-mueditor` and `-in-game-tests` presets turn it `ON`, the player presets `OFF`. |
 | `BUILD_TESTING` | `ON` / `OFF` | Builds and registers the unit tests (run with `ctest`). |
 | `RMLUI_SDL_GPU_NUM_MSAA_SAMPLES` | `1` / `2` / `4` / `8` | RmlUi UI-layer sample count. Default `1` disables MSAA to avoid reported NVIDIA/Vulkan device loss. Higher values are opt-in for diagnostics; see [rendering parity](rendering-parity.md#rmlui-multisampling). |
@@ -157,6 +157,9 @@ library next to the executable, so the build output directory is runnable:
 ```
 
 Run the client from that directory so it finds its assets and the library.
+The client reads and saves `config.ini` beside its executable, including when
+its installation directory contains spaces or Unicode characters. Linux uses
+UTF-8 paths independently of the current locale; Windows keeps native wide paths.
 
 ## Hosted releases
 
@@ -298,6 +301,13 @@ Windows x86, Debug, editor-ON, MinGW, and other configurations are not built by
 Actions; build locally when one is required.
 
 ### Assemble a release
+
+The separate [client updater](../../tools/ClientUpdater/README.md) can publish an
+assembled runtime as a verified download feed and install, switch or roll back
+versioned runtimes. Its `prepare`/`launch` commands select the active version,
+create a writable player copy and carry configuration/macros across upgrades and
+rollback. It is an operator CLI; clean Windows installation acceptance remains
+separate work.
 
 Download the no-data runtime for your OS plus the linked `data-<id>` archive and
 checksum into one working directory. On Windows through Git Bash:

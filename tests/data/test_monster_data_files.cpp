@@ -248,3 +248,72 @@ TEST_CASE("Monster data: saving writes what loads back, and refuses errors [data
     CHECK(Data::Monsters::LoadMonstersFile(file).monsters[0].names.GetNeutral() == "Budge Dragon");
     CHECK_FALSE(std::filesystem::exists(file.string() + ".tmp"));
 }
+
+TEST_CASE("Monster data: fixtures isolate writes and loads from an external overlay [data][monsters]")
+{
+    TemporaryMonsterFolder overlay;
+    overlay.WriteMonsters(R"({ "formatVersion": 1, "monsters": [
+        { "number": 7, "name": "External overlay", "kind": "monster" } ] })");
+    const auto original = Data::ReadTextFile(overlay.MonstersFile());
+    REQUIRE(original.has_value());
+    const std::string overlayPath = overlay.Path().string();
+    ScopedDataOverlay external(overlayPath.c_str());
+    CHECK(Data::Monsters::GetMonstersFile() == overlay.MonstersFile());
+
+    TemporaryMonsterFolder fixture;
+    fixture.WriteMonsters(R"({ "formatVersion": 1, "monsters": [
+        { "number": 2, "name": "Fixture monster", "kind": "monster" } ] })");
+    {
+        ClientDataScope scope(fixture.Path());
+        std::string error;
+        REQUIRE(g_MonsterDataHandler.Load(error));
+        CHECK(std::wstring(g_MonsterDatabase.FindDisplayName(2)) == L"Fixture monster");
+        CHECK(g_MonsterDatabase.Find(7) == nullptr);
+    }
+
+    CHECK(std::filesystem::is_regular_file(fixture.MonstersFile()));
+    CHECK(Data::ReadTextFile(overlay.MonstersFile()) == original);
+    CHECK(Data::Monsters::GetMonstersFile() == overlay.MonstersFile());
+}
+
+TEST_CASE("Client data scope restores overlay and globals after nesting or a failed constructor [data][monsters]")
+{
+    const char* value = nullptr;
+    SUBCASE("unset") {}
+    SUBCASE("empty")
+    {
+        value = "";
+    }
+    SUBCASE("path")
+    {
+        value = "external-overlay";
+    }
+    ScopedDataOverlay external(value);
+    const auto currentOverlay = []() -> std::optional<std::string>
+    {
+        const char* current = std::getenv("MU_DATA_OVERLAY");
+        return current ? std::optional<std::string>(current) : std::nullopt;
+    };
+    const auto previous = currentOverlay();
+    const auto previousDirectory = std::filesystem::current_path();
+    ITEM_ATTRIBUTE* const previousItems = ItemAttribute;
+    TemporaryMonsterFolder fixture;
+    {
+        ClientDataScope scope(fixture.Path());
+        CHECK_FALSE(currentOverlay().has_value());
+        ITEM_ATTRIBUTE* const scopedItems = ItemAttribute;
+        {
+            ClientDataScope nested(fixture.Path());
+        }
+        CHECK(ItemAttribute == scopedItems);
+        CHECK_FALSE(currentOverlay().has_value());
+    }
+    CHECK(currentOverlay() == previous);
+    CHECK(ItemAttribute == previousItems);
+    CHECK(std::filesystem::current_path() == previousDirectory);
+
+    CHECK_THROWS_AS(ClientDataScope(fixture.Path() / "missing"), std::filesystem::filesystem_error);
+    CHECK(currentOverlay() == previous);
+    CHECK(ItemAttribute == previousItems);
+    CHECK(std::filesystem::current_path() == previousDirectory);
+}

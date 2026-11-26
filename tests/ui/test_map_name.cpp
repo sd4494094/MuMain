@@ -4,8 +4,6 @@
 #include "Core/Utilities/StringUtils.h"
 #include "I18N/All.h"
 #include "Network/Server/ServerListManager.h"
-#include "Render/Renderer/MuRenderer.h"
-#include "Render/Sprites/GlobalBitmap.h"
 #include "UI/HUD/MapNameOrnament.h"
 #include "UI/HUD/UIMapName.h"
 #include "UI/RmlBridge/RmlElementBox.h"
@@ -21,16 +19,13 @@
 #include <RmlUi/Core/FontEffect.h>
 #include <RmlUi/Core/FontGlyph.h>
 #include <RmlUi/Core/TextShapingContext.h>
-#include <SDL3/SDL.h>
 #include <ft2build.h>
 #include FT_FREETYPE_H
 #include <algorithm>
 #include <array>
 #include <climits>
 #include <cmath>
-#include <cstdlib>
 #include <filesystem>
-#include <fstream>
 #include <memory>
 #include <string>
 #include <utility>
@@ -38,26 +33,6 @@
 namespace
 {
 constexpr float PixelTolerance = 1.f;
-constexpr GLuint GensWarningBitmap = BITMAP_INTERFACE_EX + 47;
-
-class WarningTextureFixture
-{
-public:
-    ~WarningTextureFixture()
-    {
-        Bitmaps.UnloadImage(GensWarningBitmap, true);
-        mu::ShutdownSDLGpuRenderer();
-        SDL_DestroyWindow(window);
-        SDL_QuitSubSystem(SDL_INIT_VIDEO);
-        std::error_code error;
-        std::filesystem::remove(directory / "warning.ozt", error);
-        std::filesystem::remove(directory, error);
-    }
-    SDL_Window* window = nullptr;
-    std::filesystem::path directory =
-        std::filesystem::temp_directory_path() / ("mu-map-name-gens-" + std::to_string(timeGetTime()));
-};
-
 class MapNameProbe : public CUIMapName
 {
 public:
@@ -252,13 +227,13 @@ TEST_CASE("same-map activation resets fade and refreshes Gens without artwork [u
     banner.ShowMapName();
     banner.Render();
     CHECK(banner.Model().strife);
-    CHECK(banner.Model().strifeSource.empty());
+    CHECK_FALSE(banner.Model().strifeText.empty());
     g_ServerListManager->m_selectChannel.pvp = false;
     banner.ShowMapName();
     CHECK(banner.Alpha() == doctest::Approx(0.2f));
     banner.Render();
     CHECK_FALSE(banner.Model().strife);
-    CHECK(banner.Model().strifeSource.empty());
+    CHECK_FALSE(banner.Model().strifeText.empty());
     g_ServerListManager->m_selectChannel.pvp = true;
     banner.ShowMapName();
     banner.Render();
@@ -270,7 +245,7 @@ TEST_CASE("same-map activation resets fade and refreshes Gens without artwork [u
     CHECK(banner.Document()->IsVisible());
     CHECK(banner.Model().mapName == "Lorencia");
     CHECK_FALSE(banner.Model().strife);
-    CHECK(banner.Model().strifeSource.empty());
+    CHECK_FALSE(banner.Model().strifeText.empty());
     banner.ShowMapName();
     CHECK(banner.Alpha() == doctest::Approx(0.2f));
     gMapManager.WorldActive = WD_40AREA_FOR_GM;
@@ -321,49 +296,41 @@ TEST_CASE("map-name live binding survives locale and theme changes as plain text
     }
 }
 
-TEST_CASE("map-name Gens texture is retried after loading [ui][map-name][gpu]")
+TEST_CASE("map-name Gens warning follows the locale without artwork [ui][map-name]")
 {
-    // Not doctest::skip(): CTest's discovery reads the variable when the binary is built, and a run without it would
-    // leave the entry running no case, which fails. The marker makes CTest report the entry as skipped
-    // (MU_TEST_SKIPPED in tests/CMakeLists.txt).
-    if (std::getenv("MU_RUN_GPU_UPLOAD_TESTS") == nullptr)
-    {
-        MESSAGE("MU_TEST_SKIPPED: set MU_RUN_GPU_UPLOAD_TESTS to run this case");
-        return;
-    }
     MapNameFixture fixture;
-    WarningTextureFixture texture;
-    REQUIRE(SDL_InitSubSystem(SDL_INIT_VIDEO));
-    texture.window = SDL_CreateWindow("map-name Gens test", 64, 64, SDL_WINDOW_HIDDEN);
-    REQUIRE(texture.window != nullptr);
-    REQUIRE(mu::InitSDLGpuRenderer(texture.window, "DejaVu Sans", "default", 12.f, 14.f, 12.f));
     MapNameProbe banner;
     banner.Init();
     gMapManager.WorldActive = WD_63PK_FIELD;
     banner.ShowMapName();
-    banner.Render();
-    REQUIRE(banner.Model().strife);
-    REQUIRE(banner.Model().strifeSource.empty());
-    REQUIRE(std::filesystem::create_directory(texture.directory));
-    // A one-pixel OZT exercises the production cache without requiring localized game artwork.
-    std::array<unsigned char, 26> pixels{};
-    pixels[16] = pixels[18] = 1;
-    pixels[20] = 32;
-    std::fill(pixels.begin() + 22, pixels.end(), 255);
+    for (const char* theme : {"legacy", "modern"})
     {
-        std::ofstream image(texture.directory / "warning.ozt", std::ios::binary);
-        image.write(reinterpret_cast<const char*>(pixels.data()), pixels.size());
-        REQUIRE(image.good());
+        UI::RmlBridge::SetActiveThemeName(theme);
+        UI::RmlBridge::ReloadAllThemedDocuments();
+        banner.Render();
+        for (const char* locale : {"en", "zh-CN", "en"})
+        {
+            CAPTURE(theme);
+            CAPTURE(locale);
+            // No ShowMapName: a visible warning must refresh on a live language change.
+            I18N::SetLocale(locale);
+            fixture.Refresh();
+            REQUIRE(banner.Model().strife);
+            REQUIRE(banner.Document() != nullptr);
+            auto* warning = banner.Document()->GetElementById("strife");
+            REQUIRE(warning != nullptr);
+            auto* text = rmlui_dynamic_cast<Rml::ElementText*>(warning->GetFirstChild());
+            REQUIRE(text != nullptr);
+            CHECK(text->GetText() == (std::string_view(locale) == "zh-CN" ? "战区" : "Battle Zone"));
+            CHECK(warning->IsVisible());
+        }
     }
-    const auto warningPath = texture.directory / "warning.tga";
-    REQUIRE(Bitmaps.LoadImage(GensWarningBitmap, warningPath.wstring()));
-    banner.Render();
-    CHECK(banner.Model().strifeSource == "/" + warningPath.generic_string());
     gMapManager.WorldActive = WD_0LORENCIA;
     banner.ShowMapName();
     banner.Render();
+    fixture.Refresh();
     CHECK_FALSE(banner.Model().strife);
-    CHECK(banner.Model().strifeSource.empty());
+    CHECK_FALSE(banner.Document()->GetElementById("strife")->IsVisible());
 }
 
 TEST_CASE("map-name text uses final-size rasters without deformation across themes and scales [ui][map-name]")

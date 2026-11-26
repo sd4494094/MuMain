@@ -9,7 +9,7 @@
 	     map's own icon between them and the localized name above, fading with the optional Gens
 	     warning. This HUD stays behind game windows and lets pointer input pass through. -->
 	<div id="banner" data-style-opacity="alpha">
-		<img id="strife" class="center-x" data-if="strife" data-attr-src="strife_source" rect="0 0 166 28"/>
+		<span id="strife" class="center-x text-fit" data-if="strife">{{strife_text}}</span>
 		<div id="ornaments" class="center-x">
 			<img id="swirl_left" class="ornament" src="/Data/Interface/MapNameOrnament/SwirlLeft.tga"/>
 			<img id="swirl_right" class="ornament" src="/Data/Interface/MapNameOrnament/SwirlRight.tga"/>

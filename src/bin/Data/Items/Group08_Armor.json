@@ -1425,9 +1425,7 @@
         "pt": "Armadura de escama",
         "zh-CN": "翡翠铠"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 2,
       "slot": "armor",
@@ -1461,9 +1459,7 @@
         "pt": "Armadura de seda",
         "zh-CN": "天蚕铠"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 2,
       "slot": "armor",
@@ -1494,9 +1490,7 @@
         "pt": "Armadura de Esfinge",
         "zh-CN": "魔王铠"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 3,
       "slot": "armor",
@@ -1528,9 +1522,7 @@
         "pt": "Armadura do vento violento",
         "zh-CN": "飓风之铠"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 2,
       "slot": "armor",
@@ -1561,9 +1553,7 @@
         "pt": "Armadura de adamantina",
         "zh-CN": "圣魂之铠"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 3,
       "slot": "armor",
@@ -1594,9 +1584,7 @@
         "pt": "Armadura de Dragão",
         "zh-CN": "龙王之铠"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 3,
       "slot": "armor",
@@ -1628,9 +1616,7 @@
         "pt": "Armadura de Guardião",
         "zh-CN": "女神之铠"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 2,
       "slot": "armor",
@@ -1661,9 +1647,7 @@
         "pt": "Armadura Lendária",
         "zh-CN": "传说之铠"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 2,
       "slot": "armor",
@@ -1695,9 +1679,7 @@
         "pt": "Armadura da asa vermelha",
         "zh-CN": "红翼之铠"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 2,
       "slot": "armor",
@@ -1728,9 +1710,7 @@
         "pt": "Armadura do corvo da tempestade",
         "zh-CN": "亚特兰蒂斯之铠"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 3,
       "slot": "armor",
@@ -1761,9 +1741,7 @@
         "pt": "Armadura de Tempestade Zahard",
         "zh-CN": "暴风扎哈德之铠"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 3,
       "slot": "armor",

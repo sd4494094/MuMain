@@ -1,5 +1,7 @@
 #pragma once
 
+#include "ScopedDataOverlay.h"
+
 #include "Core/Globals/_define.h"
 #include "Core/Utilities/Log/MuLogger.h"
 #include "Data/GameData/ItemData/ItemStructs.h"
@@ -13,7 +15,8 @@ extern ITEM_ATTRIBUTE* ItemAttribute;
 
 // CItemDataHandler::Load and the bmd import read Data\... relative to the
 // working directory; Load also fills the global ItemAttribute, like the game
-// does at startup. This points both at test-owned state and restores them.
+// does at startup. This isolates the developer overlay, points both at
+// test-owned state and restores them.
 // A test that switches the UI language needs one too: once a test has loaded
 // the item data, every language switch refills ItemAttribute, which is null
 // outside a scope.
@@ -27,8 +30,8 @@ public:
         // Set up the log file before switching directories, so no log file
         // is written into the client data folder.
         mu::log::Init();
-        ItemAttribute = m_items.data();
         std::filesystem::current_path(clientDirectory);
+        ItemAttribute = m_items.data();
     }
 
     ~ClientDataScope()
@@ -40,12 +43,16 @@ public:
         ItemAttribute = m_previousItems;
     }
 
+    ClientDataScope(const ClientDataScope&) = delete;
+    ClientDataScope& operator=(const ClientDataScope&) = delete;
+
     std::wstring Name(int itemType) const
     {
         return m_items[itemType].Name;
     }
 
 private:
+    ScopedDataOverlay m_overlay;
     std::vector<ITEM_ATTRIBUTE> m_items;
     ITEM_ATTRIBUTE* m_previousItems;
     std::filesystem::path m_previousDirectory;

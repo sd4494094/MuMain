@@ -1,6 +1,7 @@
 #include "stdafx.h"
 
 #include "ItemJsonStorage.h"
+#include "Core/Platform/PathResolve.h"
 #include "Data/DataHandler/TextFile.h"
 #include "Data/GameData/ItemData/ItemDataValidation.h"
 #include "Data/GameData/ItemData/ItemJsonFormat.h"
@@ -13,10 +14,6 @@
 #include <optional>
 
 #include "Core/Text/Utf8Path.h"
-
-#ifndef _WIN32
-#include "Core/Platform/PathResolve.h"
-#endif
 
 namespace Data::Items
 {
@@ -208,7 +205,7 @@ void AddItemModelFiles(const ItemModelSave& models, std::vector<FileToSave>& fil
 
 std::filesystem::path GetItemDataDirectory()
 {
-    return std::filesystem::path("Data") / "Items";
+    return MuResolvePath("Data/Items");
 }
 
 std::string GetItemGroupFileName(int group)
@@ -262,7 +259,7 @@ ItemModelDataLoadResult LoadItemModelDataDirectory(const std::filesystem::path& 
 
 std::filesystem::path GetItemStatsFile()
 {
-    return GetItemDataDirectory() / "Stats" / ItemStatsFileName;
+    return MuResolvePath((GetItemDataDirectory() / "Stats" / ItemStatsFileName).generic_string().c_str());
 }
 
 ItemStatsLoadResult LoadItemStatsFile(const std::filesystem::path& file)
@@ -281,7 +278,7 @@ ItemStatsLoadResult LoadItemStatsFile(const std::filesystem::path& file)
 
 std::filesystem::path GetItemTooltipFile()
 {
-    return GetItemDataDirectory() / "Tooltips" / ItemTooltipFileName;
+    return MuResolvePath((GetItemDataDirectory() / "Tooltips" / ItemTooltipFileName).generic_string().c_str());
 }
 
 ItemTooltipLoadResult LoadItemTooltipFile(const std::filesystem::path& file)
@@ -300,7 +297,7 @@ ItemTooltipLoadResult LoadItemTooltipFile(const std::filesystem::path& file)
 
 std::filesystem::path GetGroundLabelsFile()
 {
-    return GetItemDataDirectory() / "Tooltips" / GroundLabelsFileName;
+    return MuResolvePath((GetItemDataDirectory() / "Tooltips" / GroundLabelsFileName).generic_string().c_str());
 }
 
 GroundLabelsLoadResult LoadGroundLabelsFile(const std::filesystem::path& file)
@@ -319,7 +316,7 @@ GroundLabelsLoadResult LoadGroundLabelsFile(const std::filesystem::path& file)
 
 std::filesystem::path GetGlowColorsFile()
 {
-    return std::filesystem::path(Effects::GlowColorsFile);
+    return MuResolvePath(Effects::GlowColorsFile);
 }
 
 GlowColorsLoadResult LoadGlowColorsFile(const std::filesystem::path& file)

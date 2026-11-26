@@ -55,9 +55,10 @@ namespace mu::ui::window
         std::vector<UI::Quests::RewardModel::Entry> rewardRows;
         bool requestComplete = false;
 
-        // Set once at BuildRmlUi() time (I18N::Game::OK/Close388) -- legacy CButton had no data
+        // Set once when binding the model (I18N::Game::Quest/OK/Close388) -- legacy CButton had no data
         // binding, so these were previously native ChangeText()/ChangeToolTipText() calls; same
         // "set once after modelCreated" pattern CMyQuestInfoWindow's own tooltip strings use.
+        Rml::String title;
         Rml::String okLabel;
         Rml::String exitTooltip;
     };

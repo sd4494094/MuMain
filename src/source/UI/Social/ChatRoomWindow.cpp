@@ -11,11 +11,9 @@ namespace
 constexpr BYTE SystemSpeaker = 255;
 constexpr size_t RoomTitleCapacity = 128;
 constexpr size_t MaximumRoomParticipants = 30;
-}
+} // namespace
 
-CUIChatWindow::CUIChatWindow() : m_dwRoomNumber(0), m_View(std::make_unique<UI::Social::ChatRoomView>(*this))
-{
-}
+CUIChatWindow::CUIChatWindow() : m_dwRoomNumber(0), m_View(std::make_unique<UI::Social::ChatRoomView>(*this)) {}
 
 CUIChatWindow::~CUIChatWindow()
 {
@@ -45,12 +43,8 @@ BOOL CUIChatWindow::DoAction(BOOL messageOnly)
     }
     if (!messageOnly)
     {
-        // Enter on this room's own field, the way every other RmlUi field in this client takes it.
-        if (m_View->FieldHasFocus() && mu::ui::window::IsPress(VK_RETURN))
-            m_View->SubmitDraft();
         m_View->ProcessActions();
-        if (g_dwMouseUseUIID == 0 && (g_dwActiveUIID == 0 || g_dwActiveUIID == GetUIID()) &&
-            m_View->PointerOver())
+        if (g_dwMouseUseUIID == 0 && (g_dwActiveUIID == 0 || g_dwActiveUIID == GetUIID()) && m_View->PointerOver())
             g_dwMouseUseUIID = GetUIID();
     }
     return FALSE;

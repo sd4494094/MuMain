@@ -2,3 +2,6 @@
    first): its modern buttons at the lucky coin buttons' sizes (bound), bold labels where the
    legacy ones are bold. */
 
+
+/* Lucky coin actions share the entry-button presentation and advertise clickability. */
+.entry-btn { cursor: pointer; }

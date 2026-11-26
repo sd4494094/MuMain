@@ -1396,9 +1396,7 @@
         "pt": "Luvas de escamas",
         "zh-CN": "翡翠护手"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 2,
       "slot": "gloves",
@@ -1433,9 +1431,7 @@
         "pt": "Luvas de seda",
         "zh-CN": "天蚕护手"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 2,
       "slot": "gloves",
@@ -1467,9 +1463,7 @@
         "pt": "Luvas de Esfinge",
         "zh-CN": "魔王护手"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 2,
       "slot": "gloves",
@@ -1501,9 +1495,7 @@
         "pt": "Luvas do vento violento",
         "zh-CN": "飓风之护手"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 2,
       "slot": "gloves",
@@ -1535,9 +1527,7 @@
         "pt": "Luvas de adamantina",
         "zh-CN": "圣魂护手"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 2,
       "slot": "gloves",
@@ -1569,9 +1559,7 @@
         "pt": "Luvas de Dragão",
         "zh-CN": "龙王护手"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 2,
       "slot": "gloves",
@@ -1604,9 +1592,7 @@
         "pt": "Luvas de Guardião",
         "zh-CN": "女神护手"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 2,
       "slot": "gloves",
@@ -1638,9 +1624,7 @@
         "pt": "Luvas Lendárias",
         "zh-CN": "传说护手"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 2,
       "slot": "gloves",
@@ -1672,9 +1656,7 @@
         "pt": "Luvas da asa vermelha",
         "zh-CN": "红翼之护手"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 2,
       "slot": "gloves",
@@ -1706,9 +1688,7 @@
         "pt": "Luvas do corvo da tempestade",
         "zh-CN": "亚特兰蒂斯之护手"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 2,
       "slot": "gloves",

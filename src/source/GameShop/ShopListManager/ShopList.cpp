@@ -20,12 +20,20 @@
 namespace
 {
 constexpr wchar_t ByteOrderMark = 0xFEFF;
+constexpr int ScriptOpenRetries = 10;
+constexpr DWORD ScriptOpenRetryDelayMs = 100;
 
 // A UTF-16 script is read as bytes: a text-mode stream splits lines at any 0x0A byte, which is half of a UTF-16
 // line break, and Windows' text mode also changes the bytes of some characters.
 std::ios::openmode ScriptOpenMode(FILE_ENCODE encode)
 {
     return encode == FE_UNICODE ? std::ifstream::in | std::ifstream::binary : std::ifstream::in;
+}
+WZResult ScriptLoadError(const wchar_t* path, const wchar_t* reason, std::size_t lineNumber = 0, DWORD systemError = 0)
+{
+    WZResult result;
+    result.SetResult(ERROR_LOAD_SCRIPT, systemError, L"%ls: %ls (line %zu)", reason, path, lineNumber);
+    return result;
 }
 } // namespace
 
@@ -43,155 +51,82 @@ CShopList::~CShopList() // OK
     SAFE_DELETE(m_ProductListPtr);
 }
 
-WZResult CShopList::LoadCategroy(const wchar_t* szFilePath) // OK
+void CShopList::Clear()
 {
-    WZResult result;
+    m_CategoryListPtr->Clear();
+    m_PackageListPtr->Clear();
+    m_ProductListPtr->Clear();
+}
 
-    FILE_ENCODE enc = this->IsFileEncodingUtf8(szFilePath);
-
-    std::ifstream ifs;
-
-    const auto narrowPath = mu_resolved_narrow_path(szFilePath);
-    ifs.open(narrowPath, ScriptOpenMode(enc));
-
-    DWORD LastError = GetLastError();
-
-    for (int n = 0; !ifs.is_open() && n < 10; ++n)
+template <typename Row>
+WZResult CShopList::ReadRows(const wchar_t* path, bool (Row::*parse)(std::wstring), std::vector<Row>& rows)
+{
+    const FILE_ENCODE encoding = IsFileEncodingUtf8(path);
+    std::ifstream stream(mu_resolved_narrow_path(path), ScriptOpenMode(encoding));
+    for (int retry = 0; !stream.is_open() && retry < ScriptOpenRetries; ++retry)
     {
-        Sleep(0x64);
-        ifs.open(narrowPath, ScriptOpenMode(enc));
-        LastError = GetLastError();
+        Sleep(ScriptOpenRetryDelayMs);
+        stream.clear();
+        stream.open(mu_resolved_narrow_path(path), ScriptOpenMode(encoding));
     }
+    if (!stream.is_open())
+        return ScriptLoadError(path, L"Shop script open failed", 0, GetLastError());
 
-    if (ifs.is_open())
+    std::size_t lineNumber = 0;
+    std::wstring line;
+    while (ReadLine(stream, encoding, line))
     {
-        this->GetCategoryListPtr()->Clear();
-
-        int linesRead = 0;
-        int rowsParsed = 0;
-
-        std::wstring data;
-        while (this->ReadLine(ifs, enc, data))
-        {
-            ++linesRead;
-
-            CShopCategory cat;
-
-            if (cat.SetCategory(data))
-            {
-                this->GetCategoryListPtr()->Append(cat);
-                ++rowsParsed;
-            }
-        }
-
-        ifs.close();
-
-        // Make a zero-row decode impossible to mistake for success.
-        // If the decoder ever mangles the catalog again, rowsParsed=0 (with a
-        // non-zero linesRead) will be obvious in muConsoleDebug instead of
-        // silently producing an empty shop grid with no error dialog.
-        g_ConsoleDebug->Write(MCD_NORMAL,
-            L"[XShop] LoadCategroy: parsed %d category rows from %d lines (encode=%d) <%ls>",
-            rowsParsed, linesRead, (int)enc, szFilePath);
+        ++lineNumber;
+        if (line.find_first_not_of(L" \t\r\n") == std::wstring::npos)
+            continue;
+        Row row;
+        if (!(row.*parse)(line))
+            return ScriptLoadError(path, L"Invalid shop script row", lineNumber);
+        rows.push_back(row);
     }
-    else
-    {
-        result.SetResult(PT_LOADLIBRARY, LastError, L"package file open fail");
-    }
+    if (stream.bad() || !stream.eof())
+        return ScriptLoadError(path, L"Shop script read failed", lineNumber + 1);
+    if (rows.empty())
+        return ScriptLoadError(path, L"Shop script has no rows");
+    return WZResult::BuildSuccessResult();
+}
 
+WZResult CShopList::LoadCategroy(const wchar_t* szFilePath)
+{
+    m_CategoryListPtr->Clear();
+    std::vector<CShopCategory> rows;
+    WZResult result = ReadRows(szFilePath, &CShopCategory::SetCategory, rows);
+    if (!result.IsSuccess())
+        return result;
+    for (const auto& row : rows)
+        m_CategoryListPtr->Append(row);
     return result;
 }
 
-WZResult CShopList::LoadPackage(const wchar_t* szFilePath) // OK
+WZResult CShopList::LoadPackage(const wchar_t* szFilePath)
 {
-    WZResult result;
-
-    FILE_ENCODE enc = this->IsFileEncodingUtf8(szFilePath);
-
-    std::ifstream ifs;
-
-    const auto narrowPath = mu_resolved_narrow_path(szFilePath);
-    ifs.open(narrowPath, ScriptOpenMode(enc));
-
-    DWORD LastError = GetLastError();
-
-    for (int n = 0; !ifs.is_open() && n < 10; ++n)
+    m_PackageListPtr->Clear();
+    std::vector<CShopPackage> rows;
+    WZResult result = ReadRows(szFilePath, &CShopPackage::SetPackage, rows);
+    if (!result.IsSuccess())
+        return result;
+    for (const auto& row : rows)
     {
-        Sleep(0x64);
-        ifs.open(narrowPath, ScriptOpenMode(enc));
-        LastError = GetLastError();
+        m_PackageListPtr->Append(row);
+        m_CategoryListPtr->InsertPackage(row.ProductDisplaySeq, row.PackageProductSeq);
     }
-
-    if (ifs.is_open())
-    {
-        this->GetPackageListPtr()->Clear();
-
-        std::wstring data;
-        while (this->ReadLine(ifs, enc, data))
-        {
-            CShopPackage pack;
-
-            if (pack.SetPackage(data))
-            {
-                this->GetPackageListPtr()->Append(pack);
-                this->GetCategoryListPtr()->InsertPackage(pack.ProductDisplaySeq, pack.PackageProductSeq);
-            }
-        }
-
-        ifs.close();
-    }
-    else
-    {
-        result.SetResult(4, LastError, L"package file open fail");
-    }
-
     return result;
 }
 
-WZResult CShopList::LoadProduct(const wchar_t* szFilePath) // OK
+WZResult CShopList::LoadProduct(const wchar_t* szFilePath)
 {
-    static WZResult result;
-
-    result.BuildSuccessResult();
-
-    FILE_ENCODE enc = this->IsFileEncodingUtf8(szFilePath);
-
-    std::ifstream ifs;
-
-    const auto narrowPath = mu_resolved_narrow_path(szFilePath);
-    ifs.open(narrowPath, ScriptOpenMode(enc));
-
-    DWORD LastError = GetLastError();
-
-    for (int n = 0; !ifs.is_open() && n < 10; ++n)
-    {
-        Sleep(0x64);
-        ifs.open(narrowPath, ScriptOpenMode(enc));
-        LastError = GetLastError();
-    }
-
-    if (ifs.is_open())
-    {
-        this->GetProductListPtr()->Clear();
-
-        std::wstring data;
-        while (this->ReadLine(ifs, enc, data))
-        {
-            CShopProduct product;
-
-            if (product.SetProduct(data))
-            {
-                this->GetProductListPtr()->Append(product);
-            }
-        }
-
-        ifs.close();
-    }
-    else
-    {
-        result.SetResult(4, LastError, L"package file open fail");
-    }
-
+    m_ProductListPtr->Clear();
+    std::vector<CShopProduct> rows;
+    WZResult result = ReadRows(szFilePath, &CShopProduct::SetProduct, rows);
+    if (!result.IsSuccess())
+        return result;
+    for (const auto& row : rows)
+        m_ProductListPtr->Append(row);
     return result;
 }
 
@@ -285,13 +220,13 @@ std::wstring CShopList::GetDecodedString(const char* buffer, FILE_ENCODE encode)
         const auto* bytes = reinterpret_cast<const unsigned char*>(buffer);
         for (std::size_t index = 0; bytes[index] != 0 || bytes[index + 1] != 0; index += 2)
         {
-            const std::uint16_t codeUnit = static_cast<std::uint16_t>(bytes[index]) |
-                (static_cast<std::uint16_t>(bytes[index + 1]) << 8);
+            const std::uint16_t codeUnit =
+                static_cast<std::uint16_t>(bytes[index]) | (static_cast<std::uint16_t>(bytes[index + 1]) << 8);
 #if WCHAR_MAX > 0xFFFF
             if (codeUnit >= 0xD800 && codeUnit <= 0xDBFF)
             {
-                const std::uint16_t low = static_cast<std::uint16_t>(bytes[index + 2]) |
-                    (static_cast<std::uint16_t>(bytes[index + 3]) << 8);
+                const std::uint16_t low =
+                    static_cast<std::uint16_t>(bytes[index + 2]) | (static_cast<std::uint16_t>(bytes[index + 3]) << 8);
                 if (low >= 0xDC00 && low <= 0xDFFF)
                 {
                     result.push_back(static_cast<wchar_t>(0x10000 + ((codeUnit - 0xD800) << 10) + (low - 0xDC00)));

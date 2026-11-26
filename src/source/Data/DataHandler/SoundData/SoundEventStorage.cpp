@@ -2,6 +2,7 @@
 
 #include "SoundEventStorage.h"
 
+#include "Core/Platform/PathResolve.h"
 #include "Core/Utilities/Log/MuLogger.h"
 #include "Data/DataHandler/DataIssueReport.h"
 #include "Data/DataHandler/TextFile.h"
@@ -17,7 +18,7 @@ constexpr std::string_view SoundEventsName = "sound events";
 
 std::filesystem::path GetSoundEventsFile()
 {
-    return "Data/Audio/SoundEvents.json";
+    return MuResolvePath("Data/Audio/SoundEvents.json");
 }
 
 SoundEventsLoadResult LoadSoundEventsFile(const std::filesystem::path& file)

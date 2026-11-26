@@ -10,8 +10,10 @@
 #include "UI/Inventory/InventoryCtrl.h"
 #include "UI/Inventory/InventoryExtension.h"
 #include "UI/RmlBridge/RmlElementBox.h"
+#include "Render/RmlUi/RmlUiRuntime.h"
 
 #include <RmlUi/Core/Element.h>
+#include <RmlUi/Core/ElementDocument.h>
 
 #include "json.hpp"
 
@@ -53,6 +55,14 @@ constexpr NamedWindow Windows[] = {
     {"my_shop", mu::ui::window::INTERFACE_MYSHOP_INVENTORY},
     {"purchase_shop", mu::ui::window::INTERFACE_PURCHASESHOP_INVENTORY},
     {"npc_quest", mu::ui::window::INTERFACE_NPCQUEST},
+    {"npc_dialogue", mu::ui::window::INTERFACE_NPC_DIALOGUE},
+    {"quest_progress", mu::ui::window::INTERFACE_QUEST_PROGRESS},
+    {"quest_progress_etc", mu::ui::window::INTERFACE_QUEST_PROGRESS_ETC},
+    {"my_quest", mu::ui::window::INTERFACE_MYQUEST},
+    {"friends", mu::ui::window::INTERFACE_FRIEND},
+    {"guild_make", mu::ui::window::INTERFACE_NPCGUILDMASTER},
+    {"guild_info", mu::ui::window::INTERFACE_GUILDINFO},
+    {"cash_shop", mu::ui::window::INTERFACE_INGAMESHOP},
 };
 
 json Pixel(float x, float y)
@@ -65,9 +75,8 @@ json Pixel(float x, float y)
 
 // Adds the element `selector` finds in a window under `name`, with its drawn rectangle in window
 // pixels, its transforms included, while it and its window are shown.
-void AddElement(json& elements, const std::string& name, UI::Windows::WindowId window, const std::string& selector)
+void AddElement(json& elements, const std::string& name, Rml::Element* element)
 {
-    Rml::Element* element = UI::Windows::FindElement(window, selector.c_str());
     Rml::Vector2f offset;
     Rml::Vector2f size;
     if (element == nullptr || !element->IsVisible(true) ||
@@ -79,6 +88,326 @@ void AddElement(json& elements, const std::string& name, UI::Windows::WindowId w
     rect["width"] = size.x;
     rect["height"] = size.y;
     elements[name] = std::move(rect);
+}
+
+void AddElement(json& elements, const std::string& name, UI::Windows::WindowId window, const std::string& selector)
+{
+    AddElement(elements, name, UI::Windows::FindElement(window, selector.c_str()));
+}
+
+json RoomDocument(Rml::ElementDocument& document, const Rml::String& model, json& elements)
+{
+    json entry;
+    for (const char* name : {"chat_field", "btn_invite", "btn_invite_send", "btn_minimize", "btn_maximize"})
+        AddElement(elements, model + "." + name, document.GetElementById(name));
+    if (auto* field = document.GetElementById("chat_field"))
+    {
+        entry["draft"] = field->GetAttribute<Rml::String>("value", "");
+        entry["locked"] = field->HasAttribute("disabled");
+    }
+    entry["lines"] = json::array();
+    entry["participants_rml"] = json::array();
+    Rml::ElementList pals;
+    document.QuerySelectorAll(pals, "#pal_pane .pal");
+    for (auto* pal : pals)
+        if (!pal->GetInnerRML().empty())
+            entry["participants_rml"].push_back(pal->GetInnerRML());
+    Rml::ElementList rows;
+    document.QuerySelectorAll(rows, "#chat_log .line");
+    for (auto* row : rows)
+    {
+        auto* speaker = row->QuerySelector(".speaker");
+        auto* text = row->QuerySelector(".say");
+        if (!text || text->GetInnerRML().empty())
+            continue;
+        entry["lines"].push_back(
+            {{"speaker_rml", speaker ? speaker->GetInnerRML() : ""}, {"text_rml", text ? text->GetInnerRML() : ""}});
+    }
+    return entry;
+}
+
+// The social family owns independent documents, including several letters or rooms at once.
+// Inspect only the shown documents in the main runtime, without building or focusing any view.
+json SocialDocuments(json& elements)
+{
+    json documents = json::array();
+    auto* context = RmlUiRuntime::Instance().GetContext();
+    if (context == nullptr || !UI::Windows::IsVisible(mu::ui::window::INTERFACE_FRIEND))
+        return documents;
+    for (int index = 0; index < context->GetNumDocuments(); ++index)
+    {
+        auto* document = context->GetDocument(index);
+        if (!document || !document->IsVisible())
+            continue;
+        const auto model = document->GetAttribute<Rml::String>("data-model", "");
+        const bool shell = model == "friend_shell";
+        const bool write = model.starts_with("letter_write_");
+        const bool read = model.starts_with("letter_read_");
+        const bool room = model.starts_with("chat_room_");
+        if (!shell && !write && !read && !room)
+            continue;
+        json entry = {{"model", model}, {"kind", shell ? "friends" : write ? "write" : read ? "read" : "room"}};
+        const auto add = [&](const char* name, const Rml::String& selector)
+        { AddElement(elements, model + "." + name, document->QuerySelector(selector)); };
+        add("close", shell || room ? "#btn_close" : "#btn_close_x");
+        if (room)
+            entry.update(RoomDocument(*document, model, elements));
+        if (shell)
+        {
+            for (const char* action : {"add", "delete_friend", "chat", "write_friend", "write", "read", "delete_mail"})
+                add(action, "button[data-event-click=\"shell_action('" + Rml::String(action) + "')\"]");
+            for (int tab = 0; tab < 3; ++tab)
+                AddElement(elements, model + ".tab." + std::to_string(tab),
+                           document->QuerySelector("#tabs button:nth-child(" + std::to_string(tab + 1) + ")"));
+            for (const char* pane : {"friends", "mail", "windows"})
+            {
+                Rml::ElementList rows;
+                document->QuerySelectorAll(rows, "#" + Rml::String(pane) + "_pane .row");
+                int row = 0;
+                for (auto* element : rows)
+                {
+                    if (element->IsVisible(true))
+                        AddElement(elements, model + "." + pane + "." + std::to_string(row++), element);
+                }
+            }
+        }
+        if (write)
+        {
+            add("mailto", "#mailto_field");
+            add("subject", "#subject_field");
+            add("body", "#body_field");
+            add("send", "button[data-event-click=\"letter_action('send')\"]");
+        }
+        if (read)
+        {
+            add("delete", "button[data-event-click=\"letter_action('delete')\"]");
+            json lines = json::array();
+            Rml::ElementList rows;
+            document->QuerySelectorAll(rows, "#body_pane .line");
+            for (auto* element : rows)
+                if (element->IsVisible(true))
+                    lines.push_back(element->GetInnerRML());
+            entry["lines_rml"] = std::move(lines);
+        }
+        documents.push_back(std::move(entry));
+    }
+    return documents;
+}
+
+json GuildRows(Rml::Element& panel, const std::string& name, json& elements)
+{
+    json members = json::array();
+    for (const char* group : {".gm-grid .gm-cell", ".gm-palette .gm-cell", ".gi-member-row"})
+    {
+        Rml::ElementList rows;
+        panel.QuerySelectorAll(rows, group);
+        int index = 0;
+        for (auto* row : rows)
+        {
+            if (!row->IsVisible(true))
+                continue;
+            const std::string kind = Rml::String(group).find("palette") != Rml::String::npos ? "palette"
+                                     : Rml::String(group).find("grid") != Rml::String::npos  ? "mark"
+                                                                                             : "member";
+            if (kind == "member")
+            {
+                auto* member = row->QuerySelector(".cell-member-name");
+                if (member == nullptr || member->GetInnerRML().empty())
+                    continue;
+                auto* role = row->QuerySelector(".cell-member-role");
+                members.push_back({{"name", member->GetInnerRML()}, {"role", role ? role->GetInnerRML() : ""}});
+            }
+            AddElement(elements, name + "." + kind + "." + std::to_string(index++), row);
+        }
+    }
+    return members;
+}
+
+// Inspect guild panels without opening, focusing or changing their data models.
+json GuildDocument(UI::Windows::WindowId window, const std::string& name, json& elements)
+{
+    json entry;
+    auto* panel = UI::Windows::FindElement(window, "#panel");
+    if (panel == nullptr || !panel->IsVisible(true))
+        return nullptr;
+    for (const char* id :
+         {"btn_make", "btn_back", "btn_next", "btn_exit", "frame_corner_close", "name_field", "gi_tab_hit_0",
+          "gi_tab_hit_1", "gi_tab_hit_2", "btn_guild_out", "btn_get_position", "btn_free_position", "btn_get_out"})
+        AddElement(elements, name + "." + id, panel->QuerySelector("#" + Rml::String(id)));
+    for (const char* id : {"info", "result", "gi_name", "gi_hint_title", "gi_hint_1", "gi_hint_2", "gi_hint_3"})
+        if (auto* text = panel->QuerySelector("#" + Rml::String(id)); text && text->IsVisible(true))
+            entry[id] = text->GetInnerRML();
+    entry["members_rml"] = GuildRows(*panel, name, elements);
+    return entry;
+}
+
+json GuildDocuments(json& elements)
+{
+    json documents = json::object();
+    documents["make"] = GuildDocument(mu::ui::window::INTERFACE_NPCGUILDMASTER, "guild_make", elements);
+    documents["info"] = GuildDocument(mu::ui::window::INTERFACE_GUILDINFO, "guild_info", elements);
+    return documents;
+}
+
+// Visible shop rows and their drawn rectangles, from the actual Rml documents.
+json ShopRows(Rml::ElementDocument& document, const std::string& model, const char* selector, const char* group,
+              json& elements)
+{
+    json result = json::array();
+    Rml::ElementList rows;
+    document.QuerySelectorAll(rows, selector);
+    int index = 0;
+    for (auto* row : rows)
+    {
+        const std::string name = model + "." + group + "." + std::to_string(index++);
+        if (!row->IsVisible(true))
+            continue;
+        AddElement(elements, name, row);
+        json entry = {{"element", name},
+                      {"rml", row->GetInnerRML()},
+                      {"disabled", row->IsClassSet("disabled")},
+                      {"selected", row->IsClassSet("selected")}};
+        if (auto* buy = row->QuerySelector(".igs-buy"))
+            AddElement(elements, name + ".buy", buy);
+        result.push_back(std::move(entry));
+    }
+    return result;
+}
+
+json ShopDocument(Rml::ElementDocument& document, const Rml::String& model, json& elements)
+{
+    json entry = {{"model", model}};
+    for (const char* id : {"igs_page_prev", "igs_page_next", "igs_storage_prev", "igs_storage_next", "igs_use",
+                           "igs_refresh", "igs_close", "igs_gift_id", "igs_gift_message"})
+        AddElement(elements, model + "." + id, document.GetElementById(id));
+    for (const char* id : {"igs_name", "igs_price", "igs_title", "igs_item_info", "igs_notice"})
+        if (auto* text = document.GetElementById(id); text && text->IsVisible(true))
+            entry[id] = text->GetInnerRML();
+    entry["zones"] = ShopRows(document, model, "#igs_zones .igs-zone", "zone", elements);
+    entry["categories"] = ShopRows(document, model, "#igs_categories .igs-category", "category", elements);
+    entry["packages"] = ShopRows(document, model, "#igs_packages .igs-package", "package", elements);
+    entry["wallet"] = ShopRows(document, model, "#igs_wallet .igs-wallet-row", "wallet", elements);
+    entry["tabs"] = ShopRows(document, model, "#igs_storage_tabs .igs-storage-tab", "tab", elements);
+    entry["storage"] = ShopRows(document, model, "#igs_storage_list .igs-row", "storage", elements);
+    entry["options"] = ShopRows(document, model, "#igs_option_list .igs-option", "option", elements);
+    entry["buttons"] = ShopRows(document, model, ".igs-dialog-buttons .igs-btn", "button", elements);
+    return entry;
+}
+
+// Shop documents are independent modal windows. Inspect only; never focus or edit an input.
+json ShopDocuments(json& elements)
+{
+    json result = json::array();
+    auto* context = RmlUiRuntime::Instance().GetContext();
+    if (!context)
+        return result;
+    for (int index = 0; index < context->GetNumDocuments(); ++index)
+    {
+        auto* document = context->GetDocument(index);
+        if (!document || !document->IsVisible())
+            continue;
+        const auto model = document->GetAttribute<Rml::String>("data-model", "");
+        if (model == "in_game_shop" || model.starts_with("igs_"))
+            result.push_back(ShopDocument(*document, model, elements));
+        auto* panel = document->GetElementById("panel");
+        if (panel && panel->IsVisible(true) &&
+            panel->GetAttribute<Rml::String>("data-model", "") == "generic_confirm_dialog")
+        {
+            json dialog = {{"model", "generic_confirm_dialog"}};
+            dialog["lines"] = ShopRows(*document, "generic_confirm_dialog", ".gcd-line", "line", elements);
+            for (const char* id : {"gcd_btn_primary", "gcd_btn_secondary", "gcd_btn_cancel"})
+                AddElement(elements, Rml::String("generic_confirm_dialog.") + id, document->GetElementById(id));
+            result.push_back(std::move(dialog));
+        }
+    }
+    return result;
+}
+
+// Quest rows are observations of the shown document, not requests or synthetic state.
+json QuestRows(Rml::Element& panel, const std::string& model, const char* selector, const char* group,
+               json& elements)
+{
+    json result = json::array();
+    Rml::ElementList rows;
+    panel.QuerySelectorAll(rows, selector);
+    int index = 0;
+    for (auto* row : rows)
+    {
+        const auto name = model + "." + group + "." + std::to_string(index++);
+        if (!row->IsVisible(true) || row->GetInnerRML().empty())
+            continue;
+        AddElement(elements, name, row);
+        result.push_back({{"element", name}, {"rml", row->GetInnerRML()},
+                          {"selected", row->IsClassSet("selected")},
+                          {"unmet", row->IsClassSet("row-requirement-unmet")}});
+    }
+    return result;
+}
+
+json QuestDocument(Rml::Element& panel, const std::string& model, json& elements)
+{
+    json entry = {{"model", model}};
+    for (const char* id : {"btn_prev", "btn_next", "btn_complete", "btn_exit", "frame_corner_close",
+                           "btn_npc_prev", "btn_npc_next", "btn_ans_prev", "btn_ans_next", "tab_quest",
+                           "tab_jobchange", "tab_castletemple", "btn_quest_open", "btn_quest_giveup"})
+    {
+        auto* button = panel.QuerySelector("#" + Rml::String(id));
+        if (!button || !button->IsVisible(true))
+            continue;
+        AddElement(elements, model + "." + id, button);
+        entry["buttons"][id] = {{"locked", button->IsClassSet("locked")},
+                                 {"disabled", button->IsClassSet("disabled")}, {"rml", button->GetInnerRML()}};
+    }
+    entry["answers"] = QuestRows(panel, model, ".nd-answer-row, .qp-answer-row", "answer", elements);
+    entry["quests"] = QuestRows(panel, model, ".quest-row", "quest", elements);
+    entry["lines"] = QuestRows(panel, model,
+        "#title, .nd-line, .qp-subject, .qp-npc-name, .qp-line, .qp-player-words, .qp-reward-row, "
+        ".quest-content-row, .quest-empty-msg span", "line", elements);
+    return entry;
+}
+
+json QuestDocuments(json& elements)
+{
+    json result = json::array();
+    auto* context = RmlUiRuntime::Instance().GetContext();
+    if (!context)
+        return result;
+    for (int index = 0; index < context->GetNumDocuments(); ++index)
+    {
+        auto* document = context->GetDocument(index);
+        auto* panel = document ? document->GetElementById("panel") : nullptr;
+        if (!panel || !panel->IsVisible(true))
+            continue;
+        const auto model = panel->GetAttribute<Rml::String>("data-model", "");
+        if (model == "npc_dialogue" || model == "quest_progress" || model == "quest_progress_etc" ||
+            model == "my_quest_info")
+            result.push_back(QuestDocument(*panel, model, elements));
+    }
+    return result;
+}
+
+// Read visible modal button geometry, never the contents of password fields.
+void AddModalElements(json& elements)
+{
+    auto* context = RmlUiRuntime::Instance().GetContext();
+    if (context == nullptr)
+        return;
+    for (int index = 0; index < context->GetNumDocuments(); ++index)
+    {
+        auto* document = context->GetDocument(index);
+        if (document == nullptr || !document->IsVisible())
+            continue;
+        AddElement(elements, "dialog.input", document->GetElementById("gcd_input"));
+        auto* stage = document->GetElementById("stage");
+        if (stage == nullptr || stage->GetAttribute<Rml::String>("data-model", "") != "message_box_view")
+            continue;
+        Rml::ElementList buttons;
+        stage->QuerySelectorAll(buttons, "#buttons .box-btn");
+        int button = 0;
+        for (auto* element : buttons)
+            if (element->IsVisible(true))
+                AddElement(elements, "dialog.button." + std::to_string(button++), element);
+    }
 }
 
 struct NamedElement
@@ -119,6 +448,7 @@ constexpr NamedCommand Commands[] = {
     {"command.trade", COMMAND_TRADE},
     {"command.purchase", COMMAND_PURCHASE},
     {"command.party", COMMAND_PARTY},
+    {"command.guild", COMMAND_GUILD},
 };
 
 json Elements()
@@ -215,8 +545,8 @@ std::string SquarePixel(const Request& request, CInventoryCtrl& grid, int slot)
     }
 
     const UI::Items::GridRect square = grid.Geometry().CellsRect(localIndex % columns, localIndex / columns, 1, 1);
-    return App::Control::EncodeResult(
-        request.EncodedId(), Pixel(square.x + square.width / 2.f, square.y + square.height / 2.f).dump());
+    return App::Control::EncodeResult(request.EncodedId(),
+                                      Pixel(square.x + square.width / 2.f, square.y + square.height / 2.f).dump());
 }
 
 std::string EquipmentPixel(const Request& request, int slot)
@@ -257,6 +587,11 @@ std::string Ui(const Request& request, std::unique_ptr<Act>&)
     json result;
     result["windows"] = windows;
     result["elements"] = Elements();
+    result["social_documents"] = SocialDocuments(result["elements"]);
+    result["guild_documents"] = GuildDocuments(result["elements"]);
+    result["shop_documents"] = ShopDocuments(result["elements"]);
+    result["quest_documents"] = QuestDocuments(result["elements"]);
+    AddModalElements(result["elements"]);
     return EncodeResult(request.EncodedId(), result.dump());
 }
 

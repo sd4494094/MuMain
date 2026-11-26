@@ -137,6 +137,9 @@
 .quest-content-row {
 	display: block;
 	width: 100%;
+	box-sizing: border-box;
+	white-space: normal;
+	word-break: break-all;
 	font-size: 1em;
 	color: token(text-info);
 }

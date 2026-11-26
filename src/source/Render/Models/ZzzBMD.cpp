@@ -32,6 +32,7 @@
 #include "Engine/AI/ZzzAI.h"
 #include "SMD.h"
 #include "BmdModulusCipher.h"
+#include "BmdFileHeader.h"
 #include "Render/Effects/ZzzEffect.h"
 #include "Core/Utilities/Log/ErrorReport.h"
 #include "Core/Utilities/Log/MuLogger.h"
@@ -3537,9 +3538,8 @@ bool BMD::Open2(const wchar_t* DirName, const wchar_t* ModelFileName, bool bReAl
     fclose(fp);
 
     // *** Check the "BMD" header *** (and its version byte); a file cut short has neither.
-    constexpr int HeaderSize = 4;
-    if (dataSize < HeaderSize || bytesRead != static_cast<size_t>(dataSize) ||
-        !(fileData[0] == 'B' && fileData[1] == 'M' && fileData[2] == 'D'))
+    const std::span<const std::uint8_t> fileBytes(fileData.get(), bytesRead);
+    if (bytesRead != static_cast<size_t>(dataSize) || !Render::Models::HasBmdHeader(fileBytes))
     {
         wprintf(L"[Open2] ERROR: Invalid file header (expected 'BMD') in file %.64ls\n", ModelPath);
         m_bCompletedAlloc = false;
@@ -3597,9 +3597,10 @@ bool BMD::Open2(const wchar_t* DirName, const wchar_t* ModelFileName, bool bReAl
             return false;
         }
     }
-    else if (Version == 0xA)
+    else if (Version == 0xA || Render::Models::IsEmptyBmdPlaceholder(fileBytes))
     {
-        // wprintf(L"[Open2] Version: %d\n", Version);
+        // The exact zero-version empty carrier has the plain header layout and no geometry.
+        // Other version-zero files remain unsupported; never infer missing meshes or actions.
         ptr = 4;
     }
     else

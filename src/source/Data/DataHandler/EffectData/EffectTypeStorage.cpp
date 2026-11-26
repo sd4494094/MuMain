@@ -2,6 +2,7 @@
 
 #include "EffectTypeStorage.h"
 
+#include "Core/Platform/PathResolve.h"
 #include "Data/DataHandler/TextFile.h"
 
 #include <optional>
@@ -11,7 +12,7 @@ namespace Data::Effects
 {
 std::filesystem::path GetEffectDataDirectory()
 {
-    return std::filesystem::path("Data/Effects");
+    return MuResolvePath("Data/Effects");
 }
 
 EffectTypesLoadResult LoadEffectTypeFiles(const std::filesystem::path& directory)

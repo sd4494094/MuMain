@@ -125,6 +125,7 @@ void CGenericConfirmDialog::OnRmlBuilt()
 {
     Rml::ElementDocument* document = m_RmlView.Document();
     UI::RmlBridge::AttachNumericInputFilter(document);
+    m_InputActions.AttachTo(document);
     // Dragged by any part that is not a control (base.rcss blocks those) for this dialog only.
     if (Rml::Element* panel = document->GetElementById("panel"))
         UI::RmlBridge::MakeDraggable(panel, panel, nullptr, [panel] { UI::RmlBridge::KeepInsideWindow(panel); });
@@ -247,6 +248,7 @@ void CGenericConfirmDialog::ShowNext()
 
 void CGenericConfirmDialog::DismissActive()
 {
+    m_InputActions.Reset();
     if (m_RmlView.Document())
     {
         if (auto* field = m_RmlView.Document()->GetElementById("gcd_input"))
@@ -470,13 +472,19 @@ bool CGenericConfirmDialog::Update()
 
 bool CGenericConfirmDialog::UpdateKeyEvent()
 {
+    const bool submitted = m_InputActions.ConsumeSubmit();
+    const bool cancelled = m_InputActions.ConsumeCancel();
     if (!m_bActive)
         return true;
+    return HandleDialogKey(submitted, cancelled);
+}
 
+bool CGenericConfirmDialog::HandleDialogKey(bool submitted, bool cancelled)
+{
     // Progress dialogs are non-interactive countdowns natively (no button, no Esc-to-dismiss).
     if (!m_Active.progress)
     {
-        if (mu::ui::window::IsPress(VK_RETURN))
+        if (submitted || mu::ui::window::IsPress(VK_RETURN))
         {
             ::PlayBuffer(SOUND_CLICK01);
             Resolve(ClickResult::Primary);
@@ -485,7 +493,7 @@ bool CGenericConfirmDialog::UpdateKeyEvent()
             // the same keypress also reach CHotKey the instant this dialog closes).
             return false;
         }
-        else if (mu::ui::window::IsPress(VK_ESCAPE))
+        else if (cancelled || mu::ui::window::IsPress(VK_ESCAPE))
         {
             ::PlayBuffer(SOUND_CLICK01);
             // Esc never triggers the real `secondary` action -- only dismiss semantics. Mirrors

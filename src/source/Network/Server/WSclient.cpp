@@ -5855,6 +5855,16 @@ BOOL ReceiveDieExp(const BYTE* ReceiveBuffer, BOOL bEncrypted)
     return (TRUE);
 }
 
+namespace
+{
+void MarkNetworkDeath(CHARACTER& character, int victimKey, int killerKey)
+{
+    character.Dead = 1;
+    character.Movement = false;
+    App::Control::Events::RecordDeathOf(victimKey, killerKey);
+}
+} // namespace
+
 BOOL ReceiveDieExpLarge(const BYTE* ReceiveBuffer, BOOL bEncrypted)
 {
     auto Data = (LPPRECEIVE_EXP_EXTENDED)ReceiveBuffer;
@@ -5886,8 +5896,8 @@ BOOL ReceiveDieExpLarge(const BYTE* ReceiveBuffer, BOOL bEncrypted)
         CreatePoint(o->Position, damageOfLastHit, Light);
     }
 
-    killedObject->Dead = 1;
-    killedObject->Movement = false;
+    MarkNetworkDeath(*killedObject, killedId, killerId);
+    App::Control::Events::RecordExperienceGain(addedExperience, damageOfLastHit);
 
     switch (experienceType)
     {
@@ -6013,14 +6023,14 @@ void ReceiveDie(const BYTE* ReceiveBuffer, int Size)
 
     CHARACTER* c = &CharactersClient[Index];
     OBJECT* o = &c->Object;
-    c->Dead = 1;
-    c->Movement = false;
-
     WORD SkillType = ((int)(Data->MagicH) << 8) + Data->MagicL;
 
     c->m_byDieType = SkillType;
 
-    App::Control::Events::RecordDeathOf(Key, -1);
+    const int killerKey = Size >= static_cast<int>(sizeof(PHEADER_DEFAULT_DIE))
+                              ? ((static_cast<int>(Data->TKeyH) << 8) + Data->TKeyL)
+                              : -1;
+    MarkNetworkDeath(*c, Key, killerKey);
 
     if (gMapManager.InBloodCastle() == true)
     {
@@ -9980,9 +9990,9 @@ void ReceiveLetter(const BYTE* ReceiveBuffer)
     CMultiLanguage::ConvertFromUtf8(szName, Data->Name, MAX_USERNAME_SIZE);
     szName[MAX_USERNAME_SIZE] = '\0';
 
-    wchar_t szSubject[MAX_TEXT_LENGTH + 1] = {};
-    CMultiLanguage::ConvertFromUtf8(szSubject, Data->Subject, MAX_USERNAME_SIZE);
-    szSubject[MAX_USERNAME_SIZE] = '\0';
+    wchar_t szSubject[MAX_LETTER_TITLE_LENGTH + 1] = {};
+    CMultiLanguage::ConvertFromUtf8(szSubject, Data->Subject, sizeof(Data->Subject));
+    szSubject[MAX_LETTER_TITLE_LENGTH] = L'\0';
 
     const UI::Social::LetterSummary letter{ Data->Index, szName, szSubject, szDate, szTime };
     switch (Data->Read)

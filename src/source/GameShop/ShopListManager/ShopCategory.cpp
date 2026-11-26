@@ -11,6 +11,11 @@
 
 #include <iterator>
 
+namespace
+{
+constexpr std::size_t CategoryFieldCount = 7;
+} // namespace
+
 // cppcheck-suppress uninitMemberVar
 CShopCategory::CShopCategory() // OK
 {
@@ -27,7 +32,7 @@ bool CShopCategory::SetCategory(std::wstring strdata)
 
     CStringToken token(strdata, L"@");
 
-    if (token.hasMoreTokens() == 0)
+    if (token.countTokens() < CategoryFieldCount)
         return false;
 
     this->ProductDisplaySeq = _wtoi(token.nextToken().c_str());

@@ -24,7 +24,7 @@
     </div>
     <div id="chat_log" class="scroll-pane" data-class-with-pals="show_pals" data-class-with-invite="show_invite">
         <div class="line" data-for="line : lines">
-            <span class="speaker" data-class-hidden="line.speaker == ''">{{line.speaker}}</span><span class="say" data-class-t0="line.type == 0" data-class-t1="line.type == 1" data-class-t2="line.type == 2" data-class-t4="line.type == 4" data-class-t5="line.type == 5">{{line.text}}</span>
+            <span class="speaker" data-class-hidden="line.speaker == ''">{{line.speaker}}</span><span class="speaker-separator" data-class-hidden="line.speaker == ''">: </span><span class="say" data-class-t0="line.type == 0" data-class-t1="line.type == 1" data-class-t2="line.type == 2" data-class-t4="line.type == 4" data-class-t5="line.type == 5">{{line.text}}</span>
         </div>
     </div>
     <div id="pal_pane" class="scroll-pane" data-class-hidden="!show_pals" data-class-with-invite="show_invite">

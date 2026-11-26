@@ -10,6 +10,7 @@
 
 #include "GameConfigConstants.h"
 #include "GameConfigValidation.h"
+#include "Core/Text/Utf8Path.h"
 #include "Core/Platform/WinCompat.h"
 #include "Core/Platform/WinIni.h"  // private-profile (.ini) API
 #include "Core/Platform/Dpapi.h"   // Legacy credential format migration
@@ -23,34 +24,25 @@ GameConfig& GameConfig::GetInstance()
 
 GameConfig::GameConfig()
 {
-    // Get executable directory and construct config path
-    wchar_t exePath[MAX_PATH];
+    wchar_t exePath[MAX_PATH] = {};
     GetModuleFileNameW(nullptr, exePath, MAX_PATH);
-
-    // Find the last path separator to get the directory. GetModuleFileNameW
-    // returns backslashes on Windows but forward slashes on Linux (issue #462),
-    // so accept either; truncating on the wrong one leaves the whole exe path
-    // glued to "config.ini", and the file is silently never found (every
-    // setting then falls back to its default).
-    wchar_t* lastBackslash = wcsrchr(exePath, L'\\');
-    wchar_t* lastForwardSlash = wcsrchr(exePath, L'/');
-    // Relational comparison of pointers into different arrays (or with null) is
-    // undefined behavior, and on Linux one of these is always null, so pick the
-    // later separator only when both exist.
-    wchar_t* lastSlash = nullptr;
-    if (lastBackslash && lastForwardSlash)
-        lastSlash = (lastBackslash > lastForwardSlash) ? lastBackslash : lastForwardSlash;
-    else
-        lastSlash = lastBackslash ? lastBackslash : lastForwardSlash;
-    if (lastSlash)
-    {
-        *(lastSlash + 1) = L'\0';  // Keep the trailing separator
-    }
-
-    m_configPath = exePath;
-    m_configPath += L"config.ini";
+    m_configPath = Core::Text::PathFromWide(exePath).parent_path() / "config.ini";
 
     Load();
+}
+
+void GameConfig::LoadConnectionSettings()
+{
+    using namespace CfgSections;
+    using namespace CfgKeys;
+    using namespace CfgDefaults;
+
+    m_serverIP = GameConfigValidation::ValidateServerIP(
+        ReadString(CfgSectionConnectionSettings, CfgKeyServerIP, CfgDefaultServerIP), CfgDefaultServerIP);
+    m_serverPort = GameConfigValidation::ValidateServerPort(
+        ReadInt(CfgSectionConnectionSettings, CfgKeyServerPort, CfgDefaultServerPort), CfgDefaultServerPort);
+    m_chatServerPort = GameConfigValidation::ValidateServerPort(
+        ReadInt(CfgSectionConnectionSettings, CfgKeyChatServerPort, CfgDefaultChatServerPort), CfgDefaultChatServerPort);
 }
 
 void GameConfig::Load()
@@ -72,10 +64,7 @@ void GameConfig::Load()
     m_encryptedUsername = ReadString(CfgSectionLogin, CfgKeyEncryptedUsername, CfgDefaultEncryptedUsername);
     m_encryptedPassword = ReadString(CfgSectionLogin, CfgKeyEncryptedPassword, CfgDefaultEncryptedPassword);
 
-    m_serverIP = GameConfigValidation::ValidateServerIP(
-        ReadString(CfgSectionConnectionSettings, CfgKeyServerIP, CfgDefaultServerIP), CfgDefaultServerIP);
-    m_serverPort = GameConfigValidation::ValidateServerPort(
-        ReadInt(CfgSectionConnectionSettings, CfgKeyServerPort, CfgDefaultServerPort), CfgDefaultServerPort);
+    LoadConnectionSettings();
 
     m_chatCommandFavourites = ReadStringList(L"ChatCommands", L"Favourite");
     m_chatCommandTemplates = ReadStringList(L"ChatCommands", L"Template");
@@ -129,6 +118,16 @@ void GameConfig::Load()
     RemoveObsoleteSection(L"PARTITION");                      // launcher metadata, never read by client
 }
 
+void GameConfig::SaveConnectionSettings()
+{
+    using namespace CfgSections;
+    using namespace CfgKeys;
+
+    WriteString(CfgSectionConnectionSettings, CfgKeyServerIP, m_serverIP);
+    WriteInt(CfgSectionConnectionSettings, CfgKeyServerPort, m_serverPort);
+    WriteInt(CfgSectionConnectionSettings, CfgKeyChatServerPort, m_chatServerPort);
+}
+
 void GameConfig::Save()
 {
     using namespace CfgSections;
@@ -147,8 +146,7 @@ void GameConfig::Save()
     WriteString(CfgSectionLogin, CfgKeyEncryptedUsername, m_encryptedUsername);
     WriteString(CfgSectionLogin, CfgKeyEncryptedPassword, m_encryptedPassword);
 
-    WriteString(CfgSectionConnectionSettings, CfgKeyServerIP, m_serverIP);
-    WriteInt(CfgSectionConnectionSettings, CfgKeyServerPort, m_serverPort);
+    SaveConnectionSettings();
 
     WriteStringList(L"ChatCommands", L"Favourite", m_chatCommandFavourites);
     WriteStringList(L"ChatCommands", L"Template", m_chatCommandTemplates);
@@ -182,7 +180,7 @@ LookPreset ReadLookPreset(const std::filesystem::path& configFile)
 {
     std::array<wchar_t, 32> buffer{};
     GetPrivateProfileStringW(CfgSections::CfgSectionRender, CfgKeys::CfgKeyLook, L"", buffer.data(),
-                             static_cast<DWORD>(buffer.size()), configFile.wstring().c_str());
+                             static_cast<DWORD>(buffer.size()), Core::Text::PathToWide(configFile).c_str());
     return GameConfigValidation::ValidateLook(buffer.data());
 }
 
@@ -455,7 +453,7 @@ void GameConfig::DecryptCredentials(wchar_t* outUser, wchar_t* outPass, size_t u
 // Helper functions using Windows INI API
 int GameConfig::ReadInt(const wchar_t* section, const wchar_t* key, int defaultValue) const
 {
-    return GetPrivateProfileIntW(section, key, defaultValue, m_configPath.wstring().c_str());
+    return GetPrivateProfileIntW(section, key, defaultValue, Core::Text::PathToWide(m_configPath).c_str());
 }
 
 void GameConfig::WriteInt(const wchar_t* section, const wchar_t* key, int value)
@@ -463,17 +461,17 @@ void GameConfig::WriteInt(const wchar_t* section, const wchar_t* key, int value)
     wchar_t buffer[32];
     swprintf_s(buffer, L"%d", value);
 
-    WritePrivateProfileStringW(section, key, buffer, m_configPath.wstring().c_str());
+    WritePrivateProfileStringW(section, key, buffer, Core::Text::PathToWide(m_configPath).c_str());
 }
 
 bool GameConfig::ReadBool(const wchar_t* section, const wchar_t* key, bool defaultValue) const
 {
-    return GetPrivateProfileIntW(section, key, defaultValue ? 1 : 0, m_configPath.wstring().c_str()) != 0;
+    return GetPrivateProfileIntW(section, key, defaultValue ? 1 : 0, Core::Text::PathToWide(m_configPath).c_str()) != 0;
 }
 
 void GameConfig::WriteBool(const wchar_t* section, const wchar_t* key, bool value)
 {
-    WritePrivateProfileStringW(section, key, value ? L"1" : L"0", m_configPath.wstring().c_str());
+    WritePrivateProfileStringW(section, key, value ? L"1" : L"0", Core::Text::PathToWide(m_configPath).c_str());
 }
 
 std::wstring GameConfig::ReadString(const wchar_t* section, const wchar_t* key, const std::wstring& defaultValue)
@@ -481,7 +479,7 @@ std::wstring GameConfig::ReadString(const wchar_t* section, const wchar_t* key, 
     std::vector<wchar_t> buffer(2048);
     while (true)
     {
-        DWORD charsRead = GetPrivateProfileStringW(section, key, defaultValue.c_str(), buffer.data(), static_cast<DWORD>(buffer.size()), m_configPath.wstring().c_str());
+        DWORD charsRead = GetPrivateProfileStringW(section, key, defaultValue.c_str(), buffer.data(), static_cast<DWORD>(buffer.size()), Core::Text::PathToWide(m_configPath).c_str());
         if (charsRead < buffer.size() - 1)
         {
             return std::wstring(buffer.data());
@@ -492,19 +490,19 @@ std::wstring GameConfig::ReadString(const wchar_t* section, const wchar_t* key, 
 
 void GameConfig::WriteString(const wchar_t* section, const wchar_t* key, const std::wstring& value)
 {
-    WritePrivateProfileStringW(section, key, value.c_str(), m_configPath.wstring().c_str());
+    WritePrivateProfileStringW(section, key, value.c_str(), Core::Text::PathToWide(m_configPath).c_str());
 }
 
 void GameConfig::RemoveObsoleteKey(const wchar_t* section, const wchar_t* key)
 {
     // Passing nullptr as the value deletes the key (Windows INI API).
-    WritePrivateProfileStringW(section, key, nullptr, m_configPath.wstring().c_str());
+    WritePrivateProfileStringW(section, key, nullptr, Core::Text::PathToWide(m_configPath).c_str());
 }
 
 void GameConfig::RemoveObsoleteSection(const wchar_t* section)
 {
     // Passing nullptr as the key deletes the entire section.
-    WritePrivateProfileStringW(section, nullptr, nullptr, m_configPath.wstring().c_str());
+    WritePrivateProfileStringW(section, nullptr, nullptr, Core::Text::PathToWide(m_configPath).c_str());
 }
 
 std::wstring GameConfig::DecryptSetting(const std::wstring& hexInput)

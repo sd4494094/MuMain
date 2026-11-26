@@ -153,7 +153,7 @@ public unsafe partial class ConnectionManager
 
     private static int ConnectInner(string host, int port, bool isEncrypted, delegate* unmanaged<int, int, byte*, void> onPacketReceived, delegate* unmanaged<int, void> onDisconnected)
     {
-        var tcpClient = new TcpClient(host, port);
+        var tcpClient = TcpConnector.Connect(host, port);
 
         ConfigureKeepAlive(tcpClient.Client);
 

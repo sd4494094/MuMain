@@ -26,9 +26,7 @@ Rml::String Text(const wchar_t* text)
 }
 } // namespace
 
-ChatRoomView::ChatRoomView(CUIChatWindow& owner) : m_Owner(owner)
-{
-}
+ChatRoomView::ChatRoomView(CUIChatWindow& owner) : m_Owner(owner) {}
 
 ChatRoomView::~ChatRoomView()
 {
@@ -44,8 +42,8 @@ void ChatRoomView::RegisterModel(Rml::DataModelConstructor& c, Model& m)
                             if (args.empty())
                                 return;
                             event.StopPropagation();
-                            m_Actions.push_back({args[0].Get<Rml::String>(),
-                                                 args.size() > 1 ? args[1] : Rml::Variant{}});
+                            m_Actions.push_back(
+                                {args[0].Get<Rml::String>(), args.size() > 1 ? args[1] : Rml::Variant{}});
                         });
 }
 
@@ -59,6 +57,7 @@ void ChatRoomView::Build()
 
 void ChatRoomView::OnBuilt()
 {
+    m_TextActions.AttachTo(Field());
     m_View.Document()->AddEventListener(Rml::EventId::Mousedown, this);
     m_View.Document()->AddEventListener(Rml::EventId::Handledrag, this);
     if (auto* header = m_View.Document()->GetElementById("window_shell_header"))
@@ -78,6 +77,7 @@ void ChatRoomView::OnBuilt()
 
 void ChatRoomView::OnUnload()
 {
+    m_TextActions.AttachTo(nullptr);
     m_View.Document()->RemoveEventListener(Rml::EventId::Mousedown, this);
     m_View.Document()->RemoveEventListener(Rml::EventId::Handledrag, this);
     m_Placed = false;
@@ -154,8 +154,7 @@ void ChatRoomView::AddPal(const wchar_t* name, BYTE number)
 {
     auto& m = m_View.GetModel();
     const auto narrow = Text(name);
-    const auto it = std::find_if(m.pals.begin(), m.pals.end(),
-                                 [&](const auto& pal) { return pal.name == narrow; });
+    const auto it = std::find_if(m.pals.begin(), m.pals.end(), [&](const auto& pal) { return pal.name == narrow; });
     if (it != m.pals.end())
         it->number = number;
     else
@@ -195,8 +194,8 @@ void ChatRoomView::AddLine(BYTE byIndex, const wchar_t* text, int type)
     Rml::String speaker;
     if (byIndex != SystemSpeaker)
     {
-        const auto it = std::find_if(m.pals.begin(), m.pals.end(),
-                                     [byIndex](const auto& pal) { return pal.number == byIndex; });
+        const auto it =
+            std::find_if(m.pals.begin(), m.pals.end(), [byIndex](const auto& pal) { return pal.number == byIndex; });
         if (it != m.pals.end())
             speaker = it->name;
     }
@@ -358,6 +357,10 @@ bool ChatRoomView::PointerOver() const
 
 void ChatRoomView::ProcessActions()
 {
+    const bool submit = m_TextActions.ConsumeSubmit();
+    m_TextActions.Reset();
+    if (submit && FieldHasFocus() && !m_View.GetModel().locked)
+        SubmitDraft();
     if (m_Actions.empty())
         return;
     std::vector<Action> actions;
@@ -381,8 +384,7 @@ void ChatRoomView::ActionRequested(const Action& a)
     else if (a.name == "invite_select")
     {
         const auto name = a.value.Get<Rml::String>();
-        if (std::any_of(m.invitePals.begin(), m.invitePals.end(),
-                        [&](const auto& pal) { return pal.name == name; }))
+        if (std::any_of(m.invitePals.begin(), m.invitePals.end(), [&](const auto& pal) { return pal.name == name; }))
         {
             m.selectedInvite = name;
             m_View.MarkDirty("selected_invite");
@@ -423,8 +425,7 @@ void ChatRoomView::SyncGeometry()
     m_Top = panel->GetAbsoluteTop() / scale;
     m_Owner.SetPosition(static_cast<int>(m_Left), static_cast<int>(m_Top));
     m_Owner.SetSize(static_cast<int>(m_Width), static_cast<int>(m_Height));
-    m_Owner.SetBackPosition(m_Maximized, static_cast<int>(m_RestoreRect[1]),
-                            static_cast<int>(m_RestoreRect[3]));
+    m_Owner.SetBackPosition(m_Maximized, static_cast<int>(m_RestoreRect[1]), static_cast<int>(m_RestoreRect[3]));
 }
 
 void ChatRoomView::SyncWorkspace()
@@ -518,8 +519,7 @@ void ChatRoomView::Maximize()
         m_RestoreRect = {m_Left, m_Top, m_Width, m_Height};
         m_CustomSize = true;
         RestoreLayout(m_Left, 0, m_Width,
-                      m_WorkspaceHeight /
-                          m_View.Document()->GetContext()->GetDensityIndependentPixelRatio());
+                      m_WorkspaceHeight / m_View.Document()->GetContext()->GetDensityIndependentPixelRatio());
     }
     else
         RestoreLayout(m_RestoreRect[0], m_RestoreRect[1], m_RestoreRect[2], m_RestoreRect[3]);

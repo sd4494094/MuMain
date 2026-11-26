@@ -152,7 +152,12 @@ The world-entry banner shows localized map names in both maintained themes. Its 
 separate, wider field (up to 384dp and 90% of the viewport) so long names keep their proportions.
 Adding a map name no longer needs an individual name image. Unrecognized maps and the GM area do
 not show a banner; other map-name displays use “Unknown map” when no name is defined. The Gens
-warning still appears at its original readable size on eligible battle maps.
+warning stays centered immediately above the name on eligible battle maps, shares its fade,
+and lets pointer input pass through. Its 166dp by 28dp field scales with the UI and now shows
+the localized “Battle Zone” text, fitting longer translations without stretching glyphs.
+It follows language changes while visible. No localized `MapNameAddStrife.OZT` is required;
+the old bitmap's lettering is replaced by text in both maintained themes. This is an
+intentional typography change, not a pixel-identical replacement for that artwork.
 
 The pieces are in `Data/Interface/MapNameOrnament`, cut out of the original images by
 `tools/MapNameFont/ornament.py`:

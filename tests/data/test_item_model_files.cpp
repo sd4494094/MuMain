@@ -1320,6 +1320,21 @@ TEST_CASE("The inventory draws each item at each level with the model it drew be
     g_ItemModelDatabase.Build({}, Data::Effects::GlowColorList{});
 }
 
+// A catalog may deliberately name no preview item (0xFFFF). It must never
+// become a model slot, including when a caller passes a signed invalid type.
+TEST_CASE("Item previews reject item types outside the item table [data][items]")
+{
+    using Render::Items::Display::FindInventoryModel;
+    for (int type : {-1, MAX_ITEM, 0xFFFF})
+    {
+        INFO("item type " << type);
+        CHECK_FALSE(FindInventoryModel(type, 0).has_value());
+    }
+    const auto potion = FindInventoryModel(ITEM_POTION + 71, 0);
+    REQUIRE(potion.has_value());
+    CHECK(potion->modelType == ToModelSlot(ITEM_POTION + 71));
+}
+
 // Spot checks of the models that are drawn for items but are not item
 // models, with the values of the old drawing code.
 TEST_CASE("Models drawn for items keep the look of the old drawing code [data][items]")

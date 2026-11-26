@@ -219,6 +219,11 @@ int GetInventoryModel(int itemType)
 
 std::optional<InventoryModel> FindInventoryModel(int itemType, int level)
 {
+    // Catalogs use 0xFFFF for packages with no preview item. It is not a model
+    // slot: converting it would index beyond the Models array during drawing.
+    if (!Data::Items::IsValidItemType(itemType))
+        return std::nullopt;
+
     const auto drawn = [level](int modelType)
     { return std::optional<InventoryModel>(InventoryModel{modelType, level}); };
     // Drawn with level -1 (GetSmallArchangelWeaponScale makes the archangel weapons small with it).

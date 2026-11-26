@@ -221,31 +221,21 @@
         "pt": "Dardo",
         "zh-CN": "弩箭"
       },
-      "tags": [
-        "ammunition"
-      ],
+      "tags": ["ammunition"],
       "description": [
         {
           "text": "@numberOfItems"
         },
         {
           "text": "@damageIncrease",
-          "values": {
-            "percent": "table:ammunitionDamageIncrease"
-          },
+          "values": {"percent": "table:ammunitionDamageIncrease"},
           "color": "blue",
-          "levels": [
-            1,
-            15
-          ]
+          "levels": [1, 15]
         },
         {
           "text": "@additionalDamagePlusOne",
           "color": "blue",
-          "levels": [
-            1,
-            15
-          ]
+          "levels": [1, 15]
         }
       ],
       "tooltipLayout": "noDurabilityLine",
@@ -477,31 +467,21 @@
         "pt": "Flecha",
         "zh-CN": "箭头"
       },
-      "tags": [
-        "ammunition"
-      ],
+      "tags": ["ammunition"],
       "description": [
         {
           "text": "@numberOfItems"
         },
         {
           "text": "@damageIncrease",
-          "values": {
-            "percent": "table:ammunitionDamageIncrease"
-          },
+          "values": {"percent": "table:ammunitionDamageIncrease"},
           "color": "blue",
-          "levels": [
-            1,
-            15
-          ]
+          "levels": [1, 15]
         },
         {
           "text": "@additionalDamagePlusOne",
           "color": "blue",
-          "levels": [
-            1,
-            15
-          ]
+          "levels": [1, 15]
         }
       ],
       "tooltipLayout": "noDurabilityLine",
@@ -583,20 +563,14 @@
         "pt": "Besta divina do arcanjo",
         "zh-CN": "大天使之弓"
       },
-      "tags": [
-        "divineArchangelWeapon",
-        "valuable"
-      ],
+      "tags": ["divineArchangelWeapon", "valuable"],
       "nameLines": [
         {
           "text": {
             "en": "{name}"
           },
           "color": "purple",
-          "levels": [
-            0,
-            0
-          ]
+          "levels": [0, 0]
         },
         {
           "text": {

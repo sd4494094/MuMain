@@ -4,6 +4,7 @@
 
 #include "stdafx.h"
 #include "UI/Quests/QuestProgressByEtc.h"
+#include "UI/Quests/QuestProgressLabels.h"
 #include "I18N/All.h"
 
 #include "Audio/DSPlaySound.h"
@@ -94,8 +95,7 @@ void CQuestProgressByEtc::BindRmlModel(Rml::DataModelConstructor& c, QuestProgre
     c.Bind("reward_rows", &model.rewardRows);
 
     c.Bind("request_complete", &model.requestComplete);
-    c.Bind("ok_label", &model.okLabel);
-    c.Bind("exit_tooltip", &model.exitTooltip);
+    UI::Quests::Progress::BindLabels(c, model);
 
     c.BindEventCallback("questprogressetc_click_close",
         [this](Rml::DataModelHandle, Rml::Event&, const Rml::VariantList&) { RmlClickClose(); });
@@ -117,9 +117,6 @@ void CQuestProgressByEtc::BindRmlModel(Rml::DataModelConstructor& c, QuestProgre
         });
     c.BindEventCallback("questprogressetc_complete",
         [this](Rml::DataModelHandle, Rml::Event&, const Rml::VariantList&) { RmlClickComplete(); });
-
-    model.okLabel = StringUtils::WideToNarrow(I18N::Game::OK);
-    model.exitTooltip = StringUtils::WideToNarrow(I18N::Game::Close388);
 }
 
 void CQuestProgressByEtc::BuildRmlUi()

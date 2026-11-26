@@ -2,6 +2,7 @@
 
 #include "SoundFileStorage.h"
 
+#include "Core/Platform/PathResolve.h"
 #include "Core/Utilities/Log/MuLogger.h"
 #include "Data/DataHandler/DataIssueReport.h"
 #include "Data/DataHandler/TextFile.h"
@@ -21,7 +22,7 @@ constexpr std::string_view SoundFilesName = "sound files";
 
 std::filesystem::path GetSoundFilesFile()
 {
-    return SoundFilesFile;
+    return MuResolvePath(SoundFilesFile);
 }
 
 SoundFilesLoadResult LoadSoundFilesFile(const std::filesystem::path& file)

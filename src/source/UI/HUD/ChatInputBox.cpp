@@ -213,6 +213,13 @@ bool mu::ui::window::CChatInputBox::UpdateMouseEvent()
     return !UI::RmlBridge::IsPointerOver(m_RmlView.Document());
 }
 
+bool mu::ui::window::CChatInputBox::ShouldSubmitChat(uint64_t currentTickCount)
+{
+    const bool submitted = m_InputActions.ConsumeSubmit();
+    return IsVisible() && HaveFocus() && (submitted || mu::ui::window::IsPress(VK_RETURN)) &&
+           m_lastChatTime < currentTickCount - ChatCooldownMs;
+}
+
 bool mu::ui::window::CChatInputBox::UpdateKeyEvent()
 {
     if (mu::ui::window::IsPress(VK_F2))
@@ -325,8 +332,7 @@ bool mu::ui::window::CChatInputBox::UpdateKeyEvent()
     }
 
     const uint64_t currentTickCount = GetTickCount64();
-    if (IsVisible() && HaveFocus() && mu::ui::window::IsPress(VK_RETURN)
-        && m_lastChatTime < currentTickCount - ChatCooldownMs)
+    if (ShouldSubmitChat(currentTickCount))
     {
         m_lastChatTime = currentTickCount;
         wchar_t	szChatText[MAX_CHAT_SIZE + 1] = { '\0' };
@@ -463,7 +469,7 @@ bool mu::ui::window::CChatInputBox::UpdateKeyEvent()
     }
     if (g_pNewUISystem->IsVisible(mu::ui::window::INTERFACE_CHATINPUTBOX) == true)
     {
-        if (mu::ui::window::IsPress(VK_ESCAPE) == true)
+        if (m_InputActions.ConsumeCancel() || mu::ui::window::IsPress(VK_ESCAPE))
         {
             g_pNewUISystem->Hide(mu::ui::window::INTERFACE_CHATINPUTBOX);
 
@@ -675,6 +681,7 @@ void mu::ui::window::CChatInputBox::OpenningProcess()
     // visible yet at this point, so focusing here would be silently dropped.
     BuildRmlUi();
     SetFieldText("chat_field", L"");
+    m_InputActions.Reset();
     m_bFocusPending = true;
 }
 
@@ -683,6 +690,7 @@ void mu::ui::window::CChatInputBox::ClosingProcess()
     m_pNewUIChatLogWnd->HideFrame();
 
     m_bFocusPending = false;
+    m_InputActions.Reset();
     if (Rml::Element* field = GetField("chat_field")) field->Blur();
     if (Rml::Element* field = GetField("whisper_field")) field->Blur();
 

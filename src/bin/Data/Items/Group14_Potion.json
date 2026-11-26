@@ -11,15 +11,11 @@
         "pt": "Maçã",
         "zh-CN": "苹果"
       },
-      "tags": [
-        "healingPotion"
-      ],
+      "tags": ["healingPotion"],
       "description": [
         {
           "text": "@numberOfItems",
-          "when": [
-            "durability"
-          ]
+          "when": ["durability"]
         }
       ],
       "width": 1,
@@ -38,15 +34,11 @@
         "pt": "Pequena poção de cura",
         "zh-CN": "小瓶治疗药水"
       },
-      "tags": [
-        "healingPotion"
-      ],
+      "tags": ["healingPotion"],
       "description": [
         {
           "text": "@numberOfItems",
-          "when": [
-            "durability"
-          ]
+          "when": ["durability"]
         }
       ],
       "width": 1,
@@ -65,15 +57,11 @@
         "pt": "Poção de cura",
         "zh-CN": "治疗药水"
       },
-      "tags": [
-        "healingPotion"
-      ],
+      "tags": ["healingPotion"],
       "description": [
         {
           "text": "@numberOfItems",
-          "when": [
-            "durability"
-          ]
+          "when": ["durability"]
         }
       ],
       "width": 1,
@@ -92,15 +80,11 @@
         "pt": "Grande poção de cura",
         "zh-CN": "大瓶治疗药水"
       },
-      "tags": [
-        "healingPotion"
-      ],
+      "tags": ["healingPotion"],
       "description": [
         {
           "text": "@numberOfItems",
-          "when": [
-            "durability"
-          ]
+          "when": ["durability"]
         }
       ],
       "width": 1,
@@ -119,15 +103,11 @@
         "pt": "Pequena poção de mana",
         "zh-CN": "小瓶魔力药水"
       },
-      "tags": [
-        "manaPotion"
-      ],
+      "tags": ["manaPotion"],
       "description": [
         {
           "text": "@numberOfItems",
-          "when": [
-            "durability"
-          ]
+          "when": ["durability"]
         }
       ],
       "width": 1,
@@ -146,15 +126,11 @@
         "pt": "Poção de mana",
         "zh-CN": "魔法值药水"
       },
-      "tags": [
-        "manaPotion"
-      ],
+      "tags": ["manaPotion"],
       "description": [
         {
           "text": "@numberOfItems",
-          "when": [
-            "durability"
-          ]
+          "when": ["durability"]
         }
       ],
       "width": 1,
@@ -173,15 +149,11 @@
         "pt": "Grande poção de mana",
         "zh-CN": "大瓶魔力药水"
       },
-      "tags": [
-        "manaPotion"
-      ],
+      "tags": ["manaPotion"],
       "description": [
         {
           "text": "@numberOfItems",
-          "when": [
-            "durability"
-          ]
+          "when": ["durability"]
         }
       ],
       "width": 1,
@@ -213,14 +185,11 @@
             "ru": "Урон +20% увеличение эффекта",
             "tl": "Pinsala +20% pagtaas na epekto",
             "uk": "Пошкодження +20% посилення ефекту",
-            "zh-TW": "傷害+20% 效果增加",
-            "zh-CN": "伤害提高20%"
+            "zh-CN": "伤害提高20%",
+            "zh-TW": "傷害+20% 效果增加"
           },
           "color": "darkRed",
-          "levels": [
-            0,
-            0
-          ]
+          "levels": [0, 0]
         },
         {
           "text": {
@@ -234,14 +203,11 @@
             "ru": "Продолжительность 60 секунд",
             "tl": "Tagal 60 segundo",
             "uk": "Тривалість 60 секунд",
-            "zh-TW": "持續時間 60 秒",
-            "zh-CN": "持续时间60秒"
+            "zh-CN": "持续时间60秒",
+            "zh-TW": "持續時間 60 秒"
           },
           "color": "darkRed",
-          "levels": [
-            0,
-            0
-          ]
+          "levels": [0, 0]
         },
         {
           "text": {
@@ -255,14 +221,11 @@
             "ru": "Применимо только для ворот замка и статуи.",
             "tl": "Naaangkop lamang para sa gate ng kastilyo at rebulto",
             "uk": "Застосовується лише для воріт і статуї замку",
-            "zh-TW": "僅適用於城堡大門和雕像",
-            "zh-CN": "仅适用于城门和雕像"
+            "zh-CN": "仅适用于城门和雕像",
+            "zh-TW": "僅適用於城堡大門和雕像"
           },
           "color": "darkRed",
-          "levels": [
-            0,
-            0
-          ]
+          "levels": [0, 0]
         },
         {
           "text": {
@@ -276,14 +239,11 @@
             "ru": "Увеличение скорости восстановления AG на +8.",
             "tl": "Taasan ang +8 AG na bilis ng pagbawi",
             "uk": "Збільшити швидкість відновлення AG на +8",
-            "zh-TW": "增加+8 AG恢復速度",
-            "zh-CN": "增加 +8 AG 恢复速度"
+            "zh-CN": "增加 +8 AG 恢复速度",
+            "zh-TW": "增加+8 AG恢復速度"
           },
           "color": "darkRed",
-          "levels": [
-            1,
-            1
-          ]
+          "levels": [1, 1]
         },
         {
           "text": {
@@ -297,14 +257,11 @@
             "ru": "Увеличение сопротивления молнии и льду.",
             "tl": "Dagdagan ang resistensya ng Kidlat at Yelo",
             "uk": "Збільшити опір блискавки та льоду",
-            "zh-TW": "增加閃電和冰的抗性",
-            "zh-CN": "增加闪电和冰的抗性"
+            "zh-CN": "增加闪电和冰的抗性",
+            "zh-TW": "增加閃電和冰的抗性"
           },
           "color": "darkRed",
-          "levels": [
-            1,
-            1
-          ]
+          "levels": [1, 1]
         },
         {
           "text": {
@@ -318,14 +275,11 @@
             "ru": "Скорость атаки увеличится +20.",
             "tl": "Ang bilis ng pag-atake ay tataas ang +20",
             "uk": "Швидкість атаки збільшиться на +20",
-            "zh-TW": "攻擊速度增加+20",
-            "zh-CN": "攻击速度增加+20"
+            "zh-CN": "攻击速度增加+20",
+            "zh-TW": "攻擊速度增加+20"
           },
           "color": "darkRed",
-          "levels": [
-            1,
-            1
-          ]
+          "levels": [1, 1]
         }
       ],
       "nameLines": [
@@ -341,13 +295,10 @@
             "ru": "Зелье благословения",
             "tl": "Gayuma ng pagpapala",
             "uk": "Зілля благословення",
-            "zh-TW": "祝福藥水",
-            "zh-CN": "祝福药水"
+            "zh-CN": "祝福药水",
+            "zh-TW": "祝福藥水"
           },
-          "levels": [
-            0,
-            0
-          ]
+          "levels": [0, 0]
         },
         {
           "text": {
@@ -361,20 +312,13 @@
             "ru": "Зелье души",
             "tl": "Gayuma ng kaluluwa",
             "uk": "Зілля душі",
-            "zh-TW": "靈魂藥水",
-            "zh-CN": "灵魂药水"
+            "zh-CN": "灵魂药水",
+            "zh-TW": "靈魂藥水"
           },
-          "levels": [
-            1,
-            1
-          ]
+          "levels": [1, 1]
         }
       ],
-      "groundLabels": [
-        {
-          "style": "white"
-        }
-      ],
+      "groundLabels": [{"style": "white"}],
       "width": 1,
       "height": 1,
       "sellValue": 30,
@@ -392,9 +336,7 @@
       "description": [
         {
           "text": "@numberOfItems",
-          "when": [
-            "durability"
-          ]
+          "when": ["durability"]
         }
       ],
       "width": 1,
@@ -417,28 +359,14 @@
           "text": {
             "en": "{name}"
           },
-          "levels": [
-            0,
-            0
-          ]
+          "levels": [0, 0]
         },
         {
           "text": "@oliveOfLove",
-          "levels": [
-            1,
-            1
-          ]
+          "levels": [1, 1]
         }
       ],
-      "groundLabels": [
-        {
-          "style": "white",
-          "levels": [
-            1,
-            1
-          ]
-        }
-      ],
+      "groundLabels": [{"style": "white", "levels": [1, 1]}],
       "width": 1,
       "height": 2,
       "level": 15,
@@ -467,13 +395,10 @@
             "ru": "Переместитесь в соответствующую область через 3 секунд.",
             "tl": "Warp sa kaukulang lugar pagkatapos ng 3 segundo",
             "uk": "Деформація до відповідної області через 3 секунд",
-            "zh-TW": "3秒後扭曲到對應區域",
-            "zh-CN": "3秒后传送至对应区域"
+            "zh-CN": "3秒后传送至对应区域",
+            "zh-TW": "3秒後扭曲到對應區域"
           },
-          "levels": [
-            1,
-            8
-          ]
+          "levels": [1, 8]
         }
       ],
       "width": 1,
@@ -504,13 +429,10 @@
             "ru": "Когда ты уронишь его на землю,",
             "tl": "Kapag ibinagsak mo ito sa lupa,",
             "uk": "Коли ти впустиш його на землю,",
-            "zh-TW": "當你把它丟到地上時，",
-            "zh-CN": "当你把它扔到地上时，"
+            "zh-CN": "当你把它扔到地上时，",
+            "zh-TW": "當你把它丟到地上時，"
           },
-          "levels": [
-            7,
-            7
-          ]
+          "levels": [7, 7]
         },
         {
           "text": {
@@ -524,13 +446,10 @@
             "ru": "[Рена/Дзен/Драгоценный камень/Предмет]",
             "tl": "[Rena/Zen/Jewel/Item]",
             "uk": "[Rena/Zen/Jewel/Item]",
-            "zh-TW": "[蕾娜/禪/寶石/物品]",
-            "zh-CN": "[蕾娜/金币/宝石/物品]"
+            "zh-CN": "[蕾娜/金币/宝石/物品]",
+            "zh-TW": "[蕾娜/禪/寶石/物品]"
           },
-          "levels": [
-            7,
-            7
-          ]
+          "levels": [7, 7]
         },
         {
           "text": {
@@ -544,13 +463,10 @@
             "ru": "вы получите один из вышеперечисленных предметов.",
             "tl": "makakakuha ka ng isa sa mga item sa itaas.",
             "uk": "ви отримаєте один із зазначених вище предметів.",
-            "zh-TW": "您將獲得上述物品之一。",
-            "zh-CN": "你将得到上述物品之一。"
+            "zh-CN": "你将得到上述物品之一。",
+            "zh-TW": "您將獲得上述物品之一。"
           },
-          "levels": [
-            7,
-            7
-          ]
+          "levels": [7, 7]
         },
         {
           "text": {
@@ -564,13 +480,10 @@
             "ru": "Бесплатный вход в Калиму.",
             "tl": "Libreng pasukan sa Kalima",
             "uk": "Безкоштовний вхід в Каліму",
-            "zh-TW": "免費進入卡利馬",
-            "zh-CN": "免费进入卡利马"
+            "zh-CN": "免费进入卡利马",
+            "zh-TW": "免費進入卡利馬"
           },
-          "levels": [
-            14,
-            14
-          ]
+          "levels": [14, 14]
         },
         {
           "text": {
@@ -584,20 +497,14 @@
             "ru": "Увеличение выносливости",
             "tl": "Dagdagan ang tibay",
             "uk": "Підвищити витривалість",
-            "zh-TW": "增加耐力",
-            "zh-CN": "增加体力"
+            "zh-CN": "增加体力",
+            "zh-TW": "增加耐力"
           },
-          "levels": [
-            14,
-            14
-          ]
+          "levels": [14, 14]
         },
         {
           "text": "@throwForZenOrItems",
-          "when": [
-            "level!=7",
-            "level!=14"
-          ]
+          "when": ["level!=7", "level!=14"]
         },
         {
           "text": "@cannotBeSold",
@@ -606,10 +513,7 @@
         {
           "text": "@cannotStoreInVault",
           "color": "red",
-          "levels": [
-            13,
-            13
-          ]
+          "levels": [13, 13]
         }
       ],
       "nameLines": [
@@ -617,10 +521,7 @@
           "text": {
             "en": "{name}"
           },
-          "levels": [
-            0,
-            0
-          ]
+          "levels": [0, 0]
         },
         {
           "text": {
@@ -634,13 +535,10 @@
             "ru": "Звезда Священного Рождения",
             "tl": "Bituin ng Sagradong Kapanganakan",
             "uk": "Зірка священного народження",
-            "zh-TW": "神聖誕生之星",
-            "zh-CN": "神圣诞生之星"
+            "zh-CN": "神圣诞生之星",
+            "zh-TW": "神聖誕生之星"
           },
-          "levels": [
-            1,
-            1
-          ]
+          "levels": [1, 1]
         },
         {
           "text": {
@@ -654,13 +552,10 @@
             "ru": "Петарда",
             "tl": "Paputok",
             "uk": "петарда",
-            "zh-TW": "鞭炮",
-            "zh-CN": "烟花"
+            "zh-CN": "烟花",
+            "zh-TW": "鞭炮"
           },
-          "levels": [
-            2,
-            2
-          ]
+          "levels": [2, 2]
         },
         {
           "text": {
@@ -674,20 +569,14 @@
             "ru": "Сердце любви",
             "tl": "Puso ng pag-ibig",
             "uk": "Серце кохання",
-            "zh-TW": "愛的心",
-            "zh-CN": "爱之心"
+            "zh-CN": "爱之心",
+            "zh-TW": "愛的心"
           },
-          "levels": [
-            3,
-            3
-          ]
+          "levels": [3, 3]
         },
         {
           "text": "@oliveOfLove",
-          "levels": [
-            4,
-            4
-          ]
+          "levels": [4, 4]
         },
         {
           "text": {
@@ -701,13 +590,10 @@
             "ru": "Серебряная медаль",
             "tl": "medalyang pilak",
             "uk": "Срібна медаль",
-            "zh-TW": "銀牌",
-            "zh-CN": "银牌"
+            "zh-CN": "银牌",
+            "zh-TW": "銀牌"
           },
-          "levels": [
-            5,
-            5
-          ]
+          "levels": [5, 5]
         },
         {
           "text": {
@@ -721,13 +607,10 @@
             "ru": "Золотая медаль",
             "tl": "Gintong medalya",
             "uk": "Золота медаль",
-            "zh-TW": "金牌",
-            "zh-CN": "金牌"
+            "zh-CN": "金牌",
+            "zh-TW": "金牌"
           },
-          "levels": [
-            6,
-            6
-          ]
+          "levels": [6, 6]
         },
         {
           "text": {
@@ -741,13 +624,10 @@
             "ru": "Коробка Небес",
             "tl": "Kahon ng Langit",
             "uk": "Скринька Неба",
-            "zh-TW": "天堂之盒",
-            "zh-CN": "天堂之盒"
+            "zh-CN": "天堂之盒",
+            "zh-TW": "天堂之盒"
           },
-          "levels": [
-            7,
-            7
-          ]
+          "levels": [7, 7]
         },
         {
           "text": {
@@ -761,13 +641,10 @@
             "ru": "Коробка Кундуна +1",
             "tl": "Kahon ng Kundun +1",
             "uk": "Коробка Кундуна +1",
-            "zh-TW": "昆頓之盒 +1",
-            "zh-CN": "昆顿之盒+1"
+            "zh-CN": "昆顿之盒+1",
+            "zh-TW": "昆頓之盒 +1"
           },
-          "levels": [
-            8,
-            8
-          ]
+          "levels": [8, 8]
         },
         {
           "text": {
@@ -781,13 +658,10 @@
             "ru": "Коробка Кундуна +2",
             "tl": "Kahon ng Kundun +2",
             "uk": "Коробка Кундуна +2",
-            "zh-TW": "昆頓之盒 +2",
-            "zh-CN": "昆顿之盒+2"
+            "zh-CN": "昆顿之盒+2",
+            "zh-TW": "昆頓之盒 +2"
           },
-          "levels": [
-            9,
-            9
-          ]
+          "levels": [9, 9]
         },
         {
           "text": {
@@ -801,13 +675,10 @@
             "ru": "Коробка Кундуна +3",
             "tl": "Kahon ng Kundun +3",
             "uk": "Коробка Кундуна +3",
-            "zh-TW": "昆頓之盒 +3",
-            "zh-CN": "昆顿之盒+3"
+            "zh-CN": "昆顿之盒+3",
+            "zh-TW": "昆頓之盒 +3"
           },
-          "levels": [
-            10,
-            10
-          ]
+          "levels": [10, 10]
         },
         {
           "text": {
@@ -821,13 +692,10 @@
             "ru": "Коробка Кундуна +4",
             "tl": "Kahon ng Kundun +4",
             "uk": "Коробка Кундуна +4",
-            "zh-TW": "昆頓之盒 +4",
-            "zh-CN": "昆顿之盒+4"
+            "zh-CN": "昆顿之盒+4",
+            "zh-TW": "昆頓之盒 +4"
           },
-          "levels": [
-            11,
-            11
-          ]
+          "levels": [11, 11]
         },
         {
           "text": {
@@ -841,13 +709,10 @@
             "ru": "Коробка Кундуна +5",
             "tl": "Kahon ng Kundun +5",
             "uk": "Коробка Кундуна +5",
-            "zh-TW": "昆頓之盒 +5",
-            "zh-CN": "昆顿之盒+5"
+            "zh-CN": "昆顿之盒+5",
+            "zh-TW": "昆頓之盒 +5"
           },
-          "levels": [
-            12,
-            12
-          ]
+          "levels": [12, 12]
         },
         {
           "text": {
@@ -861,13 +726,10 @@
             "ru": "Сердце Темного Лорда",
             "tl": "Puso ng Dark Lord",
             "uk": "Серце Темного Лорда",
-            "zh-TW": "黑暗領主之心",
-            "zh-CN": "圣导师之心"
+            "zh-CN": "圣导师之心",
+            "zh-TW": "黑暗領主之心"
           },
-          "levels": [
-            13,
-            13
-          ]
+          "levels": [13, 13]
         },
         {
           "text": {
@@ -881,13 +743,10 @@
             "ru": "Синий счастливый мешочек",
             "tl": "Blue lucky pouch",
             "uk": "Синій мішечок на щастя",
-            "zh-TW": "藍色福袋",
-            "zh-CN": "蓝色福袋"
+            "zh-CN": "蓝色福袋",
+            "zh-TW": "藍色福袋"
           },
-          "levels": [
-            14,
-            14
-          ]
+          "levels": [14, 14]
         },
         {
           "text": {
@@ -901,48 +760,13 @@
             "ru": "Красный счастливый мешочек",
             "tl": "Pulang lucky pouch",
             "uk": "Червоний щасливчик",
-            "zh-TW": "紅色福袋",
-            "zh-CN": "红色福袋"
+            "zh-CN": "红色福袋",
+            "zh-TW": "紅色福袋"
           },
-          "levels": [
-            15,
-            15
-          ]
+          "levels": [15, 15]
         }
       ],
-      "groundLabels": [
-        {
-          "style": "white",
-          "levels": [
-            1,
-            1
-          ]
-        },
-        {
-          "style": "white",
-          "levels": [
-            3,
-            3
-          ]
-        },
-        {
-          "style": "white",
-          "levels": [
-            5,
-            6
-          ]
-        },
-        {
-          "style": "white",
-          "levels": [
-            8,
-            12
-          ]
-        },
-        {
-          "style": "eventItem"
-        }
-      ],
+      "groundLabels": [{"style": "white", "levels": [1, 1]}, {"style": "white", "levels": [3, 3]}, {"style": "white", "levels": [5, 6]}, {"style": "white", "levels": [8, 12]}, {"style": "eventItem"}],
       "width": 1,
       "height": 1,
       "sellable": false,
@@ -970,13 +794,10 @@
             "ru": "Зарегистрироваться можно отдав его NPC.",
             "tl": "Maaari kang magparehistro sa pamamagitan ng pagbibigay nito sa NPC",
             "uk": "Ви можете зареєструватися, передавши його NPC",
-            "zh-TW": "交給NPC即可註冊",
-            "zh-CN": "您可以将其交给 NPC 来注册"
+            "zh-CN": "您可以将其交给 NPC 来注册",
+            "zh-TW": "交給NPC即可註冊"
           },
-          "levels": [
-            0,
-            1
-          ]
+          "levels": [0, 1]
         }
       ],
       "nameLines": [
@@ -992,13 +813,10 @@
             "ru": "Дзен",
             "tl": "Zen",
             "uk": "Дзен",
-            "zh-TW": "禪",
-            "zh-CN": "金币"
+            "zh-CN": "金币",
+            "zh-TW": "禪"
           },
-          "levels": [
-            0,
-            0
-          ]
+          "levels": [0, 0]
         },
         {
           "text": {
@@ -1012,13 +830,10 @@
             "ru": "Сердце",
             "tl": "Puso",
             "uk": "серце",
-            "zh-TW": "心",
-            "zh-CN": "心"
+            "zh-CN": "心",
+            "zh-TW": "心"
           },
-          "levels": [
-            1,
-            1
-          ]
+          "levels": [1, 1]
         },
         {
           "text": {
@@ -1032,20 +847,13 @@
             "ru": "Подарочный сертификат на событие Хаоса",
             "tl": "Chaos Event Gift Certificate",
             "uk": "Подарунковий сертифікат на подію Chaos",
-            "zh-TW": "混沌活動禮券",
-            "zh-CN": "混沌活动礼券"
+            "zh-CN": "混沌活动礼券",
+            "zh-TW": "混沌活動禮券"
           },
-          "levels": [
-            2,
-            2
-          ]
+          "levels": [2, 2]
         }
       ],
-      "groundLabels": [
-        {
-          "style": "white"
-        }
-      ],
+      "groundLabels": [{"style": "white"}],
       "width": 1,
       "height": 1,
       "repairable": false
@@ -1059,10 +867,7 @@
         "pt": "Joia da bênção",
         "zh-CN": "祝福宝石"
       },
-      "tags": [
-        "jewel",
-        "valuable"
-      ],
+      "tags": ["jewel", "valuable"],
       "description": [
         {
           "text": {
@@ -1086,11 +891,7 @@
           "color": "yellow"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "jewel"
-        }
-      ],
+      "groundLabels": [{"style": "jewel"}],
       "width": 1,
       "height": 1,
       "level": 25,
@@ -1106,10 +907,7 @@
         "pt": "Joia da alma",
         "zh-CN": "灵魂宝石"
       },
-      "tags": [
-        "jewel",
-        "valuable"
-      ],
+      "tags": ["jewel", "valuable"],
       "description": [
         {
           "text": {
@@ -1133,11 +931,7 @@
           "color": "yellow"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "jewel"
-        }
-      ],
+      "groundLabels": [{"style": "jewel"}],
       "width": 1,
       "height": 1,
       "level": 30,
@@ -1153,11 +947,7 @@
         "pt": "Zen",
         "zh-CN": "金币"
       },
-      "groundLabels": [
-        {
-          "style": "zen"
-        }
-      ],
+      "groundLabels": [{"style": "zen"}],
       "width": 1,
       "height": 1,
       "repairable": false
@@ -1171,10 +961,7 @@
         "pt": "Joia da vida",
         "zh-CN": "生命宝石"
       },
-      "tags": [
-        "jewel",
-        "valuable"
-      ],
+      "tags": ["jewel", "valuable"],
       "description": [
         {
           "text": {
@@ -1198,11 +985,7 @@
           "color": "yellow"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "jewel"
-        }
-      ],
+      "groundLabels": [{"style": "jewel"}],
       "width": 1,
       "height": 1,
       "level": 72,
@@ -1227,11 +1010,7 @@
           "color": "yellow"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "devilSquareEntry"
-        }
-      ],
+      "groundLabels": [{"style": "devilSquareEntry"}],
       "width": 1,
       "height": 1,
       "level": 1,
@@ -1256,11 +1035,7 @@
           "color": "yellow"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "devilSquareEntry"
-        }
-      ],
+      "groundLabels": [{"style": "devilSquareEntry"}],
       "width": 1,
       "height": 1,
       "level": 1,
@@ -1288,11 +1063,7 @@
           "color": "yellow"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "devilSquareEntry"
-        }
-      ],
+      "groundLabels": [{"style": "devilSquareEntry"}],
       "width": 1,
       "height": 1,
       "repairable": false
@@ -1332,13 +1103,10 @@
             "ru": "Используется в онлайн-мероприятии",
             "tl": "Ginamit sa online na kaganapan",
             "uk": "Використовується в онлайн-події",
-            "zh-TW": "用於線上活動",
-            "zh-CN": "用于在线活动"
+            "zh-CN": "用于在线活动",
+            "zh-TW": "用於線上活動"
           },
-          "levels": [
-            1,
-            1
-          ]
+          "levels": [1, 1]
         },
         {
           "text": {
@@ -1352,13 +1120,10 @@
             "ru": "Используется в событии «Мой друг».",
             "tl": "Ginamit sa kaganapang Aking Kaibigan.",
             "uk": "Використовується в події My Friend.",
-            "zh-TW": "在「我的朋友」活動中使用。",
-            "zh-CN": "用于“我的朋友”事件。"
+            "zh-CN": "用于“我的朋友”事件。",
+            "zh-TW": "在「我的朋友」活動中使用。"
           },
-          "levels": [
-            2,
-            2
-          ]
+          "levels": [2, 2]
         },
         {
           "text": {
@@ -1372,23 +1137,15 @@
             "ru": "Использование при регистрации осады",
             "tl": "Gamitin sa pagpaparehistro ng pagkubkob",
             "uk": "Використання при реєстрації облоги",
-            "zh-TW": "用於攻城登記",
-            "zh-CN": "用于围攻登记"
+            "zh-CN": "用于围攻登记",
+            "zh-TW": "用於攻城登記"
           },
-          "levels": [
-            3,
-            3
-          ]
+          "levels": [3, 3]
         },
         {
           "text": "@numberOfItems",
-          "when": [
-            "durability"
-          ],
-          "levels": [
-            3,
-            3
-          ]
+          "when": ["durability"],
+          "levels": [3, 3]
         }
       ],
       "nameLines": [
@@ -1397,10 +1154,7 @@
             "en": "{name}"
           },
           "color": "yellow",
-          "levels": [
-            0,
-            0
-          ]
+          "levels": [0, 0]
         },
         {
           "text": {
@@ -1414,14 +1168,11 @@
             "ru": "Камень",
             "tl": "Bato",
             "uk": "Камінь",
-            "zh-TW": "結石",
-            "zh-CN": "石头"
+            "zh-CN": "石头",
+            "zh-TW": "結石"
           },
           "color": "yellow",
-          "levels": [
-            1,
-            1
-          ]
+          "levels": [1, 1]
         },
         {
           "text": {
@@ -1435,14 +1186,11 @@
             "ru": "Камень Дружбы",
             "tl": "Bato ng Pagkakaibigan",
             "uk": "Камінь Дружби",
-            "zh-TW": "友誼之石",
-            "zh-CN": "友谊之石"
+            "zh-CN": "友谊之石",
+            "zh-TW": "友誼之石"
           },
           "color": "yellow",
-          "levels": [
-            2,
-            2
-          ]
+          "levels": [2, 2]
         },
         {
           "text": {
@@ -1456,28 +1204,17 @@
             "ru": "Знак лорда",
             "tl": "Tanda ng panginoon",
             "uk": "Знак владики",
-            "zh-TW": "主的標誌",
-            "zh-CN": "领主的印记"
+            "zh-CN": "领主的印记",
+            "zh-TW": "主的標誌"
           },
           "color": "yellow",
-          "levels": [
-            3,
-            3
-          ]
+          "levels": [3, 3]
         },
         {
           "color": "yellow"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "eventItem",
-          "levels": [
-            1,
-            3
-          ]
-        }
-      ],
+      "groundLabels": [{"style": "eventItem", "levels": [1, 3]}],
       "width": 1,
       "height": 1,
       "tradable": false,
@@ -1494,10 +1231,7 @@
         "pt": "Joia da criação",
         "zh-CN": "创造宝石"
       },
-      "tags": [
-        "jewel",
-        "valuable"
-      ],
+      "tags": ["jewel", "valuable"],
       "description": [
         {
           "text": {
@@ -1521,11 +1255,7 @@
           "color": "yellow"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "jewel"
-        }
-      ],
+      "groundLabels": [{"style": "jewel"}],
       "width": 1,
       "height": 1,
       "level": 78,
@@ -1540,9 +1270,7 @@
         "pt": "Pergaminho do Imperador",
         "zh-CN": "帝王之书"
       },
-      "tags": [
-        "secondClassQuestItem"
-      ],
+      "tags": ["secondClassQuestItem"],
       "description": [
         {
           "text": "@questItem"
@@ -1562,10 +1290,7 @@
             "en": "{name}"
           },
           "color": "yellow",
-          "levels": [
-            0,
-            0
-          ]
+          "levels": [0, 0]
         },
         {
           "text": {
@@ -1579,28 +1304,17 @@
             "ru": "Кольцо Почета",
             "tl": "Ring of Honor",
             "uk": "Перстень Пошани",
-            "zh-TW": "榮譽戒指",
-            "zh-CN": "荣誉之戒"
+            "zh-CN": "荣誉之戒",
+            "zh-TW": "榮譽戒指"
           },
           "color": "yellow",
-          "levels": [
-            1,
-            1
-          ]
+          "levels": [1, 1]
         },
         {
           "color": "yellow"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "questItem",
-          "levels": [
-            1,
-            1
-          ]
-        }
-      ],
+      "groundLabels": [{"style": "questItem", "levels": [1, 1]}],
       "width": 1,
       "height": 1,
       "tradable": false,
@@ -1618,9 +1332,7 @@
         "pt": "Espada quebrada",
         "zh-CN": "断剑"
       },
-      "tags": [
-        "secondClassQuestItem"
-      ],
+      "tags": ["secondClassQuestItem"],
       "description": [
         {
           "text": "@questItem"
@@ -1640,10 +1352,7 @@
             "en": "{name}"
           },
           "color": "yellow",
-          "levels": [
-            0,
-            0
-          ]
+          "levels": [0, 0]
         },
         {
           "text": {
@@ -1657,28 +1366,17 @@
             "ru": "Темный камень",
             "tl": "Madilim na Bato",
             "uk": "Темний камінь",
-            "zh-TW": "暗黑石",
-            "zh-CN": "暗黑之石"
+            "zh-CN": "暗黑之石",
+            "zh-TW": "暗黑石"
           },
           "color": "yellow",
-          "levels": [
-            1,
-            1
-          ]
+          "levels": [1, 1]
         },
         {
           "color": "yellow"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "questItem",
-          "levels": [
-            1,
-            1
-          ]
-        }
-      ],
+      "groundLabels": [{"style": "questItem", "levels": [1, 1]}],
       "width": 1,
       "height": 2,
       "tradable": false,
@@ -1696,9 +1394,7 @@
         "pt": "Lágrima do elfo",
         "zh-CN": "精灵之泪"
       },
-      "tags": [
-        "secondClassQuestItem"
-      ],
+      "tags": ["secondClassQuestItem"],
       "description": [
         {
           "text": "@questItem"
@@ -1737,9 +1433,7 @@
         "pt": "Fragmento da alma do Mago",
         "zh-CN": "魔法师灵魂碎片"
       },
-      "tags": [
-        "secondClassQuestItem"
-      ],
+      "tags": ["secondClassQuestItem"],
       "description": [
         {
           "text": "@questItem"
@@ -1787,10 +1481,7 @@
             "en": "{name}"
           },
           "color": "yellow",
-          "levels": [
-            0,
-            0
-          ]
+          "levels": [0, 0]
         },
         {
           "text": {
@@ -1799,11 +1490,7 @@
           "color": "yellow"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "questItem"
-        }
-      ],
+      "groundLabels": [{"style": "questItem"}],
       "width": 1,
       "height": 1,
       "repairable": false
@@ -1822,10 +1509,7 @@
           "text": {
             "en": "{name}"
           },
-          "levels": [
-            0,
-            0
-          ]
+          "levels": [0, 0]
         },
         {
           "text": {
@@ -1833,11 +1517,7 @@
           }
         }
       ],
-      "groundLabels": [
-        {
-          "style": "questItem"
-        }
-      ],
+      "groundLabels": [{"style": "questItem"}],
       "width": 1,
       "height": 1,
       "repairable": false
@@ -1851,10 +1531,7 @@
         "pt": "Joia do guardião",
         "zh-CN": "守护宝石"
       },
-      "tags": [
-        "jewel",
-        "valuable"
-      ],
+      "tags": ["jewel", "valuable"],
       "description": [
         {
           "text": {
@@ -1878,11 +1555,7 @@
           "color": "yellow"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "jewel"
-        }
-      ],
+      "groundLabels": [{"style": "jewel"}],
       "width": 1,
       "height": 1,
       "sellValue": 75,
@@ -1902,9 +1575,7 @@
           "text": "@dropItToReceiveTheGift",
           "colors": [
             {
-              "when": [
-                "level<=1"
-              ],
+              "when": ["level<=1"],
               "color": "purple"
             }
           ]
@@ -1915,10 +1586,7 @@
           "text": {
             "en": "{name}"
           },
-          "levels": [
-            0,
-            0
-          ]
+          "levels": [0, 0]
         },
         {
           "text": {
@@ -1932,27 +1600,13 @@
             "ru": "Коробка конфет сиреневого цвета",
             "tl": "Lilac na kahon ng kendi",
             "uk": "Бузкова цукерниця",
-            "zh-TW": "紫丁香糖果盒",
-            "zh-CN": "丁香糖果盒"
+            "zh-CN": "丁香糖果盒",
+            "zh-TW": "紫丁香糖果盒"
           },
-          "levels": [
-            1,
-            1
-          ]
+          "levels": [1, 1]
         }
       ],
-      "groundLabels": [
-        {
-          "style": "giftBoxPink",
-          "levels": [
-            0,
-            1
-          ]
-        },
-        {
-          "style": "white"
-        }
-      ],
+      "groundLabels": [{"style": "giftBoxPink", "levels": [0, 1]}, {"style": "white"}],
       "width": 1,
       "height": 1,
       "repairable": false
@@ -1971,9 +1625,7 @@
           "text": "@dropItToReceiveTheGift",
           "colors": [
             {
-              "when": [
-                "level<=1"
-              ],
+              "when": ["level<=1"],
               "color": "red"
             }
           ]
@@ -1984,10 +1636,7 @@
           "text": {
             "en": "{name}"
           },
-          "levels": [
-            0,
-            0
-          ]
+          "levels": [0, 0]
         },
         {
           "text": {
@@ -2001,27 +1650,13 @@
             "ru": "Коробочка апельсиновых конфет",
             "tl": "Kahon ng orange na kendi",
             "uk": "Помаранчева цукерниця",
-            "zh-TW": "橘色糖果盒",
-            "zh-CN": "橙色糖果盒"
+            "zh-CN": "橙色糖果盒",
+            "zh-TW": "橘色糖果盒"
           },
-          "levels": [
-            1,
-            1
-          ]
+          "levels": [1, 1]
         }
       ],
-      "groundLabels": [
-        {
-          "style": "giftBoxRed",
-          "levels": [
-            0,
-            1
-          ]
-        },
-        {
-          "style": "white"
-        }
-      ],
+      "groundLabels": [{"style": "giftBoxRed", "levels": [0, 1]}, {"style": "white"}],
       "width": 1,
       "height": 1,
       "repairable": false
@@ -2040,9 +1675,7 @@
           "text": "@dropItToReceiveTheGift",
           "colors": [
             {
-              "when": [
-                "level<=1"
-              ],
+              "when": ["level<=1"],
               "color": "blue"
             }
           ]
@@ -2053,10 +1686,7 @@
           "text": {
             "en": "{name}"
           },
-          "levels": [
-            0,
-            0
-          ]
+          "levels": [0, 0]
         },
         {
           "text": {
@@ -2070,27 +1700,13 @@
             "ru": "Коробка конфет темно-синего цвета",
             "tl": "Navy na kahon ng kendi",
             "uk": "Темно-синя цукерниця",
-            "zh-TW": "海軍藍糖果盒",
-            "zh-CN": "深蓝糖果盒"
+            "zh-CN": "深蓝糖果盒",
+            "zh-TW": "海軍藍糖果盒"
           },
-          "levels": [
-            1,
-            1
-          ]
+          "levels": [1, 1]
         }
       ],
-      "groundLabels": [
-        {
-          "style": "giftBoxBlue",
-          "levels": [
-            0,
-            1
-          ]
-        },
-        {
-          "style": "white"
-        }
-      ],
+      "groundLabels": [{"style": "giftBoxBlue", "levels": [0, 1]}, {"style": "white"}],
       "width": 1,
       "height": 1,
       "repairable": false
@@ -2104,15 +1720,11 @@
         "pt": "Pequena poção de SD",
         "zh-CN": "小 SD 药水"
       },
-      "tags": [
-        "shieldPotion"
-      ],
+      "tags": ["shieldPotion"],
       "description": [
         {
           "text": "@numberOfItems",
-          "when": [
-            "durability"
-          ]
+          "when": ["durability"]
         }
       ],
       "width": 1,
@@ -2130,15 +1742,11 @@
         "pt": "Poção de SD",
         "zh-CN": "SD 药水"
       },
-      "tags": [
-        "shieldPotion"
-      ],
+      "tags": ["shieldPotion"],
       "description": [
         {
           "text": "@numberOfItems",
-          "when": [
-            "durability"
-          ]
+          "when": ["durability"]
         }
       ],
       "width": 1,
@@ -2156,15 +1764,11 @@
         "pt": "Grande poção de SD",
         "zh-CN": "大 SD 药水"
       },
-      "tags": [
-        "shieldPotion"
-      ],
+      "tags": ["shieldPotion"],
       "description": [
         {
           "text": "@numberOfItems",
-          "when": [
-            "durability"
-          ]
+          "when": ["durability"]
         }
       ],
       "width": 1,
@@ -2182,15 +1786,11 @@
         "pt": "Pequena poção complexa",
         "zh-CN": "小瓶复合药水"
       },
-      "tags": [
-        "complexPotion"
-      ],
+      "tags": ["complexPotion"],
       "description": [
         {
           "text": "@numberOfItems",
-          "when": [
-            "durability"
-          ]
+          "when": ["durability"]
         }
       ],
       "width": 1,
@@ -2209,15 +1809,11 @@
         "pt": "Poção complexa",
         "zh-CN": "复合药水"
       },
-      "tags": [
-        "complexPotion"
-      ],
+      "tags": ["complexPotion"],
       "description": [
         {
           "text": "@numberOfItems",
-          "when": [
-            "durability"
-          ]
+          "when": ["durability"]
         }
       ],
       "width": 1,
@@ -2236,15 +1832,11 @@
         "pt": "Grande poção complexa",
         "zh-CN": "大瓶复合药水"
       },
-      "tags": [
-        "complexPotion"
-      ],
+      "tags": ["complexPotion"],
       "description": [
         {
           "text": "@numberOfItems",
-          "when": [
-            "durability"
-          ]
+          "when": ["durability"]
         }
       ],
       "width": 1,
@@ -2263,9 +1855,7 @@
         "pt": "Pedra preciosa",
         "zh-CN": "再生原石"
       },
-      "tags": [
-        "valuable"
-      ],
+      "tags": ["valuable"],
       "description": [
         {
           "text": {
@@ -2292,11 +1882,7 @@
           "color": "yellow"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "jewel"
-        }
-      ],
+      "groundLabels": [{"style": "jewel"}],
       "width": 1,
       "height": 1,
       "level": 25,
@@ -2312,9 +1898,7 @@
         "pt": "Joia da harmonia",
         "zh-CN": "再生宝石"
       },
-      "tags": [
-        "valuable"
-      ],
+      "tags": ["valuable"],
       "description": [
         {
           "text": "@reinforcementJewel"
@@ -2328,11 +1912,7 @@
           "color": "yellow"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "jewel"
-        }
-      ],
+      "groundLabels": [{"style": "jewel"}],
       "width": 1,
       "height": 1,
       "level": 25,
@@ -2348,10 +1928,7 @@
         "pt": "Pedra refinada inferior",
         "zh-CN": "下级炼化石"
       },
-      "tags": [
-        "refineStone",
-        "valuable"
-      ],
+      "tags": ["refineStone", "valuable"],
       "description": [
         {
           "text": "@grantPowerToReinforcedItem"
@@ -2365,11 +1942,7 @@
           "color": "yellow"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "jewel"
-        }
-      ],
+      "groundLabels": [{"style": "jewel"}],
       "width": 1,
       "height": 1,
       "level": 25,
@@ -2385,10 +1958,7 @@
         "pt": "Pedra refinada superior",
         "zh-CN": "高等精炼石"
       },
-      "tags": [
-        "refineStone",
-        "valuable"
-      ],
+      "tags": ["refineStone", "valuable"],
       "description": [
         {
           "text": "@grantPowerToReinforcedItem"
@@ -2402,11 +1972,7 @@
           "color": "yellow"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "jewel"
-        }
-      ],
+      "groundLabels": [{"style": "jewel"}],
       "width": 1,
       "height": 1,
       "level": 25,
@@ -2435,11 +2001,7 @@
           }
         }
       ],
-      "groundLabels": [
-        {
-          "style": "halloween"
-        }
-      ],
+      "groundLabels": [{"style": "halloween"}],
       "width": 1,
       "height": 1,
       "level": 1,
@@ -2467,16 +2029,14 @@
             "ru": "Увеличение скорости атаки +{addOptionValue1}",
             "tl": "Tumaas ang Bilis ng Pag-atake +{addOptionValue1}",
             "uk": "Збільшення швидкості атаки +{addOptionValue1}",
-            "zh-TW": "攻擊速度增加+{addOptionValue1}",
-            "zh-CN": "攻击速度增加+{addOptionValue1}"
+            "zh-CN": "攻击速度增加+{addOptionValue1}",
+            "zh-TW": "攻擊速度增加+{addOptionValue1}"
           },
           "color": "darkYellow"
         },
         {
           "text": "@numberOfItems",
-          "when": [
-            "durability"
-          ]
+          "when": ["durability"]
         }
       ],
       "nameLines": [
@@ -2486,11 +2046,7 @@
           }
         }
       ],
-      "groundLabels": [
-        {
-          "style": "halloween"
-        }
-      ],
+      "groundLabels": [{"style": "halloween"}],
       "width": 1,
       "height": 2,
       "repairable": false
@@ -2517,16 +2073,14 @@
             "ru": "Увеличение силы атаки +{addOptionValue1}",
             "tl": "Pagtaas ng Attack Power +{addOptionValue1}",
             "uk": "Збільшення сили атаки +{addOptionValue1}",
-            "zh-TW": "攻擊力增加+{addOptionValue1}",
-            "zh-CN": "攻击力增加+{addOptionValue1}"
+            "zh-CN": "攻击力增加+{addOptionValue1}",
+            "zh-TW": "攻擊力增加+{addOptionValue1}"
           },
           "color": "darkYellow"
         },
         {
           "text": "@numberOfItems",
-          "when": [
-            "durability"
-          ]
+          "when": ["durability"]
         }
       ],
       "nameLines": [
@@ -2536,11 +2090,7 @@
           }
         }
       ],
-      "groundLabels": [
-        {
-          "style": "halloween"
-        }
-      ],
+      "groundLabels": [{"style": "halloween"}],
       "width": 1,
       "height": 2,
       "repairable": false
@@ -2567,16 +2117,14 @@
             "ru": "Увеличение защитной силы +{addOptionValue1}",
             "tl": "Pagtaas ng Defense Power +{addOptionValue1}",
             "uk": "Збільшення сили захисту +{addOptionValue1}",
-            "zh-TW": "防禦力增加+{addOptionValue1}",
-            "zh-CN": "防御力增加+{addOptionValue1}"
+            "zh-CN": "防御力增加+{addOptionValue1}",
+            "zh-TW": "防禦力增加+{addOptionValue1}"
           },
           "color": "darkYellow"
         },
         {
           "text": "@numberOfItems",
-          "when": [
-            "durability"
-          ]
+          "when": ["durability"]
         }
       ],
       "nameLines": [
@@ -2586,11 +2134,7 @@
           }
         }
       ],
-      "groundLabels": [
-        {
-          "style": "halloween"
-        }
-      ],
+      "groundLabels": [{"style": "halloween"}],
       "width": 1,
       "height": 2,
       "repairable": false
@@ -2617,16 +2161,14 @@
             "ru": "Увеличить макс. жизнь +{addOptionValue1}",
             "tl": "Taasan ang max. buhay +{addOptionValue1}",
             "uk": "Збільшити макс. життя +{addOptionValue1}",
-            "zh-TW": "增加最大生命+{addOptionValue1}",
-            "zh-CN": "增加最大生命+{addOptionValue1}"
+            "zh-CN": "增加最大生命+{addOptionValue1}",
+            "zh-TW": "增加最大生命+{addOptionValue1}"
           },
           "color": "darkYellow"
         },
         {
           "text": "@numberOfItems",
-          "when": [
-            "durability"
-          ]
+          "when": ["durability"]
         }
       ],
       "nameLines": [
@@ -2636,11 +2178,7 @@
           }
         }
       ],
-      "groundLabels": [
-        {
-          "style": "halloween"
-        }
-      ],
+      "groundLabels": [{"style": "halloween"}],
       "width": 1,
       "height": 1,
       "repairable": false
@@ -2667,16 +2205,14 @@
             "ru": "Увеличить макс. мана +{addOptionValue1}",
             "tl": "Taasan ang max. mana +{addOptionValue1}",
             "uk": "Збільшити макс. мана +{addOptionValue1}",
-            "zh-TW": "增加最大法力+{addOptionValue1}",
-            "zh-CN": "增加最大法力+{addOptionValue1}"
+            "zh-CN": "增加最大法力+{addOptionValue1}",
+            "zh-TW": "增加最大法力+{addOptionValue1}"
           },
           "color": "darkYellow"
         },
         {
           "text": "@numberOfItems",
-          "when": [
-            "durability"
-          ]
+          "when": ["durability"]
         }
       ],
       "nameLines": [
@@ -2686,11 +2222,7 @@
           }
         }
       ],
-      "groundLabels": [
-        {
-          "style": "halloween"
-        }
-      ],
+      "groundLabels": [{"style": "halloween"}],
       "width": 1,
       "height": 1,
       "repairable": false
@@ -2737,8 +2269,8 @@
             "ru": "Компания GM подарила эту специальную коробку.",
             "tl": "Niregalo ni GM ang espesyal na kahon na ito.",
             "uk": "GM подарував цю особливу коробку.",
-            "zh-TW": "通用汽車贈送了這個特殊的盒子。",
-            "zh-CN": "GM赠送了这个特殊的盒子。"
+            "zh-CN": "GM赠送了这个特殊的盒子。",
+            "zh-TW": "通用汽車贈送了這個特殊的盒子。"
           },
           "after": "options"
         },
@@ -2761,9 +2293,7 @@
         "pt": "Talismã da sorte",
         "zh-CN": "幸运符咒"
       },
-      "tags": [
-        "cashShop"
-      ],
+      "tags": ["cashShop"],
       "description": [
         {
           "text": {
@@ -2777,8 +2307,8 @@
             "ru": "Увеличивает коэффициент комбинации, но только до максимального коэффициента.",
             "tl": "Pinapataas ang rate ng kumbinasyon, ngunit hanggang sa maximum na rate lamang.",
             "uk": "Збільшує швидкість комбінації, але лише до максимальної швидкості.",
-            "zh-TW": "增加組合速率，但僅達最大速率。",
-            "zh-CN": "提高合成成功率，但不会超过成功率上限。"
+            "zh-CN": "提高合成成功率，但不会超过成功率上限。",
+            "zh-TW": "增加組合速率，但僅達最大速率。"
           },
           "color": "blue"
         },
@@ -2794,19 +2324,13 @@
             "ru": "{durability}% Увеличение шанса успешной комбинации",
             "tl": "{durability}% Pagtaas ng rate ng tagumpay ng kumbinasyon",
             "uk": "{durability}% Збільшення рівня успіху комбінації",
-            "zh-TW": "{durability}% 組合成功率提升",
-            "zh-CN": "合成成功率提高{durability}%"
+            "zh-CN": "合成成功率提高{durability}%",
+            "zh-TW": "{durability}% 組合成功率提升"
           },
-          "when": [
-            "durability"
-          ]
+          "when": ["durability"]
         }
       ],
-      "groundLabels": [
-        {
-          "style": "cashShopItem"
-        }
-      ],
+      "groundLabels": [{"style": "cashShopItem"}],
       "tooltipLayout": "noClassLines",
       "width": 1,
       "height": 1,
@@ -2825,20 +2349,14 @@
         "pt": "Cartão do caos",
         "zh-CN": "混沌卡"
       },
-      "tags": [
-        "cashShop"
-      ],
+      "tags": ["cashShop"],
       "description": [
         {
           "text": "@specialItemsWithCombinations",
           "color": "blue"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "cashShopItem"
-        }
-      ],
+      "groundLabels": [{"style": "cashShopItem"}],
       "tooltipLayout": "noClassLines",
       "width": 1,
       "height": 1,
@@ -2896,20 +2414,14 @@
         "pt": "Bilhete de item raro1",
         "zh-CN": "稀有物品门票1"
       },
-      "tags": [
-        "cashShop"
-      ],
+      "tags": ["cashShop"],
       "description": [
         {
           "text": "@contactCsTeam",
           "color": "blue"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "cashShopItem"
-        }
-      ],
+      "groundLabels": [{"style": "cashShopItem"}],
       "tooltipLayout": "noClassLines",
       "width": 1,
       "height": 1,
@@ -2928,20 +2440,14 @@
         "pt": "Bilhete de item raro2",
         "zh-CN": "稀有物品门票2"
       },
-      "tags": [
-        "cashShop"
-      ],
+      "tags": ["cashShop"],
       "description": [
         {
           "text": "@contactCsTeam",
           "color": "blue"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "cashShopItem"
-        }
-      ],
+      "groundLabels": [{"style": "cashShopItem"}],
       "tooltipLayout": "noClassLines",
       "width": 1,
       "height": 1,
@@ -2960,20 +2466,14 @@
         "pt": "Bilhete de item raro3",
         "zh-CN": "稀有物品门票3"
       },
-      "tags": [
-        "cashShop"
-      ],
+      "tags": ["cashShop"],
       "description": [
         {
           "text": "@contactCsTeam",
           "color": "blue"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "cashShopItem"
-        }
-      ],
+      "groundLabels": [{"style": "cashShopItem"}],
       "tooltipLayout": "noClassLines",
       "width": 1,
       "height": 1,
@@ -2992,20 +2492,14 @@
         "pt": "Bilhete de item raro4",
         "zh-CN": "稀有物品门票4"
       },
-      "tags": [
-        "cashShop"
-      ],
+      "tags": ["cashShop"],
       "description": [
         {
           "text": "@contactCsTeam",
           "color": "blue"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "cashShopItem"
-        }
-      ],
+      "groundLabels": [{"style": "cashShopItem"}],
       "tooltipLayout": "noClassLines",
       "width": 1,
       "height": 1,
@@ -3024,20 +2518,14 @@
         "pt": "Bilhete de item raro5",
         "zh-CN": "稀有物品票5"
       },
-      "tags": [
-        "cashShop"
-      ],
+      "tags": ["cashShop"],
       "description": [
         {
           "text": "@contactCsTeam",
           "color": "blue"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "cashShopItem"
-        }
-      ],
+      "groundLabels": [{"style": "cashShopItem"}],
       "tooltipLayout": "noClassLines",
       "width": 1,
       "height": 1,
@@ -3088,17 +2576,13 @@
             "ru": "Скорость мобильности снижается при достижении.",
             "tl": "Ang bilis ng paggalaw ay bumababa kapag nakamit.",
             "uk": "Швидкість рухливості знижується після досягнення.",
-            "zh-TW": "成就後移動速度會降低。",
-            "zh-CN": "携带后移动速度降低。"
+            "zh-CN": "携带后移动速度降低。",
+            "zh-TW": "成就後移動速度會降低。"
           },
           "color": "blue"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "questItem"
-        }
-      ],
+      "groundLabels": [{"style": "questItem"}],
       "width": 1,
       "height": 1,
       "tradable": false,
@@ -3113,9 +2597,7 @@
         "pt": "Chama do Cav. Raio da Morte",
         "zh-CN": "炽炎魔的火种"
       },
-      "tags": [
-        "thirdClassQuestItem"
-      ],
+      "tags": ["thirdClassQuestItem"],
       "description": [
         {
           "text": "@questItem"
@@ -3151,9 +2633,7 @@
         "pt": "Chifre do Mineiro do Inferno",
         "zh-CN": "丛林召唤者的角"
       },
-      "tags": [
-        "thirdClassQuestItem"
-      ],
+      "tags": ["thirdClassQuestItem"],
       "description": [
         {
           "text": "@questItem"
@@ -3189,9 +2669,7 @@
         "pt": "Pena de fênix negra",
         "zh-CN": "天魔菲尼斯羽毛"
       },
-      "tags": [
-        "thirdClassQuestItem"
-      ],
+      "tags": ["thirdClassQuestItem"],
       "description": [
         {
           "text": "@questItem"
@@ -3227,9 +2705,7 @@
         "pt": "Olho abissal",
         "zh-CN": "深渊之眼"
       },
-      "tags": [
-        "thirdClassQuestItem"
-      ],
+      "tags": ["thirdClassQuestItem"],
       "description": [
         {
           "text": "@questItem"
@@ -3265,10 +2741,7 @@
         "pt": "Poção de cura de elite",
         "zh-CN": "精华治疗药水"
       },
-      "tags": [
-        "elitePotion",
-        "cashShop"
-      ],
+      "tags": ["elitePotion", "cashShop"],
       "description": [
         {
           "text": "@numberOfItems",
@@ -3286,17 +2759,13 @@
             "ru": "Мгновенно восстанавливает HP на 100% i.",
             "tl": "Ibinabalik ang HP nang 100% i kaagad.",
             "uk": "Негайно відновлює HP на 100% i.",
-            "zh-TW": "立即恢復HP 100% i。",
-            "zh-CN": "立即恢复100%生命值。"
+            "zh-CN": "立即恢复100%生命值。",
+            "zh-TW": "立即恢復HP 100% i。"
           },
           "color": "blue"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "cashShopItem"
-        }
-      ],
+      "groundLabels": [{"style": "cashShopItem"}],
       "tooltipLayout": "noClassLines",
       "width": 1,
       "height": 1,
@@ -3315,10 +2784,7 @@
         "pt": "Poção de mana de elite",
         "zh-CN": "精华魔力药水"
       },
-      "tags": [
-        "elitePotion",
-        "cashShop"
-      ],
+      "tags": ["elitePotion", "cashShop"],
       "description": [
         {
           "text": "@numberOfItems",
@@ -3336,17 +2802,13 @@
             "ru": "Мгновенно восстанавливает ману на 100% i.",
             "tl": "Ibinabalik ang Mana ng 100% i kaagad.",
             "uk": "Негайно відновлює ману на 100% i.",
-            "zh-TW": "立即恢復 100% i 法力。",
-            "zh-CN": "立即恢复100%魔法值。"
+            "zh-CN": "立即恢复100%魔法值。",
+            "zh-TW": "立即恢復 100% i 法力。"
           },
           "color": "blue"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "cashShopItem"
-        }
-      ],
+      "groundLabels": [{"style": "cashShopItem"}],
       "tooltipLayout": "noClassLines",
       "width": 1,
       "height": 1,
@@ -3365,10 +2827,7 @@
         "pt": "Pergaminho da rapidez",
         "zh-CN": "迅捷卷轴"
       },
-      "tags": [
-        "buffScroll",
-        "cashShop"
-      ],
+      "tags": ["buffScroll", "cashShop"],
       "description": [
         {
           "text": {
@@ -3382,8 +2841,8 @@
             "ru": "Увеличивает скорость атаки на {addOptionValue1}.",
             "tl": "Pinapataas ng {addOptionValue1} ang Bilis ng Pag-atake",
             "uk": "Збільшує швидкість атаки на {addOptionValue1}",
-            "zh-TW": "攻擊速度增加 {addOptionValue1}",
-            "zh-CN": "攻击速度增加 {addOptionValue1}"
+            "zh-CN": "攻击速度增加 {addOptionValue1}",
+            "zh-TW": "攻擊速度增加 {addOptionValue1}"
           },
           "color": "blue"
         },
@@ -3392,11 +2851,7 @@
           "color": "blue"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "cashShopItem"
-        }
-      ],
+      "groundLabels": [{"style": "cashShopItem"}],
       "tooltipLayout": "noClassLines",
       "width": 2,
       "height": 2,
@@ -3415,10 +2870,7 @@
         "pt": "Pergaminho da defesa",
         "zh-CN": "防御卷轴"
       },
-      "tags": [
-        "buffScroll",
-        "cashShop"
-      ],
+      "tags": ["buffScroll", "cashShop"],
       "description": [
         {
           "text": {
@@ -3432,8 +2884,8 @@
             "ru": "Увеличивает защиту на {addOptionValue1}.",
             "tl": "Pinapataas ang Depensa ng {addOptionValue1}",
             "uk": "Збільшує захист на {addOptionValue1}",
-            "zh-TW": "防禦力增加 {addOptionValue1}",
-            "zh-CN": "防御力增加 {addOptionValue1}"
+            "zh-CN": "防御力增加 {addOptionValue1}",
+            "zh-TW": "防禦力增加 {addOptionValue1}"
           },
           "color": "blue"
         },
@@ -3442,11 +2894,7 @@
           "color": "blue"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "cashShopItem"
-        }
-      ],
+      "groundLabels": [{"style": "cashShopItem"}],
       "tooltipLayout": "noClassLines",
       "width": 2,
       "height": 2,
@@ -3465,10 +2913,7 @@
         "pt": "Pergaminho da ira",
         "zh-CN": "愤怒卷轴"
       },
-      "tags": [
-        "buffScroll",
-        "cashShop"
-      ],
+      "tags": ["buffScroll", "cashShop"],
       "description": [
         {
           "text": {
@@ -3482,8 +2927,8 @@
             "ru": "Увеличивает силу атаки на {addOptionValue1}.",
             "tl": "Pinapataas ng {addOptionValue1} ang Attack Power",
             "uk": "Збільшує силу атаки на {addOptionValue1}",
-            "zh-TW": "攻擊力增加 {addOptionValue1}",
-            "zh-CN": "攻击力增加 {addOptionValue1}"
+            "zh-CN": "攻击力增加 {addOptionValue1}",
+            "zh-TW": "攻擊力增加 {addOptionValue1}"
           },
           "color": "blue"
         },
@@ -3492,11 +2937,7 @@
           "color": "blue"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "cashShopItem"
-        }
-      ],
+      "groundLabels": [{"style": "cashShopItem"}],
       "tooltipLayout": "noClassLines",
       "width": 2,
       "height": 2,
@@ -3515,10 +2956,7 @@
         "pt": "Pergaminho do poder de magia",
         "zh-CN": "魔力卷轴"
       },
-      "tags": [
-        "buffScroll",
-        "cashShop"
-      ],
+      "tags": ["buffScroll", "cashShop"],
       "description": [
         {
           "text": {
@@ -3532,8 +2970,8 @@
             "ru": "Увеличивает волшебство на {addOptionValue1}",
             "tl": "Pinapataas ang Wizardry ng {addOptionValue1}",
             "uk": "Збільшує Wizardry на {addOptionValue1}",
-            "zh-TW": "增加巫術 {addOptionValue1}",
-            "zh-CN": "魔法攻击力增加{addOptionValue1}"
+            "zh-CN": "魔法攻击力增加{addOptionValue1}",
+            "zh-TW": "增加巫術 {addOptionValue1}"
           },
           "color": "blue"
         },
@@ -3542,11 +2980,7 @@
           "color": "blue"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "cashShopItem"
-        }
-      ],
+      "groundLabels": [{"style": "cashShopItem"}],
       "tooltipLayout": "noClassLines",
       "width": 2,
       "height": 2,
@@ -3565,10 +2999,7 @@
         "pt": "Pergaminho de vida",
         "zh-CN": "生命卷轴"
       },
-      "tags": [
-        "buffScroll",
-        "cashShop"
-      ],
+      "tags": ["buffScroll", "cashShop"],
       "description": [
         {
           "text": {
@@ -3582,8 +3013,8 @@
             "ru": "Увеличивает HP на {addOptionValue1}.",
             "tl": "Tumataas ang HP ng {addOptionValue1}",
             "uk": "Збільшує HP на {addOptionValue1}",
-            "zh-TW": "HP 增加 {addOptionValue1}",
-            "zh-CN": "HP 增加 {addOptionValue1}"
+            "zh-CN": "HP 增加 {addOptionValue1}",
+            "zh-TW": "HP 增加 {addOptionValue1}"
           },
           "color": "blue"
         },
@@ -3592,11 +3023,7 @@
           "color": "blue"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "cashShopItem"
-        }
-      ],
+      "groundLabels": [{"style": "cashShopItem"}],
       "tooltipLayout": "noClassLines",
       "width": 2,
       "height": 2,
@@ -3615,10 +3042,7 @@
         "pt": "Pergaminho de mana",
         "zh-CN": "法力卷轴"
       },
-      "tags": [
-        "buffScroll",
-        "cashShop"
-      ],
+      "tags": ["buffScroll", "cashShop"],
       "description": [
         {
           "text": {
@@ -3632,8 +3056,8 @@
             "ru": "Увеличивает ману на {addOptionValue1}.",
             "tl": "Pinapataas ang Mana ng {addOptionValue1}",
             "uk": "Збільшує ману на {addOptionValue1}",
-            "zh-TW": "法力增加 {addOptionValue1}",
-            "zh-CN": "法力增加 {addOptionValue1}"
+            "zh-CN": "法力增加 {addOptionValue1}",
+            "zh-TW": "法力增加 {addOptionValue1}"
           },
           "color": "blue"
         },
@@ -3642,11 +3066,7 @@
           "color": "blue"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "cashShopItem"
-        }
-      ],
+      "groundLabels": [{"style": "cashShopItem"}],
       "tooltipLayout": "noClassLines",
       "width": 2,
       "height": 2,
@@ -3665,10 +3085,7 @@
         "pt": "Elixir da força",
         "zh-CN": "力量秘药"
       },
-      "tags": [
-        "elixir",
-        "cashShop"
-      ],
+      "tags": ["elixir", "cashShop"],
       "description": [
         {
           "text": "@numberOfItems",
@@ -3686,8 +3103,8 @@
             "ru": "Прирост силы +{addOptionValue1}",
             "tl": "Pagtaas ng lakas +{addOptionValue1}",
             "uk": "Приріст сили +{addOptionValue1}",
-            "zh-TW": "強度增量+{addOptionValue1}",
-            "zh-CN": "力量增量+{addOptionValue1}"
+            "zh-CN": "力量增量+{addOptionValue1}",
+            "zh-TW": "強度增量+{addOptionValue1}"
           },
           "color": "blue"
         },
@@ -3709,11 +3126,7 @@
           "text": "@available"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "cashShopItem"
-        }
-      ],
+      "groundLabels": [{"style": "cashShopItem"}],
       "tooltipLayout": "noClassLines",
       "width": 1,
       "height": 2,
@@ -3732,10 +3145,7 @@
         "pt": "Elixir da agilidade",
         "zh-CN": "敏捷秘药"
       },
-      "tags": [
-        "elixir",
-        "cashShop"
-      ],
+      "tags": ["elixir", "cashShop"],
       "description": [
         {
           "text": "@numberOfItems",
@@ -3753,8 +3163,8 @@
             "ru": "Увеличение быстроты +{addOptionValue1}",
             "tl": "Pagtaas ng bilis +{addOptionValue1}",
             "uk": "Приріст швидкості +{addOptionValue1}",
-            "zh-TW": "速度增量+{addOptionValue1}",
-            "zh-CN": "速度增量+{addOptionValue1}"
+            "zh-CN": "速度增量+{addOptionValue1}",
+            "zh-TW": "速度增量+{addOptionValue1}"
           },
           "color": "blue"
         },
@@ -3776,11 +3186,7 @@
           "text": "@available"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "cashShopItem"
-        }
-      ],
+      "groundLabels": [{"style": "cashShopItem"}],
       "tooltipLayout": "noClassLines",
       "width": 1,
       "height": 2,
@@ -3799,10 +3205,7 @@
         "pt": "Elixir da vida",
         "zh-CN": "体力秘药"
       },
-      "tags": [
-        "elixir",
-        "cashShop"
-      ],
+      "tags": ["elixir", "cashShop"],
       "description": [
         {
           "text": "@numberOfItems",
@@ -3820,8 +3223,8 @@
             "ru": "прирост выносливости +{addOptionValue1}",
             "tl": "pagtaas ng tibay +{addOptionValue1}",
             "uk": "приріст витривалості +{addOptionValue1}",
-            "zh-TW": "體力增量+{addOptionValue1}",
-            "zh-CN": "体力增量+{addOptionValue1}"
+            "zh-CN": "体力增量+{addOptionValue1}",
+            "zh-TW": "體力增量+{addOptionValue1}"
           },
           "color": "blue"
         },
@@ -3843,11 +3246,7 @@
           "text": "@available"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "cashShopItem"
-        }
-      ],
+      "groundLabels": [{"style": "cashShopItem"}],
       "tooltipLayout": "noClassLines",
       "width": 1,
       "height": 2,
@@ -3866,10 +3265,7 @@
         "pt": "Elixir da energia",
         "zh-CN": "智力秘药"
       },
-      "tags": [
-        "elixir",
-        "cashShop"
-      ],
+      "tags": ["elixir", "cashShop"],
       "description": [
         {
           "text": "@numberOfItems",
@@ -3887,8 +3283,8 @@
             "ru": "Приращение энергии +{addOptionValue1}",
             "tl": "Pagtaas ng enerhiya +{addOptionValue1}",
             "uk": "Приріст енергії +{addOptionValue1}",
-            "zh-TW": "能量增量+{addOptionValue1}",
-            "zh-CN": "智力增量+{addOptionValue1}"
+            "zh-CN": "智力增量+{addOptionValue1}",
+            "zh-TW": "能量增量+{addOptionValue1}"
           },
           "color": "blue"
         },
@@ -3910,11 +3306,7 @@
           "text": "@available"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "cashShopItem"
-        }
-      ],
+      "groundLabels": [{"style": "cashShopItem"}],
       "tooltipLayout": "noClassLines",
       "width": 1,
       "height": 2,
@@ -3933,10 +3325,7 @@
         "pt": "Elixir do controle",
         "zh-CN": "统率秘药"
       },
-      "tags": [
-        "elixir",
-        "cashShop"
-      ],
+      "tags": ["elixir", "cashShop"],
       "description": [
         {
           "text": "@numberOfItems",
@@ -3954,8 +3343,8 @@
             "ru": "Приращение управления +{addOptionValue1}",
             "tl": "Kontrolin ang pagtaas +{addOptionValue1}",
             "uk": "Приріст контролю +{addOptionValue1}",
-            "zh-TW": "控制增量+{addOptionValue1}",
-            "zh-CN": "控制增量+{addOptionValue1}"
+            "zh-CN": "控制增量+{addOptionValue1}",
+            "zh-TW": "控制增量+{addOptionValue1}"
           },
           "color": "blue"
         },
@@ -3978,8 +3367,8 @@
             "ru": "Используйте только Темного Лорда.",
             "tl": "Dark Lord gamitin lang.",
             "uk": "Темний Лорд використовувати тільки.",
-            "zh-TW": "僅限黑暗領主使用。",
-            "zh-CN": "圣导师仅使用。"
+            "zh-CN": "圣导师仅使用。",
+            "zh-TW": "僅限黑暗領主使用。"
           },
           "color": "yellow"
         },
@@ -3993,11 +3382,7 @@
           "text": "@available"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "cashShopItem"
-        }
-      ],
+      "groundLabels": [{"style": "cashShopItem"}],
       "tooltipLayout": "noClassLines",
       "width": 1,
       "height": 2,
@@ -4022,11 +3407,7 @@
           "color": "blue"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "cashShopItem"
-        }
-      ],
+      "groundLabels": [{"style": "cashShopItem"}],
       "width": 1,
       "height": 1,
       "repairable": false
@@ -4046,11 +3427,7 @@
           "color": "blue"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "cherryBlossom"
-        }
-      ],
+      "groundLabels": [{"style": "cherryBlossom"}],
       "width": 1,
       "height": 1,
       "repairable": false
@@ -4077,8 +3454,8 @@
             "ru": "700 Максимальное приращение маны",
             "tl": "700 Maximum Mana increment",
             "uk": "700 Максимальний приріст мани",
-            "zh-TW": "700 最大法力增量",
-            "zh-CN": "700最大魔法值增量"
+            "zh-CN": "700最大魔法值增量",
+            "zh-TW": "700 最大法力增量"
           },
           "color": "blue"
         },
@@ -4089,11 +3466,7 @@
           "color": "purple"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "cherryBlossom"
-        }
-      ],
+      "groundLabels": [{"style": "cherryBlossom"}],
       "width": 1,
       "height": 2,
       "repairable": false
@@ -4120,8 +3493,8 @@
             "ru": "700 максимального увеличения жизни",
             "tl": "700 Maximum Life increment",
             "uk": "700 Максимальний приріст життя",
-            "zh-TW": "700 最大生命增量",
-            "zh-CN": "700最大生命增量"
+            "zh-CN": "700最大生命增量",
+            "zh-TW": "700 最大生命增量"
           },
           "color": "blue"
         },
@@ -4132,11 +3505,7 @@
           "color": "purple"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "cherryBlossom"
-        }
-      ],
+      "groundLabels": [{"style": "cherryBlossom"}],
       "width": 1,
       "height": 1,
       "repairable": false
@@ -4163,8 +3532,8 @@
             "ru": "Увеличение силы атаки +40.",
             "tl": "Pagtaas ng lakas ng pag-atake +40",
             "uk": "Приріст сили атаки +40",
-            "zh-TW": "攻擊力增量+40",
-            "zh-CN": "攻击力增量+40"
+            "zh-CN": "攻击力增量+40",
+            "zh-TW": "攻擊力增量+40"
           },
           "color": "blue"
         },
@@ -4175,11 +3544,7 @@
           "color": "purple"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "cherryBlossom"
-        }
-      ],
+      "groundLabels": [{"style": "cherryBlossom"}],
       "width": 1,
       "height": 1,
       "repairable": false
@@ -4203,11 +3568,7 @@
           "color": "blue"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "cherryBlossom"
-        }
-      ],
+      "groundLabels": [{"style": "cherryBlossom"}],
       "width": 1,
       "height": 2,
       "repairable": false
@@ -4231,11 +3592,7 @@
           "color": "blue"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "cherryBlossom"
-        }
-      ],
+      "groundLabels": [{"style": "cherryBlossom"}],
       "width": 1,
       "height": 2,
       "repairable": false
@@ -4259,11 +3616,7 @@
           "color": "blue"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "cherryBlossom"
-        }
-      ],
+      "groundLabels": [{"style": "cherryBlossom"}],
       "width": 1,
       "height": 2,
       "repairable": false
@@ -4277,14 +3630,8 @@
         "pt": "Cartão do Pers. Invocador",
         "zh-CN": "召唤术师角色卡"
       },
-      "tags": [
-        "cashShop"
-      ],
-      "groundLabels": [
-        {
-          "style": "cashShopItem"
-        }
-      ],
+      "tags": ["cashShop"],
+      "groundLabels": [{"style": "cashShopItem"}],
       "tooltipLayout": "noClassLines",
       "width": 1,
       "height": 1,
@@ -4303,20 +3650,14 @@
         "pt": "Cartão dourado do caos",
         "zh-CN": "混沌卡金"
       },
-      "tags": [
-        "cashShop"
-      ],
+      "tags": ["cashShop"],
       "description": [
         {
           "text": "@specialItemsWithCombinations",
           "color": "blue"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "cashShopItem"
-        }
-      ],
+      "groundLabels": [{"style": "cashShopItem"}],
       "tooltipLayout": "noClassLines",
       "width": 1,
       "height": 1,
@@ -4335,20 +3676,14 @@
         "pt": "Cartão raro do caos",
         "zh-CN": "混沌卡稀有"
       },
-      "tags": [
-        "cashShop"
-      ],
+      "tags": ["cashShop"],
       "description": [
         {
           "text": "@specialItemsWithCombinations",
           "color": "blue"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "cashShopItem"
-        }
-      ],
+      "groundLabels": [{"style": "cashShopItem"}],
       "tooltipLayout": "noClassLines",
       "width": 1,
       "height": 1,
@@ -4367,9 +3702,7 @@
         "pt": "Poção média de cura de elite",
         "zh-CN": "中瓶精华治疗药水"
       },
-      "tags": [
-        "cashShop"
-      ],
+      "tags": ["cashShop"],
       "description": [
         {
           "text": "@numberOfItems",
@@ -4387,17 +3720,13 @@
             "ru": "Мгновенно восстанавливает HP на 65% i.",
             "tl": "Ibinabalik ang HP nang 65% i kaagad.",
             "uk": "Відновлює HP на 65% iмразово.",
-            "zh-TW": "立即恢復生命值65% i。",
-            "zh-CN": "立即恢复65%生命值。"
+            "zh-CN": "立即恢复65%生命值。",
+            "zh-TW": "立即恢復生命值65% i。"
           },
           "color": "blue"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "cashShopItem"
-        }
-      ],
+      "groundLabels": [{"style": "cashShopItem"}],
       "tooltipLayout": "noClassLines",
       "width": 1,
       "height": 1,
@@ -4416,20 +3745,14 @@
         "pt": "Mini cartão do caos",
         "zh-CN": "混沌卡迷你"
       },
-      "tags": [
-        "cashShop"
-      ],
+      "tags": ["cashShop"],
       "description": [
         {
           "text": "@specialItemsWithCombinations",
           "color": "blue"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "cashShopItem"
-        }
-      ],
+      "groundLabels": [{"style": "cashShopItem"}],
       "tooltipLayout": "noClassLines",
       "width": 1,
       "height": 1,
@@ -4448,9 +3771,7 @@
         "pt": "Talismã do Agrup. do Caos",
         "zh-CN": "混沌合成符咒"
       },
-      "tags": [
-        "cashShop"
-      ],
+      "tags": ["cashShop"],
       "description": [
         {
           "text": {
@@ -4464,8 +3785,8 @@
             "ru": "Минимум +10–+15 повышение уровня предмета.",
             "tl": "Pinakamababang +10 - +15 na antas ng pag-upgrade ng item",
             "uk": "Мінімальне підвищення рівня +10 - +15",
-            "zh-TW": "最低 +10 - +15 級物品升級",
-            "zh-CN": "最低 +10 - +15级物品升级"
+            "zh-CN": "最低 +10 - +15级物品升级",
+            "zh-TW": "最低 +10 - +15 級物品升級"
           },
           "color": "blue"
         },
@@ -4481,8 +3802,8 @@
             "ru": "блокирует рассеивание предмета.",
             "tl": "hinaharangan ang pagwawaldas ng item.",
             "uk": "блокує розсіювання предмета.",
-            "zh-TW": "阻止物品耗散。",
-            "zh-CN": "阻止物品耗散。"
+            "zh-CN": "阻止物品耗散。",
+            "zh-TW": "阻止物品耗散。"
           },
           "color": "purple"
         },
@@ -4498,17 +3819,13 @@
             "ru": "+10~+15 При обновлении предмета уровня поместите его в окно комбинации.",
             "tl": "+10~+15 Kapag nag-a-upgrade ng item sa antas, mangyaring ilagay ito sa window ng kumbinasyon.",
             "uk": "+10~+15 Під час підвищення рівня предмета, будь ласка, помістіть його у вікно комбінацій.",
-            "zh-TW": "+10~+15 升級等級項目時請將其放在組合視窗中。",
-            "zh-CN": "+10~+15升级物品级别时，请将其放在合成窗口中。"
+            "zh-CN": "+10~+15升级物品级别时，请将其放在合成窗口中。",
+            "zh-TW": "+10~+15 升級等級項目時請將其放在組合視窗中。"
           },
           "color": "purple"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "cashShopItem"
-        }
-      ],
+      "groundLabels": [{"style": "cashShopItem"}],
       "tooltipLayout": "noClassLines",
       "width": 1,
       "height": 1,
@@ -4527,10 +3844,7 @@
         "pt": "Pergaminho da batalha",
         "zh-CN": "战斗卷轴"
       },
-      "tags": [
-        "battleOrStrengthScroll",
-        "cashShop"
-      ],
+      "tags": ["battleOrStrengthScroll", "cashShop"],
       "description": [
         {
           "text": {
@@ -4544,8 +3858,8 @@
             "ru": "Увеличивает критический урон на 20%",
             "tl": "Pinapataas ng 20% ang Kritikal na Pinsala",
             "uk": "Збільшує критичну шкоду на 20%",
-            "zh-TW": "暴擊傷害增加 20%",
-            "zh-CN": "暴击伤害增加 20%"
+            "zh-CN": "暴击伤害增加 20%",
+            "zh-TW": "暴擊傷害增加 20%"
           },
           "color": "blue"
         },
@@ -4554,11 +3868,7 @@
           "color": "blue"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "cashShopItem"
-        }
-      ],
+      "groundLabels": [{"style": "cashShopItem"}],
       "tooltipLayout": "noClassLines",
       "width": 2,
       "height": 2,
@@ -4577,10 +3887,7 @@
         "pt": "Pergaminho da força",
         "zh-CN": "强化卷轴"
       },
-      "tags": [
-        "battleOrStrengthScroll",
-        "cashShop"
-      ],
+      "tags": ["battleOrStrengthScroll", "cashShop"],
       "description": [
         {
           "text": {
@@ -4594,8 +3901,8 @@
             "ru": "Увеличивает отличный урон на 20%",
             "tl": "Pinapataas ng 20% ang Napakahusay na Pinsala",
             "uk": "Збільшує чудову шкоду на 20%",
-            "zh-TW": "優秀傷害增加20%",
-            "zh-CN": "卓越一击伤害提高20%"
+            "zh-CN": "卓越一击伤害提高20%",
+            "zh-TW": "優秀傷害增加20%"
           },
           "color": "blue"
         },
@@ -4604,11 +3911,7 @@
           "color": "blue"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "cashShopItem"
-        }
-      ],
+      "groundLabels": [{"style": "cashShopItem"}],
       "tooltipLayout": "noClassLines",
       "width": 2,
       "height": 2,
@@ -4643,9 +3946,7 @@
       "description": [
         {
           "text": "@numberOfItems",
-          "when": [
-            "durability"
-          ]
+          "when": ["durability"]
         },
         {
           "text": {
@@ -4659,8 +3960,8 @@
             "ru": "Зарегистрируйтесь у NPC, чтобы получать различные подарки.",
             "tl": "Magrehistro sa NPC upang makatanggap ng iba't ibang mga regalo.",
             "uk": "Зареєструйтесь у NPC, щоб отримувати різні подарунки.",
-            "zh-TW": "註冊NPC即可領取各種禮物。",
-            "zh-CN": "注册NPC即可获得各种礼物。"
+            "zh-CN": "注册NPC即可获得各种礼物。",
+            "zh-TW": "註冊NPC即可領取各種禮物。"
           },
           "color": "blue",
           "after": "options"
@@ -4671,11 +3972,7 @@
           "color": "yellow"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "eventItem"
-        }
-      ],
+      "groundLabels": [{"style": "eventItem"}],
       "width": 1,
       "height": 1,
       "repairable": false
@@ -4708,8 +4005,8 @@
             "ru": "Это потертый листок бумаги с непонятным текстом.",
             "tl": "Isa itong pagod na papel na naglalaman ng hindi maintindihang teksto.",
             "uk": "Це потертий аркуш паперу з незрозумілим текстом.",
-            "zh-TW": "這是一張破舊的紙，上面寫著難以理解的文字。",
-            "zh-CN": "这是一张破旧的纸，其中包含难以理解的文字。"
+            "zh-CN": "这是一张破旧的纸，其中包含难以理解的文字。",
+            "zh-TW": "這是一張破舊的紙，上面寫著難以理解的文字。"
           }
         }
       ],
@@ -4721,11 +4018,7 @@
           "color": "yellow"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "questItem"
-        }
-      ],
+      "groundLabels": [{"style": "questItem"}],
       "width": 1,
       "height": 1,
       "level": 32,
@@ -4753,8 +4046,8 @@
             "ru": "В нем содержатся планы Гайона по разрушению империи.",
             "tl": "Naglalaman ito ng mga plano ni Gaion para sa pagkawasak ng imperyo",
             "uk": "Він містить плани Гайона щодо знищення імперії",
-            "zh-TW": "它包含蓋昂毀滅帝國的計劃",
-            "zh-CN": "它包含盖昂毁灭帝国的计划"
+            "zh-CN": "它包含盖昂毁灭帝国的计划",
+            "zh-TW": "它包含蓋昂毀滅帝國的計劃"
           }
         },
         {
@@ -4769,8 +4062,8 @@
             "ru": "и заказы для Стражей Империи.",
             "tl": "at mga order para sa Empire Guardians.",
             "uk": "і накази для Вартових Імперії.",
-            "zh-TW": "以及帝國守護者的命令。",
-            "zh-CN": "和帝国守护者的命令。"
+            "zh-CN": "和帝国守护者的命令。",
+            "zh-TW": "以及帝國守護者的命令。"
           }
         },
         {
@@ -4785,8 +4078,8 @@
             "ru": "Вы можете войти в Крепость Хранителей Империи.",
             "tl": "Maaari kang pumasok sa Fortress of Empire Guardians.",
             "uk": "Ви можете увійти до Фортеці Вартових Імперії.",
-            "zh-TW": "您可以進入帝國守護者要塞。",
-            "zh-CN": "你可以进入帝国守护者要塞。"
+            "zh-CN": "你可以进入帝国守护者要塞。",
+            "zh-TW": "您可以進入帝國守護者要塞。"
           }
         }
       ],
@@ -4798,11 +4091,7 @@
           "color": "yellow"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "questItem"
-        }
-      ],
+      "groundLabels": [{"style": "questItem"}],
       "width": 1,
       "height": 1,
       "repairable": false
@@ -4829,11 +4118,7 @@
           "color": "yellow"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "questItem"
-        }
-      ],
+      "groundLabels": [{"style": "questItem"}],
       "width": 1,
       "height": 1,
       "repairable": false
@@ -4860,11 +4145,7 @@
           "color": "yellow"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "questItem"
-        }
-      ],
+      "groundLabels": [{"style": "questItem"}],
       "width": 1,
       "height": 1,
       "repairable": false
@@ -4891,11 +4172,7 @@
           "color": "yellow"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "questItem"
-        }
-      ],
+      "groundLabels": [{"style": "questItem"}],
       "width": 1,
       "height": 1,
       "repairable": false
@@ -4922,11 +4199,7 @@
           "color": "yellow"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "questItem"
-        }
-      ],
+      "groundLabels": [{"style": "questItem"}],
       "width": 1,
       "height": 1,
       "repairable": false
@@ -4953,11 +4226,7 @@
           "color": "yellow"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "questItem"
-        }
-      ],
+      "groundLabels": [{"style": "questItem"}],
       "width": 1,
       "height": 1,
       "repairable": false
@@ -4984,11 +4253,7 @@
           "color": "yellow"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "questItem"
-        }
-      ],
+      "groundLabels": [{"style": "questItem"}],
       "width": 1,
       "height": 1,
       "repairable": false
@@ -5015,8 +4280,8 @@
             "ru": "Неразрушимый металлический секромикон",
             "tl": "Hindi Masisirang Metal Secromicon",
             "uk": "Непорушний металевий секромікон",
-            "zh-TW": "堅不可摧的金屬 Secromicon",
-            "zh-CN": "坚不可摧的金属希克拉"
+            "zh-CN": "坚不可摧的金属希克拉",
+            "zh-TW": "堅不可摧的金屬 Secromicon"
           }
         },
         {
@@ -5031,8 +4296,8 @@
             "ru": "Содержит информацию об исследованиях Великого Волшебника Этраму Леноса.",
             "tl": "Naglalaman ng impormasyon tungkol sa pananaliksik ni Grand Wizard Etramu Lenos.",
             "uk": "Містить інформацію про дослідження великого чарівника Етраму Леноса.",
-            "zh-TW": "包含大巫師埃特拉姆·萊諾斯研究的資訊。",
-            "zh-CN": "包含有关大巫师艾特拉姆·莱诺斯的研究的信息。"
+            "zh-CN": "包含有关大巫师艾特拉姆·莱诺斯的研究的信息。",
+            "zh-TW": "包含大巫師埃特拉姆·萊諾斯研究的資訊。"
           }
         }
       ],
@@ -5044,11 +4309,7 @@
           "color": "yellow"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "questItem"
-        }
-      ],
+      "groundLabels": [{"style": "questItem"}],
       "width": 1,
       "height": 1,
       "repairable": false
@@ -5089,8 +4350,8 @@
             "ru": "Это единственное, что заставит Лугарда помочь вам.",
             "tl": "Iyan lang ang makakatutulong sa iyo ni Lugard",
             "uk": "Це єдине, що змусить Лугарда вам допомогти",
-            "zh-TW": "這是唯一能讓盧加德幫助你的事情",
-            "zh-CN": "这是唯一能让卢加德帮助你的事情"
+            "zh-CN": "这是唯一能让卢加德帮助你的事情",
+            "zh-TW": "這是唯一能讓盧加德幫助你的事情"
           },
           "color": "darkBlue"
         },
@@ -5106,8 +4367,8 @@
             "ru": "войдите в зону Доппельгангера.",
             "tl": "pumasok sa lugar ng Doppelganger.",
             "uk": "увійдіть у зону Doppelganger.",
-            "zh-TW": "進入分身區域。",
-            "zh-CN": "进入分身区域。"
+            "zh-CN": "进入分身区域。",
+            "zh-TW": "進入分身區域。"
           },
           "color": "darkBlue"
         }
@@ -5120,11 +4381,7 @@
           "color": "yellow"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "questItem"
-        }
-      ],
+      "groundLabels": [{"style": "questItem"}],
       "width": 1,
       "height": 1,
       "repairable": false
@@ -5138,10 +4395,7 @@
         "pt": "Chave prateada",
         "zh-CN": "银钥匙"
       },
-      "tags": [
-        "cashShop",
-        "valuable"
-      ],
+      "tags": ["cashShop", "valuable"],
       "description": [
         {
           "text": {
@@ -5155,16 +4409,12 @@
             "ru": "Вы можете создать комбинацию Гоблина с Запечатанной Серебряной Коробкой, чтобы создать Серебряную Коробку.",
             "tl": "Maaari kang gumawa ng kumbinasyon ng Goblin na may Sealed Silver Box para gumawa ng Silver Box.",
             "uk": "Ви можете поєднати Гобліна з Запечатаною Срібною Скринькою, щоб створити Срібну Скриньку.",
-            "zh-TW": "您可以將哥布林與密封銀盒進行組合來創建銀盒。",
-            "zh-CN": "将封印银箱交给玛雅哥布林合成，可获得银箱。"
+            "zh-CN": "将封印银箱交给玛雅哥布林合成，可获得银箱。",
+            "zh-TW": "您可以將哥布林與密封銀盒進行組合來創建銀盒。"
           }
         }
       ],
-      "groundLabels": [
-        {
-          "style": "eventItem"
-        }
-      ],
+      "groundLabels": [{"style": "eventItem"}],
       "width": 1,
       "height": 1,
       "tradable": false,
@@ -5183,10 +4433,7 @@
         "pt": "Chave dourada",
         "zh-CN": "金钥匙"
       },
-      "tags": [
-        "cashShop",
-        "valuable"
-      ],
+      "tags": ["cashShop", "valuable"],
       "description": [
         {
           "text": {
@@ -5200,16 +4447,12 @@
             "ru": "Вы можете создать комбинацию Гоблина с Запечатанной Золотой Коробкой, чтобы создать Золотую Коробку.",
             "tl": "Maaari kang gumawa ng kumbinasyon ng Goblin na may Sealed Golden Box para gumawa ng Golden Box.",
             "uk": "Ви можете створити комбінацію гобліна із запечатаною золотою скринькою, щоб створити золоту скриньку.",
-            "zh-TW": "您可以將哥布林與密封金盒進行組合來創建金盒。",
-            "zh-CN": "将封印金箱交给玛雅哥布林合成，可获得金箱。"
+            "zh-CN": "将封印金箱交给玛雅哥布林合成，可获得金箱。",
+            "zh-TW": "您可以將哥布林與密封金盒進行組合來創建金盒。"
           }
         }
       ],
-      "groundLabels": [
-        {
-          "style": "eventItem"
-        }
-      ],
+      "groundLabels": [{"style": "eventItem"}],
       "width": 1,
       "height": 1,
       "tradable": false,
@@ -5228,14 +4471,8 @@
         "pt": "Reinic. de Habilidade Mestre",
         "zh-CN": "大师技能重置"
       },
-      "tags": [
-        "cashShop"
-      ],
-      "groundLabels": [
-        {
-          "style": "cashShopService"
-        }
-      ],
+      "tags": ["cashShop"],
+      "groundLabels": [{"style": "cashShopService"}],
       "width": 1,
       "height": 1,
       "tradable": false,
@@ -5253,14 +4490,8 @@
         "pt": "Ajuste de atributos",
         "zh-CN": "统计调整"
       },
-      "tags": [
-        "cashShop"
-      ],
-      "groundLabels": [
-        {
-          "style": "cashShopService"
-        }
-      ],
+      "tags": ["cashShop"],
+      "groundLabels": [{"style": "cashShopService"}],
       "width": 1,
       "height": 1,
       "tradable": false,
@@ -5278,14 +4509,8 @@
         "pt": "Serviço Nova Local. de Pers.",
         "zh-CN": "角色搬迁服务"
       },
-      "tags": [
-        "cashShop"
-      ],
-      "groundLabels": [
-        {
-          "style": "cashShopService"
-        }
-      ],
+      "tags": ["cashShop"],
+      "groundLabels": [{"style": "cashShopService"}],
       "width": 1,
       "height": 1,
       "tradable": false,
@@ -5303,14 +4528,8 @@
         "pt": "Serviço Novo Nome do Pers.",
         "zh-CN": "角色重命名服务"
       },
-      "tags": [
-        "cashShop"
-      ],
-      "groundLabels": [
-        {
-          "style": "cashShopService"
-        }
-      ],
+      "tags": ["cashShop"],
+      "groundLabels": [{"style": "cashShopService"}],
       "width": 1,
       "height": 1,
       "tradable": false,
@@ -5328,14 +4547,8 @@
         "pt": "Serviço Nova Local. de Serv.",
         "zh-CN": "服务器搬迁服务"
       },
-      "tags": [
-        "cashShop"
-      ],
-      "groundLabels": [
-        {
-          "style": "cashShopService"
-        }
-      ],
+      "tags": ["cashShop"],
+      "groundLabels": [{"style": "cashShopService"}],
       "width": 1,
       "height": 1,
       "tradable": false,
@@ -5353,14 +4566,8 @@
         "pt": "Pacote Premium",
         "zh-CN": "高级套餐"
       },
-      "tags": [
-        "cashShop"
-      ],
-      "groundLabels": [
-        {
-          "style": "cashShopService"
-        }
-      ],
+      "tags": ["cashShop"],
+      "groundLabels": [{"style": "cashShopService"}],
       "width": 1,
       "height": 1,
       "tradable": false,
@@ -5378,9 +4585,7 @@
         "pt": "Moeda dourada do goblin",
         "zh-CN": "哥布林金币"
       },
-      "tags": [
-        "cashShop"
-      ],
+      "tags": ["cashShop"],
       "description": [
         {
           "text": {
@@ -5394,16 +4599,12 @@
             "ru": "Вы можете получить очки гоблинов, используя хранилище магазина предметов MU.",
             "tl": "Maaari kang makakuha ng Goblin Points sa pamamagitan ng paggamit ng storage ng MU Item Shop.",
             "uk": "Ви можете отримати бали гоблінів, використовуючи сховище MU Item Shop.",
-            "zh-TW": "您可以使用 MU 物品商店的存儲來獲取哥布林點數。",
-            "zh-CN": "您可以使用奇迹物品商店的存储来获取哥布林点数。"
+            "zh-CN": "您可以使用奇迹物品商店的存储来获取哥布林点数。",
+            "zh-TW": "您可以使用 MU 物品商店的存儲來獲取哥布林點數。"
           }
         }
       ],
-      "groundLabels": [
-        {
-          "style": "eventItem"
-        }
-      ],
+      "groundLabels": [{"style": "eventItem"}],
       "width": 1,
       "height": 1,
       "tradable": false,
@@ -5421,9 +4622,7 @@
         "pt": "Caixa dourada lacrada",
         "zh-CN": "封印金箱"
       },
-      "tags": [
-        "valuable"
-      ],
+      "tags": ["valuable"],
       "description": [
         {
           "text": {
@@ -5437,16 +4636,12 @@
             "ru": "Вы можете создать комбинацию Гоблина с Золотым ключом, чтобы создать Золотую шкатулку.",
             "tl": "Maaari kang gumawa ng kumbinasyon ng Goblin gamit ang isang Gold Key upang lumikha ng isang Golden Box.",
             "uk": "Ви можете створити комбінацію гобліна із золотим ключем, щоб створити золоту скриньку.",
-            "zh-TW": "您可以將哥布林與金鑰匙組合來創建金盒子。",
-            "zh-CN": "你可以用金钥匙做妖精合成来创建金盒子。"
+            "zh-CN": "你可以用金钥匙做妖精合成来创建金盒子。",
+            "zh-TW": "您可以將哥布林與金鑰匙組合來創建金盒子。"
           }
         }
       ],
-      "groundLabels": [
-        {
-          "style": "eventItem"
-        }
-      ],
+      "groundLabels": [{"style": "eventItem"}],
       "width": 1,
       "height": 1,
       "droppable": false,
@@ -5461,9 +4656,7 @@
         "pt": "Caixa prateada lacrada",
         "zh-CN": "封印银箱"
       },
-      "tags": [
-        "valuable"
-      ],
+      "tags": ["valuable"],
       "description": [
         {
           "text": {
@@ -5477,16 +4670,12 @@
             "ru": "Вы можете создать комбинацию гоблина с серебряным ключом, чтобы создать серебряную шкатулку.",
             "tl": "Maaari kang gumawa ng kumbinasyon ng Goblin na may Silver Key para gumawa ng Silver Box.",
             "uk": "Ви можете створити комбінацію гобліна зі срібним ключем, щоб створити срібну скриню.",
-            "zh-TW": "您可以將哥布林與銀鑰匙組合來創建銀盒子。",
-            "zh-CN": "你可以用银钥匙做一个哥布林合成来创建一个银盒子。"
+            "zh-CN": "你可以用银钥匙做一个哥布林合成来创建一个银盒子。",
+            "zh-TW": "您可以將哥布林與銀鑰匙組合來創建銀盒子。"
           }
         }
       ],
-      "groundLabels": [
-        {
-          "style": "eventItem"
-        }
-      ],
+      "groundLabels": [{"style": "eventItem"}],
       "width": 1,
       "height": 1,
       "droppable": false,
@@ -5501,19 +4690,13 @@
         "pt": "Caixa dourada",
         "zh-CN": "金盒子"
       },
-      "tags": [
-        "cashShop"
-      ],
+      "tags": ["cashShop"],
       "description": [
         {
           "text": "@mayTurnIntoRareItem"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "eventItem"
-        }
-      ],
+      "groundLabels": [{"style": "eventItem"}],
       "width": 1,
       "height": 1,
       "tradable": false,
@@ -5531,19 +4714,13 @@
         "pt": "Caixa prateada",
         "zh-CN": "银盒"
       },
-      "tags": [
-        "cashShop"
-      ],
+      "tags": ["cashShop"],
       "description": [
         {
           "text": "@mayTurnIntoRareItem"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "eventItem"
-        }
-      ],
+      "groundLabels": [{"style": "eventItem"}],
       "width": 1,
       "height": 1,
       "tradable": false,
@@ -5574,14 +4751,8 @@
         "pt": "Passe de 30 dias",
         "zh-CN": "30天通行证"
       },
-      "tags": [
-        "cashShop"
-      ],
-      "groundLabels": [
-        {
-          "style": "cashShopService"
-        }
-      ],
+      "tags": ["cashShop"],
+      "groundLabels": [{"style": "cashShopService"}],
       "width": 1,
       "height": 1,
       "tradable": false,
@@ -5599,14 +4770,8 @@
         "pt": "Passe de 90 dias",
         "zh-CN": "90天通行证"
       },
-      "tags": [
-        "cashShop"
-      ],
-      "groundLabels": [
-        {
-          "style": "cashShopService"
-        }
-      ],
+      "tags": ["cashShop"],
+      "groundLabels": [{"style": "cashShopService"}],
       "width": 1,
       "height": 1,
       "tradable": false,
@@ -5624,14 +4789,8 @@
         "pt": "Passe de 30 dias - Pontos",
         "zh-CN": "30天通行证 - 积分"
       },
-      "tags": [
-        "cashShop"
-      ],
-      "groundLabels": [
-        {
-          "style": "cashShopService"
-        }
-      ],
+      "tags": ["cashShop"],
+      "groundLabels": [{"style": "cashShopService"}],
       "width": 1,
       "height": 1,
       "tradable": false,
@@ -5649,14 +4808,8 @@
         "pt": "Passe de 90 dias - Pontos",
         "zh-CN": "90天通行证 - 积分"
       },
-      "tags": [
-        "cashShop"
-      ],
-      "groundLabels": [
-        {
-          "style": "cashShopService"
-        }
-      ],
+      "tags": ["cashShop"],
+      "groundLabels": [{"style": "cashShopService"}],
       "width": 1,
       "height": 1,
       "tradable": false,
@@ -5674,14 +4827,8 @@
         "pt": "Passe de 3 horas",
         "zh-CN": "3小时通行证"
       },
-      "tags": [
-        "cashShop"
-      ],
-      "groundLabels": [
-        {
-          "style": "cashShopService"
-        }
-      ],
+      "tags": ["cashShop"],
+      "groundLabels": [{"style": "cashShopService"}],
       "width": 1,
       "height": 1,
       "tradable": false,
@@ -5699,14 +4846,8 @@
         "pt": "Passe de 5 horas",
         "zh-CN": "5小时通行证"
       },
-      "tags": [
-        "cashShop"
-      ],
-      "groundLabels": [
-        {
-          "style": "cashShopService"
-        }
-      ],
+      "tags": ["cashShop"],
+      "groundLabels": [{"style": "cashShopService"}],
       "width": 1,
       "height": 1,
       "tradable": false,
@@ -5724,14 +4865,8 @@
         "pt": "Passe de 10 horas",
         "zh-CN": "10小时通行证"
       },
-      "tags": [
-        "cashShop"
-      ],
-      "groundLabels": [
-        {
-          "style": "cashShopService"
-        }
-      ],
+      "tags": ["cashShop"],
+      "groundLabels": [{"style": "cashShopService"}],
       "width": 1,
       "height": 1,
       "tradable": false,
@@ -5749,9 +4884,7 @@
         "pt": "Poção de SD de elite",
         "zh-CN": "精华SD药水"
       },
-      "tags": [
-        "cashShop"
-      ],
+      "tags": ["cashShop"],
       "description": [
         {
           "text": "@numberOfItems",
@@ -5769,8 +4902,8 @@
             "ru": "Восстанавливает SD на 65% i сразу.",
             "tl": "Ibinabalik kaagad ang SD nang 65% i.",
             "uk": "Миттєво відновлює SD на 65% i.",
-            "zh-TW": "立即恢復 SD 65% i。",
-            "zh-CN": "立即恢复65%防护值。"
+            "zh-CN": "立即恢复65%防护值。",
+            "zh-TW": "立即恢復 SD 65% i。"
           },
           "color": "blue"
         }
@@ -5793,19 +4926,13 @@
         "pt": "Caixa de pacote A",
         "zh-CN": "包装盒A"
       },
-      "tags": [
-        "cashShop"
-      ],
+      "tags": ["cashShop"],
       "description": [
         {
           "text": "@boxOfVariousItems"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "cashShopService"
-        }
-      ],
+      "groundLabels": [{"style": "cashShopService"}],
       "width": 1,
       "height": 1,
       "tradable": false,
@@ -5823,19 +4950,13 @@
         "pt": "Caixa de pacote B",
         "zh-CN": "包装盒B"
       },
-      "tags": [
-        "cashShop"
-      ],
+      "tags": ["cashShop"],
       "description": [
         {
           "text": "@boxOfVariousItems"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "cashShopService"
-        }
-      ],
+      "groundLabels": [{"style": "cashShopService"}],
       "width": 1,
       "height": 1,
       "tradable": false,
@@ -5853,19 +4974,13 @@
         "pt": "Caixa de pacote C",
         "zh-CN": "包装盒C"
       },
-      "tags": [
-        "cashShop"
-      ],
+      "tags": ["cashShop"],
       "description": [
         {
           "text": "@boxOfVariousItems"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "cashShopService"
-        }
-      ],
+      "groundLabels": [{"style": "cashShopService"}],
       "width": 1,
       "height": 1,
       "tradable": false,
@@ -5883,19 +4998,13 @@
         "pt": "Caixa de pacote D",
         "zh-CN": "包装盒D"
       },
-      "tags": [
-        "cashShop"
-      ],
+      "tags": ["cashShop"],
       "description": [
         {
           "text": "@boxOfVariousItems"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "cashShopService"
-        }
-      ],
+      "groundLabels": [{"style": "cashShopService"}],
       "width": 1,
       "height": 1,
       "tradable": false,
@@ -5913,19 +5022,13 @@
         "pt": "Caixa de pacote E",
         "zh-CN": "包装盒E"
       },
-      "tags": [
-        "cashShop"
-      ],
+      "tags": ["cashShop"],
       "description": [
         {
           "text": "@boxOfVariousItems"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "cashShopService"
-        }
-      ],
+      "groundLabels": [{"style": "cashShopService"}],
       "width": 1,
       "height": 1,
       "tradable": false,
@@ -5943,19 +5046,13 @@
         "pt": "Caixa de pacote F",
         "zh-CN": "包装盒 F"
       },
-      "tags": [
-        "cashShop"
-      ],
+      "tags": ["cashShop"],
       "description": [
         {
           "text": "@boxOfVariousItems"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "cashShopService"
-        }
-      ],
+      "groundLabels": [{"style": "cashShopService"}],
       "width": 1,
       "height": 1,
       "tradable": false,
@@ -5973,9 +5070,7 @@
         "pt": "Pergaminho da cura",
         "zh-CN": "治疗卷轴"
       },
-      "tags": [
-        "cashShop"
-      ],
+      "tags": ["cashShop"],
       "description": [
         {
           "text": "@automaticHpRecovery3",
@@ -5993,8 +5088,8 @@
             "ru": "Макс. Увеличение HP +100",
             "tl": "Max. Tumaas ang HP +100",
             "uk": "Макс. HP збільшення +100",
-            "zh-TW": "最大限度。生命值增加+100",
-            "zh-CN": "最大限度。生命值增加+100"
+            "zh-CN": "最大限度。生命值增加+100",
+            "zh-TW": "最大限度。生命值增加+100"
           },
           "color": "blue"
         }
@@ -6026,11 +5121,7 @@
           "color": "yellow"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "jewelryCase"
-        }
-      ],
+      "groundLabels": [{"style": "jewelryCase"}],
       "width": 1,
       "height": 1,
       "repairable": false
@@ -6054,11 +5145,7 @@
           "color": "yellow"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "jewelryCase"
-        }
-      ],
+      "groundLabels": [{"style": "jewelryCase"}],
       "width": 1,
       "height": 1,
       "repairable": false
@@ -6082,11 +5169,7 @@
           "color": "yellow"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "jewelryCase"
-        }
-      ],
+      "groundLabels": [{"style": "jewelryCase"}],
       "width": 1,
       "height": 1,
       "repairable": false
@@ -6110,11 +5193,7 @@
           "color": "yellow"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "jewelryCase"
-        }
-      ],
+      "groundLabels": [{"style": "jewelryCase"}],
       "width": 1,
       "height": 1,
       "repairable": false
@@ -6128,20 +5207,14 @@
         "pt": "Bilhete de item raro7",
         "zh-CN": "稀有物品票7"
       },
-      "tags": [
-        "cashShop"
-      ],
+      "tags": ["cashShop"],
       "description": [
         {
           "text": "@contactCsTeam",
           "color": "blue"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "cashShopItem"
-        }
-      ],
+      "groundLabels": [{"style": "cashShopItem"}],
       "tooltipLayout": "noClassLines",
       "width": 1,
       "height": 1,
@@ -6160,20 +5233,14 @@
         "pt": "Bilhete de item raro8",
         "zh-CN": "稀有物品门票8"
       },
-      "tags": [
-        "cashShop"
-      ],
+      "tags": ["cashShop"],
       "description": [
         {
           "text": "@contactCsTeam",
           "color": "blue"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "cashShopItem"
-        }
-      ],
+      "groundLabels": [{"style": "cashShopItem"}],
       "tooltipLayout": "noClassLines",
       "width": 1,
       "height": 1,
@@ -6192,20 +5259,14 @@
         "pt": "Bilhete de item raro9",
         "zh-CN": "稀有物品票9"
       },
-      "tags": [
-        "cashShop"
-      ],
+      "tags": ["cashShop"],
       "description": [
         {
           "text": "@contactCsTeam",
           "color": "blue"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "cashShopItem"
-        }
-      ],
+      "groundLabels": [{"style": "cashShopItem"}],
       "tooltipLayout": "noClassLines",
       "width": 1,
       "height": 1,
@@ -6224,20 +5285,14 @@
         "pt": "Bilhete de item raro10",
         "zh-CN": "稀有物品门票10"
       },
-      "tags": [
-        "cashShop"
-      ],
+      "tags": ["cashShop"],
       "description": [
         {
           "text": "@contactCsTeam",
           "color": "blue"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "cashShopItem"
-        }
-      ],
+      "groundLabels": [{"style": "cashShopItem"}],
       "tooltipLayout": "noClassLines",
       "width": 1,
       "height": 1,
@@ -6256,20 +5311,14 @@
         "pt": "Bilhete de item raro11",
         "zh-CN": "稀有物品门票11"
       },
-      "tags": [
-        "cashShop"
-      ],
+      "tags": ["cashShop"],
       "description": [
         {
           "text": "@contactCsTeam",
           "color": "blue"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "cashShopItem"
-        }
-      ],
+      "groundLabels": [{"style": "cashShopItem"}],
       "tooltipLayout": "noClassLines",
       "width": 1,
       "height": 1,
@@ -6288,20 +5337,14 @@
         "pt": "Bilhete de item raro12",
         "zh-CN": "稀有物品门票12"
       },
-      "tags": [
-        "cashShop"
-      ],
+      "tags": ["cashShop"],
       "description": [
         {
           "text": "@contactCsTeam",
           "color": "blue"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "cashShopItem"
-        }
-      ],
+      "groundLabels": [{"style": "cashShopItem"}],
       "tooltipLayout": "noClassLines",
       "width": 1,
       "height": 1,
@@ -6349,9 +5392,7 @@
       "description": [
         {
           "text": "@numberOfItems",
-          "when": [
-            "durability"
-          ]
+          "when": ["durability"]
         }
       ],
       "width": 1,
@@ -6371,9 +5412,7 @@
       "description": [
         {
           "text": "@numberOfItems",
-          "when": [
-            "durability"
-          ]
+          "when": ["durability"]
         }
       ],
       "width": 1,
@@ -6393,9 +5432,7 @@
       "description": [
         {
           "text": "@numberOfItems",
-          "when": [
-            "durability"
-          ]
+          "when": ["durability"]
         }
       ],
       "width": 2,
@@ -6415,9 +5452,7 @@
       "description": [
         {
           "text": "@numberOfItems",
-          "when": [
-            "durability"
-          ]
+          "when": ["durability"]
         }
       ],
       "width": 1,

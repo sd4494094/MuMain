@@ -2,6 +2,7 @@
 
 #include "MonsterSoundJsonStorage.h"
 
+#include "Core/Platform/PathResolve.h"
 #include "Data/DataHandler/TextFile.h"
 #include "Data/GameData/MonsterData/MonsterSoundValidation.h"
 #include "Data/GameData/MonsterData/MonsterSoundsJson.h"
@@ -15,7 +16,7 @@ constexpr const char* MonsterSoundsFile = "Data/Monsters/Sounds.json";
 
 std::filesystem::path GetMonsterSoundsFile()
 {
-    return MonsterSoundsFile;
+    return MuResolvePath(MonsterSoundsFile);
 }
 
 MonsterSoundsLoadResult LoadMonsterSoundsFile(const std::filesystem::path& file)

@@ -309,7 +309,13 @@ void CInGameShop::SyncRmlModel()
     SyncField(binder, &InGameShopRmlModel::bannerSrc, "banner_src", Rml::String(m_BannerSource));
     SyncField(binder, &InGameShopRmlModel::bannerLinked, "banner_linked", m_bBannerLink);
 
-#ifdef FOR_WORK
+    SyncDebugVersions();
+}
+
+void CInGameShop::SyncDebugVersions()
+{
+#ifdef MU_ENABLE_CONTROL_SOCKET
+    auto& binder = m_RmlView.Binder();
     wchar_t text[MAX_TEXT_LENGTH] = {};
     CListVersionInfo version = g_InGameShopSystem->GetCurrentScriptVer();
     mu_swprintf(text, L"Script Ver. %d.%d.%d", version.Zone, version.year, version.yearId);
@@ -317,7 +323,7 @@ void CInGameShop::SyncRmlModel()
     version = g_InGameShopSystem->GetCurrentBannerVer();
     mu_swprintf(text, L"Banner Ver. %d.%d.%d", version.Zone, version.year, version.yearId);
     SyncField(binder, &InGameShopRmlModel::bannerVersion, "banner_version", Narrow(text));
-#endif // FOR_WORK
+#endif // MU_ENABLE_CONTROL_SOCKET
 }
 
 void CInGameShop::SyncStorageRows()

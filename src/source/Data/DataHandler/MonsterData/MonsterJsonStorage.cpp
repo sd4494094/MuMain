@@ -2,6 +2,7 @@
 
 #include "MonsterJsonStorage.h"
 
+#include "Core/Platform/PathResolve.h"
 #include "Data/DataHandler/TextFile.h"
 #include "Data/GameData/MonsterData/MonsterDataValidation.h"
 #include "Data/GameData/MonsterData/MonstersJson.h"
@@ -26,7 +27,7 @@ void AddFatalFileIssue(std::vector<ItemDataIssue>& issues, const std::string& so
 
 std::filesystem::path GetMonstersFile()
 {
-    return MonstersFile;
+    return MuResolvePath(MonstersFile);
 }
 
 MonsterDataLoadResult LoadMonstersFile(const std::filesystem::path& file)

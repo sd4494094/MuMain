@@ -2,6 +2,7 @@
 
 #include "SoundFolderStorage.h"
 
+#include "Core/Platform/PathResolve.h"
 #include "Data/DataHandler/TextFile.h"
 
 #include <optional>
@@ -12,7 +13,7 @@ namespace Data::Sounds
 {
 std::filesystem::path GetSoundFoldersFile()
 {
-    return "Data/Audio/SoundFolders.json";
+    return MuResolvePath("Data/Audio/SoundFolders.json");
 }
 
 SoundFoldersLoadResult LoadSoundFoldersFile(const std::filesystem::path& file)

@@ -1,6 +1,23 @@
 #include "ItemGridGeometry.h"
 
+#include <algorithm>
 #include <cmath>
+#include <limits>
+
+namespace
+{
+// Layout readback and a pointer sampled in adjacent frames can differ by a few float ULPs.
+// Snap only that numerical uncertainty; a deliberate offset still selects the adjacent cell.
+int AnchoredCoordinate(float pointer, float origin, float pitch, float anchor)
+{
+    constexpr double LayoutRoundoffUlps = 4.0;
+    const double coordinate = (static_cast<double>(pointer) - origin) / pitch - anchor;
+    const double nearest = std::round(coordinate);
+    const double magnitude = std::max({std::abs(pointer), std::abs(origin), pitch});
+    const double tolerance = LayoutRoundoffUlps * std::numeric_limits<float>::epsilon() * magnitude / pitch;
+    return static_cast<int>(std::floor(std::abs(coordinate - nearest) <= tolerance ? nearest : coordinate));
+}
+} // namespace
 
 namespace UI::Items
 {
@@ -44,10 +61,18 @@ GridRect GridGeometry::CellsRect(int column, int row, int width, int height) con
     return {m_Left + column * m_PitchX, m_Top + row * m_PitchY, width * m_PitchX, height * m_PitchY};
 }
 
-void AnchoredTopLeft(float pointerX, float pointerY, const PickupAnchor& anchor, float pitchX, float pitchY,
-                     int& left, int& top)
+void AnchoredTopLeft(float pointerX, float pointerY, const PickupAnchor& anchor, float pitchX, float pitchY, int& left,
+                     int& top)
 {
     left = static_cast<int>(std::lround(pointerX - anchor.column * pitchX));
     top = static_cast<int>(std::lround(pointerY - anchor.row * pitchY));
+}
+
+bool AnchoredCell(const GridGeometry& grid, float pointerX, float pointerY, const PickupAnchor& anchor, int& column,
+                  int& row)
+{
+    column = AnchoredCoordinate(pointerX, grid.Left(), grid.PitchX(), anchor.column);
+    row = AnchoredCoordinate(pointerY, grid.Top(), grid.PitchY(), anchor.row);
+    return column >= 0 && column < grid.Columns() && row >= 0 && row < grid.Rows();
 }
 } // namespace UI::Items

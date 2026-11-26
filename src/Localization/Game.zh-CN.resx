@@ -1866,10 +1866,10 @@
     <value>吸收30 %%伤害</value>
   </data>
   <data name="Increase %d%% of Damage" xml:space="preserve">
-    <value>增加%d %%伤害</value>
+    <value>伤害提高%d%%</value>
   </data>
   <data name="Absorb %d%% of Damage" xml:space="preserve">
-    <value>吸收%d %%的伤害</value>
+    <value>吸收%d%%的伤害</value>
   </data>
   <data name="Increase speed" xml:space="preserve">
     <value>提高速度</value>

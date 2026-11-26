@@ -10,6 +10,7 @@
 
 #include <iosfwd>
 #include <string>
+#include <vector>
 
 #include "ShopPackage.h"
 #include "ShopProduct.h"
@@ -23,6 +24,8 @@ class CShopList
 public:
     CShopList();
     virtual ~CShopList();
+
+    void Clear();
 
     WZResult LoadCategroy(const wchar_t* szFilePath);
     WZResult LoadPackage(const wchar_t* szFilePath);
@@ -49,6 +52,9 @@ private:
     CShopCategoryList* m_CategoryListPtr;
     CShopPackageList* m_PackageListPtr;
     CShopProductList* m_ProductListPtr;
+
+    template <typename Row>
+    WZResult ReadRows(const wchar_t* path, bool (Row::*parse)(std::wstring), std::vector<Row>& rows);
 
     FILE_ENCODE IsFileEncodingUtf8(const wchar_t* szFilePath);
     // The next line of a script in the encoding, without its line break and byte order mark; false at the end.

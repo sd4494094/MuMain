@@ -3,11 +3,10 @@
 import pathlib
 import contextlib
 import io
-import shutil
+import tempfile
 import subprocess
 import sys
 import unittest
-import uuid
 
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -18,10 +17,9 @@ from check_rml_rcss_drift import check_contracts, theme_documents
 
 class RmlContractTests(unittest.TestCase):
     def setUp(self):
-        self.root = REPO_ROOT / (".rml-contract-test-" + uuid.uuid4().hex)
-        self.root.resolve().relative_to(REPO_ROOT.resolve())
-        self.root.mkdir()
-        self.addCleanup(shutil.rmtree, self.root)
+        temporary = tempfile.TemporaryDirectory(prefix="rml-contract-test-")
+        self.addCleanup(temporary.cleanup)
+        self.root = pathlib.Path(temporary.name)
         self.source = self.root / "source"
         self.assets = self.root / "assets"
         self.source.mkdir()

@@ -11,21 +11,15 @@
         "pt": "Asas do elfo",
         "zh-CN": "精灵翅膀"
       },
-      "tags": [
-        "valuable"
-      ],
+      "tags": ["valuable"],
       "description": [
         {
           "text": "@damageIncrease",
-          "values": {
-            "percent": "table:wingDamageIncrease1st"
-          }
+          "values": {"percent": "table:wingDamageIncrease1st"}
         },
         {
           "text": "@damageAbsorb",
-          "values": {
-            "percent": "table:wingDamageAbsorb1st"
-          }
+          "values": {"percent": "table:wingDamageAbsorb1st"}
         },
         {
           "text": "@increaseSpeed"
@@ -55,21 +49,15 @@
         "pt": "Asas do paraíso",
         "zh-CN": "天使翅膀"
       },
-      "tags": [
-        "valuable"
-      ],
+      "tags": ["valuable"],
       "description": [
         {
           "text": "@damageIncrease",
-          "values": {
-            "percent": "table:wingDamageIncrease1st"
-          }
+          "values": {"percent": "table:wingDamageIncrease1st"}
         },
         {
           "text": "@damageAbsorb",
-          "values": {
-            "percent": "table:wingDamageAbsorb1st"
-          }
+          "values": {"percent": "table:wingDamageAbsorb1st"}
         },
         {
           "text": "@increaseSpeed"
@@ -100,21 +88,15 @@
         "pt": "Asas de Satã",
         "zh-CN": "恶魔翅膀"
       },
-      "tags": [
-        "valuable"
-      ],
+      "tags": ["valuable"],
       "description": [
         {
           "text": "@damageIncrease",
-          "values": {
-            "percent": "table:wingDamageIncrease1st"
-          }
+          "values": {"percent": "table:wingDamageIncrease1st"}
         },
         {
           "text": "@damageAbsorb",
-          "values": {
-            "percent": "table:wingDamageAbsorb1st"
-          }
+          "values": {"percent": "table:wingDamageAbsorb1st"}
         },
         {
           "text": "@increaseSpeed"
@@ -145,21 +127,15 @@
         "pt": "Asas dos espíritos",
         "zh-CN": "圣灵之翼"
       },
-      "tags": [
-        "valuable"
-      ],
+      "tags": ["valuable"],
       "description": [
         {
           "text": "@damageIncrease",
-          "values": {
-            "percent": "table:wingDamageIncrease2nd"
-          }
+          "values": {"percent": "table:wingDamageIncrease2nd"}
         },
         {
           "text": "@damageAbsorb",
-          "values": {
-            "percent": "table:wingDamageAbsorb2nd"
-          }
+          "values": {"percent": "table:wingDamageAbsorb2nd"}
         },
         {
           "text": "@increaseSpeed"
@@ -173,22 +149,15 @@
           "color": "white",
           "colors": [
             {
-              "when": [
-                "level>=7"
-              ],
+              "when": ["level>=7"],
               "color": "yellow"
             },
             {
-              "when": [
-                "hasOptions"
-              ],
+              "when": ["hasOptions"],
               "color": "blue"
             }
           ],
-          "levels": [
-            0,
-            0
-          ]
+          "levels": [0, 0]
         },
         {
           "text": {
@@ -197,15 +166,11 @@
           "color": "white",
           "colors": [
             {
-              "when": [
-                "level>=7"
-              ],
+              "when": ["level>=7"],
               "color": "yellow"
             },
             {
-              "when": [
-                "hasOptions"
-              ],
+              "when": ["hasOptions"],
               "color": "blue"
             }
           ]
@@ -235,21 +200,15 @@
         "pt": "Asas da alma",
         "zh-CN": "魔魂之翼"
       },
-      "tags": [
-        "valuable"
-      ],
+      "tags": ["valuable"],
       "description": [
         {
           "text": "@damageIncrease",
-          "values": {
-            "percent": "table:wingDamageIncrease2nd"
-          }
+          "values": {"percent": "table:wingDamageIncrease2nd"}
         },
         {
           "text": "@damageAbsorb",
-          "values": {
-            "percent": "table:wingDamageAbsorb2nd"
-          }
+          "values": {"percent": "table:wingDamageAbsorb2nd"}
         },
         {
           "text": "@increaseSpeed"
@@ -263,22 +222,15 @@
           "color": "white",
           "colors": [
             {
-              "when": [
-                "level>=7"
-              ],
+              "when": ["level>=7"],
               "color": "yellow"
             },
             {
-              "when": [
-                "hasOptions"
-              ],
+              "when": ["hasOptions"],
               "color": "blue"
             }
           ],
-          "levels": [
-            0,
-            0
-          ]
+          "levels": [0, 0]
         },
         {
           "text": {
@@ -287,15 +239,11 @@
           "color": "white",
           "colors": [
             {
-              "when": [
-                "level>=7"
-              ],
+              "when": ["level>=7"],
               "color": "yellow"
             },
             {
-              "when": [
-                "hasOptions"
-              ],
+              "when": ["hasOptions"],
               "color": "blue"
             }
           ]
@@ -325,21 +273,15 @@
         "pt": "Asas do dragão",
         "zh-CN": "飞龙之翼"
       },
-      "tags": [
-        "valuable"
-      ],
+      "tags": ["valuable"],
       "description": [
         {
           "text": "@damageIncrease",
-          "values": {
-            "percent": "table:wingDamageIncrease2nd"
-          }
+          "values": {"percent": "table:wingDamageIncrease2nd"}
         },
         {
           "text": "@damageAbsorb",
-          "values": {
-            "percent": "table:wingDamageAbsorb2nd"
-          }
+          "values": {"percent": "table:wingDamageAbsorb2nd"}
         },
         {
           "text": "@increaseSpeed"
@@ -353,22 +295,15 @@
           "color": "white",
           "colors": [
             {
-              "when": [
-                "level>=7"
-              ],
+              "when": ["level>=7"],
               "color": "yellow"
             },
             {
-              "when": [
-                "hasOptions"
-              ],
+              "when": ["hasOptions"],
               "color": "blue"
             }
           ],
-          "levels": [
-            0,
-            0
-          ]
+          "levels": [0, 0]
         },
         {
           "text": {
@@ -377,15 +312,11 @@
           "color": "white",
           "colors": [
             {
-              "when": [
-                "level>=7"
-              ],
+              "when": ["level>=7"],
               "color": "yellow"
             },
             {
-              "when": [
-                "hasOptions"
-              ],
+              "when": ["hasOptions"],
               "color": "blue"
             }
           ]
@@ -415,21 +346,15 @@
         "pt": "Asas da escuridão",
         "zh-CN": "暗黑之翼"
       },
-      "tags": [
-        "valuable"
-      ],
+      "tags": ["valuable"],
       "description": [
         {
           "text": "@damageIncrease",
-          "values": {
-            "percent": "table:wingDamageIncrease2nd"
-          }
+          "values": {"percent": "table:wingDamageIncrease2nd"}
         },
         {
           "text": "@damageAbsorb",
-          "values": {
-            "percent": "table:wingDamageAbsorb2nd"
-          }
+          "values": {"percent": "table:wingDamageAbsorb2nd"}
         },
         {
           "text": "@increaseSpeed"
@@ -443,22 +368,15 @@
           "color": "white",
           "colors": [
             {
-              "when": [
-                "level>=7"
-              ],
+              "when": ["level>=7"],
               "color": "yellow"
             },
             {
-              "when": [
-                "hasOptions"
-              ],
+              "when": ["hasOptions"],
               "color": "blue"
             }
           ],
-          "levels": [
-            0,
-            0
-          ]
+          "levels": [0, 0]
         },
         {
           "text": {
@@ -467,15 +385,11 @@
           "color": "white",
           "colors": [
             {
-              "when": [
-                "level>=7"
-              ],
+              "when": ["level>=7"],
               "color": "yellow"
             },
             {
-              "when": [
-                "hasOptions"
-              ],
+              "when": ["hasOptions"],
               "color": "blue"
             }
           ]
@@ -606,16 +520,11 @@
             "ru": "{skill} Драгоценность",
             "tl": "{skill} Jewel",
             "uk": "{skill} Коштовність",
-            "zh-TW": "{skill} 寶石",
-            "zh-CN": "{skill} 宝石"
+            "zh-CN": "{skill} 宝石",
+            "zh-TW": "{skill} 寶石"
           },
-          "values": {
-            "skill": "skillName:30"
-          },
-          "levels": [
-            0,
-            0
-          ]
+          "values": {"skill": "skillName:30"},
+          "levels": [0, 0]
         },
         {
           "text": {
@@ -629,16 +538,11 @@
             "ru": "{skill} Драгоценность",
             "tl": "{skill} Jewel",
             "uk": "{skill} Коштовність",
-            "zh-TW": "{skill} 寶石",
-            "zh-CN": "{skill} 宝石"
+            "zh-CN": "{skill} 宝石",
+            "zh-TW": "{skill} 寶石"
           },
-          "values": {
-            "skill": "skillName:31"
-          },
-          "levels": [
-            1,
-            1
-          ]
+          "values": {"skill": "skillName:31"},
+          "levels": [1, 1]
         },
         {
           "text": {
@@ -652,16 +556,11 @@
             "ru": "{skill} Драгоценность",
             "tl": "{skill} Jewel",
             "uk": "{skill} Коштовність",
-            "zh-TW": "{skill} 寶石",
-            "zh-CN": "{skill} 宝石"
+            "zh-CN": "{skill} 宝石",
+            "zh-TW": "{skill} 寶石"
           },
-          "values": {
-            "skill": "skillName:32"
-          },
-          "levels": [
-            2,
-            2
-          ]
+          "values": {"skill": "skillName:32"},
+          "levels": [2, 2]
         },
         {
           "text": {
@@ -675,16 +574,11 @@
             "ru": "{skill} Драгоценность",
             "tl": "{skill} Jewel",
             "uk": "{skill} Коштовність",
-            "zh-TW": "{skill} 寶石",
-            "zh-CN": "{skill} 宝石"
+            "zh-CN": "{skill} 宝石",
+            "zh-TW": "{skill} 寶石"
           },
-          "values": {
-            "skill": "skillName:33"
-          },
-          "levels": [
-            3,
-            3
-          ]
+          "values": {"skill": "skillName:33"},
+          "levels": [3, 3]
         },
         {
           "text": {
@@ -698,16 +592,11 @@
             "ru": "{skill} Драгоценность",
             "tl": "{skill} Jewel",
             "uk": "{skill} Коштовність",
-            "zh-TW": "{skill} 寶石",
-            "zh-CN": "{skill} 宝石"
+            "zh-CN": "{skill} 宝石",
+            "zh-TW": "{skill} 寶石"
           },
-          "values": {
-            "skill": "skillName:34"
-          },
-          "levels": [
-            4,
-            4
-          ]
+          "values": {"skill": "skillName:34"},
+          "levels": [4, 4]
         },
         {
           "text": {
@@ -721,16 +610,11 @@
             "ru": "{skill} Драгоценность",
             "tl": "{skill} Jewel",
             "uk": "{skill} Коштовність",
-            "zh-TW": "{skill} 寶石",
-            "zh-CN": "{skill} 宝石"
+            "zh-CN": "{skill} 宝石",
+            "zh-TW": "{skill} 寶石"
           },
-          "values": {
-            "skill": "skillName:35"
-          },
-          "levels": [
-            5,
-            5
-          ]
+          "values": {"skill": "skillName:35"},
+          "levels": [5, 5]
         },
         {
           "text": {
@@ -744,48 +628,20 @@
             "ru": "{skill} Драгоценность",
             "tl": "{skill} Jewel",
             "uk": "{skill} Коштовність",
-            "zh-TW": "{skill} 寶石",
-            "zh-CN": "{skill} 宝石"
+            "zh-CN": "{skill} 宝石",
+            "zh-TW": "{skill} 寶石"
           },
-          "values": {
-            "skill": "skillName:36"
-          },
-          "levels": [
-            6,
-            6
-          ]
+          "values": {"skill": "skillName:36"},
+          "levels": [6, 6]
         }
       ],
-      "groundLabels": [
-        {
-          "style": "orbOfSummoning"
-        }
-      ],
+      "groundLabels": [{"style": "orbOfSummoning"}],
       "width": 1,
       "height": 1,
       "level": 3,
       "buyPrice": 150,
       "repairable": false,
-      "requirementsByLevel": {
-        "energy": [
-          30,
-          60,
-          90,
-          130,
-          170,
-          210,
-          300,
-          500,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ]
-      },
+      "requirementsByLevel": {"energy": [30, 60, 90, 130, 170, 210, 300, 500, 0, 0, 0, 0, 0, 0, 0, 0]},
       "classRequirements": {
         "fairyElf": 1
       }
@@ -863,10 +719,7 @@
         "pt": "Joia do caos",
         "zh-CN": "玛雅之石"
       },
-      "tags": [
-        "jewel",
-        "valuable"
-      ],
+      "tags": ["jewel", "valuable"],
       "description": [
         {
           "text": {
@@ -890,11 +743,7 @@
           "color": "yellow"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "jewel"
-        }
-      ],
+      "groundLabels": [{"style": "jewel"}],
       "tooltipLayout": "noClassLines",
       "width": 1,
       "height": 1,
@@ -1114,9 +963,7 @@
         "pt": "Lote de Joias da bênção",
         "zh-CN": "祝福宝石包"
       },
-      "tags": [
-        "valuable"
-      ],
+      "tags": ["valuable"],
       "description": [
         {
           "text": {
@@ -1130,8 +977,8 @@
             "ru": "{bundleCount} Драгоценный камень благословения комбинированный",
             "tl": "{bundleCount} Hiyas ng Pagpapala ay pinagsama-sama",
             "uk": "{bundleCount} Jewel of Bless комбінований",
-            "zh-TW": "{bundleCount} 祝福寶石 組合",
-            "zh-CN": "{bundleCount} 祝福宝石 组合"
+            "zh-CN": "{bundleCount} 祝福宝石 组合",
+            "zh-TW": "{bundleCount} 祝福寶石 組合"
           }
         },
         {
@@ -1146,11 +993,7 @@
           "color": "yellow"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "jewel"
-        }
-      ],
+      "groundLabels": [{"style": "jewel"}],
       "tooltipLayout": "noClassLines",
       "width": 1,
       "height": 1,
@@ -1173,9 +1016,7 @@
         "pt": "Lote de Joias da alma",
         "zh-CN": "灵魂宝石组合"
       },
-      "tags": [
-        "valuable"
-      ],
+      "tags": ["valuable"],
       "description": [
         {
           "text": {
@@ -1189,8 +1030,8 @@
             "ru": "{bundleCount} Драгоценность души комбинированный",
             "tl": "{bundleCount} Hiyas ng Kaluluwa ay pinagsama-sama",
             "uk": "{bundleCount} Перлина душі комбінований",
-            "zh-TW": "{bundleCount} 靈魂寶石 組合",
-            "zh-CN": "{bundleCount} 灵魂宝石 组合"
+            "zh-CN": "{bundleCount} 灵魂宝石 组合",
+            "zh-TW": "{bundleCount} 靈魂寶石 組合"
           }
         },
         {
@@ -1205,11 +1046,7 @@
           "color": "yellow"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "jewel"
-        }
-      ],
+      "groundLabels": [{"style": "jewel"}],
       "tooltipLayout": "noClassLines",
       "width": 1,
       "height": 1,
@@ -1245,11 +1082,7 @@
           }
         }
       ],
-      "groundLabels": [
-        {
-          "style": "giftBoxRed"
-        }
-      ],
+      "groundLabels": [{"style": "giftBoxRed"}],
       "tooltipLayout": "noClassLines",
       "width": 1,
       "height": 1,
@@ -1284,11 +1117,7 @@
           }
         }
       ],
-      "groundLabels": [
-        {
-          "style": "giftBoxGreen"
-        }
-      ],
+      "groundLabels": [{"style": "giftBoxGreen"}],
       "tooltipLayout": "noClassLines",
       "width": 1,
       "height": 1,
@@ -1323,11 +1152,7 @@
           }
         }
       ],
-      "groundLabels": [
-        {
-          "style": "giftBoxBlue"
-        }
-      ],
+      "groundLabels": [{"style": "giftBoxBlue"}],
       "tooltipLayout": "noClassLines",
       "width": 1,
       "height": 1,
@@ -1356,11 +1181,7 @@
           }
         }
       ],
-      "groundLabels": [
-        {
-          "style": "white"
-        }
-      ],
+      "groundLabels": [{"style": "white"}],
       "width": 1,
       "height": 2,
       "statProfile": "orb",
@@ -1383,21 +1204,15 @@
         "pt": "Asa da Tempestade",
         "zh-CN": "暴风之翼"
       },
-      "tags": [
-        "valuable"
-      ],
+      "tags": ["valuable"],
       "description": [
         {
           "text": "@damageIncrease",
-          "values": {
-            "percent": "table:wingDamageIncrease3rd"
-          }
+          "values": {"percent": "table:wingDamageIncrease3rd"}
         },
         {
           "text": "@damageAbsorb",
-          "values": {
-            "percent": "table:wingDamageAbsorb3rd"
-          }
+          "values": {"percent": "table:wingDamageAbsorb3rd"}
         },
         {
           "text": "@increaseSpeed"
@@ -1411,22 +1226,15 @@
           "color": "white",
           "colors": [
             {
-              "when": [
-                "level>=7"
-              ],
+              "when": ["level>=7"],
               "color": "yellow"
             },
             {
-              "when": [
-                "hasOptions"
-              ],
+              "when": ["hasOptions"],
               "color": "blue"
             }
           ],
-          "levels": [
-            0,
-            0
-          ]
+          "levels": [0, 0]
         },
         {
           "text": {
@@ -1435,15 +1243,11 @@
           "color": "white",
           "colors": [
             {
-              "when": [
-                "level>=7"
-              ],
+              "when": ["level>=7"],
               "color": "yellow"
             },
             {
-              "when": [
-                "hasOptions"
-              ],
+              "when": ["hasOptions"],
               "color": "blue"
             }
           ]
@@ -1473,21 +1277,15 @@
         "pt": "Asa da eternidade",
         "zh-CN": "时空之翼"
       },
-      "tags": [
-        "valuable"
-      ],
+      "tags": ["valuable"],
       "description": [
         {
           "text": "@damageIncrease",
-          "values": {
-            "percent": "table:wingDamageIncrease3rd"
-          }
+          "values": {"percent": "table:wingDamageIncrease3rd"}
         },
         {
           "text": "@damageAbsorb",
-          "values": {
-            "percent": "table:wingDamageAbsorb3rd"
-          }
+          "values": {"percent": "table:wingDamageAbsorb3rd"}
         },
         {
           "text": "@increaseSpeed"
@@ -1501,22 +1299,15 @@
           "color": "white",
           "colors": [
             {
-              "when": [
-                "level>=7"
-              ],
+              "when": ["level>=7"],
               "color": "yellow"
             },
             {
-              "when": [
-                "hasOptions"
-              ],
+              "when": ["hasOptions"],
               "color": "blue"
             }
           ],
-          "levels": [
-            0,
-            0
-          ]
+          "levels": [0, 0]
         },
         {
           "text": {
@@ -1525,15 +1316,11 @@
           "color": "white",
           "colors": [
             {
-              "when": [
-                "level>=7"
-              ],
+              "when": ["level>=7"],
               "color": "yellow"
             },
             {
-              "when": [
-                "hasOptions"
-              ],
+              "when": ["hasOptions"],
               "color": "blue"
             }
           ]
@@ -1563,21 +1350,15 @@
         "pt": "Asa da ilusão",
         "zh-CN": "幻影之翼"
       },
-      "tags": [
-        "valuable"
-      ],
+      "tags": ["valuable"],
       "description": [
         {
           "text": "@damageIncrease",
-          "values": {
-            "percent": "table:wingDamageIncrease3rd"
-          }
+          "values": {"percent": "table:wingDamageIncrease3rd"}
         },
         {
           "text": "@damageAbsorb",
-          "values": {
-            "percent": "table:wingDamageAbsorb3rd"
-          }
+          "values": {"percent": "table:wingDamageAbsorb3rd"}
         },
         {
           "text": "@increaseSpeed"
@@ -1591,22 +1372,15 @@
           "color": "white",
           "colors": [
             {
-              "when": [
-                "level>=7"
-              ],
+              "when": ["level>=7"],
               "color": "yellow"
             },
             {
-              "when": [
-                "hasOptions"
-              ],
+              "when": ["hasOptions"],
               "color": "blue"
             }
           ],
-          "levels": [
-            0,
-            0
-          ]
+          "levels": [0, 0]
         },
         {
           "text": {
@@ -1615,15 +1389,11 @@
           "color": "white",
           "colors": [
             {
-              "when": [
-                "level>=7"
-              ],
+              "when": ["level>=7"],
               "color": "yellow"
             },
             {
-              "when": [
-                "hasOptions"
-              ],
+              "when": ["hasOptions"],
               "color": "blue"
             }
           ]
@@ -1653,21 +1423,15 @@
         "pt": "Asa da ruína",
         "zh-CN": "破灭之翼"
       },
-      "tags": [
-        "valuable"
-      ],
+      "tags": ["valuable"],
       "description": [
         {
           "text": "@damageIncrease",
-          "values": {
-            "percent": "table:wingDamageIncrease3rd"
-          }
+          "values": {"percent": "table:wingDamageIncrease3rd"}
         },
         {
           "text": "@damageAbsorb",
-          "values": {
-            "percent": "table:wingDamageAbsorb3rd"
-          }
+          "values": {"percent": "table:wingDamageAbsorb3rd"}
         },
         {
           "text": "@increaseSpeed"
@@ -1681,22 +1445,15 @@
           "color": "white",
           "colors": [
             {
-              "when": [
-                "level>=7"
-              ],
+              "when": ["level>=7"],
               "color": "yellow"
             },
             {
-              "when": [
-                "hasOptions"
-              ],
+              "when": ["hasOptions"],
               "color": "blue"
             }
           ],
-          "levels": [
-            0,
-            0
-          ]
+          "levels": [0, 0]
         },
         {
           "text": {
@@ -1705,15 +1462,11 @@
           "color": "white",
           "colors": [
             {
-              "when": [
-                "level>=7"
-              ],
+              "when": ["level>=7"],
               "color": "yellow"
             },
             {
-              "when": [
-                "hasOptions"
-              ],
+              "when": ["hasOptions"],
               "color": "blue"
             }
           ]
@@ -1743,22 +1496,15 @@
         "pt": "Capa do Imperador",
         "zh-CN": "帝王披风"
       },
-      "tags": [
-        "cape",
-        "valuable"
-      ],
+      "tags": ["cape", "valuable"],
       "description": [
         {
           "text": "@damageIncrease",
-          "values": {
-            "percent": "table:wingDamageIncrease3rd"
-          }
+          "values": {"percent": "table:wingDamageIncrease3rd"}
         },
         {
           "text": "@damageAbsorb",
-          "values": {
-            "percent": "table:capeDamageAbsorb3rd"
-          }
+          "values": {"percent": "table:capeDamageAbsorb3rd"}
         },
         {
           "text": "@increaseSpeed"
@@ -1772,22 +1518,15 @@
           "color": "white",
           "colors": [
             {
-              "when": [
-                "level>=7"
-              ],
+              "when": ["level>=7"],
               "color": "yellow"
             },
             {
-              "when": [
-                "hasOptions"
-              ],
+              "when": ["hasOptions"],
               "color": "blue"
             }
           ],
-          "levels": [
-            0,
-            0
-          ]
+          "levels": [0, 0]
         },
         {
           "text": {
@@ -1796,15 +1535,11 @@
           "color": "white",
           "colors": [
             {
-              "when": [
-                "level>=7"
-              ],
+              "when": ["level>=7"],
               "color": "yellow"
             },
             {
-              "when": [
-                "hasOptions"
-              ],
+              "when": ["hasOptions"],
               "color": "blue"
             }
           ]
@@ -1834,21 +1569,15 @@
         "pt": "Asa da maldição",
         "zh-CN": "诅咒之翼"
       },
-      "tags": [
-        "valuable"
-      ],
+      "tags": ["valuable"],
       "description": [
         {
           "text": "@damageIncrease",
-          "values": {
-            "percent": "table:wingDamageIncrease1st"
-          }
+          "values": {"percent": "table:wingDamageIncrease1st"}
         },
         {
           "text": "@damageAbsorb",
-          "values": {
-            "percent": "table:wingDamageAbsorb1st"
-          }
+          "values": {"percent": "table:wingDamageAbsorb1st"}
         },
         {
           "text": "@increaseSpeed"
@@ -1878,21 +1607,15 @@
         "pt": "Asa do desespero",
         "zh-CN": "绝望之风"
       },
-      "tags": [
-        "valuable"
-      ],
+      "tags": ["valuable"],
       "description": [
         {
           "text": "@damageIncrease",
-          "values": {
-            "percent": "table:wingDamageIncrease2nd"
-          }
+          "values": {"percent": "table:wingDamageIncrease2nd"}
         },
         {
           "text": "@damageAbsorb",
-          "values": {
-            "percent": "table:wingDamageAbsorb2nd"
-          }
+          "values": {"percent": "table:wingDamageAbsorb2nd"}
         },
         {
           "text": "@increaseSpeed"
@@ -1906,22 +1629,15 @@
           "color": "white",
           "colors": [
             {
-              "when": [
-                "level>=7"
-              ],
+              "when": ["level>=7"],
               "color": "yellow"
             },
             {
-              "when": [
-                "hasOptions"
-              ],
+              "when": ["hasOptions"],
               "color": "blue"
             }
           ],
-          "levels": [
-            0,
-            0
-          ]
+          "levels": [0, 0]
         },
         {
           "text": {
@@ -1930,15 +1646,11 @@
           "color": "white",
           "colors": [
             {
-              "when": [
-                "level>=7"
-              ],
+              "when": ["level>=7"],
               "color": "yellow"
             },
             {
-              "when": [
-                "hasOptions"
-              ],
+              "when": ["hasOptions"],
               "color": "blue"
             }
           ]
@@ -1968,21 +1680,15 @@
         "pt": "Asa da dimensão",
         "zh-CN": "次元之翼"
       },
-      "tags": [
-        "valuable"
-      ],
+      "tags": ["valuable"],
       "description": [
         {
           "text": "@damageIncrease",
-          "values": {
-            "percent": "table:wingDamageIncrease3rd"
-          }
+          "values": {"percent": "table:wingDamageIncrease3rd"}
         },
         {
           "text": "@damageAbsorb",
-          "values": {
-            "percent": "table:wingDamageAbsorb3rd"
-          }
+          "values": {"percent": "table:wingDamageAbsorb3rd"}
         },
         {
           "text": "@increaseSpeed"
@@ -1996,22 +1702,15 @@
           "color": "white",
           "colors": [
             {
-              "when": [
-                "level>=7"
-              ],
+              "when": ["level>=7"],
               "color": "yellow"
             },
             {
-              "when": [
-                "hasOptions"
-              ],
+              "when": ["hasOptions"],
               "color": "blue"
             }
           ],
-          "levels": [
-            0,
-            0
-          ]
+          "levels": [0, 0]
         },
         {
           "text": {
@@ -2020,15 +1719,11 @@
           "color": "white",
           "colors": [
             {
-              "when": [
-                "level>=7"
-              ],
+              "when": ["level>=7"],
               "color": "yellow"
             },
             {
-              "when": [
-                "hasOptions"
-              ],
+              "when": ["hasOptions"],
               "color": "blue"
             }
           ]
@@ -2140,11 +1835,7 @@
         "pt": "Pergaminho Diseier Caótico",
         "zh-CN": "黑暗之力卷轴"
       },
-      "groundLabels": [
-        {
-          "style": "white"
-        }
-      ],
+      "groundLabels": [{"style": "white"}],
       "width": 1,
       "height": 2,
       "statProfile": "orb",
@@ -2167,22 +1858,15 @@
         "pt": "Manto do Guerreiro",
         "zh-CN": "武者披风"
       },
-      "tags": [
-        "cape",
-        "valuable"
-      ],
+      "tags": ["cape", "valuable"],
       "description": [
         {
           "text": "@damageIncrease",
-          "values": {
-            "percent": "table:capeDamageIncrease"
-          }
+          "values": {"percent": "table:capeDamageIncrease"}
         },
         {
           "text": "@damageAbsorb",
-          "values": {
-            "percent": "table:capeOfFighterDamageAbsorb"
-          }
+          "values": {"percent": "table:capeOfFighterDamageAbsorb"}
         }
       ],
       "nameLines": [
@@ -2193,22 +1877,15 @@
           "color": "white",
           "colors": [
             {
-              "when": [
-                "level>=7"
-              ],
+              "when": ["level>=7"],
               "color": "yellow"
             },
             {
-              "when": [
-                "hasOptions"
-              ],
+              "when": ["hasOptions"],
               "color": "blue"
             }
           ],
-          "levels": [
-            0,
-            0
-          ]
+          "levels": [0, 0]
         },
         {
           "text": {
@@ -2217,15 +1894,11 @@
           "color": "white",
           "colors": [
             {
-              "when": [
-                "level>=7"
-              ],
+              "when": ["level>=7"],
               "color": "yellow"
             },
             {
-              "when": [
-                "hasOptions"
-              ],
+              "when": ["hasOptions"],
               "color": "blue"
             }
           ]
@@ -2255,22 +1928,15 @@
         "pt": "Manto Reinante",
         "zh-CN": "斗皇披风"
       },
-      "tags": [
-        "cape",
-        "valuable"
-      ],
+      "tags": ["cape", "valuable"],
       "description": [
         {
           "text": "@damageIncrease",
-          "values": {
-            "percent": "table:wingDamageIncrease3rd"
-          }
+          "values": {"percent": "table:wingDamageIncrease3rd"}
         },
         {
           "text": "@damageAbsorb",
-          "values": {
-            "percent": "table:capeDamageAbsorb3rd"
-          }
+          "values": {"percent": "table:capeDamageAbsorb3rd"}
         },
         {
           "text": "@increaseSpeed"
@@ -2284,22 +1950,15 @@
           "color": "white",
           "colors": [
             {
-              "when": [
-                "level>=7"
-              ],
+              "when": ["level>=7"],
               "color": "yellow"
             },
             {
-              "when": [
-                "hasOptions"
-              ],
+              "when": ["hasOptions"],
               "color": "blue"
             }
           ],
-          "levels": [
-            0,
-            0
-          ]
+          "levels": [0, 0]
         },
         {
           "text": {
@@ -2308,15 +1967,11 @@
           "color": "white",
           "colors": [
             {
-              "when": [
-                "level>=7"
-              ],
+              "when": ["level>=7"],
               "color": "yellow"
             },
             {
-              "when": [
-                "hasOptions"
-              ],
+              "when": ["hasOptions"],
               "color": "blue"
             }
           ]
@@ -2346,9 +2001,7 @@
         "pt": "Semente (Fogo)",
         "zh-CN": "荧之石（火）"
       },
-      "tags": [
-        "socketSeed"
-      ],
+      "tags": ["socketSeed"],
       "nameLines": [
         {
           "text": {
@@ -2357,11 +2010,7 @@
           "color": "violet"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "seedsAndSpheres"
-        }
-      ],
+      "groundLabels": [{"style": "seedsAndSpheres"}],
       "width": 1,
       "height": 1,
       "level": 150,
@@ -2385,9 +2034,7 @@
         "pt": "Semente (Água)",
         "zh-CN": "荧之石（水）"
       },
-      "tags": [
-        "socketSeed"
-      ],
+      "tags": ["socketSeed"],
       "nameLines": [
         {
           "text": {
@@ -2396,11 +2043,7 @@
           "color": "violet"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "seedsAndSpheres"
-        }
-      ],
+      "groundLabels": [{"style": "seedsAndSpheres"}],
       "width": 1,
       "height": 1,
       "level": 150,
@@ -2424,9 +2067,7 @@
         "pt": "Semente (Gelo)",
         "zh-CN": "荧之石（冰）"
       },
-      "tags": [
-        "socketSeed"
-      ],
+      "tags": ["socketSeed"],
       "nameLines": [
         {
           "text": {
@@ -2435,11 +2076,7 @@
           "color": "violet"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "seedsAndSpheres"
-        }
-      ],
+      "groundLabels": [{"style": "seedsAndSpheres"}],
       "width": 1,
       "height": 1,
       "level": 150,
@@ -2463,9 +2100,7 @@
         "pt": "Semente (Vento)",
         "zh-CN": "荧之石（风）"
       },
-      "tags": [
-        "socketSeed"
-      ],
+      "tags": ["socketSeed"],
       "nameLines": [
         {
           "text": {
@@ -2474,11 +2109,7 @@
           "color": "violet"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "seedsAndSpheres"
-        }
-      ],
+      "groundLabels": [{"style": "seedsAndSpheres"}],
       "width": 1,
       "height": 1,
       "level": 150,
@@ -2502,9 +2133,7 @@
         "pt": "Semente (Relâmpago)",
         "zh-CN": "荧之石（雷）"
       },
-      "tags": [
-        "socketSeed"
-      ],
+      "tags": ["socketSeed"],
       "nameLines": [
         {
           "text": {
@@ -2513,11 +2142,7 @@
           "color": "violet"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "seedsAndSpheres"
-        }
-      ],
+      "groundLabels": [{"style": "seedsAndSpheres"}],
       "width": 1,
       "height": 1,
       "level": 150,
@@ -2541,9 +2166,7 @@
         "pt": "Semente (Terra)",
         "zh-CN": "荧之石（土）"
       },
-      "tags": [
-        "socketSeed"
-      ],
+      "tags": ["socketSeed"],
       "nameLines": [
         {
           "text": {
@@ -2552,11 +2175,7 @@
           "color": "violet"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "seedsAndSpheres"
-        }
-      ],
+      "groundLabels": [{"style": "seedsAndSpheres"}],
       "width": 1,
       "height": 1,
       "level": 150,
@@ -2580,9 +2199,7 @@
         "pt": "Esfera (Mono)",
         "zh-CN": "光之石（1阶）"
       },
-      "tags": [
-        "socketSphere"
-      ],
+      "tags": ["socketSphere"],
       "nameLines": [
         {
           "text": {
@@ -2591,11 +2208,7 @@
           "color": "violet"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "seedsAndSpheres"
-        }
-      ],
+      "groundLabels": [{"style": "seedsAndSpheres"}],
       "width": 1,
       "height": 1,
       "level": 102,
@@ -2619,9 +2232,7 @@
         "pt": "Esfera (Di)",
         "zh-CN": "光之石（2阶）"
       },
-      "tags": [
-        "socketSphere"
-      ],
+      "tags": ["socketSphere"],
       "nameLines": [
         {
           "text": {
@@ -2630,11 +2241,7 @@
           "color": "violet"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "seedsAndSpheres"
-        }
-      ],
+      "groundLabels": [{"style": "seedsAndSpheres"}],
       "width": 1,
       "height": 1,
       "level": 122,
@@ -2658,9 +2265,7 @@
         "pt": "Esfera (Tri)",
         "zh-CN": "光之石（3阶）"
       },
-      "tags": [
-        "socketSphere"
-      ],
+      "tags": ["socketSphere"],
       "nameLines": [
         {
           "text": {
@@ -2669,11 +2274,7 @@
           "color": "violet"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "seedsAndSpheres"
-        }
-      ],
+      "groundLabels": [{"style": "seedsAndSpheres"}],
       "width": 1,
       "height": 1,
       "level": 132,
@@ -2707,9 +2308,7 @@
         "pt": "Esfera de semente (Fogo)",
         "zh-CN": "种子球（火）"
       },
-      "tags": [
-        "socketSeedSphere"
-      ],
+      "tags": ["socketSeedSphere"],
       "nameLines": [
         {
           "text": {
@@ -2718,11 +2317,7 @@
           "color": "violet"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "seedsAndSpheres"
-        }
-      ],
+      "groundLabels": [{"style": "seedsAndSpheres"}],
       "width": 1,
       "height": 1,
       "level": 1,
@@ -2746,9 +2341,7 @@
         "pt": "Esfera de semente (Água)",
         "zh-CN": "种子球（水）"
       },
-      "tags": [
-        "socketSeedSphere"
-      ],
+      "tags": ["socketSeedSphere"],
       "nameLines": [
         {
           "text": {
@@ -2757,11 +2350,7 @@
           "color": "violet"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "seedsAndSpheres"
-        }
-      ],
+      "groundLabels": [{"style": "seedsAndSpheres"}],
       "width": 1,
       "height": 1,
       "level": 1,
@@ -2785,9 +2374,7 @@
         "pt": "Esfera de semente (Gelo)",
         "zh-CN": "种子球（冰）"
       },
-      "tags": [
-        "socketSeedSphere"
-      ],
+      "tags": ["socketSeedSphere"],
       "nameLines": [
         {
           "text": {
@@ -2796,11 +2383,7 @@
           "color": "violet"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "seedsAndSpheres"
-        }
-      ],
+      "groundLabels": [{"style": "seedsAndSpheres"}],
       "width": 1,
       "height": 1,
       "level": 1,
@@ -2824,9 +2407,7 @@
         "pt": "Esfera de semente (Vento)",
         "zh-CN": "种子球（风）"
       },
-      "tags": [
-        "socketSeedSphere"
-      ],
+      "tags": ["socketSeedSphere"],
       "nameLines": [
         {
           "text": {
@@ -2835,11 +2416,7 @@
           "color": "violet"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "seedsAndSpheres"
-        }
-      ],
+      "groundLabels": [{"style": "seedsAndSpheres"}],
       "width": 1,
       "height": 1,
       "level": 1,
@@ -2863,9 +2440,7 @@
         "pt": "Esfera Semente (Relâmpago)",
         "zh-CN": "种子球（闪电）"
       },
-      "tags": [
-        "socketSeedSphere"
-      ],
+      "tags": ["socketSeedSphere"],
       "nameLines": [
         {
           "text": {
@@ -2874,11 +2449,7 @@
           "color": "violet"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "seedsAndSpheres"
-        }
-      ],
+      "groundLabels": [{"style": "seedsAndSpheres"}],
       "width": 1,
       "height": 1,
       "level": 1,
@@ -2902,9 +2473,7 @@
         "pt": "Esfera de semente (Terra)",
         "zh-CN": "种子球（大地）"
       },
-      "tags": [
-        "socketSeedSphere"
-      ],
+      "tags": ["socketSeedSphere"],
       "nameLines": [
         {
           "text": {
@@ -2913,11 +2482,7 @@
           "color": "violet"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "seedsAndSpheres"
-        }
-      ],
+      "groundLabels": [{"style": "seedsAndSpheres"}],
       "width": 1,
       "height": 1,
       "level": 1,
@@ -2941,9 +2506,7 @@
         "pt": "Esfera de semente (Fogo)",
         "zh-CN": "种子球（火）"
       },
-      "tags": [
-        "socketSeedSphere"
-      ],
+      "tags": ["socketSeedSphere"],
       "nameLines": [
         {
           "text": {
@@ -2952,11 +2515,7 @@
           "color": "violet"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "seedsAndSpheres"
-        }
-      ],
+      "groundLabels": [{"style": "seedsAndSpheres"}],
       "width": 1,
       "height": 1,
       "level": 2,
@@ -2980,9 +2539,7 @@
         "pt": "Esfera de semente (Água)",
         "zh-CN": "种子球（水）"
       },
-      "tags": [
-        "socketSeedSphere"
-      ],
+      "tags": ["socketSeedSphere"],
       "nameLines": [
         {
           "text": {
@@ -2991,11 +2548,7 @@
           "color": "violet"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "seedsAndSpheres"
-        }
-      ],
+      "groundLabels": [{"style": "seedsAndSpheres"}],
       "width": 1,
       "height": 1,
       "level": 2,
@@ -3019,9 +2572,7 @@
         "pt": "Esfera de semente (Gelo)",
         "zh-CN": "种子球（冰）"
       },
-      "tags": [
-        "socketSeedSphere"
-      ],
+      "tags": ["socketSeedSphere"],
       "nameLines": [
         {
           "text": {
@@ -3030,11 +2581,7 @@
           "color": "violet"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "seedsAndSpheres"
-        }
-      ],
+      "groundLabels": [{"style": "seedsAndSpheres"}],
       "width": 1,
       "height": 1,
       "level": 2,
@@ -3058,9 +2605,7 @@
         "pt": "Esfera de semente (Vento)",
         "zh-CN": "种子球（风）"
       },
-      "tags": [
-        "socketSeedSphere"
-      ],
+      "tags": ["socketSeedSphere"],
       "nameLines": [
         {
           "text": {
@@ -3069,11 +2614,7 @@
           "color": "violet"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "seedsAndSpheres"
-        }
-      ],
+      "groundLabels": [{"style": "seedsAndSpheres"}],
       "width": 1,
       "height": 1,
       "level": 2,
@@ -3097,9 +2638,7 @@
         "pt": "Esfera Semente (Relâmpago)",
         "zh-CN": "种子球（闪电）"
       },
-      "tags": [
-        "socketSeedSphere"
-      ],
+      "tags": ["socketSeedSphere"],
       "nameLines": [
         {
           "text": {
@@ -3108,11 +2647,7 @@
           "color": "violet"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "seedsAndSpheres"
-        }
-      ],
+      "groundLabels": [{"style": "seedsAndSpheres"}],
       "width": 1,
       "height": 1,
       "level": 2,
@@ -3136,9 +2671,7 @@
         "pt": "Esfera de semente (Terra)",
         "zh-CN": "种子球（大地）"
       },
-      "tags": [
-        "socketSeedSphere"
-      ],
+      "tags": ["socketSeedSphere"],
       "nameLines": [
         {
           "text": {
@@ -3147,11 +2680,7 @@
           "color": "violet"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "seedsAndSpheres"
-        }
-      ],
+      "groundLabels": [{"style": "seedsAndSpheres"}],
       "width": 1,
       "height": 1,
       "level": 2,
@@ -3175,9 +2704,7 @@
         "pt": "Esfera de semente (Fogo)",
         "zh-CN": "种子球（火）"
       },
-      "tags": [
-        "socketSeedSphere"
-      ],
+      "tags": ["socketSeedSphere"],
       "nameLines": [
         {
           "text": {
@@ -3186,11 +2713,7 @@
           "color": "violet"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "seedsAndSpheres"
-        }
-      ],
+      "groundLabels": [{"style": "seedsAndSpheres"}],
       "width": 1,
       "height": 1,
       "level": 3,
@@ -3214,9 +2737,7 @@
         "pt": "Esfera de semente (Água)",
         "zh-CN": "种子球（水）"
       },
-      "tags": [
-        "socketSeedSphere"
-      ],
+      "tags": ["socketSeedSphere"],
       "nameLines": [
         {
           "text": {
@@ -3225,11 +2746,7 @@
           "color": "violet"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "seedsAndSpheres"
-        }
-      ],
+      "groundLabels": [{"style": "seedsAndSpheres"}],
       "width": 1,
       "height": 1,
       "level": 3,
@@ -3253,9 +2770,7 @@
         "pt": "Esfera de semente (Gelo)",
         "zh-CN": "种子球（冰）"
       },
-      "tags": [
-        "socketSeedSphere"
-      ],
+      "tags": ["socketSeedSphere"],
       "nameLines": [
         {
           "text": {
@@ -3264,11 +2779,7 @@
           "color": "violet"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "seedsAndSpheres"
-        }
-      ],
+      "groundLabels": [{"style": "seedsAndSpheres"}],
       "width": 1,
       "height": 1,
       "level": 3,
@@ -3292,9 +2803,7 @@
         "pt": "Esfera de semente (Vento)",
         "zh-CN": "种子球（风）"
       },
-      "tags": [
-        "socketSeedSphere"
-      ],
+      "tags": ["socketSeedSphere"],
       "nameLines": [
         {
           "text": {
@@ -3303,11 +2812,7 @@
           "color": "violet"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "seedsAndSpheres"
-        }
-      ],
+      "groundLabels": [{"style": "seedsAndSpheres"}],
       "width": 1,
       "height": 1,
       "level": 3,
@@ -3331,9 +2836,7 @@
         "pt": "Esfera Semente (Relâmpago)",
         "zh-CN": "种子球（闪电）"
       },
-      "tags": [
-        "socketSeedSphere"
-      ],
+      "tags": ["socketSeedSphere"],
       "nameLines": [
         {
           "text": {
@@ -3342,11 +2845,7 @@
           "color": "violet"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "seedsAndSpheres"
-        }
-      ],
+      "groundLabels": [{"style": "seedsAndSpheres"}],
       "width": 1,
       "height": 1,
       "level": 3,
@@ -3370,9 +2869,7 @@
         "pt": "Esfera de semente (Terra)",
         "zh-CN": "种子球（大地）"
       },
-      "tags": [
-        "socketSeedSphere"
-      ],
+      "tags": ["socketSeedSphere"],
       "nameLines": [
         {
           "text": {
@@ -3381,11 +2878,7 @@
           "color": "violet"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "seedsAndSpheres"
-        }
-      ],
+      "groundLabels": [{"style": "seedsAndSpheres"}],
       "width": 1,
       "height": 1,
       "level": 3,
@@ -3409,9 +2902,7 @@
         "pt": "Esfera de semente (Fogo)",
         "zh-CN": "种子球（火）"
       },
-      "tags": [
-        "socketSeedSphere"
-      ],
+      "tags": ["socketSeedSphere"],
       "nameLines": [
         {
           "text": {
@@ -3420,11 +2911,7 @@
           "color": "violet"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "seedsAndSpheres"
-        }
-      ],
+      "groundLabels": [{"style": "seedsAndSpheres"}],
       "width": 1,
       "height": 1,
       "slot": "mainHand"
@@ -3438,9 +2925,7 @@
         "pt": "Esfera de semente (Água)",
         "zh-CN": "种子球（水）"
       },
-      "tags": [
-        "socketSeedSphere"
-      ],
+      "tags": ["socketSeedSphere"],
       "nameLines": [
         {
           "text": {
@@ -3449,11 +2934,7 @@
           "color": "violet"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "seedsAndSpheres"
-        }
-      ],
+      "groundLabels": [{"style": "seedsAndSpheres"}],
       "width": 1,
       "height": 1,
       "slot": "mainHand"
@@ -3467,9 +2948,7 @@
         "pt": "Esfera de semente (Gelo)",
         "zh-CN": "种子球（冰）"
       },
-      "tags": [
-        "socketSeedSphere"
-      ],
+      "tags": ["socketSeedSphere"],
       "nameLines": [
         {
           "text": {
@@ -3478,11 +2957,7 @@
           "color": "violet"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "seedsAndSpheres"
-        }
-      ],
+      "groundLabels": [{"style": "seedsAndSpheres"}],
       "width": 1,
       "height": 1,
       "slot": "mainHand"
@@ -3496,9 +2971,7 @@
         "pt": "Esfera de semente (Vento)",
         "zh-CN": "种子球（风）"
       },
-      "tags": [
-        "socketSeedSphere"
-      ],
+      "tags": ["socketSeedSphere"],
       "nameLines": [
         {
           "text": {
@@ -3507,11 +2980,7 @@
           "color": "violet"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "seedsAndSpheres"
-        }
-      ],
+      "groundLabels": [{"style": "seedsAndSpheres"}],
       "width": 1,
       "height": 1,
       "slot": "mainHand"
@@ -3525,9 +2994,7 @@
         "pt": "Esfera Semente (Relâmpago)",
         "zh-CN": "种子球（闪电）"
       },
-      "tags": [
-        "socketSeedSphere"
-      ],
+      "tags": ["socketSeedSphere"],
       "nameLines": [
         {
           "text": {
@@ -3536,11 +3003,7 @@
           "color": "violet"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "seedsAndSpheres"
-        }
-      ],
+      "groundLabels": [{"style": "seedsAndSpheres"}],
       "width": 1,
       "height": 1,
       "slot": "mainHand"
@@ -3554,9 +3017,7 @@
         "pt": "Esfera de semente (Terra)",
         "zh-CN": "种子球（大地）"
       },
-      "tags": [
-        "socketSeedSphere"
-      ],
+      "tags": ["socketSeedSphere"],
       "nameLines": [
         {
           "text": {
@@ -3565,11 +3026,7 @@
           "color": "violet"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "seedsAndSpheres"
-        }
-      ],
+      "groundLabels": [{"style": "seedsAndSpheres"}],
       "width": 1,
       "height": 1,
       "slot": "mainHand"
@@ -3583,9 +3040,7 @@
         "pt": "Esfera de semente (Fogo)",
         "zh-CN": "种子球（火）"
       },
-      "tags": [
-        "socketSeedSphere"
-      ],
+      "tags": ["socketSeedSphere"],
       "nameLines": [
         {
           "text": {
@@ -3594,11 +3049,7 @@
           "color": "violet"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "seedsAndSpheres"
-        }
-      ],
+      "groundLabels": [{"style": "seedsAndSpheres"}],
       "width": 1,
       "height": 1,
       "slot": "mainHand"
@@ -3612,9 +3063,7 @@
         "pt": "Esfera de semente (Água)",
         "zh-CN": "种子球（水）"
       },
-      "tags": [
-        "socketSeedSphere"
-      ],
+      "tags": ["socketSeedSphere"],
       "nameLines": [
         {
           "text": {
@@ -3623,11 +3072,7 @@
           "color": "violet"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "seedsAndSpheres"
-        }
-      ],
+      "groundLabels": [{"style": "seedsAndSpheres"}],
       "width": 1,
       "height": 1,
       "slot": "mainHand"
@@ -3641,9 +3086,7 @@
         "pt": "Esfera de semente (Gelo)",
         "zh-CN": "种子球（冰）"
       },
-      "tags": [
-        "socketSeedSphere"
-      ],
+      "tags": ["socketSeedSphere"],
       "nameLines": [
         {
           "text": {
@@ -3652,11 +3095,7 @@
           "color": "violet"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "seedsAndSpheres"
-        }
-      ],
+      "groundLabels": [{"style": "seedsAndSpheres"}],
       "width": 1,
       "height": 1,
       "slot": "mainHand"
@@ -3670,9 +3109,7 @@
         "pt": "Esfera de semente (Vento)",
         "zh-CN": "种子球（风）"
       },
-      "tags": [
-        "socketSeedSphere"
-      ],
+      "tags": ["socketSeedSphere"],
       "nameLines": [
         {
           "text": {
@@ -3681,11 +3118,7 @@
           "color": "violet"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "seedsAndSpheres"
-        }
-      ],
+      "groundLabels": [{"style": "seedsAndSpheres"}],
       "width": 1,
       "height": 1,
       "slot": "mainHand"
@@ -3699,9 +3132,7 @@
         "pt": "Esfera Semente (Relâmpago)",
         "zh-CN": "种子球（闪电）"
       },
-      "tags": [
-        "socketSeedSphere"
-      ],
+      "tags": ["socketSeedSphere"],
       "nameLines": [
         {
           "text": {
@@ -3710,11 +3141,7 @@
           "color": "violet"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "seedsAndSpheres"
-        }
-      ],
+      "groundLabels": [{"style": "seedsAndSpheres"}],
       "width": 1,
       "height": 1,
       "slot": "mainHand"
@@ -3728,9 +3155,7 @@
         "pt": "Esfera de semente (Terra)",
         "zh-CN": "种子球（大地）"
       },
-      "tags": [
-        "socketSeedSphere"
-      ],
+      "tags": ["socketSeedSphere"],
       "nameLines": [
         {
           "text": {
@@ -3739,11 +3164,7 @@
           "color": "violet"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "seedsAndSpheres"
-        }
-      ],
+      "groundLabels": [{"style": "seedsAndSpheres"}],
       "width": 1,
       "height": 1,
       "slot": "mainHand"
@@ -3757,33 +3178,21 @@
         "pt": "Pequena capa do Lorde",
         "zh-CN": "小王者披风"
       },
-      "tags": [
-        "cape",
-        "cashShop",
-        "valuable"
-      ],
+      "tags": ["cape", "cashShop", "valuable"],
       "description": [
         {
           "text": "@damageIncrease",
-          "values": {
-            "percent": "table:capeDamageIncrease"
-          }
+          "values": {"percent": "table:capeDamageIncrease"}
         },
         {
           "text": "@damageAbsorb",
-          "values": {
-            "percent": "table:smallCapeDamageAbsorb"
-          }
+          "values": {"percent": "table:smallCapeDamageAbsorb"}
         },
         {
           "text": "@increaseSpeed"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "smallWings"
-        }
-      ],
+      "groundLabels": [{"style": "smallWings"}],
       "width": 2,
       "height": 2,
       "slot": "wings",
@@ -3814,32 +3223,21 @@
         "pt": "Pequenas asas da maldição",
         "zh-CN": "小灾难之翼"
       },
-      "tags": [
-        "cashShop",
-        "valuable"
-      ],
+      "tags": ["cashShop", "valuable"],
       "description": [
         {
           "text": "@damageIncrease",
-          "values": {
-            "percent": "table:wingDamageIncrease1st"
-          }
+          "values": {"percent": "table:wingDamageIncrease1st"}
         },
         {
           "text": "@damageAbsorb",
-          "values": {
-            "percent": "table:wingDamageAbsorb1st"
-          }
+          "values": {"percent": "table:wingDamageAbsorb1st"}
         },
         {
           "text": "@increaseSpeed"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "smallWings"
-        }
-      ],
+      "groundLabels": [{"style": "smallWings"}],
       "width": 3,
       "height": 2,
       "slot": "wings",
@@ -3870,32 +3268,21 @@
         "pt": "Pequenas asas do elfo",
         "zh-CN": "小精灵之翼"
       },
-      "tags": [
-        "cashShop",
-        "valuable"
-      ],
+      "tags": ["cashShop", "valuable"],
       "description": [
         {
           "text": "@damageIncrease",
-          "values": {
-            "percent": "table:wingDamageIncrease1st"
-          }
+          "values": {"percent": "table:wingDamageIncrease1st"}
         },
         {
           "text": "@damageAbsorb",
-          "values": {
-            "percent": "table:wingDamageAbsorb1st"
-          }
+          "values": {"percent": "table:wingDamageAbsorb1st"}
         },
         {
           "text": "@increaseSpeed"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "smallWings"
-        }
-      ],
+      "groundLabels": [{"style": "smallWings"}],
       "width": 3,
       "height": 2,
       "slot": "wings",
@@ -3926,32 +3313,21 @@
         "pt": "Pequenas asas do paraíso",
         "zh-CN": "小天使之翼"
       },
-      "tags": [
-        "cashShop",
-        "valuable"
-      ],
+      "tags": ["cashShop", "valuable"],
       "description": [
         {
           "text": "@damageIncrease",
-          "values": {
-            "percent": "table:wingDamageIncrease1st"
-          }
+          "values": {"percent": "table:wingDamageIncrease1st"}
         },
         {
           "text": "@damageAbsorb",
-          "values": {
-            "percent": "table:wingDamageAbsorb1st"
-          }
+          "values": {"percent": "table:wingDamageAbsorb1st"}
         },
         {
           "text": "@increaseSpeed"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "smallWings"
-        }
-      ],
+      "groundLabels": [{"style": "smallWings"}],
       "width": 3,
       "height": 2,
       "slot": "wings",
@@ -3983,32 +3359,21 @@
         "pt": "Pequenas asas de Satã",
         "zh-CN": "小恶魔之翼"
       },
-      "tags": [
-        "cashShop",
-        "valuable"
-      ],
+      "tags": ["cashShop", "valuable"],
       "description": [
         {
           "text": "@damageIncrease",
-          "values": {
-            "percent": "table:wingDamageIncrease1st"
-          }
+          "values": {"percent": "table:wingDamageIncrease1st"}
         },
         {
           "text": "@damageAbsorb",
-          "values": {
-            "percent": "table:wingDamageAbsorb1st"
-          }
+          "values": {"percent": "table:wingDamageAbsorb1st"}
         },
         {
           "text": "@increaseSpeed"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "smallWings"
-        }
-      ],
+      "groundLabels": [{"style": "smallWings"}],
       "width": 3,
       "height": 2,
       "slot": "wings",
@@ -4040,33 +3405,21 @@
         "pt": "Manto de Pequeno Guerreiro",
         "zh-CN": "小武者披风"
       },
-      "tags": [
-        "cape",
-        "cashShop",
-        "valuable"
-      ],
+      "tags": ["cape", "cashShop", "valuable"],
       "description": [
         {
           "text": "@damageIncrease",
-          "values": {
-            "percent": "table:capeDamageIncrease"
-          }
+          "values": {"percent": "table:capeDamageIncrease"}
         },
         {
           "text": "@damageAbsorb",
-          "values": {
-            "percent": "table:smallCapeDamageAbsorb"
-          }
+          "values": {"percent": "table:smallCapeDamageAbsorb"}
         },
         {
           "text": "@increaseSpeed"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "smallWings"
-        }
-      ],
+      "groundLabels": [{"style": "smallWings"}],
       "width": 2,
       "height": 2,
       "slot": "wings",
@@ -4097,9 +3450,7 @@
         "pt": "Lote de Joias da vida",
         "zh-CN": "生命宝石组合"
       },
-      "tags": [
-        "valuable"
-      ],
+      "tags": ["valuable"],
       "description": [
         {
           "text": {
@@ -4113,8 +3464,8 @@
             "ru": "{bundleCount} Жемчужина жизни комбинированный",
             "tl": "{bundleCount} Hiyas ng Buhay ay pinagsama-sama",
             "uk": "{bundleCount} Перлина життя комбінований",
-            "zh-TW": "{bundleCount} 生命寶石 組合",
-            "zh-CN": "{bundleCount} 生命宝石 组合"
+            "zh-CN": "{bundleCount} 生命宝石 组合",
+            "zh-TW": "{bundleCount} 生命寶石 組合"
           }
         },
         {
@@ -4129,11 +3480,7 @@
           "color": "yellow"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "jewel"
-        }
-      ],
+      "groundLabels": [{"style": "jewel"}],
       "width": 1,
       "height": 1,
       "level": 72,
@@ -4156,9 +3503,7 @@
         "pt": "Lote de Joias da criação",
         "zh-CN": "创造宝石组合"
       },
-      "tags": [
-        "valuable"
-      ],
+      "tags": ["valuable"],
       "description": [
         {
           "text": {
@@ -4172,8 +3517,8 @@
             "ru": "{bundleCount} Драгоценность творения комбинированный",
             "tl": "{bundleCount} Hiyas ng Paglikha ay pinagsama-sama",
             "uk": "{bundleCount} Перлина Творіння комбінований",
-            "zh-TW": "{bundleCount} 創造寶石 組合",
-            "zh-CN": "{bundleCount} 创造宝石 组合"
+            "zh-CN": "{bundleCount} 创造宝石 组合",
+            "zh-TW": "{bundleCount} 創造寶石 組合"
           }
         },
         {
@@ -4188,11 +3533,7 @@
           "color": "yellow"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "jewel"
-        }
-      ],
+      "groundLabels": [{"style": "jewel"}],
       "width": 1,
       "height": 1,
       "level": 78,
@@ -4215,9 +3556,7 @@
         "pt": "Lote de Joias do guardião",
         "zh-CN": "守护宝石组合"
       },
-      "tags": [
-        "valuable"
-      ],
+      "tags": ["valuable"],
       "description": [
         {
           "text": {
@@ -4231,8 +3570,8 @@
             "ru": "{bundleCount} Сокровище Хранителя комбинированный",
             "tl": "{bundleCount} Hiyas ng Tagapangalaga ay pinagsama-sama",
             "uk": "{bundleCount} Jewel of Guardian комбінований",
-            "zh-TW": "{bundleCount} 守護者寶石 組合",
-            "zh-CN": "{bundleCount} 守护者宝石 组合"
+            "zh-CN": "{bundleCount} 守护者宝石 组合",
+            "zh-TW": "{bundleCount} 守護者寶石 組合"
           }
         },
         {
@@ -4247,11 +3586,7 @@
           "color": "yellow"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "jewel"
-        }
-      ],
+      "groundLabels": [{"style": "jewel"}],
       "width": 1,
       "height": 1,
       "level": 75,
@@ -4274,9 +3609,7 @@
         "pt": "Lote de Pedras preciosas",
         "zh-CN": "原石组合"
       },
-      "tags": [
-        "valuable"
-      ],
+      "tags": ["valuable"],
       "description": [
         {
           "text": {
@@ -4290,8 +3623,8 @@
             "ru": "{bundleCount} Драгоценный камень комбинированный",
             "tl": "{bundleCount} Bato ng hiyas ay pinagsama-sama",
             "uk": "{bundleCount} Коштовний камінь комбінований",
-            "zh-TW": "{bundleCount} 寶石石 組合",
-            "zh-CN": "{bundleCount} 宝石石 组合"
+            "zh-CN": "{bundleCount} 宝石石 组合",
+            "zh-TW": "{bundleCount} 寶石石 組合"
           }
         },
         {
@@ -4306,11 +3639,7 @@
           "color": "yellow"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "jewel"
-        }
-      ],
+      "groundLabels": [{"style": "jewel"}],
       "width": 1,
       "height": 1,
       "level": 25,
@@ -4333,9 +3662,7 @@
         "pt": "Lote de Joias da harmonia",
         "zh-CN": "再生宝石组合"
       },
-      "tags": [
-        "valuable"
-      ],
+      "tags": ["valuable"],
       "description": [
         {
           "text": {
@@ -4349,8 +3676,8 @@
             "ru": "{bundleCount} Жемчужина гармонии комбинированный",
             "tl": "{bundleCount} Jewel of Harmony ay pinagsama-sama",
             "uk": "{bundleCount} Перлина гармонії комбінований",
-            "zh-TW": "{bundleCount} 和諧寶石 組合",
-            "zh-CN": "{bundleCount}颗再生宝石组合"
+            "zh-CN": "{bundleCount}颗再生宝石组合",
+            "zh-TW": "{bundleCount} 和諧寶石 組合"
           }
         },
         {
@@ -4365,11 +3692,7 @@
           "color": "yellow"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "jewel"
-        }
-      ],
+      "groundLabels": [{"style": "jewel"}],
       "width": 1,
       "height": 1,
       "level": 25,
@@ -4392,9 +3715,7 @@
         "pt": "Lote de Joias do caos",
         "zh-CN": "玛雅之石组合"
       },
-      "tags": [
-        "valuable"
-      ],
+      "tags": ["valuable"],
       "description": [
         {
           "text": {
@@ -4408,8 +3729,8 @@
             "ru": "{bundleCount} Жемчужина хаоса комбинированный",
             "tl": "{bundleCount} Hiyas ng Chaos ay pinagsama-sama",
             "uk": "{bundleCount} Перлина Хаосу комбінований",
-            "zh-TW": "{bundleCount} 混沌寶石 組合",
-            "zh-CN": "{bundleCount}颗玛雅之石组合"
+            "zh-CN": "{bundleCount}颗玛雅之石组合",
+            "zh-TW": "{bundleCount} 混沌寶石 組合"
           }
         },
         {
@@ -4424,11 +3745,7 @@
           "color": "yellow"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "jewel"
-        }
-      ],
+      "groundLabels": [{"style": "jewel"}],
       "width": 1,
       "height": 1,
       "level": 12,
@@ -4451,9 +3768,7 @@
         "pt": "Lote de Pedras refinadas inferiores",
         "zh-CN": "初级进化宝石组合"
       },
-      "tags": [
-        "valuable"
-      ],
+      "tags": ["valuable"],
       "description": [
         {
           "text": {
@@ -4467,8 +3782,8 @@
             "ru": "{bundleCount} Нижний очищающий камень комбинированный",
             "tl": "{bundleCount} Lower Refining Stone ay pinagsama-sama",
             "uk": "{bundleCount} Нижній очисний камінь комбінований",
-            "zh-TW": "{bundleCount} 下層精煉石 組合",
-            "zh-CN": "{bundleCount} 下层精炼石 组合"
+            "zh-CN": "{bundleCount} 下层精炼石 组合",
+            "zh-TW": "{bundleCount} 下層精煉石 組合"
           }
         },
         {
@@ -4483,11 +3798,7 @@
           "color": "yellow"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "jewel"
-        }
-      ],
+      "groundLabels": [{"style": "jewel"}],
       "width": 1,
       "height": 1,
       "level": 25,
@@ -4510,9 +3821,7 @@
         "pt": "Lote de Pedras refinadas superiores",
         "zh-CN": "高级进化宝石组合"
       },
-      "tags": [
-        "valuable"
-      ],
+      "tags": ["valuable"],
       "description": [
         {
           "text": {
@@ -4526,8 +3835,8 @@
             "ru": "{bundleCount} Камень высшей очистки комбинированный",
             "tl": "{bundleCount} Higher Refining Stone ay pinagsama-sama",
             "uk": "{bundleCount} Вищий очисний камінь комбінований",
-            "zh-TW": "{bundleCount} 高等精煉石 組合",
-            "zh-CN": "{bundleCount} 高等精炼石 组合"
+            "zh-CN": "{bundleCount} 高等精炼石 组合",
+            "zh-TW": "{bundleCount} 高等精煉石 組合"
           }
         },
         {
@@ -4542,11 +3851,7 @@
           "color": "yellow"
         }
       ],
-      "groundLabels": [
-        {
-          "style": "jewel"
-        }
-      ],
+      "groundLabels": [{"style": "jewel"}],
       "width": 1,
       "height": 1,
       "level": 25,

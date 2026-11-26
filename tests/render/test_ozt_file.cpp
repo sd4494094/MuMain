@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <filesystem>
 #include <fstream>
+#include <limits>
 #include <string>
 #include <vector>
 
@@ -34,11 +35,11 @@ void WriteUInt16(std::vector<std::uint8_t>& file, std::size_t offset, int value)
 }
 
 // A whole OZT file that ends with its last pixel. Pixel i is stored as the
-// bytes 4i, 4i + 1, 4i + 2 and 4i + 3 (BGRA, bottom row first), cut to 8 bits.
+// sequential BGR or BGRA bytes (bottom row first), cut to 8 bits.
 std::vector<std::uint8_t> MakeOzt(int width, int height, int bitsPerPixel = 32)
 {
     const std::size_t pixelBytes =
-        static_cast<std::size_t>(width) * static_cast<std::size_t>(height) * Ozt::BytesPerPixel;
+        static_cast<std::size_t>(width) * static_cast<std::size_t>(height) * static_cast<std::size_t>(bitsPerPixel / 8);
     std::vector<std::uint8_t> file(Ozt::HeaderSize + pixelBytes, 0);
     file[ImageTypeOffset] = UncompressedTrueColor;
     WriteUInt16(file, WidthOffset, width);
@@ -116,11 +117,11 @@ TEST_CASE("an OZT file cut off in the pixels is too small [render][ozt_file]")
 
 TEST_CASE("OZT files the game cannot read have an invalid format [render][ozt_file]")
 {
-    const Ozt::Header depth24 = Ozt::ReadHeader(MakeOzt(2, 3, 24), MaxSize, MaxSize);
-    CHECK(depth24.status == Ozt::Status::InvalidFormat);
-    CHECK(depth24.bitsPerPixel == 24);
-    CHECK(depth24.width == 2);
-    CHECK(depth24.height == 3);
+    const Ozt::Header depth16 = Ozt::ReadHeader(MakeOzt(2, 3, 16), MaxSize, MaxSize);
+    CHECK(depth16.status == Ozt::Status::InvalidFormat);
+    CHECK(depth16.bitsPerPixel == 16);
+    CHECK(depth16.width == 2);
+    CHECK(depth16.height == 3);
 
     CHECK(ReadStatus(MakeOzt(0, 2)) == Ozt::Status::InvalidFormat);
     CHECK(ReadStatus(MakeOzt(2, 0)) == Ozt::Status::InvalidFormat);
@@ -130,11 +131,40 @@ TEST_CASE("OZT files the game cannot read have an invalid format [render][ozt_fi
 
 TEST_CASE("the format of an OZT file is checked before its pixels [render][ozt_file]")
 {
-    // The log names the depth of a cut off 24 bit file, as before.
-    std::vector<std::uint8_t> file = MakeOzt(2, 2, 24);
+    // The log names an unsupported depth even when the pixels are cut off.
+    std::vector<std::uint8_t> file = MakeOzt(2, 2, 16);
     file.resize(Ozt::HeaderSize);
 
     CHECK(ReadStatus(file) == Ozt::Status::InvalidFormat);
+}
+
+TEST_CASE("24 bit OZT pixels become opaque RGBA with row padding preserved [render][ozt_file]")
+{
+    const auto file = MakeOzt(3, 2, 24);
+    const auto header = Ozt::ReadHeader(file, MaxSize, MaxSize);
+    REQUIRE(header.status == Ozt::Status::Valid);
+    CHECK(header.bitsPerPixel == 24);
+
+    constexpr int TextureWidth = 4;
+    std::vector<std::uint8_t> texture(TextureWidth * 2 * Ozt::BytesPerPixel, 0);
+    Ozt::CopyPixels(file, header, texture, TextureWidth);
+
+    const std::vector<std::uint8_t> expected = {11, 10, 9, 255, 14, 13, 12, 255, 17, 16, 15, 255, 0, 0, 0, 0,
+                                                2,  1,  0, 255, 5,  4,  3,  255, 8,  7,  6,  255, 0, 0, 0, 0};
+    CHECK(texture == expected);
+}
+
+TEST_CASE("24 bit OZT validates the source length before expanding pixels [render][ozt_file]")
+{
+    auto file = MakeOzt(2, 2, 24);
+    CHECK(ReadStatus(file) == Ozt::Status::Valid);
+    file.pop_back();
+    const auto header = Ozt::ReadHeader(file, MaxSize, MaxSize);
+    CHECK(header.status == Ozt::Status::TooSmall);
+
+    std::vector<std::uint8_t> texture(2 * 2 * Ozt::BytesPerPixel, 0);
+    Ozt::CopyPixels(file, header, texture, 2);
+    CHECK(texture == std::vector<std::uint8_t>(texture.size(), 0));
 }
 
 TEST_CASE("the largest OZT texture is valid when it is whole [render][ozt_file]")
@@ -179,8 +209,7 @@ TEST_CASE("nothing is copied from an OZT file that is too small [render][ozt_fil
 }
 
 // Every texture the game ships keeps loading: the size check turns away only
-// files that end before their last pixel. A file of another depth stays an
-// invalid format, as it always was.
+// files that end before their last pixel. Other depths remain invalid.
 TEST_CASE("no shipped OZT file is too small [render][ozt_file]")
 {
     int checked = 0;
@@ -196,4 +225,62 @@ TEST_CASE("no shipped OZT file is too small [render][ozt_file]")
         ++checked;
     }
     CHECK(checked > 0);
+}
+
+TEST_CASE("TGA payload inside OZJ keeps alpha and row order [render][ozt_file]")
+{
+    auto file = MakeOzt(2, 2);
+    file.insert(file.begin(), Ozt::OzjHeaderOffset - Ozt::DefaultHeaderOffset, 0);
+    REQUIRE(Ozt::IsUncompressedTga(file, Ozt::OzjHeaderOffset));
+    const auto header = Ozt::ReadHeader(file, MaxSize, MaxSize, Ozt::OzjHeaderOffset);
+    REQUIRE(header.status == Ozt::Status::Valid);
+    CHECK(header.pixelOffset == Ozt::OzjHeaderOffset + Ozt::TgaHeaderSize);
+    std::vector<std::uint8_t> texture(16, 0);
+    Ozt::CopyPixels(file, header, texture, 2);
+    CHECK(texture == std::vector<std::uint8_t>{10, 9, 8, 11, 14, 13, 12, 15, 2, 1, 0, 3, 6, 5, 4, 7});
+
+    file.pop_back();
+    CHECK(Ozt::ReadHeader(file, MaxSize, MaxSize, Ozt::OzjHeaderOffset).status == Ozt::Status::TooSmall);
+    texture.assign(16, 0);
+    Ozt::CopyPixels(file, header, texture, 2);
+    CHECK(texture == std::vector<std::uint8_t>(16, 0));
+}
+
+TEST_CASE("OZJ TGA detection requires the supported TGA layout [render][ozt_file]")
+{
+    for (const int depth : {24, 32})
+    {
+        auto whole = MakeOzt(2, 2, depth);
+        whole.insert(whole.begin(), Ozt::OzjHeaderOffset - Ozt::DefaultHeaderOffset, 0);
+        REQUIRE(Ozt::IsUncompressedTga(whole, Ozt::OzjHeaderOffset));
+        for (const std::size_t relativeOffset : {0u, 1u, 2u, 3u, 4u, 5u, 6u, 7u, 16u, 17u})
+        {
+            auto invalid = whole;
+            invalid[Ozt::OzjHeaderOffset + relativeOffset] = 1;
+            CHECK_FALSE(Ozt::IsUncompressedTga(invalid, Ozt::OzjHeaderOffset));
+        }
+        for (const std::uint8_t descriptor : {0x10, 0x20, 0x40, 0x80})
+        {
+            auto invalid = whole;
+            invalid[Ozt::OzjHeaderOffset + 17] = descriptor;
+            CHECK_FALSE(Ozt::IsUncompressedTga(invalid, Ozt::OzjHeaderOffset));
+        }
+        whole.resize(Ozt::OzjHeaderOffset + Ozt::TgaHeaderSize - 1);
+        CHECK_FALSE(Ozt::IsUncompressedTga(whole, Ozt::OzjHeaderOffset));
+    }
+    CHECK_FALSE(Ozt::IsUncompressedTga({}, std::numeric_limits<std::size_t>::max()));
+    CHECK(Ozt::ReadHeader({}, MaxSize, MaxSize, std::numeric_limits<std::size_t>::max()).status ==
+          Ozt::Status::TooSmall);
+}
+
+TEST_CASE("TGA copy rejects undersized targets [render][ozt_file]")
+{
+    const auto file = MakeOzt(2, 2);
+    const auto header = Ozt::ReadHeader(file, MaxSize, MaxSize);
+    std::vector<std::uint8_t> small(15, 0);
+    Ozt::CopyPixels(file, header, small, 2);
+    CHECK(small == std::vector<std::uint8_t>(15, 0));
+    std::vector<std::uint8_t> narrow(16, 0);
+    Ozt::CopyPixels(file, header, narrow, 1);
+    CHECK(narrow == std::vector<std::uint8_t>(16, 0));
 }

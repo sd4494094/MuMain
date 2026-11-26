@@ -82,27 +82,14 @@ namespace
         c.Bind("title_text", &model.titleText);
         c.Bind("step_text", &model.stepText);
         c.Bind("countdown_text", &model.countdownText);
+        c.Bind("cancel_text", &model.cancelText);
         c.Bind("progress_width", &model.progressWidth);
         c.BindEventCallback("reconnect_cancel", [](Rml::DataModelHandle, Rml::Event&, const Rml::VariantList&)
                             { s_cancelClicked = true; });
     }
 
-    // DrawBackdrop()'s dim and DrawNative()'s panel, gauge and Cancel.
-    void SyncView(float dimAlpha, float fraction)
+    void SyncStatusTexts()
     {
-        UI::RmlBridge::SyncDocumentVisibilityInFront(s_view.Document(), true);
-
-        // The original's 640x480 screen stretched over the window.
-        const UI::Scaling::Transform transform =
-            UI::Scaling::ScreenOverlayTransform(static_cast<int>(WindowWidth), static_cast<int>(WindowHeight));
-        SyncField(s_view.Binder(), &ReconnectDialogRmlModel::dimAlpha, "dim_alpha", dimAlpha);
-        SyncField(s_view.Binder(), &ReconnectDialogRmlModel::rootX, "root_x", UI::Scaling::PositionX(transform, PANEL_X));
-        SyncField(s_view.Binder(), &ReconnectDialogRmlModel::rootY, "root_y", UI::Scaling::PositionY(transform, PANEL_Y));
-        SyncField(s_view.Binder(), &ReconnectDialogRmlModel::rootScale, "root_scale", transform.scaleX);
-        SyncField(s_view.Binder(), &ReconnectDialogRmlModel::textPx, "text_px",
-                  UI::Scaling::NativeTextPixelSize(UI::Scaling::FontRole::Normal, transform));
-        SyncField(s_view.Binder(), &ReconnectDialogRmlModel::boldTextPx, "bold_text_px",
-                  UI::Scaling::NativeTextPixelSize(UI::Scaling::FontRole::Bold, transform));
         // DrawStatusTexts(): the title, the step and the countdown. The theme gives each its
         // row and centres it across the panel.
         ReconnectManager& mgr = ReconnectManager::Instance();
@@ -118,9 +105,32 @@ namespace
             countdownText = StringUtils::WideToNarrow(countdown);
         }
         SyncField(s_view.Binder(), &ReconnectDialogRmlModel::countdownText, "countdown_text", std::move(countdownText));
-        SyncField(s_view.Binder(), &ReconnectDialogRmlModel::progressWidth, "progress_width", PROG_BAR_MAX_W * fraction);
+        SyncField(s_view.Binder(), &ReconnectDialogRmlModel::cancelText, "cancel_text",
+                  StringUtils::WideToNarrow(I18N::Game::Cancel));
     }
 
+    // DrawBackdrop()'s dim and DrawNative()'s panel, gauge and Cancel.
+    void SyncView(float dimAlpha, float fraction)
+    {
+        UI::RmlBridge::SyncDocumentVisibilityInFront(s_view.Document(), true);
+
+        // The original's 640x480 screen stretched over the window.
+        const UI::Scaling::Transform transform =
+            UI::Scaling::ScreenOverlayTransform(static_cast<int>(WindowWidth), static_cast<int>(WindowHeight));
+        SyncField(s_view.Binder(), &ReconnectDialogRmlModel::dimAlpha, "dim_alpha", dimAlpha);
+        SyncField(s_view.Binder(), &ReconnectDialogRmlModel::rootX, "root_x",
+                  UI::Scaling::PositionX(transform, PANEL_X));
+        SyncField(s_view.Binder(), &ReconnectDialogRmlModel::rootY, "root_y",
+                  UI::Scaling::PositionY(transform, PANEL_Y));
+        SyncField(s_view.Binder(), &ReconnectDialogRmlModel::rootScale, "root_scale", transform.scaleX);
+        SyncField(s_view.Binder(), &ReconnectDialogRmlModel::textPx, "text_px",
+                  UI::Scaling::NativeTextPixelSize(UI::Scaling::FontRole::Normal, transform));
+        SyncField(s_view.Binder(), &ReconnectDialogRmlModel::boldTextPx, "bold_text_px",
+                  UI::Scaling::NativeTextPixelSize(UI::Scaling::FontRole::Bold, transform));
+        SyncStatusTexts();
+        SyncField(s_view.Binder(), &ReconnectDialogRmlModel::progressWidth, "progress_width",
+                  PROG_BAR_MAX_W * fraction);
+    }
 }
 
 void CaptureBackground()

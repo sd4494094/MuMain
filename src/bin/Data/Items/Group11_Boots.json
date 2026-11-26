@@ -1438,9 +1438,7 @@
         "pt": "Botas de escamas",
         "zh-CN": "翡翠靴"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 2,
       "slot": "boots",
@@ -1475,9 +1473,7 @@
         "pt": "Botas de seda",
         "zh-CN": "天蚕之靴"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 2,
       "slot": "boots",
@@ -1508,9 +1504,7 @@
         "pt": "Botas de Esfinge",
         "zh-CN": "魔王靴"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 2,
       "slot": "boots",
@@ -1543,9 +1537,7 @@
         "pt": "Botas do vento violento",
         "zh-CN": "飓风之靴"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 2,
       "slot": "boots",
@@ -1576,9 +1568,7 @@
         "pt": "Botas de adamantina",
         "zh-CN": "圣魂之靴"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 2,
       "slot": "boots",
@@ -1609,9 +1599,7 @@
         "pt": "Botas de Dragão",
         "zh-CN": "龙王之靴"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 2,
       "slot": "boots",
@@ -1644,9 +1632,7 @@
         "pt": "Botas de Guardião",
         "zh-CN": "女神之靴"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 2,
       "slot": "boots",
@@ -1677,9 +1663,7 @@
         "pt": "Botas Lendárias",
         "zh-CN": "传说之靴"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 2,
       "slot": "boots",
@@ -1711,9 +1695,7 @@
         "pt": "Botas da asa vermelha",
         "zh-CN": "红翼之靴"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 2,
       "slot": "boots",
@@ -1744,9 +1726,7 @@
         "pt": "Botas do corvo da tempestade",
         "zh-CN": "亚特兰蒂斯之靴"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 2,
       "slot": "boots",
@@ -1778,9 +1758,7 @@
         "pt": "Botas de Tempestade Zahard",
         "zh-CN": "暴风扎哈德之靴"
       },
-      "tags": [
-        "luckyItem"
-      ],
+      "tags": ["luckyItem"],
       "width": 2,
       "height": 2,
       "slot": "boots",

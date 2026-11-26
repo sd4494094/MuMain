@@ -600,20 +600,14 @@
         "pt": "Espada divina do arcanjo",
         "zh-CN": "大天使之剑"
       },
-      "tags": [
-        "divineArchangelWeapon",
-        "valuable"
-      ],
+      "tags": ["divineArchangelWeapon", "valuable"],
       "nameLines": [
         {
           "text": {
             "en": "{name}"
           },
           "color": "purple",
-          "levels": [
-            0,
-            0
-          ]
+          "levels": [0, 0]
         },
         {
           "text": {
@@ -681,9 +675,7 @@
         "pt": "Lâmina do Império negro",
         "zh-CN": "魔神剑"
       },
-      "tags": [
-        "magicSword"
-      ],
+      "tags": ["magicSword"],
       "width": 2,
       "height": 4,
       "slot": "mainHand",
@@ -746,9 +738,7 @@
         "pt": "Lâmina da explosão",
         "zh-CN": "傲天魔剑"
       },
-      "tags": [
-        "magicSword"
-      ],
+      "tags": ["magicSword"],
       "width": 2,
       "height": 4,
       "slot": "mainHand",
@@ -811,9 +801,7 @@
         "pt": "Dançarino da espada",
         "zh-CN": "烈火巨刃"
       },
-      "tags": [
-        "magicSword"
-      ],
+      "tags": ["magicSword"],
       "width": 2,
       "height": 4,
       "slot": "mainHand",
@@ -903,9 +891,7 @@
         "pt": "Espada bastarda das runas",
         "zh-CN": "符文巨剑"
       },
-      "tags": [
-        "magicSword"
-      ],
+      "tags": ["magicSword"],
       "width": 1,
       "height": 4,
       "slot": "mainHand",
@@ -937,9 +923,7 @@
         "pt": "Lâmina das runas",
         "zh-CN": "天雷剑"
       },
-      "tags": [
-        "magicSword"
-      ],
+      "tags": ["magicSword"],
       "width": 2,
       "height": 4,
       "slot": "mainHand",

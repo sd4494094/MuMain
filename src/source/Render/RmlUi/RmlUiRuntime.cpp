@@ -5,6 +5,7 @@
 #include "RmlUiRuntime.h"
 #include "RmlUiRenderInterface.h"
 #include "RmlUiSystemInterface.h"
+#include "RmlUiTextInputHandler.h"
 #include "Render/RmlUi/RmlAdditiveFillDecorator.h"
 #include "Render/RmlUi/RmlAdditiveImageDecorator.h"
 
@@ -163,10 +164,10 @@ void RmlUiRuntime::Create(int windowWidth, int windowHeight)
         return;
     }
 
-    // See m_TextInputMethodEditor's own header comment -- installs RmlUi's own vendored SDL IME
-    // bridge globally, once, for the lifetime of this runtime. Must run after Rml::Initialise()
+    // Install the SDL IME bridge with composition state scoped to the focused text field.
+    // Must run after Rml::Initialise()
     // (matches every vendored sample backend's own ordering).
-    m_TextInputMethodEditor = std::make_unique<TextInputMethodEditor_SDL>();
+    m_TextInputMethodEditor = std::make_unique<RmlUiTextInputHandler>();
     Rml::SetTextInputHandler(m_TextInputMethodEditor.get());
 
     Render::RmlUi::RegisterAdditiveFillDecorator();
