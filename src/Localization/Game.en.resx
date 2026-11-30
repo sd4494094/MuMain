@@ -8019,6 +8019,9 @@
   <data name="YouCannotUseTheTalismanOf" xml:space="preserve">
     <value>You cannot use the Talisman of Chaos Assembly and Talisman of Luck together.</value>
   </data>
+  <data name="LuckyItemMenuTitle" xml:space="preserve">
+    <value>Lucky Items</value>
+  </data>
   <data name="Can exchange with a Lucky item or refine it." xml:space="preserve">
     <value>Can exchange with a Lucky item or refine it.</value>
   </data>

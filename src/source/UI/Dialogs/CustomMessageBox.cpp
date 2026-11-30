@@ -1398,19 +1398,18 @@ void mu::ui::window::ShowLuckyTradeMenuDialog()
     GenericMenuConfig cfg;
     cfg.id = "lucky-item";
     cfg.kind = "npc-menu";
-    // Hardcoded Korean, no I18N constant -- faithfully carried over from native's own literal.
-    cfg.title = L"럭키아이템 교환NPC"; // "LuckyItem Trade NPC"
-    cfg.lines.push_back({ L"럭키아이템으로 교환하거나 제련할 수 있습니?", false });
+    cfg.title = I18N::Game::LuckyItemMenuTitle;
+    cfg.lines.push_back({I18N::Game::CanExchangeWithALuckyItemOrRefineIt, false});
 
     auto exitFn = [] { SocketClient->ToGameServer()->SendCraftingDialogCloseRequest(); };
 
     GenericMenuConfig::MenuButton btnTrade;
-    btnTrade.label = L"럭키아이템 교환"; // "GlobalText"
+    btnTrade.label = I18N::Game::ExchangeLuckyItem;
     btnTrade.onClick = [] { g_pLuckyItemWnd->SetAct(eLuckyItemType_Trade); g_pNewUISystem->Show(mu::ui::window::INTERFACE_LUCKYITEMWND); };
     cfg.buttons.push_back(std::move(btnTrade));
 
     GenericMenuConfig::MenuButton btnRefinery;
-    btnRefinery.label = L"럭키아이템 제련"; // "GlobalText"
+    btnRefinery.label = I18N::Game::RefineLuckyItem;
     btnRefinery.onClick = [] { g_pLuckyItemWnd->SetAct(eLuckyItemType_Refinery); g_pNewUISystem->Show(mu::ui::window::INTERFACE_LUCKYITEMWND); };
     cfg.buttons.push_back(std::move(btnRefinery));
 

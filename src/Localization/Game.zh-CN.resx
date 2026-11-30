@@ -8027,8 +8027,11 @@
   <data name="YouCannotUseTheTalismanOf" xml:space="preserve">
     <value>不能同时使用混沌合成符咒和幸运符咒。</value>
   </data>
+  <data name="LuckyItemMenuTitle" xml:space="preserve">
+    <value>幸运物品</value>
+  </data>
   <data name="Can exchange with a Lucky item or refine it." xml:space="preserve">
-    <value>可以与幸运物品交换或精炼它。</value>
+    <value>可兑换或精炼幸运物品。</value>
   </data>
   <data name="Exchange Lucky Item" xml:space="preserve">
     <value>兑换幸运物品</value>
