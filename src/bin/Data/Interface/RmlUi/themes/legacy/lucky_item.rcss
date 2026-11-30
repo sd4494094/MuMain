@@ -9,6 +9,12 @@
 	font-family: "token(font-body)";
 }
 
+/* Align the hit box with the top of the frame's X when the workspace fills the viewport. */
+#frame_corner_close {
+	top: 4px;
+	height: 19px;
+}
+
 /* left:0/right:0 (not a fixed width) so the title stays centered across #panel's runtime width.
    top:11px matches storage_ext.rcss's own subject-text offset -- both windows' native RenderText
    call used the same `m_Pos.y + 18` baseline offset. */
