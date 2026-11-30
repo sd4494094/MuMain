@@ -1970,6 +1970,15 @@
       "headBone": -1
     },
     {
+      "slot": "MONSTER_MODEL_SERVICE_EON",
+      "file": "Data/NPC/Eon/Eon.bmd",
+      "textureFolders": ["NPC/Eon"],
+      "animations": {"stop1": 0.1, "stop2": 0.1},
+      "headBone": 20,
+      "boundingBox": {"min": [-68, -55, 0], "max": [68, 65, 225]},
+      "linkBones": [28, 37]
+    },
+    {
       "slot": "MODEL_MERCHANT_FEMALE",
       "file": "Data/NPC/Female01.bmd",
       "textureFolders": ["NPC"],

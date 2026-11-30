@@ -7,6 +7,7 @@ namespace Data::Monsters::ServiceNpcPresentation
 // Private asset contracts; no player item IDs or equipment models are replaced.
 inline constexpr int AriaBodyModel = MODEL_MONSTER01 + static_cast<int>(MONSTER_MODEL_SERVICE_ARIA);
 inline constexpr int AriaWingModel = MODEL_MONSTER01 + static_cast<int>(MONSTER_MODEL_SERVICE_ARIA_WINGS);
+inline constexpr int EonBodyModel = MODEL_MONSTER01 + static_cast<int>(MONSTER_MODEL_SERVICE_EON);
 inline constexpr int AriaHaloMesh = 8;
 inline constexpr int AriaHaloBone = 60;
 inline constexpr int AriaWingBoneCount = 39;

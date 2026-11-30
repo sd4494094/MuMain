@@ -231,6 +231,7 @@ constexpr ModelFileSymbol MonsterModelSymbols[] = {
     {"MODEL_CRYPOS", MODEL_CRYPOS},
     {"MODEL_CONDRA", MODEL_CONDRA},
     {"MODEL_NACONDRA", MODEL_NACONDRA},
+    {"MONSTER_MODEL_SERVICE_EON", MODEL_MONSTER01 + static_cast<int>(MONSTER_MODEL_SERVICE_EON)},
 };
 // clang-format on
 } // namespace

@@ -33,6 +33,67 @@ constexpr int ArmorLightBones[] = {17, 26, 35, 27, 36};
 constexpr int WingLightBones[] = {5, 8, 18, 19, 23, 25, 27, 38};
 constexpr int WingStarBones[] = {4, 13, 26, 32};
 
+void SpawnEonCapeLights(OBJECT* object, BMD* model, float phase)
+{
+    // A short sweep down the animated cape, with two low-intensity clasp glints.
+    const int first = model->FindBone("Eon Cape 1");
+    const int middle = model->FindBone("Eon Cape 2");
+    const int hem = model->FindBone("Eon Cape 3");
+    if (first < 0 || middle < 0 || hem < 0)
+        return;
+
+    vec3_t gold = {0.90f, 0.65f, 0.24f};
+    for (float side : {-1.f, 1.f})
+    {
+        vec3_t local = {side * 20.f, 2.f, -7.f};
+        vec3_t position;
+        model->TransformPosition(object->BoneTransform[first], local, position, true);
+        CreateSprite(BITMAP_SHINY + 1, position, 0.14f, gold, object);
+    }
+
+    const float travel = (1.f - std::cos(phase)) * 0.5f;
+    vec3_t start = {0.f, 4.f, 0.f};
+    vec3_t upper, lower, position;
+    model->TransformPosition(object->BoneTransform[middle], start, upper, true);
+    model->TransformPosition(object->BoneTransform[hem], start, lower, true);
+    for (int axis = 0; axis < 3; ++axis)
+        position[axis] = upper[axis] + travel * (lower[axis] - upper[axis]);
+    vec3_t jade = {0.24f, 0.63f, 0.48f};
+    CreateSprite(BITMAP_LIGHT, position, 0.34f, jade, object);
+}
+
+void SpawnEonAura(OBJECT* object, float phase)
+{
+    constexpr int TrailSamples = 5;
+    constexpr float Radius = 62.f;
+    constexpr float BaseHeight = 64.f;
+    constexpr float Rise = 13.f;
+    constexpr float ArcStep = 0.14f;
+    constexpr float Pi = std::numbers::pi_v<float>;
+
+    // Two staggered arcs share the sprite queue with the town NPC effects.
+    for (int arc = 0; arc < 2; ++arc)
+    {
+        for (int sample = 0; sample < TrailSamples; ++sample)
+        {
+            const float fade = 1.f - sample / static_cast<float>(TrailSamples);
+            const float angle = phase + arc * Pi - sample * ArcStep;
+            vec3_t position = {object->Position[0] + object->Scale * Radius * std::cos(angle),
+                               object->Position[1] + object->Scale * Radius * std::sin(angle),
+                               object->Position[2] + object->Scale * (BaseHeight + Rise * std::sin(angle + arc))};
+            vec3_t light = {0.20f * fade, 0.71f * fade, 0.53f * fade};
+            if (arc == 1)
+                Vector((0.70f + 0.17f * fade) * fade, 0.52f * fade, (0.28f + 0.28f * (1.f - fade)) * fade, light);
+            CreateSprite(BITMAP_LIGHT, position, 0.20f + 0.22f * fade, light, object);
+            if (sample == 0)
+            {
+                vec3_t highlight = {0.78f, 0.62f, 0.91f};
+                CreateSprite(BITMAP_SHINY + 1, position, 0.17f, highlight, object);
+            }
+        }
+    }
+}
+
 void SpawnHaloLights(OBJECT* object, BMD* model)
 {
     const float orbit = WorldTime * HaloOrbitRate;
@@ -70,6 +131,20 @@ namespace Render::Characters::ServiceNpcEffects
 {
 bool Update(CHARACTER* character, OBJECT* object, BMD* model)
 {
+    if (character->MonsterIndex == MONSTER_MARTIAL_EMPEROR_EON && object->Kind == KIND_NPC &&
+        object->Type == Presentation::EonBodyModel)
+    {
+        if (object->BoneTransform != nullptr && model->NumMeshs > 0)
+        {
+            constexpr float OrbitPeriodMs = 4300.f;
+            constexpr float FullTurn = 2.f * std::numbers::pi_v<float>;
+            const float phase = std::fmod(WorldTime, OrbitPeriodMs) * FullTurn / OrbitPeriodMs;
+            SpawnEonCapeLights(object, model, phase);
+            SpawnEonAura(object, phase);
+        }
+        return true;
+    }
+
     if (character->MonsterIndex != MONSTER_CREATOR_GODDESS_ARIA || object->Kind != KIND_NPC ||
         object->Type != Presentation::AriaBodyModel)
         return false;

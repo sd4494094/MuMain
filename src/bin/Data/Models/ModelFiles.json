@@ -1,4 +1,10 @@
 {
   "formatVersion": 1,
-  "models": []
+  "models": [
+    {
+      "model": "MONSTER_MODEL_SERVICE_EON",
+      "file": "NPC/Eon/Eon.glb",
+      "lod": {"screenHeights": [135]}
+    }
+  ]
 }

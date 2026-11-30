@@ -7219,6 +7219,12 @@
       },
       "kind": "npc",
       "model": "MONSTER_MODEL_SERVICE_ARIA"
+    },
+    {
+      "number": 712,
+      "name": {"en": "Eon", "zh-CN": "斗帝·古元"},
+      "kind": "npc",
+      "model": "MONSTER_MODEL_SERVICE_EON"
     }
   ]
 }

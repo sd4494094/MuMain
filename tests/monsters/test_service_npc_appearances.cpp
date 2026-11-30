@@ -41,6 +41,7 @@ constexpr int NoahNumber = 710;
 constexpr int LeoNumber = 371;
 // The wire identity of the stat reset NPC, independent of similarly named helpers.
 constexpr int ErinNumber = 464;
+constexpr int EonNumber = 712;
 CameraState HaloCamera(float yaw = 0.f)
 {
     CameraState camera;
@@ -52,6 +53,7 @@ CameraState HaloCamera(float yaw = 0.f)
 
 constexpr int NoahSlot = MODEL_MONSTER01 + static_cast<int>(MONSTER_MODEL_SERVICE_NOAH);
 constexpr int LeoSlot = MODEL_MONSTER01 + static_cast<int>(MONSTER_MODEL_SERVICE_LEO);
+constexpr int EonSlot = MODEL_MONSTER01 + static_cast<int>(MONSTER_MODEL_SERVICE_EON);
 
 bool HasPrivateAssets()
 {
@@ -67,11 +69,14 @@ TEST_CASE("Service NPC appearances: independent slots preserve existing model ID
     CHECK(MONSTER_MODEL_NACONDRA == 216);
     CHECK(MONSTER_MODEL_SERVICE_NOAH == 217);
     CHECK(MONSTER_MODEL_SERVICE_LEO == 218);
+    CHECK(MONSTER_MODEL_SERVICE_EON == 222);
     CHECK(MODEL_MONSTER_END == MODEL_MONSTER01 + MAX_MODEL_MONSTER);
     CHECK(Data::Monsters::FindMonsterModelSlot("MONSTER_MODEL_SERVICE_NOAH") == NoahSlot);
     CHECK(Data::Monsters::FindMonsterModelSlot("MONSTER_MODEL_SERVICE_LEO") == LeoSlot);
     CHECK(Data::Monsters::GetMonsterModelReference(NoahSlot) == "MONSTER_MODEL_SERVICE_NOAH");
     CHECK(Data::Monsters::GetMonsterModelReference(LeoSlot) == "MONSTER_MODEL_SERVICE_LEO");
+    CHECK(Data::Monsters::FindMonsterModelSlot("MONSTER_MODEL_SERVICE_EON") == EonSlot);
+    CHECK(Data::Monsters::GetMonsterModelReference(EonSlot) == "MONSTER_MODEL_SERVICE_EON");
 }
 
 TEST_CASE("Service NPC appearances: actual BMD loaders resolve all private textures and animated bones [service-npc]")
@@ -84,6 +89,7 @@ TEST_CASE("Service NPC appearances: actual BMD loaders resolve all private textu
         {
             OpenMonsterModel(MONSTER_MODEL_SERVICE_NOAH);
             OpenMonsterModel(MONSTER_MODEL_SERVICE_LEO);
+            OpenMonsterModel(MONSTER_MODEL_SERVICE_EON);
         });
     REQUIRE(changes.textureErrors.empty());
     for (const int slot : {NoahSlot, LeoSlot})
@@ -103,6 +109,24 @@ TEST_CASE("Service NPC appearances: actual BMD loaders resolve all private textu
             CHECK(texture.bitmap != L"unknown");
             CHECK(texture.bitmap != L"hidden");
         }
+    }
+    const auto eon = scope.ReadSlot(EonSlot);
+    CHECK(eon.numMeshs == 3);
+    CHECK(eon.numBones == 63);
+    CHECK(eon.numActions == 4);
+    CHECK(eon.boneHead == 20);
+    CHECK(Models[EonSlot].FindBone("Eon Cape 1") >= 0);
+    CHECK(Models[EonSlot].FindBone("Eon Cape 2") >= 0);
+    CHECK(Models[EonSlot].FindBone("Eon Cape 3") >= 0);
+    for (const auto& action : eon.actions)
+    {
+        CHECK(action.keys > 1);
+        CHECK(action.speed > 0.f);
+    }
+    for (const auto& texture : eon.textures)
+    {
+        CHECK(texture.bitmap != L"unknown");
+        CHECK(texture.bitmap != L"hidden");
     }
 }
 
@@ -278,7 +302,7 @@ TEST_CASE("Service NPC bindings: shipped numeric identities create the model dec
         Data::Monsters::LoadMonstersFile(MonsterRecorder::ClientFolder() / "Data" / "Monsters" / "Monsters.json");
     REQUIRE(data.monsters.size() > 500);
     MonsterRecorder::CreationScope creation(0);
-    for (const int number : {414, 464, 710, 711})
+    for (const int number : {414, 464, 710, 711, EonNumber})
     {
         const auto entry = std::find_if(data.monsters.begin(), data.monsters.end(),
                                         [number](const auto& monster) { return monster.number == number; });
@@ -430,6 +454,89 @@ TEST_CASE(
         CHECK_FALSE(Sprites[index].Live);
     object.BoneTransform = nullptr;
     // A BMD with metadata only owns no allocation in this unit test.
+    model.NumBones = 0;
+    model.NumMeshs = 0;
+}
+
+TEST_CASE("Service NPC appearances: Eon loads its shipped model and textures [service-npc]")
+{
+    MonsterRecorder::LoadScope scope(0);
+    const auto changes = scope.Run([] { OpenMonsterModel(MONSTER_MODEL_SERVICE_EON); });
+    REQUIRE(changes.textureErrors.empty());
+    const auto eon = scope.ReadSlot(EonSlot);
+    CHECK(eon.numMeshs == 3);
+    CHECK(eon.numBones == 63);
+    CHECK(eon.numActions == 4);
+    CHECK(eon.boneHead == 20);
+    CHECK(Models[EonSlot].FindBone("Eon Cape 1") >= 0);
+    CHECK(Models[EonSlot].FindBone("Eon Cape 2") >= 0);
+    CHECK(Models[EonSlot].FindBone("Eon Cape 3") >= 0);
+    for (const auto& action : eon.actions)
+    {
+        CHECK(action.keys > 1);
+        CHECK(action.speed > 0.f);
+    }
+    for (const auto& texture : eon.textures)
+    {
+        CHECK(texture.bitmap != L"unknown");
+        CHECK(texture.bitmap != L"hidden");
+    }
+}
+
+TEST_CASE("Service NPC bindings: Eon number 712 creates its declared model [service-npc]")
+{
+    const auto data =
+        Data::Monsters::LoadMonstersFile(MonsterRecorder::ClientFolder() / "Data" / "Monsters" / "Monsters.json");
+    const auto entry = std::find_if(data.monsters.begin(), data.monsters.end(),
+                                    [](const auto& monster) { return monster.number == EonNumber; });
+    REQUIRE(entry != data.monsters.end());
+    const auto expected = Data::Monsters::FindMonsterModelReference(entry->model);
+    REQUIRE(expected);
+    CHECK(*expected == EonSlot);
+    MonsterRecorder::CreationScope creation(0);
+    const CHARACTER* character = creation.Create(EonNumber);
+    REQUIRE(character != nullptr);
+    CHECK(character->MonsterIndex == MONSTER_MARTIAL_EMPEROR_EON);
+    CHECK(character->Object.Type == EonSlot);
+    CHECK(character->Object.Kind == KIND_NPC);
+}
+
+TEST_CASE("Service NPC effects: Eon emits its aura only for NPC 712 [service-npc]")
+{
+    auto character = std::make_unique<CHARACTER>();
+    auto bones = std::make_unique<vec34_t[]>(MAX_BONES);
+    BMD model;
+    model.NumBones = 63;
+    model.NumMeshs = 3;
+    character->MonsterIndex = MONSTER_MARTIAL_EMPEROR_EON;
+    OBJECT& object = character->Object;
+    object.Type = Data::Monsters::ServiceNpcPresentation::EonBodyModel;
+    object.Kind = KIND_NPC;
+    object.BoneTransform = bones.get();
+
+    ClearSprites();
+    REQUIRE(Render::Characters::ServiceNpcEffects::Update(character.get(), &object, &model));
+    int lights = 0;
+    int stars = 0;
+    for (int index = 0; index < MAX_SPRITES; ++index)
+    {
+        const auto& sprite = Sprites[index];
+        if (!sprite.Live)
+            continue;
+        lights += sprite.Type == BITMAP_LIGHT ? 1 : 0;
+        stars += sprite.Type == BITMAP_SHINY + 1 ? 1 : 0;
+        for (const float component : sprite.Position)
+            CHECK(std::isfinite(component));
+    }
+    CHECK(lights == 10);
+    CHECK(stars == 2);
+
+    ClearSprites();
+    character->MonsterIndex = MONSTER_CREATOR_GODDESS_ARIA;
+    CHECK_FALSE(Render::Characters::ServiceNpcEffects::Update(character.get(), &object, &model));
+    for (int index = 0; index < MAX_SPRITES; ++index)
+        CHECK_FALSE(Sprites[index].Live);
+    object.BoneTransform = nullptr;
     model.NumBones = 0;
     model.NumMeshs = 0;
 }
