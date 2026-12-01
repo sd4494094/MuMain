@@ -7714,6 +7714,42 @@
       "resistances": {
         "lightning": 1
       }
+    },
+    {
+      "number": 300,
+      "name": {"en": "Garuda Flame", "zh-CN": "加鲁达之火种"},
+      "width": 1,
+      "height": 2
+    },
+    {
+      "number": 302,
+      "name": {"en": "Golden Emblem", "zh-CN": "黄金文章"},
+      "width": 1,
+      "height": 1
+    },
+    {
+      "number": 303,
+      "name": {"en": "Uriel Feather", "zh-CN": "乌列尔之羽"},
+      "width": 1,
+      "height": 2
+    },
+    {
+      "number": 304,
+      "name": {"en": "Pure Wing Core Design (Type 1)", "zh-CN": "纯翼核心设计(1型)"},
+      "width": 2,
+      "height": 2
+    },
+    {
+      "number": 308,
+      "name": {"en": "Fourth Wing Relic", "zh-CN": "4代翅膀圣物"},
+      "width": 2,
+      "height": 2
+    },
+    {
+      "number": 309,
+      "name": {"en": "Fifth Wing Relic", "zh-CN": "5代翅膀圣物"},
+      "width": 2,
+      "height": 2
     }
   ]
 }

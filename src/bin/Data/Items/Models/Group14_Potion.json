@@ -2109,6 +2109,31 @@
         "offset": [0.005, 0],
         "scale": 0.004
       }
+    },
+    {
+      "number": 301,
+      "file": "Data/Item/Ghosthorse_item_shield.bmd",
+      "textureFolders": ["Item/Texture"]
+    },
+    {
+      "number": 302,
+      "file": "Data/Item/hs_2GuadianiceD.bmd",
+      "textureFolders": ["Item/Texture"]
+    },
+    {
+      "number": 303,
+      "file": "Data/Item/hs_3Guadianice.bmd",
+      "textureFolders": ["Item/Texture"]
+    },
+    {
+      "number": 304,
+      "file": "Data/Item/tail_inzangmdle.bmd",
+      "textureFolders": ["Item/Texture"]
+    },
+    {
+      "number": 305,
+      "file": "Data/Item/urseal.bmd",
+      "textureFolders": ["Item/Texture"]
     }
   ]
 }

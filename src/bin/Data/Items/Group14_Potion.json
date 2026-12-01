@@ -5893,6 +5893,36 @@
       },
       "width": 1,
       "height": 1
+    },
+    {
+      "number": 301,
+      "name": {"en": "Phantom Steed Seal", "zh-CN": "幽灵战马印章"},
+      "width": 1,
+      "height": 1
+    },
+    {
+      "number": 302,
+      "name": {"en": "Dragon Soul Seal", "zh-CN": "龙魂之印"},
+      "width": 1,
+      "height": 1
+    },
+    {
+      "number": 303,
+      "name": {"en": "Valiant Lion Seal", "zh-CN": "勇猛的狮子印章"},
+      "width": 1,
+      "height": 1
+    },
+    {
+      "number": 304,
+      "name": {"en": "Scarlet Flame Emblem", "zh-CN": "赤火徽章"},
+      "width": 1,
+      "height": 1
+    },
+    {
+      "number": 305,
+      "name": {"en": "Divine Beast Seal", "zh-CN": "神兽印章"},
+      "width": 1,
+      "height": 1
     }
   ]
 }
