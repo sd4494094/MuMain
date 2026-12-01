@@ -74,6 +74,7 @@ enum ENUM_WORLD
 constexpr int SecondDevilSquareMapId = 32;
 
 constexpr int AcheronMapId = 91;
+constexpr int EndlessChallengeMapId = 200;
 
 class CMapManager
 {

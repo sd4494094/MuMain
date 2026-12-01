@@ -964,17 +964,31 @@ static void StopInactiveAmbientSounds()
 #endif	// ASG_ADD_MAP_KARUTAN
 }
 
-static void UpdateAcheronMusic()
+static void UpdateCustomMapMusic()
 {
-    constexpr auto AcheronMusic = "Data\\Music\\Acheron.mp3";
-    if (gMapManager.GetServerMap() == AcheronMapId)
+    struct MapTrack
     {
-        PlayMp3(AcheronMusic);
-    }
-    else if (g_platformAudio != nullptr)
+        int map;
+        const char* path;
+    };
+
+    constexpr MapTrack tracks[] = {
+        {AcheronMapId, "Data\\Music\\Acheron.mp3"},
+        {EndlessChallengeMapId, "Data\\Music\\CustomMap200.mp3"},
+    };
+
+    const int map = gMapManager.GetServerMap();
+    for (const auto& track : tracks)
     {
-        // Release the track when leaving the map even if the player muted it.
-        g_platformAudio->StopMusic(AcheronMusic, false);
+        if (map == track.map)
+        {
+            PlayMp3(track.path);
+        }
+        else if (g_platformAudio != nullptr)
+        {
+            // Release a custom track even if the player muted it before leaving its map.
+            g_platformAudio->StopMusic(track.path, false);
+        }
     }
 }
 
@@ -1132,7 +1146,7 @@ static void ManageBackgroundMusic()
 #ifdef ASG_ADD_MAP_KARUTAN
     g_Karutan1.PlayBGM();
 #endif	// ASG_ADD_MAP_KARUTAN
-    UpdateAcheronMusic();
+    UpdateCustomMapMusic();
 }
 
 /**

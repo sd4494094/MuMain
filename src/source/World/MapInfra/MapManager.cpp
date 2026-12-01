@@ -1415,7 +1415,6 @@ bool CMapManager::InBattleCastle(int iMap)
 
 namespace
 {
-constexpr int EndlessChallengeMapId = 200;
 constexpr int LostTowerDuelMapId = 202;
 
 const wchar_t* EventMapName(CMapManager& maps, int mapId)
