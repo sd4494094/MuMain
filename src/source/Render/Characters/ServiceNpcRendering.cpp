@@ -112,6 +112,35 @@ void DrawArmorShine(BMD* model, const DrawLook& look)
     DrawMesh(model, GemMesh, look, RENDER_TEXTURE | RENDER_BRIGHT);
 }
 
+void DrawEonEquipment(BMD* model, const DrawLook& look)
+{
+    constexpr Color ArmorBronze{0.92f, 0.53f, 0.21f};
+    constexpr Color CapeJade{0.27f, 0.91f, 0.58f};
+    const LightScope restore(model);
+    model->LightEnable = false;
+
+    // The textured additive passes retain the armor and cloth patterns and work without bloom.
+    const float pulse = ShinePulse();
+    SetLight(model, ArmorBronze, pulse);
+    DrawMesh(model, Presentation::EonArmorMesh, look, RENDER_TEXTURE | RENDER_BRIGHT);
+    SetLight(model, CapeJade, pulse);
+    DrawMesh(model, Presentation::EonCapeMesh, look, RENDER_TEXTURE | RENDER_BRIGHT);
+
+    if (g_pOption != nullptr && g_pOption->GetRenderLevel() == 0)
+        return;
+
+    constexpr Color ArmorGold{0.67f, 0.42f, 0.20f};
+    constexpr Color CapeGold{0.50f, 0.32f, 0.13f};
+    const float sweep = 0.5f + 0.5f * std::sin(WorldTime * ExcellentPulseRate);
+    SetLight(model, ArmorGold, pulse);
+    DrawMesh(model, Presentation::EonArmorMesh, look, RENDER_CHROME4 | RENDER_BRIGHT);
+    Color cape;
+    for (int axis = 0; axis < 3; ++axis)
+        cape[axis] = std::lerp(CapeJade[axis], CapeGold[axis], sweep);
+    SetLight(model, cape, pulse);
+    DrawMesh(model, Presentation::EonCapeMesh, look, RENDER_CHROME4 | RENDER_BRIGHT);
+}
+
 void DrawWingLayer(BMD* model, const DrawLook& look, const Color& color, int flags)
 {
     SetLight(model, color, ShinePulse());
@@ -151,28 +180,14 @@ bool DrawBody(BMD* model, const OBJECT* object, const DrawLook& look)
 {
     if (object->Kind == KIND_NPC && object->Type == Presentation::EonBodyModel)
     {
-        constexpr int MeshCount = 3;
-        constexpr int CapeMesh = 2;
-        if (model->NumMeshs != MeshCount)
+        if (model->NumMeshs != Presentation::EonMeshCount)
             return false;
         if (look.hiddenMesh == -2 || look.alpha <= 0.f)
             return true;
 
         model->RenderBody(RENDER_TEXTURE, look.alpha, look.blendMesh, look.blendMeshLight,
                           look.blendMeshU, look.blendMeshV, look.hiddenMesh);
-        if (g_pOption == nullptr || g_pOption->GetRenderLevel() > 0)
-        {
-            const LightScope restore(model);
-            constexpr Color Jade{0.12f, 0.33f, 0.24f};
-            constexpr Color Gold{0.38f, 0.25f, 0.10f};
-            const float phase = 0.5f + 0.5f * std::sin(WorldTime * ExcellentPulseRate);
-            Color tint;
-            for (int axis = 0; axis < 3; ++axis)
-                tint[axis] = Jade[axis] + phase * (Gold[axis] - Jade[axis]);
-            model->LightEnable = false;
-            SetLight(model, tint);
-            DrawMesh(model, CapeMesh, look, RENDER_CHROME4 | RENDER_BRIGHT);
-        }
+        DrawEonEquipment(model, look);
         return true;
     }
 

@@ -8,7 +8,7 @@ class OBJECT;
 
 namespace Render::Characters::ServiceNpcRendering
 {
-// Draw only the private Aria models; callers retain visibility, selection and shadow handling.
+// Draw private service NPC bodies; callers retain visibility, selection and shadow handling.
 bool DrawBody(BMD* model, const OBJECT* object, const DrawLook& look);
 // The additive halo draws after the private wing, using the same final body pose.
 bool DrawHalo(BMD* model, const OBJECT* object, const DrawLook& look, vec34_t* bones, bool translate);

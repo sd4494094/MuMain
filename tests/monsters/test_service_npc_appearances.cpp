@@ -564,6 +564,45 @@ public:
 };
 } // namespace
 
+TEST_CASE("Service NPC rendering: Eon submits separate armor and cape highlights [service-npc]")
+{
+    namespace Presentation = Data::Monsters::ServiceNpcPresentation;
+    MonsterRecorder::LoadScope load(0);
+    load.Run([] { OpenMonsterModel(MONSTER_MODEL_SERVICE_EON); });
+    BMD& model = Models[EonSlot];
+    OBJECT object;
+    object.Kind = KIND_NPC;
+    object.Type = EonSlot;
+    DrawLook look;
+    look.alpha = 1.f;
+    model.LightEnable = true;
+    Vector(0.2f, 0.3f, 0.4f, model.BodyLight);
+    AriaDrawRecorder recorder;
+
+    REQUIRE(Render::Characters::ServiceNpcRendering::DrawBody(&model, &object, look));
+    for (const int mesh : {Presentation::EonArmorMesh, Presentation::EonCapeMesh})
+    {
+        const auto hasPass = [&](int flags)
+        {
+            return std::any_of(recorder.draws.begin(), recorder.draws.end(),
+                               [&](const auto& draw)
+                               { return draw.mesh == mesh && draw.flags == flags && !draw.lightEnable; });
+        };
+        CHECK(hasPass(RENDER_TEXTURE | RENDER_BRIGHT));
+        CHECK(hasPass(RENDER_CHROME4 | RENDER_BRIGHT));
+    }
+    CHECK(std::none_of(recorder.draws.begin(), recorder.draws.end(),
+                       [](const auto& draw) { return draw.mesh == 1 && (draw.flags & RENDER_BRIGHT); }));
+    CHECK(model.LightEnable);
+    CHECK(model.BodyLight[0] == doctest::Approx(0.2f));
+
+    recorder.draws.clear();
+    look.hiddenMesh = Presentation::EonCapeMesh;
+    REQUIRE(Render::Characters::ServiceNpcRendering::DrawBody(&model, &object, look));
+    CHECK(std::none_of(recorder.draws.begin(), recorder.draws.end(),
+                       [](const auto& draw) { return draw.mesh == Presentation::EonCapeMesh; }));
+}
+
 TEST_CASE("Service NPC rendering: fill light and armor shine exclude the face cloth and hidden meshes [service-npc]")
 {
     namespace Rendering = Render::Characters::ServiceNpcRendering;

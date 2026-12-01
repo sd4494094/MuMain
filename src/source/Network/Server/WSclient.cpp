@@ -34,6 +34,7 @@
 #include "Engine/Object/ZzzInfomation.h"
 #include "Engine/Object/ZzzObject.h"
 #include "Engine/Object/ZzzCharacter.h"
+#include "Data/GameData/MonsterData/ServiceNpcPresentation.h"
 #include "Engine/Object/ZzzInterface.h"
 #include "UI/Chat/Whisper.h"
 #include "Core/Input/ImeInput.h"
@@ -3046,6 +3047,8 @@ void ReceiveCreateMonsterViewport(const BYTE* ReceiveBuffer)
         }
 
         c->Object.Angle[2] = ((float)(Data2->Path >> 4) - 1.f) * fAngle;
+        if (Type == MONSTER_MARTIAL_EMPEROR_EON)
+            c->Object.Angle[2] += Data::Monsters::ServiceNpcPresentation::EonFacingOffset;
 
         if (o->Type >= MODEL_LITTLESANTA + 1 && o->Type <= MODEL_LITTLESANTA + 4)
         {

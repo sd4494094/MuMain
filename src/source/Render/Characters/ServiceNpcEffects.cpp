@@ -12,6 +12,7 @@
 #include "Render/Models/ZzzBMD.h"
 
 #include <numbers>
+#include <utility>
 
 namespace
 {
@@ -42,13 +43,13 @@ void SpawnEonCapeLights(OBJECT* object, BMD* model, float phase)
     if (first < 0 || middle < 0 || hem < 0)
         return;
 
-    vec3_t gold = {0.90f, 0.65f, 0.24f};
+    vec3_t gold = {1.f, 0.74f, 0.30f};
     for (float side : {-1.f, 1.f})
     {
         vec3_t local = {side * 20.f, 2.f, -7.f};
         vec3_t position;
         model->TransformPosition(object->BoneTransform[first], local, position, true);
-        CreateSprite(BITMAP_SHINY + 1, position, 0.14f, gold, object);
+        CreateSprite(BITMAP_SHINY + 1, position, 0.30f, gold, object);
     }
 
     const float travel = (1.f - std::cos(phase)) * 0.5f;
@@ -58,8 +59,41 @@ void SpawnEonCapeLights(OBJECT* object, BMD* model, float phase)
     model->TransformPosition(object->BoneTransform[hem], start, lower, true);
     for (int axis = 0; axis < 3; ++axis)
         position[axis] = upper[axis] + travel * (lower[axis] - upper[axis]);
-    vec3_t jade = {0.24f, 0.63f, 0.48f};
-    CreateSprite(BITMAP_LIGHT, position, 0.34f, jade, object);
+    vec3_t jade = {0.33f, 0.94f, 0.65f};
+    CreateSprite(BITMAP_LIGHT, position, 0.63f, jade, object);
+    CreateSprite(BITMAP_LIGHT, lower, 0.38f, gold, object);
+}
+
+void SpawnEonEquipmentLights(OBJECT* object, BMD* model, float phase)
+{
+    constexpr std::pair<const char*, const char*> Anchors[] = {
+        {"Bip01 R UpperArm", "Bip01 R Hand"},
+        {"Bip01 L UpperArm", "Bip01 L Hand"},
+    };
+    constexpr float DegreesPerRadian = 180.f / std::numbers::pi_v<float>;
+    const float pulse = 0.75f + 0.25f * std::cos(phase);
+    vec3_t origin = {};
+    vec3_t gold = {0.98f, 0.62f, 0.25f};
+    vec3_t jade = {0.42f, 0.98f, 0.73f};
+
+    for (const auto& [shoulderName, handName] : Anchors)
+    {
+        const int shoulder = model->FindBone(shoulderName);
+        const int hand = model->FindBone(handName);
+        if (shoulder >= 0)
+        {
+            vec3_t position;
+            model->TransformPosition(object->BoneTransform[shoulder], origin, position, true);
+            CreateSprite(BITMAP_LIGHT, position, 0.52f * pulse, gold, object);
+        }
+        if (hand >= 0)
+        {
+            vec3_t position;
+            model->TransformPosition(object->BoneTransform[hand], origin, position, true);
+            CreateSprite(BITMAP_LIGHT, position, 0.60f * pulse, jade, object);
+            CreateSprite(BITMAP_SHINY + 1, position, 0.29f, gold, object, phase * DegreesPerRadian);
+        }
+    }
 }
 
 void SpawnEonAura(OBJECT* object, float phase)
@@ -140,6 +174,7 @@ bool Update(CHARACTER* character, OBJECT* object, BMD* model)
             constexpr float FullTurn = 2.f * std::numbers::pi_v<float>;
             const float phase = std::fmod(WorldTime, OrbitPeriodMs) * FullTurn / OrbitPeriodMs;
             SpawnEonCapeLights(object, model, phase);
+            SpawnEonEquipmentLights(object, model, phase);
             SpawnEonAura(object, phase);
         }
         return true;
