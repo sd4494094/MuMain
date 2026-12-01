@@ -37,6 +37,9 @@
 #include <sstream>
 #include <limits>
 
+// Advances the same animation state as MoveCharacter.
+void AnimationCharacter(CHARACTER* character, OBJECT* object, BMD* model);
+
 namespace
 {
 constexpr int NoahNumber = 710;
@@ -581,16 +584,33 @@ TEST_CASE("Service NPC animation: Eon hovers and moves its cape with a fixed bas
         lowest = std::min(lowest, point[2]);
     }
     CHECK(lowest > ground + 15.f);
+
+    // MoveCharacter sets the model action before advancing it. At the end of
+    // each cycle the frame wraps while the character stays in its hover pose.
+    const int keyCount = model.Actions[MONSTER01_STOP2].NumAnimationKeys;
+    REQUIRE(keyCount > 1);
+    for (int cycle = 0; cycle < 3; ++cycle)
+    {
+        model.CurrentAction = object.CurrentAction;
+        object.AnimationFrame = static_cast<float>(keyCount);
+        AnimationCharacter(character.get(), &object, &model);
+        REQUIRE(object.CurrentAction == MONSTER01_STOP2);
+        CHECK(object.AnimationFrame < static_cast<float>(keyCount) * 0.5f);
+        Engine::Object::Pose::Build(&object, &model);
+        CHECK(bones[leftFoot][2][3] - bones[rightFoot][2][3] > 18.f);
+        CHECK(bones[leftToe][2][3] - bones[rightToe][2][3] > 12.f);
+    }
+
     object.BoneTransform = nullptr;
 }
 
-TEST_CASE("Service NPC effects: Eon emits its aura only for NPC 712 [service-npc]")
+TEST_CASE("Service NPC effects: Eon emits only its aura for NPC 712 [service-npc]")
 {
+    MonsterRecorder::LoadScope load(0);
+    load.Run([] { OpenMonsterModel(MONSTER_MODEL_SERVICE_EON); });
+    BMD& model = Models[EonSlot];
     auto character = std::make_unique<CHARACTER>();
     auto bones = std::make_unique<vec34_t[]>(MAX_BONES);
-    BMD model;
-    model.NumBones = 63;
-    model.NumMeshs = 3;
     character->MonsterIndex = MONSTER_MARTIAL_EMPEROR_EON;
     OBJECT& object = character->Object;
     object.Type = Data::Monsters::ServiceNpcPresentation::EonBodyModel;
@@ -620,8 +640,6 @@ TEST_CASE("Service NPC effects: Eon emits its aura only for NPC 712 [service-npc
     for (int index = 0; index < MAX_SPRITES; ++index)
         CHECK_FALSE(Sprites[index].Live);
     object.BoneTransform = nullptr;
-    model.NumBones = 0;
-    model.NumMeshs = 0;
 }
 
 namespace
@@ -646,7 +664,7 @@ public:
 };
 } // namespace
 
-TEST_CASE("Service NPC rendering: Eon submits separate armor and cape highlights [service-npc]")
+TEST_CASE("Service NPC rendering: Eon renders only the +9 equipment reflections [service-npc]")
 {
     namespace Presentation = Data::Monsters::ServiceNpcPresentation;
     MonsterRecorder::LoadScope load(0);
@@ -662,54 +680,19 @@ TEST_CASE("Service NPC rendering: Eon submits separate armor and cape highlights
     AriaDrawRecorder recorder;
 
     REQUIRE(Render::Characters::ServiceNpcRendering::DrawBody(&model, &object, look));
-    for (const int mesh : {Presentation::EonArmorMesh, Presentation::EonCapeMesh})
-    {
-        const auto hasPass = [&](int flags)
-        {
-            return std::any_of(recorder.draws.begin(), recorder.draws.end(),
-                               [&](const auto& draw)
-                               { return draw.mesh == mesh && draw.flags == flags && !draw.lightEnable; });
-        };
-        CHECK(hasPass(RENDER_TEXTURE | RENDER_BRIGHT));
-        CHECK(hasPass(RENDER_CHROME4 | RENDER_BRIGHT));
-    }
     std::vector<int> armorPasses;
     for (const auto& draw : recorder.draws)
     {
-        if (draw.mesh != Presentation::EonArmorMesh)
-            continue;
-        armorPasses.push_back(draw.flags);
-        if (draw.flags == (RENDER_CHROME4 | RENDER_BRIGHT))
-            CHECK(draw.bodyLight[0] >= 0.95f);
+        if (draw.mesh == Presentation::EonArmorMesh)
+            armorPasses.push_back(draw.flags);
+        else
+            CHECK(draw.flags == RENDER_TEXTURE);
     }
-    const std::vector<int> expectedArmorPasses = {RENDER_TEXTURE, RENDER_CHROME4 | RENDER_BRIGHT,
-                                                 RENDER_METAL | RENDER_BRIGHT, RENDER_CHROME | RENDER_BRIGHT,
-                                                 RENDER_TEXTURE | RENDER_BRIGHT};
+    const std::vector<int> expectedArmorPasses = {RENDER_TEXTURE, RENDER_CHROME | RENDER_BRIGHT,
+                                                 RENDER_METAL | RENDER_BRIGHT};
     CHECK(armorPasses == expectedArmorPasses);
-    CHECK(std::none_of(recorder.draws.begin(), recorder.draws.end(),
-                       [](const auto& draw) { return draw.mesh == 1 && (draw.flags & RENDER_BRIGHT); }));
     CHECK(model.LightEnable);
     CHECK(model.BodyLight[0] == doctest::Approx(0.2f));
-
-    const double savedTime = WorldTime;
-    for (const double time : {785.398, 2356.194})
-    {
-        recorder.draws.clear();
-        WorldTime = time;
-        const bool drawn = Render::Characters::ServiceNpcRendering::DrawBody(&model, &object, look);
-        WorldTime = savedTime;
-        REQUIRE(drawn);
-        const auto armorGlow = std::find_if(recorder.draws.begin(), recorder.draws.end(),
-                                          [](const auto& draw)
-                                          {
-                                              return draw.mesh == Presentation::EonArmorMesh &&
-                                                     draw.flags == (RENDER_TEXTURE | RENDER_BRIGHT);
-                                          });
-        REQUIRE(armorGlow != recorder.draws.end());
-        const auto color = Render::Items::Glow::ExcellentColor(time);
-        for (int axis = 0; axis < 3; ++axis)
-            CHECK(armorGlow->bodyLight[axis] == doctest::Approx(color[axis]));
-    }
 
     recorder.draws.clear();
     look.hiddenMesh = Presentation::EonCapeMesh;

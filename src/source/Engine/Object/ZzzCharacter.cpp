@@ -3422,6 +3422,13 @@ void PlayerStopAnimationSetting(CHARACTER* c, OBJECT* o)
 
 void EtcStopAnimationSetting(CHARACTER* c, OBJECT* o)
 {
+    if (o->Kind == KIND_NPC && o->Type == Data::Monsters::ServiceNpcPresentation::EonBodyModel &&
+        o->CurrentAction == MONSTER01_STOP2)
+    {
+        // PlayAnimation already wrapped the frame. Preserve Eon's continuous hover action.
+        return;
+    }
+
     if (o->Type == MODEL_WARCRAFT)
     {
         o->CurrentAction = 1;
