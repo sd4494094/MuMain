@@ -756,6 +756,30 @@ void UseSkillSummon(CHARACTER* pCha, OBJECT* pObj)
     pCha->SkillSuccess = true;
 }
 
+namespace
+{
+void CastRageAreaSkill(CHARACTER& character, OBJECT& object, int skill)
+{
+    const auto targetIndex = g_MovementSkill.m_iTarget;
+    const bool hasTarget = targetIndex >= 0 && targetIndex < MAX_CHARACTERS_CLIENT;
+    if (skill == AT_SKILL_PHOENIX_SHOT && (!hasTarget || CharactersClient[targetIndex].Dead != 0))
+    {
+        return;
+    }
+
+    constexpr WORD noTarget = 0xffff;
+    const WORD targetKey = hasTarget ? CharactersClient[targetIndex].Key : noTarget;
+    const auto angle = static_cast<BYTE>(((object.Angle[2] + 180.f) / 360.f) * 255.f);
+    const auto direction = static_cast<int>((object.Angle[2] / 360.f) * 255.f);
+    const auto destination = GetDestValue(character.PositionX, character.PositionY, TargetX, TargetY);
+    SendRequestMagicContinue(skill, character.PositionX, character.PositionY, direction, destination, angle, targetKey,
+                             nullptr);
+
+    object.m_sTargetIndex = hasTarget ? targetIndex : -1;
+    g_CMonkSystem.RageCreateEffect(&object, skill);
+}
+} // namespace
+
 void UseSkillRagefighter(CHARACTER* pCha, OBJECT* pObj)
 {
     // The skill's sounds play for the caster (Q-SM13).
@@ -911,20 +935,9 @@ void UseSkillRagefighter(CHARACTER* pCha, OBJECT* pObj)
     break;
     case AT_SKILL_DRAGON_ROAR:
     case AT_SKILL_DRAGON_ROAR_STR:
-    {
-        BYTE angle = (BYTE)((((pObj->Angle[2] + 180.f) / 360.f) * 255.f));
-        WORD TKey = 0xffff;
-        if (g_MovementSkill.m_iTarget >= 0 && g_MovementSkill.m_iTarget < MAX_CHARACTERS_CLIENT)
-        {
-            TKey = CharactersClient[g_MovementSkill.m_iTarget].Key;
-        }
-        BYTE byValue = GetDestValue((pCha->PositionX), (pCha->PositionY), TargetX, TargetY);
-        SendRequestMagicContinue(iSkill, pCha->PositionX, pCha->PositionY, ((pObj->Angle[2] / 360.f) * 255), byValue, angle, TKey, 0);
-
-        pObj->m_sTargetIndex = g_MovementSkill.m_iTarget;
-        g_CMonkSystem.RageCreateEffect(pObj, iSkill);
-    }
-    break;
+    case AT_SKILL_PHOENIX_SHOT:
+        CastRageAreaSkill(*pCha, *pObj, iSkill);
+        break;
     case AT_SKILL_ATT_UP_OURFORCES:
     case AT_SKILL_HP_UP_OURFORCES:
     case AT_SKILL_HP_UP_OURFORCES_STR:
