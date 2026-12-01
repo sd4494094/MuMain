@@ -58,6 +58,7 @@ struct MeshDraw
     float bodyLight[3] = {};
     float bodyOrigin[3] = {};
     float bodyScale = 1.f;
+    float specularStrength = 0.f;
     bool lightEnable = false;
     bool hideSkin = false;
     char streamMesh = -1;

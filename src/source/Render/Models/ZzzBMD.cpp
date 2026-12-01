@@ -1601,6 +1601,7 @@ void BMD::RenderMesh(int meshIndex, int renderFlags, float alpha, int blendMeshI
                                         .blendMeshV = blendMeshTextureCoordV,
                                         .texture = explicitTextureIndex,
                                         .bodyScale = BodyScale,
+                                        .specularStrength = SpecularStrength,
                                         .lightEnable = LightEnable,
                                         .hideSkin = HideSkin,
                                         .streamMesh = StreamMesh,
@@ -2172,7 +2173,7 @@ void BMD::DrawMesh(const Render::ModelDrawing::MeshDraw& draw) const
             .textureCoordinates = textureCoordinates,
             .translate = draw.skin.translate,
             .lightEnabled = usesCpuLighting,
-            .specularStrength = texture->IsSkin || texture->IsHair ? 0.0f : SpecularStrength,
+            .specularStrength = texture->IsSkin || texture->IsHair ? 0.0f : draw.specularStrength,
         };
         // A model file's normal map (Enhanced lighting only), for draws on the mesh's own coordinates.
         if (gltfModel && useMeshTextureCoordinates)

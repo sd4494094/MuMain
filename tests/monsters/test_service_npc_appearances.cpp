@@ -119,7 +119,7 @@ TEST_CASE("Service NPC appearances: actual BMD loaders resolve all private textu
     CHECK(eon.numMeshs == 3);
     CHECK(eon.numBones == 63);
     CHECK(eon.numActions == 4);
-    CHECK(eon.boneHead == 20);
+    CHECK(eon.boneHead == -1);
     CHECK(Models[EonSlot].FindBone("Eon Cape 1") >= 0);
     CHECK(Models[EonSlot].FindBone("Eon Cape 2") >= 0);
     CHECK(Models[EonSlot].FindBone("Eon Cape 3") >= 0);
@@ -472,7 +472,7 @@ TEST_CASE("Service NPC appearances: Eon loads its shipped model and textures [se
     CHECK(eon.numMeshs == 3);
     CHECK(eon.numBones == 63);
     CHECK(eon.numActions == 4);
-    CHECK(eon.boneHead == 20);
+    CHECK(eon.boneHead == -1);
     CHECK(Models[EonSlot].FindBone("Eon Cape 1") >= 0);
     CHECK(Models[EonSlot].FindBone("Eon Cape 2") >= 0);
     CHECK(Models[EonSlot].FindBone("Eon Cape 3") >= 0);
@@ -521,7 +521,6 @@ TEST_CASE("Service NPC animation: Eon flexes in the player hover loop and moves 
     {
         const auto files = Data::Models::ReadModelFileTable(nullptr, MonsterRecorder::ClientFolder() / "Data");
         REQUIRE(Data::Models::ApplyModelFile(model, EonSlot, files));
-        model.BoneHead = model.FindBone("Bip01 Head");
         CHECK(model.NumMeshs == Presentation::EonMeshCount);
     }
     const int root = model.FindBone("Eon Cape 1");
@@ -553,7 +552,11 @@ TEST_CASE("Service NPC animation: Eon flexes in the player hover loop and moves 
         Engine::Object::ServiceNpcs::UpdateEonHover(*character);
         Engine::Object::Pose::Build(&object, &model);
     };
-    REQUIRE(model.BoneHead >= 0);
+    REQUIRE(model.BoneHead == -1);
+    const int head = model.FindBone("Bip01 Head");
+    const int neck = model.FindBone("Bip01 Neck");
+    REQUIRE(head >= 0);
+    REQUIRE(neck >= 0);
     const double savedTime = WorldTime;
     WorldTime = 0.0;
     sample();
@@ -585,6 +588,8 @@ TEST_CASE("Service NPC animation: Eon flexes in the player hover loop and moves 
         Engine::Object::Pose::Build(&object, &model);
         CHECK(bones[leftFoot][2][3] - bones[rightFoot][2][3] > 18.f);
         CHECK(bones[leftToe][2][3] - bones[rightToe][2][3] > 12.f);
+        CHECK(bones[head][2][3] - bones[neck][2][3] > 12.f);
+        CHECK(bones[head][1][3] - bones[neck][1][3] < -3.f);
 
         float lowest = std::numeric_limits<float>::max();
         for (int vertex = 0; vertex < model.Meshs[Presentation::EonArmorMesh].NumVertices; ++vertex)
@@ -690,7 +695,7 @@ public:
 };
 } // namespace
 
-TEST_CASE("Service NPC rendering: Eon uses scene-lit textures on its equipment [service-npc]")
+TEST_CASE("Service NPC rendering: Eon uses a soft specular highlight on its armor [service-npc]")
 {
     namespace Presentation = Data::Monsters::ServiceNpcPresentation;
     MonsterRecorder::LoadScope load(0);
@@ -711,9 +716,21 @@ TEST_CASE("Service NPC rendering: Eon uses scene-lit textures on its equipment [
     {
         CHECK(draw.flags == RENDER_TEXTURE);
         CHECK(draw.lightEnable);
-        CHECK(draw.bodyLight[0] == doctest::Approx(0.2f));
+        if (draw.mesh == Presentation::EonArmorMesh)
+        {
+            CHECK(draw.specularStrength > 0.f);
+            CHECK(draw.specularStrength < 0.5f);
+            CHECK(draw.bodyLight[0] > 0.5f);
+        }
+        else
+        {
+            CHECK(draw.specularStrength == 0.f);
+        }
+        if (draw.mesh == Presentation::EonCapeMesh)
+            CHECK(draw.bodyLight[0] == doctest::Approx(0.2f));
     }
     CHECK(model.LightEnable);
+    CHECK(model.SpecularStrength == 0.f);
     CHECK(model.BodyLight[0] == doctest::Approx(0.2f));
 
     recorder.draws.clear();

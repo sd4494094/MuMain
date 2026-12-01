@@ -44,7 +44,8 @@ constexpr int ExcellentMask = 0x3F;
 class LightScope
 {
 public:
-    explicit LightScope(BMD* model) : model_(model), enabled_(model->LightEnable)
+    explicit LightScope(BMD* model)
+        : model_(model), enabled_(model->LightEnable), specular_(model->SpecularStrength)
     {
         VectorCopy(model->BodyLight, light_);
     }
@@ -52,11 +53,13 @@ public:
     {
         VectorCopy(light_, model_->BodyLight);
         model_->LightEnable = enabled_;
+        model_->SpecularStrength = specular_;
     }
 
 private:
     BMD* model_;
     bool enabled_;
+    float specular_;
     vec3_t light_;
 };
 
@@ -112,6 +115,34 @@ void DrawArmorShine(BMD* model, const DrawLook& look)
     DrawMesh(model, GemMesh, look, RENDER_TEXTURE | RENDER_BRIGHT);
 }
 
+void DrawEonBody(BMD* model, const DrawLook& look)
+{
+    constexpr Color BodyLightFloor{0.68f, 0.66f, 0.63f};
+    constexpr float ArmorSpecular = 0.38f;
+    const LightScope restore(model);
+    Color bodyFill;
+    Color sceneLight;
+    for (int axis = 0; axis < 3; ++axis)
+    {
+        sceneLight[axis] = model->BodyLight[axis];
+        bodyFill[axis] = std::max(sceneLight[axis], BodyLightFloor[axis]);
+    }
+
+    model->BeginRender(look.alpha);
+    for (int mesh = 0; mesh < model->NumMeshs; ++mesh)
+    {
+        if (model->IsMeshHidden(mesh, look.hiddenMesh))
+            continue;
+
+        // The opaque body shares its atlas with the face. Hair and fabric keep a matte response.
+        model->SpecularStrength = mesh == Presentation::EonArmorMesh ? ArmorSpecular : 0.f;
+        SetLight(model, mesh == Presentation::EonCapeMesh ? sceneLight : bodyFill);
+        model->RenderScriptedMesh(mesh, RENDER_TEXTURE, look.alpha, look.blendMesh, look.blendMeshLight,
+                                  look.blendMeshU, look.blendMeshV, -1);
+    }
+    model->EndRender();
+}
+
 void DrawWingLayer(BMD* model, const DrawLook& look, const Color& color, int flags)
 {
     SetLight(model, color, ShinePulse());
@@ -156,8 +187,7 @@ bool DrawBody(BMD* model, const OBJECT* object, const DrawLook& look)
         if (look.hiddenMesh == -2 || look.alpha <= 0.f)
             return true;
 
-        model->RenderBody(RENDER_TEXTURE, look.alpha, look.blendMesh, look.blendMeshLight,
-                          look.blendMeshU, look.blendMeshV, look.hiddenMesh);
+        DrawEonBody(model, look);
         return true;
     }
 
