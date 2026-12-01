@@ -27,6 +27,7 @@ struct MapIcon
     std::string image;
     MapArtRect ornamentRect;
     bool includesSwirls = false;
+    bool originalTitleOnly = false;
     std::string originalTitleZhCn;
     std::optional<MapArtRect> originalTitleRect;
 };

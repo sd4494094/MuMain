@@ -65,10 +65,11 @@ void CUIMapName::RefreshIcon()
         icon != nullptr && m_RmlView.GetModel().language == "zh-CN" ? icon->originalTitleZhCn : Rml::String{};
     const bool useOriginalTitle = !originalTitle.empty();
     SyncField(binder, &MapNameRmlModel::originalTitle, "original_title", originalTitle);
-    SyncField(binder, &MapNameRmlModel::icon, "icon", icon != nullptr && !useOriginalTitle);
+    const bool useOrnament = icon != nullptr && !icon->originalTitleOnly && !useOriginalTitle;
+    SyncField(binder, &MapNameRmlModel::icon, "icon", useOrnament);
     SyncField(binder, &MapNameRmlModel::sharedSwirls, "shared_swirls",
-              !useOriginalTitle && (icon == nullptr || !icon->includesSwirls));
-    if (icon == nullptr)
+              !useOriginalTitle && (!useOrnament || !icon->includesSwirls));
+    if (!useOriginalTitle && !useOrnament)
         return;
     if (useOriginalTitle)
     {

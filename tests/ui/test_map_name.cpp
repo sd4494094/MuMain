@@ -724,6 +724,41 @@ TEST_CASE("map-name only uses a shared Chinese bitmap where it represents the ma
     CHECK(banner.Model().iconSource == "/Data/Interface/MapNameOrnament/kantru.tga");
 }
 
+TEST_CASE("custom event maps use their own localized names and available title art [ui][map-name]")
+{
+    MapNameFixture fixture;
+    MapNameProbe banner;
+    banner.Init();
+
+    I18N::SetLocale("zh-CN");
+    gMapManager.WorldActive = 200;
+    banner.ShowMapName();
+    CHECK(banner.Model().mapName == "无尽的挑战");
+    CHECK(banner.Model().originalTitle == "无尽的挑战");
+    CHECK(banner.Model().originalTitleSource == "/Data/Interface/TTEvent.tga");
+
+    gMapManager.WorldActive = 202;
+    banner.ShowMapName();
+    CHECK(banner.Model().mapName == "失落之塔1v1");
+    CHECK(banner.Model().originalTitle == "失落之塔");
+    CHECK(banner.Model().originalTitleSource == "/Data/Interface/losttower.tga");
+
+    I18N::SetLocale("en");
+    gMapManager.WorldActive = 200;
+    banner.ShowMapName();
+    CHECK(banner.Model().mapName == "Endless Challenge");
+    CHECK(banner.Model().originalTitle.empty());
+    CHECK_FALSE(banner.Model().icon);
+    CHECK(banner.Model().sharedSwirls);
+
+    gMapManager.WorldActive = 202;
+    banner.ShowMapName();
+    CHECK(banner.Model().mapName == "Lost Tower 1v1");
+    CHECK(banner.Model().originalTitle.empty());
+    CHECK(banner.Model().icon);
+    CHECK(banner.Model().iconSource == "/Data/Interface/MapNameOrnament/losttower.tga");
+}
+
 TEST_CASE("map-name bundled italic family and missing-font fallback stay paired [ui][map-name]")
 {
     for (const char* name : {"legacy", "modern"})

@@ -8888,6 +8888,12 @@
   <data name="YouDonTHaveEnoughPeople" xml:space="preserve">
     <value>您的战盟中没有足够的人参与阿卡战争。阿卡战争的参与已被取消。</value>
   </data>
+  <data name="Endless Challenge" xml:space="preserve">
+    <value>无尽的挑战</value>
+  </data>
+  <data name="Lost Tower 1v1" xml:space="preserve">
+    <value>失落之塔1v1</value>
+  </data>
   <data name="Acheron" xml:space="preserve">
     <value>阿卡伦</value>
   </data>

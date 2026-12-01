@@ -1415,6 +1415,9 @@ bool CMapManager::InBattleCastle(int iMap)
 
 namespace
 {
+constexpr int EndlessChallengeMapId = 200;
+constexpr int LostTowerDuelMapId = 202;
+
 const wchar_t* EventMapName(CMapManager& maps, int mapId)
 {
     if (maps.InBloodCastle(mapId))
@@ -1514,6 +1517,10 @@ const wchar_t* CMapManager::FindMapName(int iMap)
         return I18N::Game::Karutan;
     case AcheronMapId:
         return I18N::Game::Acheron;
+    case EndlessChallengeMapId:
+        return I18N::Game::EndlessChallenge;
+    case LostTowerDuelMapId:
+        return I18N::Game::LostTower1v1;
     default:
         return nullptr;
     }

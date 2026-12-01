@@ -97,7 +97,11 @@ std::optional<MapIcon> ReadPlacement(const std::string& image, const Json& place
         title = ReadOriginalTitle(placement);
     const auto titleRect = placement.find("originalTitleRect");
     const auto originalRect = titleRect != placement.end() ? ReadRect(*titleRect) : std::nullopt;
-    return MapIcon{image, *rect, fullOrnament, title != nullptr ? *title : std::string{}, originalRect};
+    const auto originalOnly = placement.find("originalTitleOnly");
+    const bool originalTitleOnly =
+        originalOnly != placement.end() && originalOnly->is_boolean() && originalOnly->get<bool>();
+    return MapIcon{image,       *rect, fullOrnament, originalTitleOnly, title != nullptr ? *title : std::string{},
+                   originalRect};
 }
 
 std::string ReadFileText(const char* name)

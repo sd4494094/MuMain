@@ -8880,6 +8880,12 @@
   <data name="YouDonTHaveEnoughPeople" xml:space="preserve">
     <value>You don't have enough people participating in the Arca War in your guild. Participation in the Arca War has been cancelled.</value>
   </data>
+  <data name="Endless Challenge" xml:space="preserve">
+    <value>Endless Challenge</value>
+  </data>
+  <data name="Lost Tower 1v1" xml:space="preserve">
+    <value>Lost Tower 1v1</value>
+  </data>
   <data name="Acheron" xml:space="preserve">
     <value>Acheron</value>
   </data>

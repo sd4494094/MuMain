@@ -256,6 +256,14 @@
       "height": 38,
       "originalTitleZhCn": "竞技场"
     },
+    "TTEvent": {
+      "x": 0,
+      "y": 0,
+      "width": 166,
+      "height": 90,
+      "originalTitleOnly": true,
+      "originalTitleZhCn": "无尽的挑战"
+    },
     "SwampOfCalmness": {
       "x": 0,
       "y": 0,

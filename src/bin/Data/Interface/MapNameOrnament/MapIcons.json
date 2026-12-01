@@ -67,6 +67,8 @@
     { "map": 72, "icon": "EmpireGuardian" },
     { "map": 79, "icon": "MapName_MarketRolen" },
     { "map": 80, "icon": "mapname_karutan" },
-    { "map": 81, "icon": "mapname_karutan" }
+    { "map": 81, "icon": "mapname_karutan" },
+    { "map": 200, "icon": "TTEvent" },
+    { "map": 202, "icon": "losttower" }
   ]
 }
