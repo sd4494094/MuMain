@@ -131,6 +131,27 @@ TEST_CASE("Shipped monster list: the names the old name file test asked for [dat
     CHECK(FindMonster(loaded.monsters, 566)->names.Get("es") == "Tercia de Encargados del Gremio Mercenario");
 }
 
+TEST_CASE("Shipped monster list: MuEx ladder monsters have their Chinese display names [data][monsters]")
+{
+    const auto loaded = Data::Monsters::LoadMonstersFile(ClientData / "Monsters" / "Monsters.json");
+    g_MonsterDatabase.Build(loaded.monsters, "zh-CN");
+
+    CHECK(std::wstring(Data::Monsters::GetMonsterName(25)) == L"冰后");
+    CHECK(std::wstring(Data::Monsters::GetMonsterName(38)) == L"魔王巴洛克");
+    CHECK(std::wstring(Data::Monsters::GetMonsterName(58)) == L"破坏骑士");
+    CHECK(std::wstring(Data::Monsters::GetMonsterName(77)) == L"天魔菲尼斯");
+    CHECK(std::wstring(Data::Monsters::GetMonsterName(275)) == L"魔王昆顿");
+    CHECK(std::wstring(Data::Monsters::GetMonsterName(309)) == L"丛林召唤者");
+    CHECK(std::wstring(Data::Monsters::GetMonsterName(358)) == L"假面巫");
+    CHECK(std::wstring(Data::Monsters::GetMonsterName(359)) == L"毒步妖");
+    CHECK(std::wstring(Data::Monsters::GetMonsterName(360)) == L"恐惧天使");
+
+    g_MonsterDatabase.SetDisplayLocale("en");
+    CHECK(std::wstring(Data::Monsters::GetMonsterName(58)) == L"Tantalos");
+    CHECK(std::wstring(Data::Monsters::GetMonsterName(77)) == L"Phoenix of Darkness");
+    CHECK(std::wstring(Data::Monsters::GetMonsterName(275)) == L"Kundun");
+}
+
 TEST_CASE("Shipped monster list: names are plain text, the Kalima gates too [data][monsters]")
 {
     const Data::Monsters::MonsterDataLoadResult loaded =

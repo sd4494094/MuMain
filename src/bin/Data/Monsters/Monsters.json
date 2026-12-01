@@ -402,7 +402,7 @@
     },
     {
       "number": 58,
-      "name": {"en": "Tantalos", "es": "Tantalos", "pt": "Tântalo", "zh-CN": "坦塔洛斯"},
+      "name": {"en": "Tantalos", "es": "Tantalos", "pt": "Tântalo", "zh-CN": "破坏骑士"},
       "kind": "monster",
       "model": "MONSTER_MODEL_TANTALLOS",
       "soundSet": "Tantalos"
@@ -535,7 +535,7 @@
     },
     {
       "number": 77,
-      "name": {"en": "Phoenix of Darkness", "es": "Fénix de la Oscuridad", "pt": "Fênix da escuridão", "zh-CN": "黑暗凤凰"},
+      "name": {"en": "Phoenix of Darkness", "es": "Fénix de la Oscuridad", "pt": "Fênix da escuridão", "zh-CN": "天魔菲尼斯"},
       "kind": "monster",
       "model": "MONSTER_MODEL_DARK_PHOENIX_SHIELD",
       "soundSet": "Phoenix of Darkness"
@@ -1946,7 +1946,7 @@
     },
     {
       "number": 275,
-      "name": {"en": "Kundun", "es": "Kundun", "pt": "Kundun", "zh-CN": "昆顿"},
+      "name": {"en": "Kundun", "es": "Kundun", "pt": "Kundun", "zh-CN": "魔王昆顿"},
       "kind": "monster",
       "model": "MONSTER_MODEL_ILLUSION_OF_KUNDUN",
       "soundSet": "Kundun",
