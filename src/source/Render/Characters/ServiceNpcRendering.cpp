@@ -4,6 +4,8 @@
 
 #include "Data/GameData/MonsterData/ServiceNpcPresentation.h"
 #include "Render/Models/ZzzBMD.h"
+#include "UI/Core/WindowSystem.h"
+#include "UI/Options/OptionWindow.h"
 
 #include <algorithm>
 #include <array>
@@ -147,6 +149,33 @@ namespace Render::Characters::ServiceNpcRendering
 {
 bool DrawBody(BMD* model, const OBJECT* object, const DrawLook& look)
 {
+    if (object->Kind == KIND_NPC && object->Type == Presentation::EonBodyModel)
+    {
+        constexpr int MeshCount = 3;
+        constexpr int CapeMesh = 2;
+        if (model->NumMeshs != MeshCount)
+            return false;
+        if (look.hiddenMesh == -2 || look.alpha <= 0.f)
+            return true;
+
+        model->RenderBody(RENDER_TEXTURE, look.alpha, look.blendMesh, look.blendMeshLight,
+                          look.blendMeshU, look.blendMeshV, look.hiddenMesh);
+        if (g_pOption == nullptr || g_pOption->GetRenderLevel() > 0)
+        {
+            const LightScope restore(model);
+            constexpr Color Jade{0.12f, 0.33f, 0.24f};
+            constexpr Color Gold{0.38f, 0.25f, 0.10f};
+            const float phase = 0.5f + 0.5f * std::sin(WorldTime * ExcellentPulseRate);
+            Color tint;
+            for (int axis = 0; axis < 3; ++axis)
+                tint[axis] = Jade[axis] + phase * (Gold[axis] - Jade[axis]);
+            model->LightEnable = false;
+            SetLight(model, tint);
+            DrawMesh(model, CapeMesh, look, RENDER_CHROME4 | RENDER_BRIGHT);
+        }
+        return true;
+    }
+
     if (object->Kind != KIND_NPC || object->Type != Presentation::AriaBodyModel || model->NumMeshs != BodyMeshCount)
         return false;
     if (look.hiddenMesh == -2 || look.alpha <= 0.f)

@@ -499,6 +499,7 @@ TEST_CASE("Service NPC bindings: Eon number 712 creates its declared model [serv
     CHECK(character->MonsterIndex == MONSTER_MARTIAL_EMPEROR_EON);
     CHECK(character->Object.Type == EonSlot);
     CHECK(character->Object.Kind == KIND_NPC);
+    CHECK(character->Object.CurrentAction == MONSTER01_STOP2);
 }
 
 TEST_CASE("Service NPC effects: Eon emits its aura only for NPC 712 [service-npc]")

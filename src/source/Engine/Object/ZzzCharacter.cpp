@@ -295,6 +295,13 @@ void SetPlayerStop(CHARACTER* c)
     c->Run = 0;
 
     OBJECT* o = &c->Object;
+    if (o->Type == Data::Monsters::ServiceNpcPresentation::EonBodyModel &&
+        Models[o->Type].NumActions > MONSTER01_STOP2)
+    {
+        SetAction(o, MONSTER01_STOP2);
+        return;
+    }
+
     if (c->Object.Type == MODEL_PLAYER)
     {
         if (c->Helper.Type == MODEL_HORN_OF_FENRIR && !c->SafeZone)
@@ -15156,6 +15163,7 @@ CHARACTER* CreateMonster(EMonsterType Type, int PositionX, int PositionY, int Ke
         break;
     case MONSTER_MARTIAL_EMPEROR_EON:
         c = Engine::Object::ServiceNpcs::Create(Key, MONSTER_MODEL_SERVICE_EON, PositionX, PositionY);
+        SetPlayerStop(c);
         break;
     case MONSTER_CREATOR_GODDESS_ARIA:
         c = Engine::Object::ServiceNpcs::CreateAria(Key, PositionX, PositionY);
