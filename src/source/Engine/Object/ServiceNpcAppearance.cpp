@@ -30,7 +30,7 @@ constexpr float EonCapeWindPitch = 20.f;
 constexpr int EonCapeRoot = 60;
 constexpr std::string_view EonCapeBones[] = {"Eon Cape 1", "Eon Cape 2", "Eon Cape 3"};
 
-void BendCape(std::span<vec34_t> chain, const vec3_t angles)
+void RotateBoneChain(std::span<vec34_t> chain, const vec3_t angles)
 {
     const auto& root = chain.front();
     vec34_t rotation, inverse{}, turnedRoot, bend;
@@ -56,6 +56,35 @@ void BendCape(std::span<vec34_t> chain, const vec3_t angles)
         std::memcpy(bone, result, sizeof(result));
     }
 }
+void PoseEonLegs(const BMD& model, vec34_t* bones)
+{
+    constexpr int LeftThigh = 3;
+    constexpr int RightThigh = 10;
+    constexpr int LegBones = 6;
+    constexpr int CalfOffset = 1;
+    constexpr int FootOffset = 2;
+    constexpr float LeftHipPitch = 34.f;
+    constexpr float LeftKneePitch = -86.f;
+    constexpr float LeftAnklePitch = -12.f;
+    constexpr float RightAnklePitch = 12.f;
+
+    if (model.NumBones < RightThigh + LegBones ||
+        std::string_view(model.Bones[LeftThigh].Name) != "Bip01 L Thigh" ||
+        std::string_view(model.Bones[RightThigh].Name) != "Bip01 R Thigh")
+        return;
+
+    const auto leftLeg = std::span<vec34_t>(bones + LeftThigh, LegBones);
+    const auto rightLeg = std::span<vec34_t>(bones + RightThigh, LegBones);
+    const vec3_t hip = {0.f, LeftHipPitch, 0.f};
+    const vec3_t knee = {0.f, LeftKneePitch, 0.f};
+    const vec3_t leftAnkle = {0.f, LeftAnklePitch, 0.f};
+    const vec3_t rightAnkle = {0.f, RightAnklePitch, 0.f};
+    RotateBoneChain(leftLeg, hip);
+    RotateBoneChain(leftLeg.subspan(CalfOffset), knee);
+    RotateBoneChain(leftLeg.subspan(FootOffset), leftAnkle);
+    RotateBoneChain(rightLeg.subspan(FootOffset), rightAnkle);
+}
+
 constexpr unsigned char ShowcaseExcellentFlags = 0x3F;
 // These are cosmetic client parts. No item is created in a player's inventory.
 void EquipShowcasePart(PART_t& part, int model)
@@ -89,10 +118,16 @@ void UpdateEonHover(CHARACTER& character)
     Engine::Object::Pose::Invalidate(&object);
 }
 
-void ApplyEonCapeWind(const OBJECT& object, const BMD& model, vec34_t* bones)
+void ApplyEonPose(const OBJECT& object, const BMD& model, vec34_t* bones)
 {
     if (object.Type != Data::Monsters::ServiceNpcPresentation::EonBodyModel || object.Kind != KIND_NPC ||
-        bones == nullptr || model.Bones == nullptr || model.NumBones < EonCapeRoot + std::ssize(EonCapeBones))
+        bones == nullptr || model.Bones == nullptr)
+        return;
+
+    if (object.CurrentAction == MONSTER01_STOP2)
+        PoseEonLegs(model, bones);
+
+    if (model.NumBones < EonCapeRoot + std::ssize(EonCapeBones))
         return;
 
     // The same environment wind used by player cloth drives the private cape rig in both model formats.
@@ -111,7 +146,7 @@ void ApplyEonCapeWind(const OBJECT& object, const BMD& model, vec34_t* bones)
         const float phase = wave - static_cast<float>(joint) * EonCapeWaveLag;
         const vec3_t angles = {windPitch + EonCapePitch[joint] * std::sin(phase),
                               EonCapeTwist[joint] * std::cos(phase), 0.f};
-        BendCape(cape.subspan(joint), angles);
+        RotateBoneChain(cape.subspan(joint), angles);
     }
 }
 

@@ -113,17 +113,39 @@ void DrawArmorShine(BMD* model, const DrawLook& look)
     DrawMesh(model, GemMesh, look, RENDER_TEXTURE | RENDER_BRIGHT);
 }
 
-void DrawEonEquipment(BMD* model, const DrawLook& look)
+void DrawEonArmorGlow(BMD* model, const DrawLook& look)
 {
+    constexpr int Armor = Presentation::EonArmorMesh;
+    if (look.hiddenMesh == Armor)
+        return;
+
+    // The +15 item pass order is chrome4, metal, chrome, then the excellent glow.
+    constexpr Color Chrome4{1.f, 0.92f, 0.76f};
+    constexpr Color Metal{0.92f, 0.62f, 0.36f};
+    constexpr Color Chrome{1.f, 0.74f, 0.47f};
+    SetLight(model, Chrome4);
+    DrawMesh(model, Armor, look, RENDER_CHROME4 | RENDER_BRIGHT);
+    SetLight(model, Metal);
+    DrawMesh(model, Armor, look, RENDER_METAL | RENDER_BRIGHT);
+    SetLight(model, Chrome);
+    DrawMesh(model, Armor, look, RENDER_CHROME | RENDER_BRIGHT);
+    SetLight(model, Render::Items::Glow::ExcellentColor(WorldTime), look.alpha);
+    Render::Items::Glow::RenderExcellentGlowMesh(model, Armor, look, look.alpha);
+}
+
+void DrawEonBody(BMD* model, const DrawLook& look)
+{
+    constexpr Color BodyLightFloor{0.76f, 0.72f, 0.68f};
     constexpr Color CapeJade{0.27f, 0.91f, 0.58f};
     const LightScope restore(model);
-    model->LightEnable = false;
 
-    if (look.hiddenMesh != Presentation::EonArmorMesh)
-    {
-        SetLight(model, Render::Items::Glow::ExcellentColor(WorldTime), look.alpha);
-        Render::Items::Glow::RenderExcellentGlowMesh(model, Presentation::EonArmorMesh, look, look.alpha);
-    }
+    for (int axis = 0; axis < 3; ++axis)
+        model->BodyLight[axis] = std::max(model->BodyLight[axis], BodyLightFloor[axis]);
+    model->RenderBody(RENDER_TEXTURE, look.alpha, look.blendMesh, look.blendMeshLight, look.blendMeshU, look.blendMeshV,
+                      look.hiddenMesh);
+
+    model->LightEnable = false;
+    DrawEonArmorGlow(model, look);
 
     const float pulse = ShinePulse();
     SetLight(model, CapeJade, pulse);
@@ -132,11 +154,8 @@ void DrawEonEquipment(BMD* model, const DrawLook& look)
     if (g_pOption != nullptr && g_pOption->GetRenderLevel() == 0)
         return;
 
-    constexpr Color ArmorGold{0.67f, 0.42f, 0.20f};
     constexpr Color CapeGold{0.50f, 0.32f, 0.13f};
     const float sweep = 0.5f + 0.5f * std::sin(WorldTime * ExcellentPulseRate);
-    SetLight(model, ArmorGold, pulse);
-    DrawMesh(model, Presentation::EonArmorMesh, look, RENDER_CHROME4 | RENDER_BRIGHT);
     Color cape;
     for (int axis = 0; axis < 3; ++axis)
         cape[axis] = std::lerp(CapeJade[axis], CapeGold[axis], sweep);
@@ -188,9 +207,7 @@ bool DrawBody(BMD* model, const OBJECT* object, const DrawLook& look)
         if (look.hiddenMesh == -2 || look.alpha <= 0.f)
             return true;
 
-        model->RenderBody(RENDER_TEXTURE, look.alpha, look.blendMesh, look.blendMeshLight,
-                          look.blendMeshU, look.blendMeshV, look.hiddenMesh);
-        DrawEonEquipment(model, look);
+        DrawEonBody(model, look);
         return true;
     }
 

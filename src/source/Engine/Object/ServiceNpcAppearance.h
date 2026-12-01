@@ -15,7 +15,7 @@ bool HasTownHover(const CHARACTER* character);
 CHARACTER* CreateLeo(int key, unsigned char x, unsigned char y);
 CHARACTER* CreateAria(int key, unsigned char x, unsigned char y);
 void UpdateEonHover(CHARACTER& character);
-void ApplyEonCapeWind(const OBJECT& object, const BMD& model, vec34_t* bones);
+void ApplyEonPose(const OBJECT& object, const BMD& model, vec34_t* bones);
 bool HasDisplayWing(const CHARACTER* character);
 bool PrepareDisplayWing(CHARACTER* character);
 } // namespace Engine::Object::ServiceNpcs

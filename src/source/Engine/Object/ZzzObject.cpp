@@ -295,7 +295,7 @@ static float (*SampleDrawPose(const OBJECT* o, BMD* b, bool Translate, const Obj
     {
         b->Animation(BoneTransform, frame, o->PriorAnimationFrame, o->PriorAction, o->Angle, o->HeadAngle, false,
                      !Translate);
-        Engine::Object::ServiceNpcs::ApplyEonCapeWind(*o, *b, BoneTransform);
+        Engine::Object::ServiceNpcs::ApplyEonPose(*o, *b, BoneTransform);
         return BoneTransform;
     }
     const bool world = !Translate;
@@ -306,7 +306,7 @@ static float (*SampleDrawPose(const OBJECT* o, BMD* b, bool Translate, const Obj
     {
         bones = Engine::Object::Attachments::DrawBones();
         b->Animation(bones, frame, o->PriorAnimationFrame, o->PriorAction, o->Angle, o->HeadAngle, false, world);
-        Engine::Object::ServiceNpcs::ApplyEonCapeWind(*o, *b, bones);
+        Engine::Object::ServiceNpcs::ApplyEonPose(*o, *b, bones);
     }
     return bones;
 }

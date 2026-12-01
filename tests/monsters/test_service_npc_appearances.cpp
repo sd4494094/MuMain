@@ -525,6 +525,14 @@ TEST_CASE("Service NPC animation: Eon hovers and moves its cape with a fixed bas
     const int hem = model.FindBone("Eon Cape 3");
     REQUIRE(root >= 0);
     REQUIRE(hem >= 0);
+    const int leftFoot = model.FindBone("Bip01 L Foot");
+    const int rightFoot = model.FindBone("Bip01 R Foot");
+    const int leftToe = model.FindBone("Bip01 L Toe02");
+    const int rightToe = model.FindBone("Bip01 R Toe02");
+    REQUIRE(leftFoot >= 0);
+    REQUIRE(rightFoot >= 0);
+    REQUIRE(leftToe >= 0);
+    REQUIRE(rightToe >= 0);
 
     auto character = std::make_unique<CHARACTER>();
     auto bones = std::make_unique<vec34_t[]>(MAX_BONES);
@@ -560,6 +568,8 @@ TEST_CASE("Service NPC animation: Eon hovers and moves its cape with a fixed bas
     CHECK(bones[root][2][3] == doctest::Approx(capeRoot).epsilon(0.001));
     CHECK(bones[model.BoneHead][2][3] == doctest::Approx(headHeight));
     CHECK(std::abs(bones[hem][2][3] - hemHeight) > 5.f);
+    CHECK(bones[leftFoot][2][3] - bones[rightFoot][2][3] > 18.f);
+    CHECK(bones[leftToe][2][3] - bones[rightToe][2][3] > 12.f);
 
     model.BodyScale = object.Scale;
     VectorCopy(object.Position, model.BodyOrigin);
@@ -663,6 +673,19 @@ TEST_CASE("Service NPC rendering: Eon submits separate armor and cape highlights
         CHECK(hasPass(RENDER_TEXTURE | RENDER_BRIGHT));
         CHECK(hasPass(RENDER_CHROME4 | RENDER_BRIGHT));
     }
+    std::vector<int> armorPasses;
+    for (const auto& draw : recorder.draws)
+    {
+        if (draw.mesh != Presentation::EonArmorMesh)
+            continue;
+        armorPasses.push_back(draw.flags);
+        if (draw.flags == (RENDER_CHROME4 | RENDER_BRIGHT))
+            CHECK(draw.bodyLight[0] >= 0.95f);
+    }
+    const std::vector<int> expectedArmorPasses = {RENDER_TEXTURE, RENDER_CHROME4 | RENDER_BRIGHT,
+                                                 RENDER_METAL | RENDER_BRIGHT, RENDER_CHROME | RENDER_BRIGHT,
+                                                 RENDER_TEXTURE | RENDER_BRIGHT};
+    CHECK(armorPasses == expectedArmorPasses);
     CHECK(std::none_of(recorder.draws.begin(), recorder.draws.end(),
                        [](const auto& draw) { return draw.mesh == 1 && (draw.flags & RENDER_BRIGHT); }));
     CHECK(model.LightEnable);
