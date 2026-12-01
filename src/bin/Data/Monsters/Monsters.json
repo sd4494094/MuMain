@@ -45,7 +45,7 @@
     },
     {
       "number": 6,
-      "name": {"en": "LIch", "es": "Lich", "pt": "Liche", "zh-CN": "巫妖"},
+      "name": {"en": "LIch", "es": "Lich", "pt": "Liche", "zh-CN": "黑巫师"},
       "kind": "monster",
       "model": "MONSTER_MODEL_LICH",
       "soundSet": "LIch"
@@ -59,7 +59,7 @@
     },
     {
       "number": 8,
-      "name": {"en": "Poison Bull Fighter", "es": "Toro Luchador Venenoso", "pt": "Toureiro Venenoso", "zh-CN": "剧毒蛮牛怪"},
+      "name": {"en": "Poison Bull Fighter", "es": "Toro Luchador Venenoso", "pt": "Toureiro Venenoso", "zh-CN": "毒牛怪"},
       "kind": "monster",
       "model": "MONSTER_MODEL_BULL_FIGHTER",
       "soundSet": "Bull Fighter"
@@ -87,7 +87,7 @@
     },
     {
       "number": 12,
-      "name": {"en": "Larva", "es": "Larva", "pt": "Larva", "zh-CN": "毒虫（生魂广场）"},
+      "name": {"en": "Larva", "es": "Larva", "pt": "Larva", "zh-CN": "毒虫"},
       "kind": "monster",
       "model": "MONSTER_MODEL_LARVA",
       "soundSet": "Larva"
@@ -101,7 +101,7 @@
     },
     {
       "number": 14,
-      "name": {"en": "Skeleton", "es": "Esqueleto", "pt": "Esqueleto", "zh-CN": "骷髅"},
+      "name": {"en": "Skeleton", "es": "Esqueleto", "pt": "Esqueleto", "zh-CN": "骷髅兵"},
       "kind": "monster",
       "model": "player"
     },
@@ -113,7 +113,7 @@
     },
     {
       "number": 16,
-      "name": {"en": "Chief Skeleton Warrior", "es": "Jefe Guerrero Esqueleto", "pt": "Guerreiro Esqueleto Chefe", "zh-CN": "酋长骷髅兵"},
+      "name": {"en": "Chief Skeleton Warrior", "es": "Jefe Guerrero Esqueleto", "pt": "Guerreiro Esqueleto Chefe", "zh-CN": "骷髅战士"},
       "kind": "monster",
       "model": "player"
     },
@@ -307,7 +307,7 @@
     },
     {
       "number": 44,
-      "name": {"en": "Dragon", "es": "Dragón", "pt": "Dragão", "zh-CN": "龙"},
+      "name": {"en": "Dragon", "es": "Dragón", "pt": "Dragão", "zh-CN": "火龙王"},
       "kind": "monster",
       "model": "MONSTER_MODEL_DRAGON",
       "soundSet": "Red Dragon"
@@ -486,7 +486,7 @@
     },
     {
       "number": 70,
-      "name": {"en": "Queen Rainier", "es": "Reina Rainier", "pt": "Rainha Rainier", "zh-CN": "雷尼尔女王"},
+      "name": {"en": "Queen Rainier", "es": "Reina Rainier", "pt": "Rainha Rainier", "zh-CN": "风后"},
       "kind": "monster",
       "model": "MONSTER_MODEL_QUEEN_RAINER",
       "soundSet": "Queen Rainier"
@@ -549,7 +549,7 @@
     },
     {
       "number": 79,
-      "name": {"en": "Golden Derkon", "es": "Derkon Dorado", "pt": "Derkon dourado", "zh-CN": "金德肯"},
+      "name": {"en": "Golden Derkon", "es": "Derkon Dorado", "pt": "Derkon dourado", "zh-CN": "黄金火龙王"},
       "kind": "monster",
       "model": "MONSTER_MODEL_DRAGON",
       "soundSet": "Red Dragon"
@@ -570,7 +570,7 @@
     },
     {
       "number": 82,
-      "name": {"en": "Golden Tantalos", "es": "Tantalos Dorado", "pt": "Tântalo dourado", "zh-CN": "金色坦塔洛斯"},
+      "name": {"en": "Golden Tantalos", "es": "Tantalos Dorado", "pt": "Tântalo dourado", "zh-CN": "黄金破坏骑士"},
       "kind": "monster",
       "model": "MONSTER_MODEL_TANTALLOS",
       "soundSet": "Tantalos"
@@ -1592,7 +1592,7 @@
     },
     {
       "number": 226,
-      "name": {"en": "Trainer", "es": "Adiestrador", "pt": "Treinador", "zh-CN": "训练师"},
+      "name": {"en": "Trainer", "es": "Adiestrador", "pt": "Treinador", "zh-CN": "驯兽师"},
       "kind": "npc",
       "model": "MODEL_NPC_BREEDER"
     },
@@ -1604,13 +1604,13 @@
     },
     {
       "number": 230,
-      "name": {"en": "Wandering Merchant Alex", "es": "Mercader Errante Alex", "pt": "Alex, o Mercador itinerante", "zh-CN": "流浪商人艾利克斯"},
+      "name": {"en": "Wandering Merchant Alex", "es": "Mercader Errante Alex", "pt": "Alex, o Mercador itinerante", "zh-CN": "流浪商人阿莱斯"},
       "kind": "npc",
       "model": "MODEL_MERCHANT_MAN"
     },
     {
       "number": 231,
-      "name": {"en": "Thompson Kenel", "es": "Thompson Kenel", "pt": "Thompson Kenel", "zh-CN": "汤普森肯内尔"},
+      "name": {"en": "Thompson Kenel", "es": "Thompson Kenel", "pt": "Thompson Kenel", "zh-CN": "武器商人托姆绅"},
       "kind": "npc",
       "model": "MODEL_DEVIAS_TRADER"
     },
@@ -1635,7 +1635,7 @@
     },
     {
       "number": 235,
-      "name": {"en": "Sebina the Priest", "es": "Sebina la Sacerdotisa", "pt": "Sebina, a Madre", "zh-CN": "牧师塞比娜"},
+      "name": {"en": "Sebina the Priest", "es": "Sebina la Sacerdotisa", "pt": "Sebina, a Madre", "zh-CN": "圣导士塞维娜"},
       "kind": "npc",
       "model": "MODEL_NPC_SEVINA"
     },
@@ -1672,7 +1672,7 @@
     },
     {
       "number": 241,
-      "name": {"en": "Royal Guard Captain Lorence", "es": "Lorence Capitán Guardia Real", "pt": "Lorence, o Cap. da Guarda Real", "zh-CN": "皇家卫队队长洛伦斯"},
+      "name": {"en": "Royal Guard Captain Lorence", "es": "Lorence Capitán Guardia Real", "pt": "Lorence, o Cap. da Guarda Real", "zh-CN": "战盟使者罗兰斯"},
       "kind": "npc",
       "model": "MODEL_MASTER"
     },
@@ -1703,7 +1703,7 @@
     },
     {
       "number": 246,
-      "name": {"en": "Weapons Merchant Zienna", "es": "Mercader de Armas Zienna", "pt": "Zienna, a Mercadora de armas", "zh-CN": "武器商人齐耶娜"},
+      "name": {"en": "Weapons Merchant Zienna", "es": "Mercader de Armas Zienna", "pt": "Zienna, a Mercadora de armas", "zh-CN": "武器商人苏菲"},
       "kind": "npc",
       "model": "MODEL_SNOW_SMITH"
     },
@@ -1727,7 +1727,7 @@
     },
     {
       "number": 250,
-      "name": {"en": "Wandering Merchant", "es": "Mercader Errante", "pt": "Mercador itinerante", "zh-CN": "流浪商人"},
+      "name": {"en": "Wandering Merchant", "es": "Mercader Errante", "pt": "Mercador itinerante", "zh-CN": "流浪商人海罗德"},
       "kind": "npc",
       "model": "MODEL_MERCHANT_MAN"
     },
@@ -2048,7 +2048,7 @@
     },
     {
       "number": 294,
-      "name": {"en": "Ax Warrior", "es": "Guerrero Hachero", "pt": "Guerreiro do machado", "zh-CN": "斧战士"},
+      "name": {"en": "Ax Warrior", "es": "Guerrero Hachero", "pt": "Guerreiro do machado", "zh-CN": "巨斧战士"},
       "kind": "monster",
       "model": "MONSTER_MODEL_AXE_HERO"
     },
@@ -2172,7 +2172,7 @@
     },
     {
       "number": 313,
-      "name": {"en": "Werewolf", "es": "Hombre Lobo", "pt": "Lobisomem", "zh-CN": "狼人"},
+      "name": {"en": "Werewolf", "es": "Hombre Lobo", "pt": "Lobisomem", "zh-CN": "暗黑血狼人"},
       "kind": "monster",
       "model": "MONSTER_MODEL_WEREWOLF_HERO"
     },
@@ -2756,13 +2756,13 @@
     },
     {
       "number": 406,
-      "name": {"en": "Apostle Devin", "es": "Apóstol Devin", "pt": "Apóstolo Devin", "zh-CN": "使徒德文"},
+      "name": {"en": "Apostle Devin", "es": "Apóstol Devin", "pt": "Apóstolo Devin", "zh-CN": "弟子黛彬"},
       "kind": "npc",
       "model": "MODEL_NPC_DEVIN"
     },
     {
       "number": 407,
-      "name": {"en": "Werewolf Quarel", "es": "Hombre Lobo Quarel", "pt": "Lobisomem Quarel", "zh-CN": "狼人夸雷尔"},
+      "name": {"en": "Werewolf Quarel", "es": "Hombre Lobo Quarel", "pt": "Lobisomem Quarel", "zh-CN": "暗黑血狼人扩雷"},
       "kind": "npc",
       "model": "MODEL_NPC_QUARREL"
     },
@@ -3378,7 +3378,7 @@
     },
     {
       "number": 492,
-      "name": {"en": "Moss", "es": "Moss", "pt": "Moss", "zh-CN": "莫斯"},
+      "name": {"en": "Moss", "es": "Moss", "pt": "Moss", "zh-CN": "摩斯"},
       "kind": "npc",
       "model": "MODEL_GAMBLE_NPC_MOSS"
     },
@@ -3719,7 +3719,7 @@
     },
     {
       "number": 530,
-      "name": {"en": "Slaughterer", "es": "Descuartizador", "pt": "Matador", "zh-CN": "屠宰者"},
+      "name": {"en": "Slaughterer", "es": "Descuartizador", "pt": "Matador", "zh-CN": "屠夫"},
       "kind": "monster",
       "model": "MONSTER_MODEL_MAD_BUTCHER",
       "soundSet": "Slaughterer"

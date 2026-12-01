@@ -152,6 +152,35 @@ TEST_CASE("Shipped monster list: MuEx ladder monsters have their Chinese display
     CHECK(std::wstring(Data::Monsters::GetMonsterName(275)) == L"Kundun");
 }
 
+TEST_CASE("Shipped monster list: MuEx names agree with the server's Chinese names [data][monsters]")
+{
+    const auto loaded = Data::Monsters::LoadMonstersFile(ClientData / "Monsters" / "Monsters.json");
+    g_MonsterDatabase.Build(loaded.monsters, "zh-CN");
+
+    CHECK(std::wstring(Data::Monsters::GetMonsterName(6)) == L"黑巫师");
+    CHECK(std::wstring(Data::Monsters::GetMonsterName(8)) == L"毒牛怪");
+    CHECK(std::wstring(Data::Monsters::GetMonsterName(12)) == L"毒虫");
+    CHECK(std::wstring(Data::Monsters::GetMonsterName(14)) == L"骷髅兵");
+    CHECK(std::wstring(Data::Monsters::GetMonsterName(16)) == L"骷髅战士");
+    CHECK(std::wstring(Data::Monsters::GetMonsterName(44)) == L"火龙王");
+    CHECK(std::wstring(Data::Monsters::GetMonsterName(70)) == L"风后");
+    CHECK(std::wstring(Data::Monsters::GetMonsterName(79)) == L"黄金火龙王");
+    CHECK(std::wstring(Data::Monsters::GetMonsterName(82)) == L"黄金破坏骑士");
+    CHECK(std::wstring(Data::Monsters::GetMonsterName(226)) == L"驯兽师");
+    CHECK(std::wstring(Data::Monsters::GetMonsterName(230)) == L"流浪商人阿莱斯");
+    CHECK(std::wstring(Data::Monsters::GetMonsterName(231)) == L"武器商人托姆绅");
+    CHECK(std::wstring(Data::Monsters::GetMonsterName(235)) == L"圣导士塞维娜");
+    CHECK(std::wstring(Data::Monsters::GetMonsterName(241)) == L"战盟使者罗兰斯");
+    CHECK(std::wstring(Data::Monsters::GetMonsterName(246)) == L"武器商人苏菲");
+    CHECK(std::wstring(Data::Monsters::GetMonsterName(250)) == L"流浪商人海罗德");
+    CHECK(std::wstring(Data::Monsters::GetMonsterName(294)) == L"巨斧战士");
+    CHECK(std::wstring(Data::Monsters::GetMonsterName(313)) == L"暗黑血狼人");
+    CHECK(std::wstring(Data::Monsters::GetMonsterName(406)) == L"弟子黛彬");
+    CHECK(std::wstring(Data::Monsters::GetMonsterName(407)) == L"暗黑血狼人扩雷");
+    CHECK(std::wstring(Data::Monsters::GetMonsterName(492)) == L"摩斯");
+    CHECK(std::wstring(Data::Monsters::GetMonsterName(530)) == L"屠夫");
+}
+
 TEST_CASE("Shipped monster list: names are plain text, the Kalima gates too [data][monsters]")
 {
     const Data::Monsters::MonsterDataLoadResult loaded =
