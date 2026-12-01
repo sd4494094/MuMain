@@ -495,6 +495,9 @@ bool CMonkSystem::SetRageSkillAni(int _nSkill, OBJECT* _pObj)
     case AT_SKILL_DRAGON_KICK:
         SetAction(_pObj, PLAYER_SKILL_DRAGONKICK);
         return true;
+    case AT_SKILL_PHOENIX_SHOT:
+        SetAction(_pObj, PLAYER_SKILL_PHOENIX_SHOT);
+        return true;
     case AT_SKILL_ATT_UP_OURFORCES:
     case AT_SKILL_HP_UP_OURFORCES:
     case AT_SKILL_HP_UP_OURFORCES_STR:
