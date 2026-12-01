@@ -507,7 +507,7 @@ TEST_CASE("Service NPC bindings: Eon number 712 creates its declared model [serv
     CHECK(character->Object.CurrentAction == MONSTER01_STOP2);
 }
 
-TEST_CASE("Service NPC animation: Eon hovers and moves its cape with a fixed base pose [service-npc]")
+TEST_CASE("Service NPC animation: Eon flexes in the player hover loop and moves its cape [service-npc]")
 {
     namespace Presentation = Data::Monsters::ServiceNpcPresentation;
     MonsterRecorder::LoadScope load(0);
@@ -557,38 +557,64 @@ TEST_CASE("Service NPC animation: Eon hovers and moves its cape with a fixed bas
     const double savedTime = WorldTime;
     WorldTime = 0.0;
     sample();
-    const float firstHeight = object.Position[2];
     const float capeRoot = bones[root][2][3];
     const float hemHeight = bones[hem][2][3];
-    const float headHeight = bones[model.BoneHead][2][3];
     WorldTime = 620.0;
     sample();
     WorldTime = savedTime;
-
-    const float ground = RequestTerrainHeight(object.Position[0], object.Position[1]);
-    CHECK(firstHeight > ground + 40.f);
-    CHECK(object.Position[2] > firstHeight + 4.f);
     CHECK(bones[root][2][3] == doctest::Approx(capeRoot).epsilon(0.001));
-    CHECK(bones[model.BoneHead][2][3] == doctest::Approx(headHeight));
     CHECK(std::abs(bones[hem][2][3] - hemHeight) > 5.f);
-    CHECK(bones[leftFoot][2][3] - bones[rightFoot][2][3] > 18.f);
-    CHECK(bones[leftToe][2][3] - bones[rightToe][2][3] > 12.f);
 
+    const int pelvis = model.FindBone("Bip01 Pelvis");
+    const int leftHand = model.FindBone("Bip01 L Hand");
+    REQUIRE(pelvis >= 0);
+    REQUIRE(leftHand >= 0);
+    const int keyCount = model.Actions[MONSTER01_STOP2].NumAnimationKeys;
+    REQUIRE(keyCount >= 6);
+    object.PriorAction = MONSTER01_STOP2;
     model.BodyScale = object.Scale;
     VectorCopy(object.Position, model.BodyOrigin);
-    float lowest = std::numeric_limits<float>::max();
-    for (int i = 0; i < model.Meshs[Presentation::EonArmorMesh].NumVertices; ++i)
+    const float ground = RequestTerrainHeight(object.Position[0], object.Position[1]);
+    float firstLeftReach = 0.f;
+    float firstRightReach = 0.f;
+    float firstWrist = 0.f;
+    float firstPelvisHeight = 0.f;
+    for (int key = 0; key < keyCount; ++key)
     {
-        vec3_t point;
-        model.SkinVertex(Presentation::EonArmorMesh, i, bones.get(), true, 0.f, point);
-        lowest = std::min(lowest, point[2]);
-    }
-    CHECK(lowest > ground + 15.f);
+        object.AnimationFrame = object.PriorAnimationFrame = static_cast<float>(key);
+        Engine::Object::Pose::Build(&object, &model);
+        CHECK(bones[leftFoot][2][3] - bones[rightFoot][2][3] > 18.f);
+        CHECK(bones[leftToe][2][3] - bones[rightToe][2][3] > 12.f);
 
-    // MoveCharacter sets the model action before advancing it. At the end of
-    // each cycle the frame wraps while the character stays in its hover pose.
-    const int keyCount = model.Actions[MONSTER01_STOP2].NumAnimationKeys;
-    REQUIRE(keyCount > 1);
+        float lowest = std::numeric_limits<float>::max();
+        for (int vertex = 0; vertex < model.Meshs[Presentation::EonArmorMesh].NumVertices; ++vertex)
+        {
+            vec3_t point;
+            model.SkinVertex(Presentation::EonArmorMesh, vertex, bones.get(), true, 0.f, point);
+            lowest = std::min(lowest, point[2]);
+        }
+        CHECK(lowest > ground + 15.f);
+
+        const float leftReach = bones[leftFoot][1][3] - bones[pelvis][1][3];
+        const float rightReach = bones[rightFoot][1][3] - bones[pelvis][1][3];
+        const float wrist = bones[leftHand][0][3] - bones[pelvis][0][3];
+        if (key == 0)
+        {
+            firstLeftReach = leftReach;
+            firstRightReach = rightReach;
+            firstWrist = wrist;
+            firstPelvisHeight = bones[pelvis][2][3];
+        }
+        if (key == keyCount / 2)
+        {
+            CHECK(std::abs(leftReach - firstLeftReach) > 10.f);
+            CHECK(std::abs(rightReach - firstRightReach) > 4.f);
+            CHECK(std::abs(wrist - firstWrist) > 3.f);
+            CHECK(bones[pelvis][2][3] - firstPelvisHeight > 10.f);
+        }
+    }
+
+    // Exercise the action transition that runs when an in-game loop wraps.
     for (int cycle = 0; cycle < 3; ++cycle)
     {
         model.CurrentAction = object.CurrentAction;
@@ -664,7 +690,7 @@ public:
 };
 } // namespace
 
-TEST_CASE("Service NPC rendering: Eon renders only the +9 equipment reflections [service-npc]")
+TEST_CASE("Service NPC rendering: Eon uses scene-lit textures on its equipment [service-npc]")
 {
     namespace Presentation = Data::Monsters::ServiceNpcPresentation;
     MonsterRecorder::LoadScope load(0);
@@ -680,17 +706,13 @@ TEST_CASE("Service NPC rendering: Eon renders only the +9 equipment reflections 
     AriaDrawRecorder recorder;
 
     REQUIRE(Render::Characters::ServiceNpcRendering::DrawBody(&model, &object, look));
-    std::vector<int> armorPasses;
+    REQUIRE(recorder.draws.size() == Presentation::EonMeshCount);
     for (const auto& draw : recorder.draws)
     {
-        if (draw.mesh == Presentation::EonArmorMesh)
-            armorPasses.push_back(draw.flags);
-        else
-            CHECK(draw.flags == RENDER_TEXTURE);
+        CHECK(draw.flags == RENDER_TEXTURE);
+        CHECK(draw.lightEnable);
+        CHECK(draw.bodyLight[0] == doctest::Approx(0.2f));
     }
-    const std::vector<int> expectedArmorPasses = {RENDER_TEXTURE, RENDER_CHROME | RENDER_BRIGHT,
-                                                 RENDER_METAL | RENDER_BRIGHT};
-    CHECK(armorPasses == expectedArmorPasses);
     CHECK(model.LightEnable);
     CHECK(model.BodyLight[0] == doctest::Approx(0.2f));
 

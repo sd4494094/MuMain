@@ -1973,7 +1973,7 @@
       "slot": "MONSTER_MODEL_SERVICE_EON",
       "file": "Data/NPC/Eon/Eon.bmd",
       "textureFolders": ["NPC/Eon"],
-      "animations": {"stop1": 0.1, "stop2": 0.1},
+      "animations": {"stop1": 0.1, "stop2": 0.24},
       "headBone": 20,
       "boundingBox": {"min": [-68, -55, 0], "max": [68, 65, 225]},
       "linkBones": [28, 37]

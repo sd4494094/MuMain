@@ -19,9 +19,7 @@ namespace
 {
 constexpr int ShowcaseLevel = 15;
 constexpr float HoverBoundsHeight = 70.f;
-constexpr float EonHoverHeight = 58.f;
-constexpr float EonHoverAmplitude = 7.f;
-constexpr double EonHoverRate = 0.0022;
+constexpr float EonHoverHeight = 32.f;
 constexpr double EonCapeWaveRate = 0.0034;
 constexpr float EonCapeWaveLag = 0.92f;
 constexpr float EonCapePitch[] = {13.f, 21.f, 25.f};
@@ -56,34 +54,6 @@ void RotateBoneChain(std::span<vec34_t> chain, const vec3_t angles)
         std::memcpy(bone, result, sizeof(result));
     }
 }
-void PoseEonLegs(const BMD& model, vec34_t* bones)
-{
-    constexpr int LeftThigh = 3;
-    constexpr int RightThigh = 10;
-    constexpr int LegBones = 6;
-    constexpr int CalfOffset = 1;
-    constexpr int FootOffset = 2;
-    constexpr float LeftHipPitch = 34.f;
-    constexpr float LeftKneePitch = -86.f;
-    constexpr float LeftAnklePitch = -12.f;
-    constexpr float RightAnklePitch = 12.f;
-
-    if (model.NumBones < RightThigh + LegBones ||
-        std::string_view(model.Bones[LeftThigh].Name) != "Bip01 L Thigh" ||
-        std::string_view(model.Bones[RightThigh].Name) != "Bip01 R Thigh")
-        return;
-
-    const auto leftLeg = std::span<vec34_t>(bones + LeftThigh, LegBones);
-    const auto rightLeg = std::span<vec34_t>(bones + RightThigh, LegBones);
-    const vec3_t hip = {0.f, LeftHipPitch, 0.f};
-    const vec3_t knee = {0.f, LeftKneePitch, 0.f};
-    const vec3_t leftAnkle = {0.f, LeftAnklePitch, 0.f};
-    const vec3_t rightAnkle = {0.f, RightAnklePitch, 0.f};
-    RotateBoneChain(leftLeg, hip);
-    RotateBoneChain(leftLeg.subspan(CalfOffset), knee);
-    RotateBoneChain(leftLeg.subspan(FootOffset), leftAnkle);
-    RotateBoneChain(rightLeg.subspan(FootOffset), rightAnkle);
-}
 
 constexpr unsigned char ShowcaseExcellentFlags = 0x3F;
 // These are cosmetic client parts. No item is created in a player's inventory.
@@ -113,8 +83,8 @@ void UpdateEonHover(CHARACTER& character)
         return;
 
     const float ground = RequestTerrainHeight(object.Position[0], object.Position[1]);
-    const float bob = EonHoverAmplitude * std::sin(WorldTime * EonHoverRate);
-    object.Position[2] = ground + object.Scale * (EonHoverHeight + bob);
+    // The hovering clip supplies the bob. The cape wind still changes between identical clip poses.
+    object.Position[2] = ground + object.Scale * EonHoverHeight;
     Engine::Object::Pose::Invalidate(&object);
 }
 
@@ -123,9 +93,6 @@ void ApplyEonPose(const OBJECT& object, const BMD& model, vec34_t* bones)
     if (object.Type != Data::Monsters::ServiceNpcPresentation::EonBodyModel || object.Kind != KIND_NPC ||
         bones == nullptr || model.Bones == nullptr)
         return;
-
-    if (object.CurrentAction == MONSTER01_STOP2)
-        PoseEonLegs(model, bones);
 
     if (model.NumBones < EonCapeRoot + std::ssize(EonCapeBones))
         return;

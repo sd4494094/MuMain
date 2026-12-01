@@ -112,28 +112,6 @@ void DrawArmorShine(BMD* model, const DrawLook& look)
     DrawMesh(model, GemMesh, look, RENDER_TEXTURE | RENDER_BRIGHT);
 }
 
-void DrawEonBody(BMD* model, const DrawLook& look)
-{
-    constexpr int Armor = Presentation::EonArmorMesh;
-    constexpr int ChromeQuality = 1;
-    constexpr int MetalQuality = 2;
-    constexpr Color ArmorReflection{0.94f, 0.57f, 0.34f};
-
-    model->RenderBody(RENDER_TEXTURE, look.alpha, look.blendMesh, look.blendMeshLight, look.blendMeshU, look.blendMeshV,
-                      look.hiddenMesh);
-
-    const int quality = g_pOption != nullptr ? g_pOption->GetRenderLevel() : EnhancedQuality;
-    if (look.hiddenMesh == Armor || quality < ChromeQuality)
-        return;
-
-    const LightScope restore(model);
-    model->LightEnable = false;
-    SetLight(model, ArmorReflection, look.alpha);
-    DrawMesh(model, Armor, look, RENDER_CHROME | RENDER_BRIGHT);
-    if (quality >= MetalQuality)
-        DrawMesh(model, Armor, look, RENDER_METAL | RENDER_BRIGHT);
-}
-
 void DrawWingLayer(BMD* model, const DrawLook& look, const Color& color, int flags)
 {
     SetLight(model, color, ShinePulse());
@@ -178,7 +156,8 @@ bool DrawBody(BMD* model, const OBJECT* object, const DrawLook& look)
         if (look.hiddenMesh == -2 || look.alpha <= 0.f)
             return true;
 
-        DrawEonBody(model, look);
+        model->RenderBody(RENDER_TEXTURE, look.alpha, look.blendMesh, look.blendMeshLight,
+                          look.blendMeshU, look.blendMeshV, look.hiddenMesh);
         return true;
     }
 
