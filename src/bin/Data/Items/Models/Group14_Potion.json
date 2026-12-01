@@ -2113,27 +2113,52 @@
     {
       "number": 301,
       "file": "Data/Item/Ghosthorse_item_shield.bmd",
-      "textureFolders": ["Item/Texture"]
+      "textureFolders": ["Item/Texture"],
+      "inventory": {
+        "anchor": [0.5, 0.5],
+        "rotation": [-90, 0, 0],
+        "scale": 0.0019275
+      }
     },
     {
       "number": 302,
       "file": "Data/Item/hs_2GuadianiceD.bmd",
-      "textureFolders": ["Item/Texture"]
+      "textureFolders": ["Item/Texture"],
+      "inventory": {
+        "anchor": [0.5, 0.5],
+        "rotation": [-90, 0, 0],
+        "scale": 0.0033275
+      }
     },
     {
       "number": 303,
       "file": "Data/Item/hs_3Guadianice.bmd",
-      "textureFolders": ["Item/Texture"]
+      "textureFolders": ["Item/Texture"],
+      "inventory": {
+        "anchor": [0.5, 0.5],
+        "rotation": [-90, 0, 0],
+        "scale": 0.00324
+      }
     },
     {
       "number": 304,
       "file": "Data/Item/tail_inzangmdle.bmd",
-      "textureFolders": ["Item/Texture"]
+      "textureFolders": ["Item/Texture"],
+      "inventory": {
+        "anchor": [0.5, 0.5],
+        "rotation": [-90, 0, 0],
+        "scale": 0.000395
+      }
     },
     {
       "number": 305,
       "file": "Data/Item/urseal.bmd",
-      "textureFolders": ["Item/Texture"]
+      "textureFolders": ["Item/Texture"],
+      "inventory": {
+        "anchor": [0.5, 0.5],
+        "rotation": [-90, 0, 0],
+        "scale": 0.00324999
+      }
     }
   ]
 }

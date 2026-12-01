@@ -1744,32 +1744,62 @@
     {
       "number": 300,
       "file": "Data/Item/GarudaFlame.bmd",
-      "textureFolders": ["Item/Texture"]
+      "textureFolders": ["Item/Texture"],
+      "inventory": {
+        "anchor": [0.5, 0.5],
+        "rotation": [270, 0, 0],
+        "scale": 0.0028
+      }
     },
     {
       "number": 302,
       "file": "Data/Item/goldarms01.bmd",
-      "textureFolders": ["Item/Texture"]
+      "textureFolders": ["Item/Texture"],
+      "inventory": {
+        "anchor": [0.5, 0.5],
+        "rotation": [270, 0, 0],
+        "scale": 0.002
+      }
     },
     {
       "number": 303,
       "file": "Data/Item/wingcore_feather.bmd",
-      "textureFolders": ["Item/Texture"]
+      "textureFolders": ["Item/Texture"],
+      "inventory": {
+        "anchor": [0.5, 0.5],
+        "rotation": [-90, 0, -23.58],
+        "scale": 0.00363
+      }
     },
     {
       "number": 304,
       "file": "Data/Item/purewingcorepaper.bmd",
-      "textureFolders": ["Item/Texture"]
+      "textureFolders": ["Item/Texture"],
+      "inventory": {
+        "anchor": [0.5, 0.741],
+        "rotation": [-90, -16.74, 0],
+        "scale": 0.002
+      }
     },
     {
       "number": 308,
       "file": "Data/Item/hs_WingsRelic4th.bmd",
-      "textureFolders": ["Item/Texture"]
+      "textureFolders": ["Item/Texture"],
+      "inventory": {
+        "anchor": [0.5, 0.5],
+        "rotation": [-90, 10, 30],
+        "scale": 0.0015
+      }
     },
     {
       "number": 309,
       "file": "Data/Item/WingsRelic5th.bmd",
-      "textureFolders": ["Item/Texture"]
+      "textureFolders": ["Item/Texture"],
+      "inventory": {
+        "anchor": [0.5, 0.5],
+        "rotation": [-90, 10, 30],
+        "scale": 0.0015
+      }
     }
   ]
 }
