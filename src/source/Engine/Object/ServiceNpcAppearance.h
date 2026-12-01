@@ -1,8 +1,11 @@
 #pragma once
 
 #include "Core/Globals/_enum.h"
+#include "Core/Math/ZzzMathLib.h"
 
+class BMD;
 class CHARACTER;
+class OBJECT;
 
 namespace Engine::Object::ServiceNpcs
 {
@@ -11,6 +14,8 @@ CHARACTER* Create(int key, EMonsterModelType model, unsigned char x, unsigned ch
 bool HasTownHover(const CHARACTER* character);
 CHARACTER* CreateLeo(int key, unsigned char x, unsigned char y);
 CHARACTER* CreateAria(int key, unsigned char x, unsigned char y);
+void UpdateEonHover(CHARACTER& character);
+void ApplyEonCapeWind(const OBJECT& object, const BMD& model, vec34_t* bones);
 bool HasDisplayWing(const CHARACTER* character);
 bool PrepareDisplayWing(CHARACTER* character);
 } // namespace Engine::Object::ServiceNpcs

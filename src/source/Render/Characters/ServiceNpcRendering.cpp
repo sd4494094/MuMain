@@ -3,6 +3,7 @@
 #include "ServiceNpcRendering.h"
 
 #include "Data/GameData/MonsterData/ServiceNpcPresentation.h"
+#include "Render/Items/ItemGlow.h"
 #include "Render/Models/ZzzBMD.h"
 #include "UI/Core/WindowSystem.h"
 #include "UI/Options/OptionWindow.h"
@@ -114,15 +115,17 @@ void DrawArmorShine(BMD* model, const DrawLook& look)
 
 void DrawEonEquipment(BMD* model, const DrawLook& look)
 {
-    constexpr Color ArmorBronze{0.92f, 0.53f, 0.21f};
     constexpr Color CapeJade{0.27f, 0.91f, 0.58f};
     const LightScope restore(model);
     model->LightEnable = false;
 
-    // The textured additive passes retain the armor and cloth patterns and work without bloom.
+    if (look.hiddenMesh != Presentation::EonArmorMesh)
+    {
+        SetLight(model, Render::Items::Glow::ExcellentColor(WorldTime), look.alpha);
+        Render::Items::Glow::RenderExcellentGlowMesh(model, Presentation::EonArmorMesh, look, look.alpha);
+    }
+
     const float pulse = ShinePulse();
-    SetLight(model, ArmorBronze, pulse);
-    DrawMesh(model, Presentation::EonArmorMesh, look, RENDER_TEXTURE | RENDER_BRIGHT);
     SetLight(model, CapeJade, pulse);
     DrawMesh(model, Presentation::EonCapeMesh, look, RENDER_TEXTURE | RENDER_BRIGHT);
 

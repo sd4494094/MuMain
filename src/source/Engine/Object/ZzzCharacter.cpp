@@ -6398,6 +6398,7 @@ void MoveCharacterClient(CHARACTER* cc)
 
         MoveMonsterClient(cc, co);
         MoveCharacter(cc, co);
+        Engine::Object::ServiceNpcs::UpdateEonHover(*cc);
         MoveCharacterVisual(cc, co);
 
         battleCastle::MoveBattleCastleMonster(cc, co);

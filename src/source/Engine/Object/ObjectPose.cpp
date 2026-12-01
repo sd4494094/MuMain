@@ -2,6 +2,7 @@
 
 #include "Engine/Object/ObjectPose.h"
 
+#include "Engine/Object/ServiceNpcAppearance.h"
 #include "Render/Models/ZzzBMD.h"
 
 namespace
@@ -18,6 +19,7 @@ void Build(OBJECT* o, BMD* model)
 {
     model->Animation(o->BoneTransform, o->AnimationFrame, o->PriorAnimationFrame, o->PriorAction, o->Angle,
                      o->HeadAngle, false, false, nullptr, o->CurrentAction);
+    ServiceNpcs::ApplyEonCapeWind(*o, *model, o->BoneTransform);
     Record(o, model, false);
 }
 
@@ -69,6 +71,7 @@ float (*World(OBJECT* o, BMD* model))[3][4]
     {
         model->Animation(o->BoneTransform, o->AnimationFrame, o->PriorAnimationFrame, o->PriorAction, o->Angle,
                          o->HeadAngle, false, true, nullptr, o->CurrentAction);
+        ServiceNpcs::ApplyEonCapeWind(*o, *model, o->BoneTransform);
         Record(o, model, true);
     }
     return o->BoneTransform;

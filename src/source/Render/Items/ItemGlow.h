@@ -40,6 +40,9 @@ void RenderGlow(BMD* b, const OBJECT* o, DrawLook& look, int modelType, float al
 // Draws the shine of items +11 and up, or the glow of ancient items.
 void RenderShine(BMD* b, const OBJECT* o, DrawLook& look, int modelType, float alpha, int renderType, int texture);
 
+Color ExcellentColor(double time);
+void RenderExcellentGlowMesh(BMD* model, int mesh, const DrawLook& look, float alpha);
+
 // Draws the excellent glow of the model.
 void RenderExcellentGlow(BMD* b, const OBJECT* o, DrawLook& look, int modelType, float alpha);
 } // namespace Render::Items::Glow

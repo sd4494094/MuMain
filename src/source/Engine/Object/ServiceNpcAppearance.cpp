@@ -3,14 +3,59 @@
 #include "ServiceNpcAppearance.h"
 #include "Data/GameData/MonsterData/ServiceNpcPresentation.h"
 #include "Engine/AI/ZzzAI.h"
-
+#include "Engine/Object/ObjectPose.h"
 #include "Engine/Object/ZzzCharacter.h"
 #include "Engine/Object/ZzzOpenData.h"
+#include "Engine/Physics/PhysicsManager.h"
+#include "Render/Terrain/ZzzLodTerrain.h"
+
+#include <algorithm>
+#include <cmath>
+#include <cstring>
+#include <span>
+#include <string_view>
 
 namespace
 {
 constexpr int ShowcaseLevel = 15;
 constexpr float HoverBoundsHeight = 70.f;
+constexpr float EonHoverHeight = 58.f;
+constexpr float EonHoverAmplitude = 7.f;
+constexpr double EonHoverRate = 0.0022;
+constexpr double EonCapeWaveRate = 0.0034;
+constexpr float EonCapeWaveLag = 0.92f;
+constexpr float EonCapePitch[] = {13.f, 21.f, 25.f};
+constexpr float EonCapeTwist[] = {5.f, 8.f, 11.f};
+constexpr float EonCapeWindPitch = 20.f;
+constexpr int EonCapeRoot = 60;
+constexpr std::string_view EonCapeBones[] = {"Eon Cape 1", "Eon Cape 2", "Eon Cape 3"};
+
+void BendCape(std::span<vec34_t> chain, const vec3_t angles)
+{
+    const auto& root = chain.front();
+    vec34_t rotation, inverse{}, turnedRoot, bend;
+    AngleMatrix(angles, rotation);
+
+    // Model-space bones are unscaled. World-space bones have a uniform scale.
+    const float scaleSquared = VectorDotProduct(root[0], root[0]);
+    if (scaleSquared <= 0.f)
+        return;
+    const vec3_t pivot = {root[0][3], root[1][3], root[2][3]};
+    for (int row = 0; row < 3; ++row)
+    {
+        for (int column = 0; column < 3; ++column)
+            inverse[row][column] = root[column][row] / scaleSquared;
+        inverse[row][3] = -VectorDotProduct(inverse[row], pivot);
+    }
+    R_ConcatTransforms(root, rotation, turnedRoot);
+    R_ConcatTransforms(turnedRoot, inverse, bend);
+    for (auto& bone : chain)
+    {
+        vec34_t result;
+        R_ConcatTransforms(bend, bone, result);
+        std::memcpy(bone, result, sizeof(result));
+    }
+}
 constexpr unsigned char ShowcaseExcellentFlags = 0x3F;
 // These are cosmetic client parts. No item is created in a player's inventory.
 void EquipShowcasePart(PART_t& part, int model)
@@ -31,6 +76,45 @@ CHARACTER* Create(int key, EMonsterModelType model, unsigned char x, unsigned ch
     character->NotRotateOnMagicHit = true;
     return character;
 }
+void UpdateEonHover(CHARACTER& character)
+{
+    OBJECT& object = character.Object;
+    if (object.Type != Data::Monsters::ServiceNpcPresentation::EonBodyModel || object.Kind != KIND_NPC ||
+        character.MonsterIndex != MONSTER_MARTIAL_EMPEROR_EON || character.Dead)
+        return;
+
+    const float ground = RequestTerrainHeight(object.Position[0], object.Position[1]);
+    const float bob = EonHoverAmplitude * std::sin(WorldTime * EonHoverRate);
+    object.Position[2] = ground + object.Scale * (EonHoverHeight + bob);
+    Engine::Object::Pose::Invalidate(&object);
+}
+
+void ApplyEonCapeWind(const OBJECT& object, const BMD& model, vec34_t* bones)
+{
+    if (object.Type != Data::Monsters::ServiceNpcPresentation::EonBodyModel || object.Kind != KIND_NPC ||
+        bones == nullptr || model.Bones == nullptr || model.NumBones < EonCapeRoot + std::ssize(EonCapeBones))
+        return;
+
+    // The same environment wind used by player cloth drives the private cape rig in both model formats.
+    const float wind = std::clamp(CPhysicsManager::s_fWind, 0.f, 1.f);
+    const float wave = static_cast<float>(WorldTime * EonCapeWaveRate);
+    const auto cape = std::span<vec34_t>(bones + EonCapeRoot, std::size(EonCapeBones));
+    for (std::size_t joint = 0; joint < cape.size(); ++joint)
+    {
+        const auto& bone = model.Bones[EonCapeRoot + joint];
+        if (bone.Dummy || std::string_view(bone.Name, strnlen(bone.Name, sizeof(bone.Name))) != EonCapeBones[joint])
+            return;
+    }
+    const float windPitch = EonCapeWindPitch * wind / static_cast<float>(cape.size());
+    for (std::size_t joint = 0; joint < cape.size(); ++joint)
+    {
+        const float phase = wave - static_cast<float>(joint) * EonCapeWaveLag;
+        const vec3_t angles = {windPitch + EonCapePitch[joint] * std::sin(phase),
+                              EonCapeTwist[joint] * std::cos(phase), 0.f};
+        BendCape(cape.subspan(joint), angles);
+    }
+}
+
 bool HasTownHover(const CHARACTER* character)
 {
     return character->Object.Kind == KIND_NPC && character->MonsterIndex == MONSTER_LEO_THE_HELPER;

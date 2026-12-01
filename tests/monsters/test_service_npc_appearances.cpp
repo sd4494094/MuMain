@@ -12,6 +12,7 @@
 
 #include "Core/Globals/_enum.h"
 #include "Data/GameData/MonsterData/MonsterModelSlots.h"
+#include "Data/DataHandler/ModelData/ModelFileDataHandler.h"
 #include "Data/DataHandler/MonsterData/MonsterJsonStorage.h"
 #include "Engine/Object/ZzzOpenData.h"
 #include "Engine/Object/ZzzCharacter.h"
@@ -26,6 +27,7 @@
 #include "../data/ItemModelDatabaseScope.h"
 #include "Data/DataHandler/LoadData.h"
 #include "Render/Models/ZzzBMD.h"
+#include "Render/Terrain/ZzzLodTerrain.h"
 
 #include <doctest.h>
 #include <algorithm>
@@ -502,6 +504,76 @@ TEST_CASE("Service NPC bindings: Eon number 712 creates its declared model [serv
     CHECK(character->Object.CurrentAction == MONSTER01_STOP2);
 }
 
+TEST_CASE("Service NPC animation: Eon hovers and moves its cape with a fixed base pose [service-npc]")
+{
+    namespace Presentation = Data::Monsters::ServiceNpcPresentation;
+    MonsterRecorder::LoadScope load(0);
+    load.Run([] { OpenMonsterModel(MONSTER_MODEL_SERVICE_EON); });
+    BMD& model = Models[EonSlot];
+    SUBCASE("native BMD")
+    {
+        CHECK(model.NumMeshs == Presentation::EonMeshCount);
+    }
+    SUBCASE("configured GLB")
+    {
+        const auto files = Data::Models::ReadModelFileTable(nullptr, MonsterRecorder::ClientFolder() / "Data");
+        REQUIRE(Data::Models::ApplyModelFile(model, EonSlot, files));
+        model.BoneHead = model.FindBone("Bip01 Head");
+        CHECK(model.NumMeshs == Presentation::EonMeshCount);
+    }
+    const int root = model.FindBone("Eon Cape 1");
+    const int hem = model.FindBone("Eon Cape 3");
+    REQUIRE(root >= 0);
+    REQUIRE(hem >= 0);
+
+    auto character = std::make_unique<CHARACTER>();
+    auto bones = std::make_unique<vec34_t[]>(MAX_BONES);
+    OBJECT& object = character->Object;
+    object.Type = EonSlot;
+    object.Kind = KIND_NPC;
+    object.Scale = 1.f;
+    object.CurrentAction = MONSTER01_STOP2;
+    object.BoneTransform = bones.get();
+    character->MonsterIndex = MONSTER_MARTIAL_EMPEROR_EON;
+    Vector(14500.f, 13900.f, 10.f, object.Position);
+
+    const auto sample = [&]
+    {
+        Engine::Object::ServiceNpcs::UpdateEonHover(*character);
+        Engine::Object::Pose::Build(&object, &model);
+    };
+    REQUIRE(model.BoneHead >= 0);
+    const double savedTime = WorldTime;
+    WorldTime = 0.0;
+    sample();
+    const float firstHeight = object.Position[2];
+    const float capeRoot = bones[root][2][3];
+    const float hemHeight = bones[hem][2][3];
+    const float headHeight = bones[model.BoneHead][2][3];
+    WorldTime = 620.0;
+    sample();
+    WorldTime = savedTime;
+
+    const float ground = RequestTerrainHeight(object.Position[0], object.Position[1]);
+    CHECK(firstHeight > ground + 40.f);
+    CHECK(object.Position[2] > firstHeight + 4.f);
+    CHECK(bones[root][2][3] == doctest::Approx(capeRoot).epsilon(0.001));
+    CHECK(bones[model.BoneHead][2][3] == doctest::Approx(headHeight));
+    CHECK(std::abs(bones[hem][2][3] - hemHeight) > 5.f);
+
+    model.BodyScale = object.Scale;
+    VectorCopy(object.Position, model.BodyOrigin);
+    float lowest = std::numeric_limits<float>::max();
+    for (int i = 0; i < model.Meshs[Presentation::EonArmorMesh].NumVertices; ++i)
+    {
+        vec3_t point;
+        model.SkinVertex(Presentation::EonArmorMesh, i, bones.get(), true, 0.f, point);
+        lowest = std::min(lowest, point[2]);
+    }
+    CHECK(lowest > ground + 15.f);
+    object.BoneTransform = nullptr;
+}
+
 TEST_CASE("Service NPC effects: Eon emits its aura only for NPC 712 [service-npc]")
 {
     auto character = std::make_unique<CHARACTER>();
@@ -595,6 +667,26 @@ TEST_CASE("Service NPC rendering: Eon submits separate armor and cape highlights
                        [](const auto& draw) { return draw.mesh == 1 && (draw.flags & RENDER_BRIGHT); }));
     CHECK(model.LightEnable);
     CHECK(model.BodyLight[0] == doctest::Approx(0.2f));
+
+    const double savedTime = WorldTime;
+    for (const double time : {785.398, 2356.194})
+    {
+        recorder.draws.clear();
+        WorldTime = time;
+        const bool drawn = Render::Characters::ServiceNpcRendering::DrawBody(&model, &object, look);
+        WorldTime = savedTime;
+        REQUIRE(drawn);
+        const auto armorGlow = std::find_if(recorder.draws.begin(), recorder.draws.end(),
+                                          [](const auto& draw)
+                                          {
+                                              return draw.mesh == Presentation::EonArmorMesh &&
+                                                     draw.flags == (RENDER_TEXTURE | RENDER_BRIGHT);
+                                          });
+        REQUIRE(armorGlow != recorder.draws.end());
+        const auto color = Render::Items::Glow::ExcellentColor(time);
+        for (int axis = 0; axis < 3; ++axis)
+            CHECK(armorGlow->bodyLight[axis] == doctest::Approx(color[axis]));
+    }
 
     recorder.draws.clear();
     look.hiddenMesh = Presentation::EonCapeMesh;

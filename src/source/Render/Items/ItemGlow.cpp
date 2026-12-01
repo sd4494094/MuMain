@@ -10,6 +10,7 @@
 #include "Render/Models/ZzzBMD.h"
 
 #include <algorithm>
+#include <cmath>
 
 namespace Render::Items::Glow
 {
@@ -171,6 +172,19 @@ void RenderShine(BMD* b, const OBJECT* o, DrawLook& look, int modelType, float a
     RenderMeshes(b, o, look, Get(modelType).shineMeshes, alpha, renderType, texture);
 }
 
+Color ExcellentColor(double time)
+{
+    constexpr float CycleRate = 0.002f;
+    const float intensity = std::sin(static_cast<float>(time * CycleRate)) * 0.5f + 0.5f;
+    return {intensity, intensity * 0.3f, 1.f - intensity};
+}
+
+void RenderExcellentGlowMesh(BMD* model, int mesh, const DrawLook& look, float alpha)
+{
+    model->RenderMesh(mesh, ExcellentGlowRenderType, alpha, look.blendMesh, look.blendMeshLight, look.blendMeshU,
+                      look.blendMeshV);
+}
+
 void RenderExcellentGlow(BMD* b, const OBJECT* o, DrawLook& look, int modelType, float alpha)
 {
     if (IsPhoenixSoulInventoryModel(modelType))
@@ -191,8 +205,7 @@ void RenderExcellentGlow(BMD* b, const OBJECT* o, DrawLook& look, int modelType,
 
     if (mesh)
     {
-        b->RenderMesh(*mesh, ExcellentGlowRenderType, alpha, look.blendMesh, look.blendMeshLight, look.blendMeshU,
-                      look.blendMeshV);
+        RenderExcellentGlowMesh(b, *mesh, look, alpha);
         return;
     }
     b->RenderBody(ExcellentGlowRenderType, alpha, look.blendMesh, look.blendMeshLight, look.blendMeshU,

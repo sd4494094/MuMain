@@ -4,6 +4,7 @@
 #include "Render/Characters/ServiceNpcHalo.h"
 #include "Camera/CameraState.h"
 #include "Render/Characters/ServiceNpcRendering.h"
+#include "Engine/Object/ServiceNpcAppearance.h"
 #include "Data/DataHandler/DataFileIO.h"
 #include "Core/Utilities/FileHandle.h"
 #include "Core/Utilities/Random.h"
@@ -294,6 +295,7 @@ static float (*SampleDrawPose(const OBJECT* o, BMD* b, bool Translate, const Obj
     {
         b->Animation(BoneTransform, frame, o->PriorAnimationFrame, o->PriorAction, o->Angle, o->HeadAngle, false,
                      !Translate);
+        Engine::Object::ServiceNpcs::ApplyEonCapeWind(*o, *b, BoneTransform);
         return BoneTransform;
     }
     const bool world = !Translate;
@@ -304,6 +306,7 @@ static float (*SampleDrawPose(const OBJECT* o, BMD* b, bool Translate, const Obj
     {
         bones = Engine::Object::Attachments::DrawBones();
         b->Animation(bones, frame, o->PriorAnimationFrame, o->PriorAction, o->Angle, o->HeadAngle, false, world);
+        Engine::Object::ServiceNpcs::ApplyEonCapeWind(*o, *b, bones);
     }
     return bones;
 }
@@ -7902,8 +7905,8 @@ void RenderPartObjectEffect(const OBJECT* o, int Type, const vec3_t Light, float
         {
             if ((ExcellentFlags & 63) > 0 && Render::Items::Glow::HasExcellentGlow(o->Type))
             {
-                Luminosity = sinf(WorldTime * 0.002f) * 0.5f + 0.5f;
-                Vector(Luminosity, Luminosity * 0.3f, 1.f - Luminosity, b->BodyLight);
+                const auto color = Render::Items::Glow::ExcellentColor(WorldTime);
+                VectorCopy(color.data(), b->BodyLight);
                 Alpha = 1.f;
                 Render::Items::Glow::RenderExcellentGlow(b, o, look, Type, Alpha);
             }
