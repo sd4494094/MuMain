@@ -714,7 +714,8 @@ TEST_CASE("Service NPC rendering: Eon uses a soft specular highlight on its armo
     REQUIRE(recorder.draws.size() == Presentation::EonMeshCount);
     for (const auto& draw : recorder.draws)
     {
-        CHECK(draw.flags == RENDER_TEXTURE);
+        const bool isCape = draw.mesh == Presentation::EonCapeMesh;
+        CHECK(draw.flags == (isCape ? RENDER_TEXTURE | RENDER_TWOSIDED : RENDER_TEXTURE));
         CHECK(draw.lightEnable);
         if (draw.mesh == Presentation::EonArmorMesh)
         {
@@ -726,8 +727,8 @@ TEST_CASE("Service NPC rendering: Eon uses a soft specular highlight on its armo
         {
             CHECK(draw.specularStrength == 0.f);
         }
-        if (draw.mesh == Presentation::EonCapeMesh)
-            CHECK(draw.bodyLight[0] == doctest::Approx(0.2f));
+        if (isCape)
+            CHECK(draw.bodyLight[0] == doctest::Approx(0.6f));
     }
     CHECK(model.LightEnable);
     CHECK(model.SpecularStrength == 0.f);

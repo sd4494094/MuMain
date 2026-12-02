@@ -118,14 +118,15 @@ void DrawArmorShine(BMD* model, const DrawLook& look)
 void DrawEonBody(BMD* model, const DrawLook& look)
 {
     constexpr Color BodyLightFloor{0.68f, 0.66f, 0.63f};
+    constexpr Color CapeLightFloor{0.60f, 0.60f, 0.60f};
     constexpr float ArmorSpecular = 0.38f;
     const LightScope restore(model);
     Color bodyFill;
-    Color sceneLight;
+    Color capeFill;
     for (int axis = 0; axis < 3; ++axis)
     {
-        sceneLight[axis] = model->BodyLight[axis];
-        bodyFill[axis] = std::max(sceneLight[axis], BodyLightFloor[axis]);
+        bodyFill[axis] = std::max(model->BodyLight[axis], BodyLightFloor[axis]);
+        capeFill[axis] = std::max(model->BodyLight[axis], CapeLightFloor[axis]);
     }
 
     model->BeginRender(look.alpha);
@@ -134,10 +135,12 @@ void DrawEonBody(BMD* model, const DrawLook& look)
         if (model->IsMeshHidden(mesh, look.hiddenMesh))
             continue;
 
-        // The opaque body shares its atlas with the face. Hair and fabric keep a matte response.
+        // The cape is a single sheet, with its reverse visible from the front.
+        const bool isCape = mesh == Presentation::EonCapeMesh;
         model->SpecularStrength = mesh == Presentation::EonArmorMesh ? ArmorSpecular : 0.f;
-        SetLight(model, mesh == Presentation::EonCapeMesh ? sceneLight : bodyFill);
-        model->RenderScriptedMesh(mesh, RENDER_TEXTURE, look.alpha, look.blendMesh, look.blendMeshLight,
+        SetLight(model, isCape ? capeFill : bodyFill);
+        const int flags = isCape ? RENDER_TEXTURE | RENDER_TWOSIDED : RENDER_TEXTURE;
+        model->RenderScriptedMesh(mesh, flags, look.alpha, look.blendMesh, look.blendMeshLight,
                                   look.blendMeshU, look.blendMeshV, -1);
     }
     model->EndRender();
