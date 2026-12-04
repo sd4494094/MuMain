@@ -1037,7 +1037,7 @@
         "de": "Umhang der Unsichtbarkeit",
         "es": "Manto de Invisibilidad",
         "pt": "Manto da invisibilidade",
-        "zh-CN": "隐形披风"
+        "zh-CN": "透明披风"
       },
       "description": [
         {
@@ -2616,7 +2616,7 @@
         "de": "Elite-Skelett-Verwandlungsring",
         "es": "Aro Esqueleto Traslado Élite",
         "pt": "Anel Esqueleto Transf. Acel.",
-        "zh-CN": "精英骷髅变身戒指"
+        "zh-CN": "骷髅战士变身指环"
       },
       "tags": ["transformationRing"],
       "description": [
@@ -2734,7 +2734,7 @@
         "de": "Weihnachts-Verwandlungsring",
         "es": "Aro de Traslado de Navidad",
         "pt": "Anel do Natal de Transf.",
-        "zh-CN": "转移圣诞戒指"
+        "zh-CN": "圣诞变身指环"
       },
       "tags": ["transformationRing"],
       "description": [
@@ -2834,7 +2834,7 @@
         "de": "GM-Verwandlungsring",
         "es": "Anillo de GM",
         "pt": "Anel de GM",
-        "zh-CN": "GM戒指"
+        "zh-CN": "GM变身指环"
       },
       "tags": ["transformationRing"],
       "description": [
@@ -3466,7 +3466,7 @@
         "de": "Kondorflamme",
         "es": "Llama de Cóndor",
         "pt": "Chama do Condor",
-        "zh-CN": "秃鹰火焰"
+        "zh-CN": "神鹰火种"
       },
       "tags": ["valuable"],
       "description": [
@@ -3498,7 +3498,7 @@
         "de": "Kondorfeder",
         "es": "Pluma de Cóndor",
         "pt": "Pena do Condor",
-        "zh-CN": "秃鹰羽毛"
+        "zh-CN": "神鹰之羽"
       },
       "tags": ["valuable"],
       "description": [
@@ -4544,7 +4544,7 @@
         "de": "Panda-Verwandlungsring",
         "es": "Anillo Panda",
         "pt": "Anel do Panda",
-        "zh-CN": "熊猫戒指"
+        "zh-CN": "熊猫变身指环"
       },
       "tags": ["pandaOrSkeleton", "transformationRing", "valuable"],
       "description": [
@@ -6347,7 +6347,7 @@
         "de": "Haustier Skelett",
         "es": "Mascota Esqueleto",
         "pt": "Mascote esqueleto",
-        "zh-CN": "小骷髅宠物"
+        "zh-CN": "幼龙骨架"
       },
       "tags": ["pandaOrSkeleton", "valuable"],
       "description": [
@@ -6534,7 +6534,7 @@
         "de": "Freikarte für Doppelganger",
         "es": "Boleto Acceso a Doppenganger",
         "pt": "Bilhete Ac. Livre Doppeganger",
-        "zh-CN": "分身术活动自由入场券"
+        "zh-CN": "生魂广场自由入场券"
       },
       "tags": ["cashShop"],
       "description": [

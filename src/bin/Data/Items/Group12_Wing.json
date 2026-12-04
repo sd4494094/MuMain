@@ -439,7 +439,7 @@
         "de": "Kugel: Heal",
         "es": "Orbe de Curación",
         "pt": "Orbe de cura",
-        "zh-CN": "治疗宝珠"
+        "zh-CN": "治疗之石"
       },
       "width": 1,
       "height": 1,
@@ -461,7 +461,7 @@
         "de": "Kugel: Greater Defense",
         "es": "Orbe de Mayor Defensa",
         "pt": "Orbe da defesa maior",
-        "zh-CN": "守护之光之石"
+        "zh-CN": "防御之石"
       },
       "width": 1,
       "height": 1,
@@ -961,7 +961,7 @@
         "de": "Bündel Juwelen des Segens",
         "es": "Fardo de Joyas de Bendición",
         "pt": "Lote de Joias da bênção",
-        "zh-CN": "祝福宝石包"
+        "zh-CN": "祝福宝石组合"
       },
       "tags": ["valuable"],
       "description": [
@@ -1067,7 +1067,7 @@
         "de": "Box mit roter Schleife",
         "es": "caja de moño rojo",
         "pt": "caixa de fita vermelha",
-        "zh-CN": "红丝带盒"
+        "zh-CN": "红色圣诞箱"
       },
       "description": [
         {
@@ -1102,7 +1102,7 @@
         "de": "Box mit grüner Schleife",
         "es": "caja de moño verde",
         "pt": "caixa de fita verde",
-        "zh-CN": "绿丝带盒"
+        "zh-CN": "绿色圣诞箱"
       },
       "description": [
         {
@@ -1137,7 +1137,7 @@
         "de": "Box mit blauer Schleife",
         "es": "caja de moño azul",
         "pt": "caixa de fita azul",
-        "zh-CN": "蓝丝带盒"
+        "zh-CN": "蓝色圣诞箱"
       },
       "description": [
         {
@@ -1567,7 +1567,7 @@
         "de": "Fluchflügel",
         "es": "Ala de Maldición",
         "pt": "Asa da maldição",
-        "zh-CN": "诅咒之翼"
+        "zh-CN": "灾难之翼"
       },
       "tags": ["valuable"],
       "description": [
@@ -1605,7 +1605,7 @@
         "de": "Flügel der Verzweiflung",
         "es": "Viento de Desesperación",
         "pt": "Asa do desespero",
-        "zh-CN": "绝望之风"
+        "zh-CN": "绝望之翼"
       },
       "tags": ["valuable"],
       "description": [
@@ -3619,7 +3619,7 @@
         "de": "Bündel Edelsteine",
         "es": "Fardo de Gemas",
         "pt": "Lote de Pedras preciosas",
-        "zh-CN": "原石组合"
+        "zh-CN": "再生原石组合"
       },
       "tags": ["valuable"],
       "description": [
@@ -3778,7 +3778,7 @@
         "de": "Bündel niederer Verfeinerungssteine",
         "es": "Fardo de Piedras de Más Baja Refinación",
         "pt": "Lote de Pedras refinadas inferiores",
-        "zh-CN": "初级进化宝石组合"
+        "zh-CN": "低级进化宝石组合"
       },
       "tags": ["valuable"],
       "description": [

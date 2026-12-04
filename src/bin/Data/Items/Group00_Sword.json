@@ -108,7 +108,7 @@
         "de": "Katana",
         "es": "Katana",
         "pt": "Cataná",
-        "zh-CN": "武士刀"
+        "zh-CN": "东洋刀"
       },
       "width": 1,
       "height": 3,
@@ -831,7 +831,7 @@
         "de": "Flamberge",
         "es": "Flameberge",
         "pt": "Flameberge",
-        "zh-CN": "弗拉姆伯格"
+        "zh-CN": "虚伪之剑"
       },
       "width": 1,
       "height": 4,
@@ -889,7 +889,7 @@
         "de": "Runen-Bastardschwert",
         "es": "Espada Runa Bastarda",
         "pt": "Espada bastarda das runas",
-        "zh-CN": "符文巨剑"
+        "zh-CN": "双子之剑"
       },
       "tags": ["magicSword"],
       "width": 1,
@@ -983,7 +983,7 @@
         "de": "Heilige Sturmklaue",
         "es": "Garra de Tormenta Sagrada",
         "pt": "Garra de Tempestade Sagrada",
-        "zh-CN": "神圣风暴爪"
+        "zh-CN": "暴风毁灭拳刃"
       },
       "width": 1,
       "height": 2,

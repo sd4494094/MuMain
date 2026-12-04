@@ -55,7 +55,7 @@
         "de": "Heiltrank",
         "es": "Pócima de Curación",
         "pt": "Poção de cura",
-        "zh-CN": "治疗药水"
+        "zh-CN": "中瓶治疗药水"
       },
       "tags": ["healingPotion"],
       "description": [
@@ -124,7 +124,7 @@
         "de": "Manatrank",
         "es": "Pócima de Maná",
         "pt": "Poção de mana",
-        "zh-CN": "魔法值药水"
+        "zh-CN": "中瓶魔力药水"
       },
       "tags": ["manaPotion"],
       "description": [
@@ -1431,7 +1431,7 @@
         "de": "Seelensplitter des Zauberers",
         "es": "Fragmento de Alma de Mago",
         "pt": "Fragmento da alma do Mago",
-        "zh-CN": "魔法师灵魂碎片"
+        "zh-CN": "先知之魂"
       },
       "tags": ["secondClassQuestItem"],
       "description": [
@@ -1956,7 +1956,7 @@
         "de": "Höherer Verfeinerungsstein",
         "es": "Piedra de Más Alta Refinación",
         "pt": "Pedra refinada superior",
-        "zh-CN": "高等精炼石"
+        "zh-CN": "高级进化宝石"
       },
       "tags": ["refineStone", "valuable"],
       "description": [
@@ -2234,7 +2234,7 @@
         "de": "Weihnachtsstern",
         "es": "Estrella de Navidad",
         "pt": "Estrela de Natal",
-        "zh-CN": "圣诞星"
+        "zh-CN": "圣诞之星"
       },
       "description": [
         {
