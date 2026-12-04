@@ -11,7 +11,7 @@
 class ItemDataExportS6E3
 {
 public:
-    // Writes the MAX_ITEM records of attributes. Refuses items with a value its fields cannot hold
+    // Writes the LEGACY_ITEM_COUNT records of attributes. Refuses items with a value its fields cannot hold
     // (FindItemFileMisfits), naming them in `outProblems`.
     static bool SaveLegacy(wchar_t* fileName, const ITEM_ATTRIBUTE* attributes, std::string* outProblems = nullptr);
 };

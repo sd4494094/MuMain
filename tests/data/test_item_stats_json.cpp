@@ -361,7 +361,7 @@ TEST_CASE("Item stat file errors [data][items]")
                    "profileRules[1].weaponKind"));
     CHECK(HasIssue(Read(Changed(shieldRule, R"({"profile": "shield", "weaponKind": ["shields"]})")).issues,
                    Severity::Fatal, "profileRules[1].weaponKind[0]"));
-    CHECK(HasIssue(Read(Changed(shieldRule, R"({"profile": "shield", "group": [6, 16]})")).issues, Severity::Fatal,
+    CHECK(HasIssue(Read(Changed(shieldRule, R"({"profile": "shield", "group": [6, 32]})")).issues, Severity::Fatal,
                    "profileRules[1].group[1]"));
     CHECK(HasIssue(Read(Changed(shieldRule, R"({"profile": "shield", "requirements": ["luck"]})")).issues,
                    Severity::Fatal, "profileRules[1].requirements[0]"));

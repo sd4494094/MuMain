@@ -22,7 +22,7 @@ namespace
 constexpr const char* JsonExtension = ".json";
 
 // Same order as the ITEM_GROUP_* constants.
-constexpr std::array<const char*, MAX_ITEM_TYPE> GroupFileNames = {
+constexpr std::array<const char*, LEGACY_ITEM_GROUP_COUNT> GroupFileNames = {
     "Sword", "Axe",   "Mace",   "Spear", "Bow",  "Staff",  "Shield", "Helm",
     "Armor", "Pants", "Gloves", "Boots", "Wing", "Helper", "Potion", "Etc"};
 
@@ -154,12 +154,30 @@ std::vector<ItemDefinition> GetItemEntries(std::span<const ItemDefinition> items
     return entries;
 }
 
+template <typename Entry>
+bool ShouldWriteGroupFile(const std::filesystem::path& file, int group, std::span<const Entry> entries,
+                          bool (Entry::*hasEntry)() const)
+{
+    if (group < LEGACY_ITEM_GROUP_COUNT)
+    {
+        return true;
+    }
+    std::error_code error;
+    return std::filesystem::exists(file, error) || error ||
+           std::ranges::any_of(entries, [group, hasEntry](const Entry& entry)
+                               { return entry.group == group && (entry.*hasEntry)(); });
+}
+
 void AddItemGroupFiles(const std::filesystem::path& directory, std::span<const ItemDefinition> entries,
                        std::vector<FileToSave>& files)
 {
     for (int group = 0; group < MAX_ITEM_TYPE; ++group)
     {
-        files.push_back({directory / GetItemGroupFileName(group), WriteItemGroupJson(group, entries)});
+        const auto file = directory / GetItemGroupFileName(group);
+        if (ShouldWriteGroupFile(file, group, entries, &ItemDefinition::HasEntry))
+        {
+            files.push_back({file, WriteItemGroupJson(group, entries)});
+        }
     }
 }
 
@@ -175,10 +193,14 @@ void AddItemModelFiles(const ItemModelSave& models, std::vector<FileToSave>& fil
 {
     for (int group = 0; group < MAX_ITEM_TYPE; ++group)
     {
-        if (models.groups.test(static_cast<size_t>(group)))
+        if (!models.groups.test(static_cast<size_t>(group)))
         {
-            files.push_back(
-                {models.directory / GetItemGroupFileName(group), WriteItemModelGroupJson(group, models.models)});
+            continue;
+        }
+        const auto file = models.directory / GetItemGroupFileName(group);
+        if (ShouldWriteGroupFile(file, group, models.models, &ItemModelDefinition::Exists))
+        {
+            files.push_back({file, WriteItemModelGroupJson(group, models.models)});
         }
     }
     if (models.sharedModelsChanged)
@@ -211,7 +233,8 @@ std::filesystem::path GetItemDataDirectory()
 std::string GetItemGroupFileName(int group)
 {
     const std::string number = (group < 10 ? "0" : "") + std::to_string(group);
-    return "Group" + number + "_" + GroupFileNames[group] + JsonExtension;
+    const char* name = group < LEGACY_ITEM_GROUP_COUNT ? GroupFileNames[group] : "Extended";
+    return "Group" + number + "_" + name + JsonExtension;
 }
 
 ItemDataLoadResult LoadItemDataDirectory(const std::filesystem::path& directory)

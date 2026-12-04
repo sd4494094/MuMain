@@ -185,7 +185,7 @@ private:
 class LegacyItemFile
 {
 public:
-    LegacyItemFile() : m_records(MAX_ITEM) {}
+    LegacyItemFile() : m_records(LEGACY_ITEM_COUNT) {}
 
     ITEM_ATTRIBUTE_FILE_LEGACY& Item(int itemType)
     {
@@ -1266,6 +1266,11 @@ TEST_CASE("Saved item data loads back the same [data][items]")
     for (int group = 0; group < MAX_ITEM_TYPE; ++group)
     {
         const std::string fileName = GetItemGroupFileName(group);
+        if (group >= LEGACY_ITEM_GROUP_COUNT && !std::filesystem::exists(DataDirectory / "Items" / fileName))
+        {
+            CHECK_FALSE(std::filesystem::exists(savedDirectory / fileName));
+            continue;
+        }
         std::ifstream shippedFile(DataDirectory / "Items" / fileName, std::ios::binary);
         std::ifstream savedFile(savedDirectory / fileName, std::ios::binary);
         const std::string shippedText((std::istreambuf_iterator<char>(shippedFile)), std::istreambuf_iterator<char>());
@@ -2279,12 +2284,50 @@ TEST_CASE("Exporting the items as bmd and importing them again gives the same da
     CHECK(result.validationIssues.empty());
     // Tags, wing tiers, weapon kinds, potion priorities and rule flags are not in the bmd files;
     // the items keep the ones they have, so the files below match.
-    for (int group = 0; group < MAX_ITEM_TYPE; ++group)
+    for (int group = 0; group < LEGACY_ITEM_GROUP_COUNT; ++group)
     {
         INFO(GetItemGroupFileName(group));
         CHECK(WriteItemGroupJson(group, g_ItemDatabase.GetAllSlots()) ==
               TestFiles::ReadWholeFile(DataDirectory / "Items" / GetItemGroupFileName(group)));
     }
+}
+
+TEST_CASE("Legacy bmd import and export preserve extended item definitions [data][items][editor]")
+{
+    TemporaryClientFolder folder;
+    folder.CopyShippedItems();
+    ClientDataScope client(folder.Directory());
+    I18N::SetLocale("en");
+    std::string errorMessage;
+    REQUIRE(g_ItemDataHandler.Load(errorMessage));
+    std::string changeLog;
+    REQUIRE(g_ItemDataHandler.ExportAsBmd(changeLog));
+    const auto englishFile = folder.LegacyItemFilePath(L"Eng");
+    const std::string original = TestFiles::ReadWholeFile(englishFile);
+    CHECK(original.size() == LEGACY_ITEM_COUNT * sizeof(ITEM_ATTRIBUTE_FILE) + sizeof(DWORD));
+
+    ItemDefinition expanded;
+    expanded.group = 16;
+    expanded.number = 0;
+    expanded.names.Set(Data::LocalizedString::NeutralLocale, "Extended item");
+    g_ItemDataHandler.SetItem(expanded);
+    const auto* inserted = g_ItemDatabase.Find(expanded.group, expanded.number);
+    REQUIRE(inserted != nullptr);
+    const ItemDefinition before = *inserted;
+    CHECK_FALSE(g_ItemDataHandler.ExportAsBmd(changeLog));
+    CHECK(TestFiles::ReadWholeFile(englishFile) == original);
+
+    std::wstring s6File = (folder.Directory() / "Item_S6E3.bmd").wstring();
+    std::string problems;
+    std::string notes;
+    CHECK_FALSE(g_ItemDataHandler.ExportAsS6E3(s6File.data(), problems, notes));
+    CHECK_FALSE(std::filesystem::exists(s6File));
+
+    const auto result = g_ItemDataHandler.ImportFromBmd();
+    REQUIRE_FALSE(HasFatal(result.issues));
+    const auto* kept = g_ItemDatabase.Find(expanded.group, expanded.number);
+    REQUIRE(kept != nullptr);
+    CHECK(*kept == before);
 }
 
 TEST_CASE("A bmd import keeps the entries without a name as they are and does not count them [data][items][editor]")

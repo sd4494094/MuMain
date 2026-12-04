@@ -31,7 +31,7 @@ struct GroupBaseName
     int group;
 };
 
-constexpr std::array<GroupBaseName, MAX_ITEM_TYPE> GroupBaseNames = {{
+constexpr std::array<GroupBaseName, LEGACY_ITEM_GROUP_COUNT> GroupBaseNames = {{
     {"SWORD", ITEM_GROUP_SWORD},
     {"AXE", ITEM_GROUP_AXE},
     {"MACE", ITEM_GROUP_MACE},

@@ -73,8 +73,12 @@ reviewed against the asset set used for assembly.
 
 List texture files in search order. The assembler derives the ordered folders
 from the supplied paths and checks the asset hashes after resolving input
-overlaps. The group must have matching base item and model catalogs. An existing
-item or model number stops assembly before output is written. Review actual
+overlaps. Groups 0 through 15 require matching base item and model catalogs.
+For groups 16 through 31, the assembler creates missing catalogs as
+`GroupNN_Extended.json`. Use JSON for extended items in the editor. Legacy
+`item.bmd` import preserves existing extended entries and export reports when
+the catalog contains extended items. An existing item or model number stops
+assembly before output is written. Review actual
 client bindings after assembly, especially for models that use textures from
 multiple folders. The import covers client presentation. Item availability,
 equip requirements and gameplay values come from the server configuration.

@@ -38,7 +38,7 @@ const wchar_t* ItemAddOptioninfo::OpenItemAddOptionInfoFile(const std::wstring& 
     FILE* fp = ::_wfopen(filename.c_str(), L"rb");
     if (fp != NULL)
     {
-        int nSize = sizeof(ITEM_ADD_OPTION) * MAX_ITEM;
+        int nSize = sizeof(ITEM_ADD_OPTION) * LEGACY_ITEM_COUNT;
 
         const bool complete = DataFileIO::ReadExact(fp, m_ItemAddOption, nSize);
         ::fclose(fp);

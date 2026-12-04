@@ -30,7 +30,7 @@ bool ReadRecords(FILE* fp, const wchar_t* fileName, ItemDataLoader::RawItemFile&
 {
     DataFileIO::IOConfig config;
     config.itemSize = file.recordSize;
-    config.itemCount = MAX_ITEM;
+    config.itemCount = LEGACY_ITEM_COUNT;
     config.checksumKey = ItemFileChecksumKey;
     config.decryptRecord = [](BYTE* data, int size) { BuxConvert(data, size); };
 
@@ -66,7 +66,8 @@ bool ItemDataLoader::ReadRawFile(const wchar_t* fileName, RawItemFile& file, Rep
         return false;
     }
 
-    const long expectedLegacySize = static_cast<long>(sizeof(ITEM_ATTRIBUTE_FILE_LEGACY)) * MAX_ITEM + sizeof(DWORD);
+    const long expectedLegacySize =
+        static_cast<long>(sizeof(ITEM_ATTRIBUTE_FILE_LEGACY)) * LEGACY_ITEM_COUNT + sizeof(DWORD);
     file.isLegacyFormat = GetFileSize(fp) == expectedLegacySize;
     file.recordSize = file.isLegacyFormat ? sizeof(ITEM_ATTRIBUTE_FILE_LEGACY) : sizeof(ITEM_ATTRIBUTE_FILE);
 

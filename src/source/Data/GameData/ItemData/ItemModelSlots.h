@@ -17,7 +17,11 @@ namespace Data::Items
 // The model slot of an item type.
 constexpr int ToModelSlot(int itemType)
 {
-    return MODEL_ITEM + itemType;
+    if (itemType < LEGACY_ITEM_COUNT)
+    {
+        return MODEL_ITEM + itemType;
+    }
+    return MODEL_EXTENDED_ITEM + (itemType - LEGACY_ITEM_COUNT);
 }
 
 // The item type of an item's model slot. Other slots (-1 for none, the class
@@ -25,7 +29,15 @@ constexpr int ToModelSlot(int itemType)
 // can get them check IsItemModelSlot where it matters.
 constexpr int ToItemType(int modelSlot)
 {
-    return modelSlot - MODEL_ITEM;
+    if (modelSlot < MODEL_HELM2)
+    {
+        return modelSlot - MODEL_ITEM;
+    }
+    if (modelSlot < MODEL_EXTENDED_ITEM)
+    {
+        return -1;
+    }
+    return LEGACY_ITEM_COUNT + (modelSlot - MODEL_EXTENDED_ITEM);
 }
 
 // Whether the model slot belongs to an item.

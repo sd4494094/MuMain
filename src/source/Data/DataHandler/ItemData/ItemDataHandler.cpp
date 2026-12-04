@@ -132,10 +132,9 @@ int TypeBeforeMoves(int itemType, std::span<const std::pair<int, int>> moves)
     return itemType;
 }
 
-// The bmd files have no entries without a name: the import keeps the ones at numbers it
-// brings no item to, so the numbers the client uses stay in the item files. A moved entry
-// goes back to its old number, as its model does.
-void KeepEntriesWithoutName(std::vector<ItemDefinition>& items, std::span<const std::pair<int, int>> moves)
+// Keep entries outside the bmd range and nameless entries the file did not fill.
+// A moved entry goes back to its old number, as its model does.
+void KeepEntriesOutsideBmdImport(std::vector<ItemDefinition>& items, std::span<const std::pair<int, int>> moves)
 {
     std::set<int> imported;
     for (const ItemDefinition& item : items)
@@ -145,7 +144,8 @@ void KeepEntriesWithoutName(std::vector<ItemDefinition>& items, std::span<const 
     for (const ItemDefinition& slot : g_ItemDatabase.GetAllSlots())
     {
         const int itemType = TypeBeforeMoves(MakeItemType(slot.group, slot.number), moves);
-        if (!slot.entryWithoutName || imported.contains(itemType))
+        const bool keep = slot.entryWithoutName || (slot.Exists() && itemType >= LEGACY_ITEM_COUNT);
+        if (!keep || imported.contains(itemType))
         {
             continue;
         }
@@ -154,6 +154,14 @@ void KeepEntriesWithoutName(std::vector<ItemDefinition>& items, std::span<const 
         entry.number = GetItemNumber(itemType);
         items.push_back(std::move(entry));
     }
+}
+
+std::string CheckBmdExportGroups()
+{
+    const auto entries = g_ItemDatabase.GetAllSlots();
+    const bool hasExtendedItems = std::ranges::any_of(entries.subspan(LEGACY_ITEM_COUNT),
+                                                      [](const ItemDefinition& item) { return item.Exists(); });
+    return hasExtendedItems ? "The .bmd export supports item groups 0 through 15. Use JSON for extended groups.\n" : "";
 }
 
 // Every number with a model keeps an entry: where the bmd files have no item for a model (an
@@ -884,10 +892,8 @@ ItemBmdImportResult CItemDataHandler::ImportFromBmd()
                          result.validationIssues);
     ValidateNameLocales(result.items, I18N::GetAvailableLocales(), result.validationIssues);
 
-    // The entries without a name stay as they are: they are not from the bmd files, so they
-    // are not among the imported items.
     std::vector<ItemDefinition> items = result.items;
-    KeepEntriesWithoutName(items, m_modelMoves);
+    KeepEntriesOutsideBmdImport(items, m_modelMoves);
     g_ItemDatabase.Build(items);
     FillItemAttributes();
     // The bmd files have the items at their old numbers; their models go back
@@ -960,9 +966,14 @@ void CItemDataHandler::KeepFieldsNotInBmd(std::vector<ItemDefinition>& items,
 
 bool CItemDataHandler::ExportAsBmd(std::string& changeLog)
 {
+    if (const std::string problem = CheckBmdExportGroups(); !problem.empty())
+    {
+        changeLog += problem;
+        return false;
+    }
     // The values are the same in every language: check them once.
     const std::vector<ItemFileMisfit> misfits =
-        FindItemFileMisfits(BuildItemAttributes(GetItemBmdLanguages().front().locale).get(), MAX_ITEM);
+        FindItemFileMisfits(BuildItemAttributes(GetItemBmdLanguages().front().locale).get(), LEGACY_ITEM_COUNT);
     if (!misfits.empty())
     {
         changeLog += DescribeItemFileMisfits(misfits);
@@ -990,6 +1001,11 @@ bool CItemDataHandler::ExportAsBmd(std::string& changeLog)
 
 bool CItemDataHandler::ExportAsS6E3(wchar_t* fileName, std::string& problems, std::string& notes)
 {
+    if (const std::string problem = CheckBmdExportGroups(); !problem.empty())
+    {
+        problems += problem;
+        return false;
+    }
     return ItemDataExportS6E3::SaveLegacy(fileName, BuildBmdItemAttributes(I18N::GetCurrentLocale(), notes).get(),
                                           &problems);
 }

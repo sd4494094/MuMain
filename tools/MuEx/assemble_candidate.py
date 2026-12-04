@@ -290,6 +290,7 @@ def assemble(muex, mumain, output, prefer_mumain=False, skip_symlinks=False, sup
         from import_item_presentation import prepare_item_presentation
         resources, item_report = prepare_item_presentation(item_presentation.resolve(), merged)
         generated_resources.update(resources)
+        validate_destination_names(merged.values())
     generated_resources.update(normalize_reviewed_jewel_models(merged))
     rows = sorted(merged.values(), key=lambda row: row["path"])
     output.mkdir(parents=True, exist_ok=False)

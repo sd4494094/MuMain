@@ -66,7 +66,7 @@ static std::string GetItemNameUtf8(int index, const ITEM_ATTRIBUTE& item)
 
 bool ItemDataSaver::Save(const wchar_t* fileName, const ITEM_ATTRIBUTE* items, std::string* outChangeLog)
 {
-    if (const std::vector<ItemFileMisfit> misfits = FindItemFileMisfits(items, MAX_ITEM); !misfits.empty())
+    if (const std::vector<ItemFileMisfit> misfits = FindItemFileMisfits(items, LEGACY_ITEM_COUNT); !misfits.empty())
     {
         if (outChangeLog != nullptr)
         {
@@ -77,8 +77,8 @@ bool ItemDataSaver::Save(const wchar_t* fileName, const ITEM_ATTRIBUTE* items, s
 
     // Create standard save config with item-specific parameters
     auto config = CreateStandardSaveConfig<ITEM_ATTRIBUTE, ITEM_ATTRIBUTE_FILE>(
-        fileName, MAX_ITEM, items, ToFileRecord, FromFileRecord, CompareItems, GetItemNameUtf8, ItemFileChecksumKey,
-        outChangeLog);
+        fileName, LEGACY_ITEM_COUNT, items, ToFileRecord, FromFileRecord, CompareItems, GetItemNameUtf8,
+        ItemFileChecksumKey, outChangeLog);
 
     // Add legacy format support for backwards compatibility with old Item.bmd files
     config.legacyFileStructSize = sizeof(ITEM_ATTRIBUTE_FILE_LEGACY);

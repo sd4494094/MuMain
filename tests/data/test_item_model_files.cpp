@@ -194,6 +194,10 @@ TEST_CASE("Shipped item model files are in the written format [data][items]")
     {
         const std::string fileName = GetItemGroupFileName(group);
         INFO(fileName);
+        if (group >= LEGACY_ITEM_GROUP_COUNT && !std::filesystem::exists(ModelDirectory / fileName))
+        {
+            continue;
+        }
         CHECK(WriteItemModelGroupJson(group, ShippedModels().models) ==
               TestFiles::ReadWholeFile(ModelDirectory / fileName));
     }
@@ -226,6 +230,11 @@ TEST_CASE("Saving the shipped item models from the model database gives the ship
     {
         const std::string fileName = GetItemGroupFileName(group);
         INFO(fileName);
+        if (group >= LEGACY_ITEM_GROUP_COUNT && !std::filesystem::exists(ModelDirectory / fileName))
+        {
+            CHECK_FALSE(std::filesystem::exists(folder / "Models" / fileName));
+            continue;
+        }
         CHECK(TestFiles::ReadWholeFile(folder / "Models" / fileName) ==
               TestFiles::ReadWholeFile(ModelDirectory / fileName));
     }
@@ -858,10 +867,16 @@ TEST_CASE("Item types and model slots convert both ways [data][items]")
     CHECK(ToModelSlot(ITEM_SMALL_CAPE_OF_LORD) == MODEL_SMALL_CAPE_OF_LORD);
     CHECK(ToItemType(MODEL_SMALL_CAPE_OF_LORD) == ITEM_SMALL_CAPE_OF_LORD);
     CHECK(ToItemType(ToModelSlot(MakeItemType(15, 19))) == MakeItemType(15, 19));
+    CHECK(ToModelSlot(MakeItemType(16, 0)) == MODEL_EXTENDED_ITEM);
+    CHECK(ToModelSlot(MakeItemType(15, 511)) + 1 == MODEL_HELM2);
+    CHECK(ToItemType(ToModelSlot(MakeItemType(19, 42))) == MakeItemType(19, 42));
+    CHECK(ToModelSlot(MakeItemType(31, 511)) + 1 == MAX_MODELS);
     CHECK(IsItemModelSlot(MODEL_KRIS));
     CHECK(IsItemModelSlot(ToModelSlot(MAX_ITEM - 1)));
     CHECK_FALSE(IsItemModelSlot(ToModelSlot(MAX_ITEM)));
     CHECK_FALSE(IsItemModelSlot(MODEL_PLAYER));
+    CHECK_FALSE(IsItemModelSlot(MODEL_HELM2));
+    CHECK_FALSE(IsItemModelSlot(MODEL_EXTENDED_ITEM - 1));
 }
 
 // The paths have the case of the files, so they also load on file systems

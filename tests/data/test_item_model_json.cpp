@@ -249,7 +249,7 @@ TEST_CASE("Invalid item model files are reported [data][items]")
 {
     CHECK(HasFatal(Read("{").issues));
     CHECK(HasFatal(Read(R"({"formatVersion": 2, "group": 13, "models": []})").issues));
-    CHECK(HasFatal(Read(R"({"formatVersion": 1, "group": 16, "models": []})").issues));
+    CHECK(HasFatal(Read(R"({"formatVersion": 1, "group": 32, "models": []})").issues));
     CHECK(HasIssue(Read(R"({"formatVersion": 1, "group": 13})").issues, ItemDataIssueSeverity::Fatal, "models"));
 }
 

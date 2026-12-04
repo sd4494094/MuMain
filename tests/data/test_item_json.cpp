@@ -215,7 +215,7 @@ TEST_CASE("A newer item file format is rejected [data][items]")
 
 TEST_CASE("Item groups and numbers must be in range [data][items]")
 {
-    CHECK(HasIssue(Read(GroupFile(16, "")).issues, ItemDataIssueSeverity::Fatal, "group"));
+    CHECK(HasIssue(Read(GroupFile(32, "")).issues, ItemDataIssueSeverity::Fatal, "group"));
     CHECK(
         HasIssue(Read(GroupFile(0, R"({"number": 512, "name": "X"})")).issues, ItemDataIssueSeverity::Fatal, "number"));
 }

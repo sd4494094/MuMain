@@ -8,7 +8,8 @@ from collections import defaultdict
 from pathlib import Path, PurePosixPath
 
 
-GROUP_LIMIT = 16
+LEGACY_GROUP_LIMIT = 16
+GROUP_LIMIT = 32
 NUMBER_LIMIT = 512
 CATALOG_PATH = re.compile(r"data/items/(models/)?group([0-9]{2})_[^/]+\.json")
 
@@ -116,12 +117,14 @@ def catalog_sources(merged, required):
             if identity in found:
                 raise ValueError(f"Multiple base catalog files for group {identity[1]}")
             found[identity] = row
-    if missing := required.keys() - found.keys():
+    if missing := {identity for identity in required.keys() - found.keys() if identity[1] < LEGACY_GROUP_LIMIT}:
         raise ValueError(f"Missing base item catalog: {sorted(missing)}")
     return found
 
 
-def merge_catalog(source, entries, section, group):
+def read_catalog(source, section, group):
+    if source is None:
+        return {"formatVersion": 1, "group": group, section: []}
     content = Path(source["source_path"]).read_bytes()
     if hashlib.sha256(content).hexdigest() != source["sha256"]:
         raise ValueError(f"Base catalog changed during assembly: {source['path']}")
@@ -129,13 +132,17 @@ def merge_catalog(source, entries, section, group):
     if (not isinstance(catalog, dict) or catalog.get("formatVersion") != 1
             or catalog.get("group") != group or not isinstance(catalog.get(section), list)):
         raise ValueError(f"Invalid base item catalog: {source['path']}")
+    return catalog
+
+
+def merge_catalog(catalog, entries, section, path):
     original = catalog[section]
     if any(not isinstance(row, dict) or not integer(row.get("number"), 0, NUMBER_LIMIT - 1)
            for row in original):
-        raise ValueError(f"Invalid item number in base catalog: {source['path']}")
+        raise ValueError(f"Invalid item number in base catalog: {path}")
     numbers = {row["number"] for row in original}
     if len(numbers) != len(original) or numbers.intersection(row["number"] for row in entries):
-        raise ValueError(f"Repeated item number in {source['path']}")
+        raise ValueError(f"Repeated item number in {path}")
     catalog[section] = sorted(original + entries, key=lambda row: row["number"])
     return (json.dumps(catalog, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
 
@@ -146,12 +153,16 @@ def prepare_item_presentation(input_path, merged):
     entries = parse_entries(content, merged)
     sources = catalog_sources(merged, entries)
     resources, records = {}, []
-    for (models, group), original in sorted(sources.items()):
-        path = original["path"]
-        data = merge_catalog(original, entries[models, group], "models" if models else "items", group)
+    for (models, group), additions in sorted(entries.items()):
+        original = sources.get((models, group))
+        section = "models" if models else "items"
+        directory = "Data/Items/Models" if models else "Data/Items"
+        path = original["path"] if original else f"{directory}/Group{group:02d}_Extended.json"
+        catalog = read_catalog(original, section, group)
+        data = merge_catalog(catalog, additions, section, path)
         output_hash = hashlib.sha256(data).hexdigest()
         resources[path] = data
-        records.append({"path": path, "base_sha256": original["sha256"], "sha256": output_hash})
+        records.append({"path": path, "base_sha256": original["sha256"] if original else None, "sha256": output_hash})
     for record in records:
         path = record["path"]
         merged[path.casefold()] = dict(

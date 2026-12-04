@@ -456,7 +456,7 @@ ItemBmdImportResult ImportItemBmdFiles(std::span<const ItemBmdLanguage> language
         return result;
     }
 
-    for (int itemType = 0; itemType < MAX_ITEM; ++itemType)
+    for (int itemType = 0; itemType < LEGACY_ITEM_COUNT; ++itemType)
     {
         ImportItem(files, itemType, result);
     }

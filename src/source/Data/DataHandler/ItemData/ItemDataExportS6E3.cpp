@@ -16,7 +16,8 @@ bool ItemDataExportS6E3::SaveLegacy(wchar_t* fileName, const ITEM_ATTRIBUTE* att
 {
     const int Size = sizeof(ITEM_ATTRIBUTE_FILE_LEGACY);
 
-    if (const std::vector<ItemFileMisfit> misfits = FindItemFileMisfits(attributes, MAX_ITEM); !misfits.empty())
+    if (const std::vector<ItemFileMisfit> misfits = FindItemFileMisfits(attributes, LEGACY_ITEM_COUNT);
+        !misfits.empty())
     {
         if (outProblems != nullptr)
         {
@@ -31,11 +32,11 @@ bool ItemDataExportS6E3::SaveLegacy(wchar_t* fileName, const ITEM_ATTRIBUTE* att
         return false;
     }
 
-    auto Buffer = std::make_unique<BYTE[]>(Size * MAX_ITEM);
+    auto Buffer = std::make_unique<BYTE[]>(Size * LEGACY_ITEM_COUNT);
     BYTE* pSeek = Buffer.get();
 
     // Convert the attributes to ITEM_ATTRIBUTE_FILE_LEGACY format
-    for (int i = 0; i < MAX_ITEM; i++)
+    for (int i = 0; i < LEGACY_ITEM_COUNT; i++)
     {
         ITEM_ATTRIBUTE_FILE_LEGACY dest;
         memset(&dest, 0, Size);
@@ -49,7 +50,7 @@ bool ItemDataExportS6E3::SaveLegacy(wchar_t* fileName, const ITEM_ATTRIBUTE* att
     // Configure I/O
     DataFileIO::IOConfig config;
     config.itemSize = Size;
-    config.itemCount = MAX_ITEM;
+    config.itemCount = LEGACY_ITEM_COUNT;
     config.checksumKey = 0xE2F1;
     config.encryptRecord = [](BYTE* data, int size) { BuxConvert(data, size); };
 

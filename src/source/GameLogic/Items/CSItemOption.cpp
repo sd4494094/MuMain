@@ -252,17 +252,17 @@ bool CSItemOption::OpenItemSetScript()
 
 bool CSItemOption::LoadItemSetTables(const wchar_t* typeFilename, const wchar_t* optionFilename)
 {
-    const auto types = ReadSetTable<ITEM_SET_TYPE>(typeFilename, MAX_ITEM, MuExSetTypeFileCount, SetTypeChecksumKey);
+    const auto types =
+        ReadSetTable<ITEM_SET_TYPE>(typeFilename, LEGACY_ITEM_COUNT, MuExSetTypeFileCount, SetTypeChecksumKey);
     if (!types)
     {
         return false;
     }
 
-    // The MuEx file reserves more item slots than MuMain's item catalog can address.
-    const bool hasUnsupportedItems = std::any_of(types->begin() + MAX_ITEM, types->end(), [](const ITEM_SET_TYPE& row)
-    {
-        return row.byOption != ITEM_SET_TYPE{}.byOption || row.byMixItemLevel != ITEM_SET_TYPE{}.byMixItemLevel;
-    });
+    // Keep the existing legacy set rules for the extended file format.
+    const bool hasUnsupportedItems = std::any_of(
+        types->begin() + LEGACY_ITEM_COUNT, types->end(), [](const ITEM_SET_TYPE& row)
+        { return row.byOption != ITEM_SET_TYPE{}.byOption || row.byMixItemLevel != ITEM_SET_TYPE{}.byMixItemLevel; });
     if (hasUnsupportedItems)
     {
         DataFileIO::ReportUnusableFile(typeFilename, L"File corrupted.");
@@ -286,7 +286,7 @@ bool CSItemOption::LoadItemSetTables(const wchar_t* typeFilename, const wchar_t*
         return false;
     }
 
-    std::copy_n(types->begin(), MAX_ITEM, m_ItemSetType);
+    std::copy_n(types->begin(), LEGACY_ITEM_COUNT, m_ItemSetType);
     auto end = std::transform(fileOptions->begin(), fileOptions->end(), m_ItemSetOption, ToSetOption);
     ITEM_SET_OPTION empty{};
     empty.byOptionCount = EMPTY_OPTION;

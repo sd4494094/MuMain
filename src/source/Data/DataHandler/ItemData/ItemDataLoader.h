@@ -19,7 +19,7 @@ public:
         Quiet,
     };
 
-    // The decrypted records of an item.bmd file: MAX_ITEM records of
+    // The decrypted records of an item.bmd file: LEGACY_ITEM_COUNT records of
     // ITEM_ATTRIBUTE_FILE_LEGACY (30-byte names) or ITEM_ATTRIBUTE_FILE.
     struct RawItemFile
     {

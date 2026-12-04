@@ -267,6 +267,23 @@ class MuExAssemblyTests(unittest.TestCase):
                 self.assertIn(message, result.stderr)
                 self.assertFalse(self.output.exists())
 
+    def test_reviewed_item_presentation_creates_extended_group_catalogs(self):
+        manifest = self.item_presentation_input(number=511)
+        contents = json.loads(manifest.read_text())
+        contents["items"][0]["group"] = 31
+        manifest.write_text(json.dumps(contents))
+        result = self.run_presentation_import(manifest)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+        for path, section in (("Data/Items/Group31_Extended.json", "items"),
+                              ("Data/Items/Models/Group31_Extended.json", "models")):
+            catalog = json.loads((self.output / path).read_text())
+            self.assertEqual(catalog["group"], 31)
+            self.assertEqual([entry["number"] for entry in catalog[section]], [511])
+            self.assertFalse((self.mumain / path).exists())
+        report = json.loads((self.output / "assembly-report.json").read_text())
+        self.assertEqual([row["base_sha256"] for row in report["item_presentation"]["catalogs"]], [None, None])
+
     def test_reviewed_item_presentation_preserves_hidden_inventory_model(self):
         manifest_path = self.item_presentation_input()
         manifest = json.loads(manifest_path.read_text())

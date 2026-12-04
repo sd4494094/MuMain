@@ -329,10 +329,12 @@ enum struct STORAGE_TYPE
 
 #define MAX_MONSTER_NAME    64
 
-constexpr int MAX_ITEM_TYPE = 16;
+constexpr int LEGACY_ITEM_GROUP_COUNT = 16;
+constexpr int MAX_ITEM_TYPE = 32;
 
 constexpr int MAX_ITEM_INDEX = 512;
 
+constexpr int LEGACY_ITEM_COUNT = LEGACY_ITEM_GROUP_COUNT * MAX_ITEM_INDEX;
 constexpr int MAX_ITEM = MAX_ITEM_TYPE * MAX_ITEM_INDEX;
 
 #define MAX_MINI_MAP_DATA	100
