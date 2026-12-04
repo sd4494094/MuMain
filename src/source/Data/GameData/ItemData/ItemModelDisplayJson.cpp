@@ -15,6 +15,7 @@ using ModelJson::WriteNumbers;
 
 constexpr const char* ScaleKey = "scale";
 constexpr const char* BodyHeightKey = "bodyHeight";
+constexpr const char* VisibleKey = "visible";
 
 constexpr size_t AnchorCount = 2;
 constexpr size_t PlaneOffsetCount = 2;
@@ -47,6 +48,10 @@ OrderedJson WriteInventory(const ItemInventoryDisplay& display)
     if (display.bodyHeight != 0.0)
     {
         json[BodyHeightKey] = WriteNumber(display.bodyHeight);
+    }
+    if (!display.visible)
+    {
+        json[VisibleKey] = false;
     }
     return json;
 }
@@ -85,6 +90,7 @@ void ReadInventory(const OrderedJson& json, ItemInventoryDisplay& display, const
     reader.ReadNumbers(RotationKey, display.rotation, RotationCount);
     reader.ReadNumber(ScaleKey, display.scale, true);
     reader.ReadNumber(BodyHeightKey, display.bodyHeight, false);
+    reader.ReadBool(VisibleKey, display.visible);
     reader.WarnAboutUnknownKeys();
 }
 

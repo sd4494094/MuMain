@@ -26,7 +26,7 @@ constexpr std::array<float, 3> ToFloats(const std::array<double, 3>& values)
 InventoryDisplay ToInventoryDisplay(const ItemInventoryDisplay& display)
 {
     return {ToFloats(display.offset), ToFloats(display.rotation), static_cast<float>(display.scale),
-            static_cast<float>(display.bodyHeight)};
+            static_cast<float>(display.bodyHeight), display.visible};
 }
 
 #ifdef _EDITOR

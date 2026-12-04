@@ -1024,6 +1024,7 @@ default, which is the look of items without values of their own:
 | `inventory.offset` | Moves the model from there: `[x, y]`, or `[x, y, z]` to also move it in depth. | `[0, 0]` |
 | `inventory.rotation` | Degrees around x, y and z. | `[270, -10, 0]` |
 | `inventory.scale` | Size of the model. | `0.0025` |
+| `inventory.visible` | Draw the model in the inventory preview. A hidden model still has its slot and tooltip. | `true` |
 | `inventory.bodyHeight`, `ground.bodyHeight` | For armor, which is drawn on the character skeleton: how far down it sits (e.g. `-160` for helms). | `0` |
 | `ground.rotation` | Degrees around x, y and z. | `[0, 0, -45]` |
 | `ground.scale` | Size of the model on the ground. Without it the item keeps the size all dropped items have. | none |

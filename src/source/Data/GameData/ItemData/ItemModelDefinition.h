@@ -26,6 +26,8 @@ struct ItemInventoryDisplay
     // Height of the model on the character skeleton, for armor that is drawn
     // on it (e.g. -160 for helms).
     double bodyHeight = 0.0;
+    // Keep the inventory slot and item information without drawing its model.
+    bool visible = true;
 
     bool operator==(const ItemInventoryDisplay&) const = default;
 };

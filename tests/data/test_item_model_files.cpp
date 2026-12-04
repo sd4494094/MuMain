@@ -1064,6 +1064,25 @@ TEST_CASE("Level variants keep their place in the inventory slot [data][items]")
     g_ItemModelDatabase.Build({}, Data::Effects::GlowColorList{});
 }
 
+TEST_CASE("A hidden inventory display keeps its ground model [data][items]")
+{
+    using namespace Render::Items::Display;
+    ItemModelDefinition model;
+    model.group = 14;
+    model.number = 167;
+    model.file = "Data/Item/Example.bmd";
+    model.inventory.visible = false;
+    model.ground.scale = 0.4;
+    const std::array models{model};
+    g_ItemModelDatabase.Build(models, Data::Effects::GlowColorList{});
+
+    const int modelSlot = GetInventoryModel(MakeItemType(model.group, model.number));
+    CHECK_FALSE(GetInventoryDisplay(modelSlot).visible);
+    CHECK(GetGroundDisplay(modelSlot).scale == 0.4f);
+    CHECK(GetInventoryDisplay(MODEL_EVENT).visible);
+    g_ItemModelDatabase.Build({}, Data::Effects::GlowColorList{});
+}
+
 #ifdef _EDITOR
 TEST_CASE("The model tool shows an inventory display before it is stored [data][items][editor]")
 {

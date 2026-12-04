@@ -71,6 +71,8 @@ item or model number stops assembly before output is written. Review actual
 client bindings after assembly, especially for models that use textures from
 multiple folders. The import covers client presentation. Item availability,
 equip requirements and gameplay values come from the server configuration.
+Use `"inventory": {"visible": false}` for a reviewed entry whose model is
+hidden in inventory previews.
 
 ## Check the result
 

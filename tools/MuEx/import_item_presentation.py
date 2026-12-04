@@ -39,6 +39,18 @@ def asset(reference, extensions, merged):
     return path["path"]
 
 
+def valid_inventory(inventory):
+    if not isinstance(inventory, dict):
+        return False
+    if set(inventory) == {"visible"}:
+        return inventory["visible"] is False
+    return (set(inventory) == {"anchor", "rotation", "scale"}
+            and finite_numbers(inventory["anchor"], 2)
+            and finite_numbers(inventory["rotation"], 3)
+            and finite_numbers([inventory["scale"]], 1)
+            and inventory["scale"] > 0)
+
+
 def prepare_entry(entry, merged):
     if not isinstance(entry, dict) or set(entry) != {
         "group", "number", "name", "width", "height", "model", "textures", "inventory"
@@ -54,9 +66,7 @@ def prepare_entry(entry, merged):
             or any(not isinstance(name, str) or not name.strip() or "\0" in name for name in names.values())):
         raise ValueError(f"Missing display name for {group}:{number}")
     inventory = entry["inventory"]
-    if (not isinstance(inventory, dict) or set(inventory) != {"anchor", "rotation", "scale"}
-            or not finite_numbers(inventory["anchor"], 2) or not finite_numbers(inventory["rotation"], 3)
-            or not finite_numbers([inventory["scale"]], 1) or inventory["scale"] <= 0):
+    if not valid_inventory(inventory):
         raise ValueError(f"Invalid inventory transform for {group}:{number}")
     item = {key: entry[key] for key in ("number", "name", "width", "height")}
     model = prepare_model(number, entry["model"], entry["textures"], inventory, merged)

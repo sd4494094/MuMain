@@ -32,6 +32,7 @@ struct InventoryDisplay
     std::array<float, 3> rotation{};
     float scale = 0.0f;
     float bodyHeight = 0.0f;
+    bool visible = true;
 };
 
 struct GroundDisplay

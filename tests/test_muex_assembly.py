@@ -242,6 +242,18 @@ class MuExAssemblyTests(unittest.TestCase):
                 self.assertIn(message, result.stderr)
                 self.assertFalse(self.output.exists())
 
+    def test_reviewed_item_presentation_preserves_hidden_inventory_model(self):
+        manifest_path = self.item_presentation_input()
+        manifest = json.loads(manifest_path.read_text())
+        manifest["items"][0]["inventory"] = {"visible": False}
+        manifest_path.write_text(json.dumps(manifest))
+        result = self.run_presentation_import(manifest_path)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        path = self.output / "Data/Items/Models/Group00_Sword.json"
+        models = json.loads(path.read_text())["models"]
+        self.assertEqual(models[1]["inventory"], {"visible": False})
+        self.assertEqual(models[1]["file"], "Data/Item/Sword.bmd")
+
 
 if __name__ == "__main__":
     unittest.main()

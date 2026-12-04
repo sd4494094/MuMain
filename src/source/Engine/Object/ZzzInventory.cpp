@@ -3134,7 +3134,13 @@ constexpr float SelectedItemTurnSpeed = 0.45f;
 void RenderObjectScreen(int Type, int ItemLevel, int excellentFlags, int ancientDiscriminator, vec3_t Target,
                         int Select, bool PickUp)
 {
-    int Level = ItemLevel;
+    Type = Render::Items::Display::GetDrawnModel(Type, ItemLevel);
+    const auto display = Render::Items::Display::GetInventoryDisplay(Type);
+    if (!display.visible)
+    {
+        return;
+    }
+
     vec3_t Direction, Position;
 
     VectorSubtract(Target, MousePosition, Direction);
@@ -3143,9 +3149,6 @@ void RenderObjectScreen(int Type, int ItemLevel, int excellentFlags, int ancient
     else
         VectorMA(MousePosition, 0.1f, Direction, Position);
 
-    Type = Render::Items::Display::GetDrawnModel(Type, Level);
-
-    const Render::Items::Display::InventoryDisplay display = Render::Items::Display::GetInventoryDisplay(Type);
     vec3_t angle = {display.rotation[0], display.rotation[1], display.rotation[2]};
 
     // Gamble items turn slowly, and every item turns while the mouse is on it.

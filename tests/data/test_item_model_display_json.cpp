@@ -49,6 +49,7 @@ ItemModelDefinition MakeKris()
     kris.inventory.offset = {-0.02, 0.03, 0.0};
     kris.inventory.rotation = {180, 270, 15};
     kris.inventory.scale = 0.0039;
+    kris.inventory.visible = false;
     kris.inventory.bodyHeight = -160;
     kris.ground.rotation = {60, 0, -45};
     kris.ground.scale = 0.7;
@@ -83,6 +84,7 @@ TEST_CASE("Item model display values are written compactly [data][items]")
     CHECK(text.find(R"("offset": [-0.02, 0.03])") != std::string::npos);
     CHECK(text.find(R"("rotation": [180, 270, 15])") != std::string::npos);
     CHECK(text.find(R"("bodyHeight": -160)") != std::string::npos);
+    CHECK(text.find(R"("visible": false)") != std::string::npos);
     CHECK(text.find(R"("cloth": true)") != std::string::npos);
 }
 
@@ -114,6 +116,7 @@ TEST_CASE("Item model display values are checked [data][items]")
     CHECK(HasFatalIssue(R"("inventory": {"rotation": [1, 2]})", "inventory.rotation"));
     CHECK(HasFatalIssue(R"("inventory": {"rotation": [1, "2", 3]})", "inventory.rotation"));
     CHECK(HasFatalIssue(R"("inventory": {"scale": 0})", "inventory.scale"));
+    CHECK(HasFatalIssue(R"("inventory": {"visible": 0})", "inventory.visible"));
     CHECK(HasFatalIssue(R"("inventory": {"bodyHeight": "high"})", "inventory.bodyHeight"));
     CHECK(HasFatalIssue(R"("ground": {"scale": -1})", "ground.scale"));
     CHECK(HasFatalIssue(R"("cloth": 1)", "cloth"));
