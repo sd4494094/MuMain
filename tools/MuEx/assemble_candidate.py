@@ -18,6 +18,18 @@ BLOCKED_SUFFIXES = {
     ".sh", ".so", ".dylib", ".py", ".pyo", ".pyc", ".lnk", ".url",
 }
 BLOCKED_HEADERS = (b"MZ", b"\x7fELF", b"#!")
+MUEX_JEWEL_HEADER = b"BM\xc2\x09"
+PLAIN_BMD_HEADER = b"BMD\x0a"
+# The original models were checked byte for byte and load with the plain BMD header.
+REVIEWED_JEWEL_MODELS = {
+    "data/item/customjewel01.bmd": "bdff13f3724f596381ccc69e422f2ae42364aae99519c5d5ae710b0ef790dae5",
+    "data/item/customjewel02.bmd": "932d47565e0d6e6cd1c19e9b60d6de637caeccc8c448fd494dc05e87de3d3047",
+    "data/item/customjewel03.bmd": "5dca648d6d5f5f9dacaf9872497dd66e8b49b6929fe0c7590687940f540d84d1",
+    "data/item/customjewel04.bmd": "23df3c3dc75bb2b8658a6043bffb57311813d47a44b79baacb41b3eaa74ebdab",
+    "data/item/customjewel05.bmd": "2cc6cb554e10ba92f008db5933b1a63211fd320f716f926cdc8259dc75906e26",
+    "data/item/customjewel06.bmd": "267f5f0cd3935d2c73de5b0f348701c685496a0aec01583ba3bd82bd06e60a3e",
+    "data/item/customjewel07.bmd": "6aad92bda3b3e43379ec5055c9ff657eed44be6d20ca7086145a5ce86e50b86b",
+}
 REQUIRED_ASSETS = (
     "Data/Local/ServerList.json", "Data/Monsters/Monsters.json",
     "Data/Monsters/Models.json", "Data/Monsters/Sounds.json",
@@ -236,6 +248,26 @@ def write_generated_resource(relative, data, output):
         raise ValueError(f"Generated asset verification failed: {relative}")
 
 
+def normalize_reviewed_jewel_models(merged):
+    resources = {}
+    for key, reviewed_hash in REVIEWED_JEWEL_MODELS.items():
+        row = merged.get(key)
+        if row is None or row["source"] != "muex" or row["sha256"] != reviewed_hash:
+            continue
+        source = Path(row["source_path"])
+        original = source.read_bytes()
+        if hashlib.sha256(original).hexdigest() != reviewed_hash or not original.startswith(MUEX_JEWEL_HEADER):
+            raise ValueError(f"Jewel model changed during assembly: {source}")
+        converted = PLAIN_BMD_HEADER + original[len(MUEX_JEWEL_HEADER):]
+        resources[row["path"]] = converted
+        # Replace the row so that overlap evidence can still refer to the original input.
+        merged[key] = dict(
+            row, source="muex-jewel-model-import", source_sha256=reviewed_hash,
+            sha256=hashlib.sha256(converted).hexdigest(), transformation="plain-bmd-header",
+        )
+    return resources
+
+
 def assemble(muex, mumain, output, prefer_mumain=False, skip_symlinks=False, supplements=(),
              quest_encoding=None, quest_language="Eng", *, item_presentation=None):
 
@@ -258,6 +290,7 @@ def assemble(muex, mumain, output, prefer_mumain=False, skip_symlinks=False, sup
         from import_item_presentation import prepare_item_presentation
         resources, item_report = prepare_item_presentation(item_presentation.resolve(), merged)
         generated_resources.update(resources)
+    generated_resources.update(normalize_reviewed_jewel_models(merged))
     rows = sorted(merged.values(), key=lambda row: row["path"])
     output.mkdir(parents=True, exist_ok=False)
     marker = output / ".assembly-incomplete"

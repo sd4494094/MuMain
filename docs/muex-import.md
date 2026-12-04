@@ -38,6 +38,13 @@ symlink rules apply. This allows selected local NPC assets without following che
 The tool makes no network requests. MuEx's original launcher, private DLLs and root
 configuration are not part of this asset candidate.
 
+For the seven reviewed MuEx models `Data/Item/CustomJewel01.bmd` through
+`CustomJewel07.bmd`, assembly writes a MuMain-compatible four-byte model header
+when it selects the reviewed MuEx file. The model body is copied byte for byte.
+The asset manifest records both the input and output hashes. This conversion
+covers model loading. Extended item IDs, server configuration and gameplay
+still require matching client and server support.
+
 ### Import reviewed item presentation
 
 Pass `--item-presentation /path/to/reviewed-presentation.json` to add display

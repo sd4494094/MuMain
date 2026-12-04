@@ -2,6 +2,7 @@
 """Exercise asset provenance and failure boundaries without running a game."""
 
 import importlib.util
+import hashlib
 import json
 import subprocess
 import sys
@@ -60,6 +61,30 @@ class MuExAssemblyTests(unittest.TestCase):
         self.assertEqual(conflict["selected_source"], "mumain")
         self.assertNotEqual(conflict["muex"]["sha256"], conflict["mumain"]["sha256"])
         self.assertEqual((self.output / "Data/Item/Sword.bmd").read_bytes(), b"BMD\x0anewer")
+
+    def test_normalizes_only_a_reviewed_jewel_model_selected_from_muex(self):
+        original = b"BM\xc2\x09jewel-model-body"
+        known_path = "Data/Item/CustomJewel01.bmd"
+        different_path = "Data/Item/CustomJewel02.bmd"
+        other_path = "Data/Item/CustomJewel03.bmd"
+        source = self.write(self.muex, known_path, original)
+        other = self.write(self.mumain, other_path, original)
+        self.write(self.muex, different_path, original + b"unreviewed")
+        reviewed_hash = hashlib.sha256(original).hexdigest()
+        reviewed = {path.casefold(): reviewed_hash for path in (known_path, different_path, other_path)}
+        with patch.object(ASSEMBLY, "REVIEWED_JEWEL_MODELS", reviewed):
+            self.assemble()
+
+        output = self.output / known_path
+        self.assertEqual(output.read_bytes(), b"BMD\x0a" + original[4:])
+        self.assertEqual(source.read_bytes(), original)
+        self.assertEqual((self.output / other_path).read_bytes(), other.read_bytes())
+        self.assertEqual((self.output / different_path).read_bytes(), original + b"unreviewed")
+        manifest = json.loads((self.output / "asset-manifest.json").read_text())
+        row = next(entry for entry in manifest["files"] if entry["path"] == known_path)
+        self.assertEqual(row["source_sha256"], reviewed_hash)
+        self.assertEqual(row["sha256"], ASSEMBLY.digest(output))
+        self.assertEqual(row["transformation"], "plain-bmd-header")
 
     def test_excludes_executables_in_data_and_root(self):
         self.write(self.muex, "Main.exe", b"MZgame")
