@@ -112,14 +112,14 @@ void CCreditWin::Create()
 
 void CCreditWin::BindRmlModel(Rml::DataModelConstructor& c, CreditWinRmlModel& model)
 {
-	c.BindEventCallback("creditwin_close_click",
-		[this](Rml::DataModelHandle, Rml::Event&, const Rml::VariantList&) { RmlClickClose(); });
+    c.BindEventCallback("creditwin_close_click",
+                        [this](Rml::DataModelHandle, Rml::Event&, const Rml::VariantList&) { RmlClickClose(); });
 
     c.Bind("original_buttons", &model.useOriginalButtons);
     c.Bind("department", &model.department);
-	c.Bind("team", &model.team);
-	c.Bind("department_opacity", &model.departmentOpacity);
-	c.Bind("team_opacity", &model.teamOpacity);
+    c.Bind("team", &model.team);
+    c.Bind("department_opacity", &model.departmentOpacity);
+    c.Bind("team_opacity", &model.teamOpacity);
 	c.Bind("names_opacity", &model.namesOpacity);
 
 	auto name = c.RegisterStruct<CreditNameEntry>();
@@ -371,29 +371,30 @@ void CCreditWin::AnimationText(int nClass, DurationMs deltaTime)
 
 void CCreditWin::SyncRmlModel()
 {
-	if (!m_RmlView.Document()) return;
+    if (!m_RmlView.Document())
+        return;
 
     SyncField(m_RmlView.Binder(), &CreditWinRmlModel::useOriginalButtons, "original_buttons",
               std::string_view(I18N::GetCurrentLocale()) == "zh-CN");
 
     auto syncText = [this](Rml::String CreditWinRmlModel::* field, const char* boundName, const wchar_t* text)
-	{
-		const std::string utf8 = StringUtils::WideToNarrow(text);
-		if (m_RmlView.GetModel().*field != utf8)
-		{
-			m_RmlView.GetModel().*field = utf8;
+    {
+        const std::string utf8 = StringUtils::WideToNarrow(text);
+        if (m_RmlView.GetModel().*field != utf8)
+        {
+            m_RmlView.GetModel().*field = utf8;
+            m_RmlView.MarkDirty(boundName);
+        }
+    };
+    auto syncFloat = [this](float CreditWinRmlModel::* field, const char* boundName, float value)
+    {
+        if (m_RmlView.GetModel().*field != value)
+        {
+            m_RmlView.GetModel().*field = value;
 			m_RmlView.MarkDirty(boundName);
-		}
-	};
-	auto syncFloat = [this](float CreditWinRmlModel::* field, const char* boundName, float value)
-	{
-		if (m_RmlView.GetModel().*field != value)
-		{
-			m_RmlView.GetModel().*field = value;
-			m_RmlView.MarkDirty(boundName);
-		}
-	};
-	// Named-sprite decorator string, e.g. "image(illust-im3-1)" -- matches one of the 16 single-rect
+        }
+    };
+    // Named-sprite decorator string, e.g. "image(illust-im3-1)" -- matches one of the 16 single-rect
 	// @spritesheet blocks in credit_win.rcss. Deliberately not a raw <img data-attr-src>: that route
 	// loaded but rendered images that didn't fill their box, for an unknown reason.
 	auto illustDecorator = [](std::uint8_t illustIndex, int side)

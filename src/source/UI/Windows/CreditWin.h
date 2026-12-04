@@ -92,23 +92,26 @@ protected:
 	void AnimationText(int nClass, DurationMs deltaTime);
 
 private:
-	// One credit-name slot; names is a variable-length (1-4) data-for'd list.
-	struct CreditNameEntry { Rml::String text; };
+    // One credit-name slot; names is a variable-length (1-4) data-for'd list.
+    struct CreditNameEntry
+    {
+        Rml::String text;
+    };
 
-	struct CreditWinRmlModel
-	{
+    struct CreditWinRmlModel
+    {
         bool useOriginalButtons = false;
         Rml::String department, team;
-		// Mirror m_aeTextState/m_anTextAlpha's 3 classes (DEPARTMENT/TEAM/NAME); pushed every frame while fading.
-		float departmentOpacity = 0.f, teamOpacity = 0.f, namesOpacity = 0.f;
-		std::vector<CreditNameEntry> names;
+        // Mirror m_aeTextState/m_anTextAlpha's 3 classes (DEPARTMENT/TEAM/NAME); pushed every frame while fading.
+        float departmentOpacity = 0.f, teamOpacity = 0.f, namesOpacity = 0.f;
+        std::vector<CreditNameEntry> names;
 
-		// Illustration crossfade: decorator string swapped whenever m_byIllust advances, opacity
+        // Illustration crossfade: decorator string swapped whenever m_byIllust advances, opacity
 		// pushed every frame while fading.
 		Rml::String illustLeftDecorator, illustRightDecorator;
 		float illustOpacity = 0.f;
-	};
-	UI::RmlBridge::ThemedView<CreditWinRmlModel> m_RmlView{"credit_win",
+    };
+    UI::RmlBridge::ThemedView<CreditWinRmlModel> m_RmlView{"credit_win",
 		[this](Rml::DataModelConstructor& c, CreditWinRmlModel& model) { BindRmlModel(c, model); },
 		{{"Data/Interface/RmlUi/credit_win.rml"}}};
 
