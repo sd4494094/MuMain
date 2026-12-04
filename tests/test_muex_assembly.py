@@ -4,6 +4,7 @@
 import importlib.util
 import json
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -182,6 +183,64 @@ class MuExAssemblyTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "no importable assets"):
             self.assemble(supplements=[extra])
         self.assertFalse(self.output.exists())
+
+    def item_presentation_input(self, number=2, texture_digest=None):
+        definitions = {"formatVersion": 1, "group": 0, "items": [{"number": 1, "name": {"en": "Base"}}]}
+        models = {"formatVersion": 1, "group": 0, "models": [{"number": 1, "file": "Data/Item/Existing.bmd"}]}
+        self.write(self.mumain, "Data/Items/Group00_Sword.json", json.dumps(definitions).encode())
+        self.write(self.mumain, "Data/Items/Models/Group00_Sword.json", json.dumps(models).encode())
+        model = self.muex / "Data/Item/Sword.bmd"
+        first = self.write(self.muex, "Data/Item/Texture/Sword.ozj", b"texture")
+        second = self.write(self.muex, "Data/Effect/Flash.ozj", b"texture2")
+        manifest = {"formatVersion": 1, "items": [{
+            "group": 0, "number": number, "name": {"en": "Test sword"}, "width": 2, "height": 3,
+            "model": {"file": "Data/Item/Sword.bmd", "sha256": ASSEMBLY.digest(model)},
+            "textures": [
+                {"file": "Data/Item/Texture/Sword.ozj", "sha256": texture_digest or ASSEMBLY.digest(first)},
+                {"file": "Data/Effect/Flash.ozj", "sha256": ASSEMBLY.digest(second)},
+            ],
+            "inventory": {"anchor": [0.5, 0.6], "rotation": [270, -10, 0], "scale": 0.0025},
+        }]}
+        return self.write(self.root, "presentation.json", json.dumps(manifest).encode())
+
+    def run_presentation_import(self, manifest_path):
+        return subprocess.run([sys.executable, str(MODULE_PATH), "--muex", str(self.muex),
+                               "--mumain-assets", str(self.mumain), "--output", str(self.output),
+                               "--item-presentation", str(manifest_path)], capture_output=True, text=True)
+
+    def test_reviewed_item_presentation_merges_both_catalogs_with_provenance(self):
+        manifest_path = self.item_presentation_input()
+        result = self.run_presentation_import(manifest_path)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        def read(path):
+            return json.loads((self.output / path).read_text())
+
+        definitions = read("Data/Items/Group00_Sword.json")
+        models = read("Data/Items/Models/Group00_Sword.json")
+        self.assertEqual(definitions["items"][0], {"number": 1, "name": {"en": "Base"}})
+        self.assertEqual([row["number"] for row in definitions["items"]], [1, 2])
+        self.assertEqual([row["number"] for row in models["models"]], [1, 2])
+        self.assertEqual(models["models"][1]["textureFolders"], ["Item/Texture", "Effect"])
+        report = read("assembly-report.json")["item_presentation"]
+        self.assertEqual(report["items"], 1)
+        self.assertEqual(report["source_sha256"], ASSEMBLY.digest(manifest_path))
+        rows = read("asset-manifest.json")["files"]
+        generated = [row for row in rows if row["source"] == "reviewed-item-presentation"]
+        self.assertEqual(len(generated), 2)
+        for row in generated:
+            self.assertEqual(row["sha256"], ASSEMBLY.digest(self.output / row["path"]))
+            self.assertEqual(row["base_sha256"], ASSEMBLY.digest(self.mumain / row["path"]))
+
+    def test_reviewed_item_presentation_refuses_existing_item_or_wrong_texture(self):
+        for kwargs, message in [
+            ({"number": 1}, "Repeated item number"),
+            ({"texture_digest": "0" * 64}, "Missing or different item presentation asset"),
+        ]:
+            with self.subTest(message=message):
+                result = self.run_presentation_import(self.item_presentation_input(**kwargs))
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(message, result.stderr)
+                self.assertFalse(self.output.exists())
 
 
 if __name__ == "__main__":

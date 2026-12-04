@@ -227,17 +227,17 @@ def quest_overrides(muex, merged, encoding, language):
     return resources, report
 
 
-def write_quest_resource(relative, data, output):
+def write_generated_resource(relative, data, output):
     destination = output / relative
     destination.parent.mkdir(parents=True, exist_ok=True)
     with destination.open("xb") as target:
         target.write(data)
     if digest(destination) != hashlib.sha256(data).hexdigest():
-        raise ValueError(f"Quest output verification failed: {relative}")
+        raise ValueError(f"Generated asset verification failed: {relative}")
 
 
 def assemble(muex, mumain, output, prefer_mumain=False, skip_symlinks=False, supplements=(),
-             quest_encoding=None, quest_language="Eng"):
+             quest_encoding=None, quest_language="Eng", *, item_presentation=None):
 
     muex, mumain, output = muex.resolve(), mumain.resolve(), output.absolute()
     supplements = tuple(path.resolve() for path in supplements)
@@ -251,16 +251,20 @@ def assemble(muex, mumain, output, prefer_mumain=False, skip_symlinks=False, sup
         raise ValueError("Both inputs must contain importable assets")
     merged, overlaps = merge_assets(original, baseline, prefer_mumain)
     excluded_supplements = add_supplements(merged, supplements, skip_symlinks)
-    quest_resources, quest_report = {}, None
+    generated_resources, quest_report, item_report = {}, None, None
     if quest_encoding is not None:
-        quest_resources, quest_report = quest_overrides(muex, merged, quest_encoding, quest_language)
+        generated_resources, quest_report = quest_overrides(muex, merged, quest_encoding, quest_language)
+    if item_presentation is not None:
+        from import_item_presentation import prepare_item_presentation
+        resources, item_report = prepare_item_presentation(item_presentation.resolve(), merged)
+        generated_resources.update(resources)
     rows = sorted(merged.values(), key=lambda row: row["path"])
     output.mkdir(parents=True, exist_ok=False)
     marker = output / ".assembly-incomplete"
     marker.write_text("Assembly in progress; do not use this directory.\n", encoding="utf-8")
     for row in rows:
-        if row["path"] in quest_resources:
-            write_quest_resource(row["path"], quest_resources[row["path"]], output)
+        if row["path"] in generated_resources:
+            write_generated_resource(row["path"], generated_resources[row["path"]], output)
         else:
             copy_verified(row, output)
     if quest_report:
@@ -272,6 +276,8 @@ def assemble(muex, mumain, output, prefer_mumain=False, skip_symlinks=False, sup
                          excluded_original + excluded_baseline + excluded_supplements)
     if quest_report:
         report["quest_import"] = {key: quest_report[key] for key in ("status", "source_encoding", "language", "records")}
+    if item_report:
+        report["item_presentation"] = item_report
     report["inputs"]["supplements"] = [str(path) for path in supplements]
     report["mumain_git"] = baseline_git_identity(mumain, rows)
     write_json(output / "asset-manifest.json", {"schema_version": 1, "files": rows})
@@ -295,10 +301,13 @@ def main():
                         help="Explicitly preserve original quest definitions and transcode original quest words")
     parser.add_argument("--quest-language", default="Eng",
                         help="Legacy table language directory for converted quest words")
+    parser.add_argument("--item-presentation", type=Path,
+                        help="Merge a reviewed presentation manifest into the output item and model catalogs")
     args = parser.parse_args()
     try:
         report = assemble(args.muex, args.mumain_assets, args.output, args.prefer_mumain,
-                          args.skip_symlinks, args.supplement_assets, args.muex_quest_encoding, args.quest_language)
+                          args.skip_symlinks, args.supplement_assets, args.muex_quest_encoding, args.quest_language,
+                          item_presentation=args.item_presentation)
     except (OSError, ValueError) as error:
         print(f"Assembly failed: {error}", file=sys.stderr)
         return 1

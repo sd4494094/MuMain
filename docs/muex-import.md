@@ -38,6 +38,40 @@ symlink rules apply. This allows selected local NPC assets without following che
 The tool makes no network requests. MuEx's original launcher, private DLLs and root
 configuration are not part of this asset candidate.
 
+### Import reviewed item presentation
+
+Pass `--item-presentation /path/to/reviewed-presentation.json` to add display
+entries to the output item and model catalogs. Supply a version 1 manifest
+reviewed against the asset set used for assembly.
+
+```json
+{
+  "formatVersion": 1,
+  "items": [
+    {
+      "group": 0,
+      "number": 500,
+      "name": {"en": "Example blade"},
+      "width": 1,
+      "height": 3,
+      "model": {"file": "Data/Item/Example.bmd", "sha256": "<model SHA-256>"},
+      "textures": [
+        {"file": "Data/Item/Texture/Example.OZJ", "sha256": "<texture SHA-256>"}
+      ],
+      "inventory": {"anchor": [0.5, 0.6], "rotation": [270, -10, 0], "scale": 0.0025}
+    }
+  ]
+}
+```
+
+List texture files in search order. The assembler derives the ordered folders
+from the supplied paths and checks the asset hashes after resolving input
+overlaps. The group must have matching base item and model catalogs. An existing
+item or model number stops assembly before output is written. Review actual
+client bindings after assembly, especially for models that use textures from
+multiple folders. The import covers client presentation. Item availability,
+equip requirements and gameplay values come from the server configuration.
+
 ## Check the result
 
 - `asset-manifest.json` records every output file's source path, size and SHA-256.
