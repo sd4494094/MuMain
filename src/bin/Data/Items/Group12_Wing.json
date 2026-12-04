@@ -2309,7 +2309,8 @@
       ],
       "groundLabels": [{"style": "seedsAndSpheres"}],
       "width": 1,
-      "height": 1
+      "height": 1,
+      "buyPrice": 250000
     },
     {
       "number": 74,
@@ -2331,7 +2332,8 @@
       ],
       "groundLabels": [{"style": "seedsAndSpheres"}],
       "width": 1,
-      "height": 1
+      "height": 1,
+      "buyPrice": 300000
     },
     {
       "number": 100,
