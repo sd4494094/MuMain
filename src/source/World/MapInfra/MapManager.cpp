@@ -894,7 +894,13 @@ int CMapManager::GetLoadedWorld(int serverMap)
 
 int CMapManager::GetFilesFolder(int serverMap)
 {
+    constexpr int ArcaWarMapId = 92;
     const int world = GetLoadedWorld(serverMap);
+    if (world == ArcaWarMapId)
+    {
+        // Arca War shares Acheron's terrain and object files.
+        return AcheronMapId + 1;
+    }
     if (InBloodCastle(world))
     {
         return WD_11BLOODCASTLE1 + 1;
