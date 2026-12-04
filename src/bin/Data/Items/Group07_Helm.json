@@ -108,7 +108,7 @@
         "de": "Knochenhelm",
         "es": "Yelmo de Hueso",
         "pt": "Elmo de osso",
-        "zh-CN": "骷髅之盔"
+        "zh-CN": "骷髅头盔"
       },
       "width": 2,
       "height": 2,
@@ -1539,7 +1539,7 @@
         "de": "Sturm-Jahad-Helm",
         "es": "Casco de Tormenta Zahard",
         "pt": "Elmo de Tempestade Zahard",
-        "zh-CN": "暴风扎哈德之盔"
+        "zh-CN": "暴风毁灭之盔"
       },
       "tags": ["luckyItem"],
       "width": 2,

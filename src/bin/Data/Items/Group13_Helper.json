@@ -236,7 +236,7 @@
         "de": "Dunkles Pferd",
         "es": "Caballo Oscuro",
         "pt": "Cavalo negro",
-        "zh-CN": "黑王马"
+        "zh-CN": "黑王马之角"
       },
       "tags": ["mount", "flying", "darkLordPet", "valuable"],
       "description": [
@@ -268,7 +268,7 @@
         "de": "Dunkler Rabe",
         "es": "Cuervo Oscuro",
         "pt": "Corvo negro",
-        "zh-CN": "天鹰"
+        "zh-CN": "天鹰之爪"
       },
       "tags": ["darkLordPet", "valuable"],
       "description": [
@@ -409,7 +409,7 @@
         "de": "Verwandlungsring",
         "es": "Anillo de Transformación",
         "pt": "Anel de Transformação",
-        "zh-CN": "变身指环"
+        "zh-CN": "变身戒指"
       },
       "tags": ["transformationRing"],
       "description": [
@@ -1871,7 +1871,7 @@
         "de": "Magiering",
         "es": "Anillo de lo Mágico",
         "pt": "Anel da magia",
-        "zh-CN": "魔法戒指"
+        "zh-CN": "魔之指环"
       },
       "width": 1,
       "height": 1,
@@ -2117,7 +2117,7 @@
         "de": "Geist",
         "es": "Espíritu",
         "pt": "Espírito",
-        "zh-CN": "宠物灵魂"
+        "zh-CN": "兽之灵魂"
       },
       "tags": ["valuable"],
       "description": [
@@ -2261,7 +2261,7 @@
         "de": "Segen des Wächters",
         "es": "Bendición de Guardián",
         "pt": "Bênção do guardião",
-        "zh-CN": "女神的智慧"
+        "zh-CN": "女神的灵智"
       },
       "description": [
         {
@@ -2454,7 +2454,7 @@
         "de": "Horn des Fenrir",
         "es": "Cuerno de Fenrir",
         "pt": "Chifre de Fenrir",
-        "zh-CN": "炎狼兽的角"
+        "zh-CN": "炎狼兽之角"
       },
       "tags": ["mount", "hornMount", "flying", "valuable"],
       "description": [
@@ -3006,7 +3006,7 @@
         "de": "Siegel des Aufstiegs",
         "es": "Sello de Ascensión",
         "pt": "Selo da ascensão",
-        "zh-CN": "晋升之印"
+        "zh-CN": "经验印章"
       },
       "tags": ["cashShop"],
       "description": [
@@ -3055,7 +3055,7 @@
         "de": "Siegel des Wohlstands",
         "es": "Sello de Riqueza",
         "pt": "Selo da riqueza",
-        "zh-CN": "财富之印"
+        "zh-CN": "神圣印章"
       },
       "tags": ["cashShop"],
       "description": [
@@ -3104,7 +3104,7 @@
         "de": "Siegel der Erhaltung",
         "es": "Sello de Sustento",
         "pt": "Selo do sustento",
-        "zh-CN": "维持之印"
+        "zh-CN": "贡献印章"
       },
       "tags": ["cashShop"],
       "description": [
@@ -3280,7 +3280,7 @@
         "de": "Kalima-Ticket",
         "es": "Boleto de Kalima",
         "pt": "Bilhete de Kalima",
-        "zh-CN": "卡利玛门票"
+        "zh-CN": "卡利玛自由入场券"
       },
       "tags": ["cashShop"],
       "description": [
@@ -3530,7 +3530,7 @@
         "de": "Rücksetzfrucht: Stärke",
         "es": "Reiniciar Fruto de Fuerza",
         "pt": "Reiniciar força da fruta",
-        "zh-CN": "力量重置果实"
+        "zh-CN": "力量洗点果实"
       },
       "tags": ["cashShop"],
       "groundLabels": [{"style": "resetFruit"}],
@@ -3620,7 +3620,7 @@
         "de": "Rücksetzfrucht: Energie",
         "es": "Reiniciar Fruto de Energía",
         "pt": "Reiniciar energia da fruta",
-        "zh-CN": "智力重置果实"
+        "zh-CN": "智力洗点果实"
       },
       "tags": ["cashShop"],
       "groundLabels": [{"style": "resetFruit"}],
@@ -3835,7 +3835,7 @@
         "de": "Siegel der Heilung",
         "es": "Sello de Curación",
         "pt": "Selo da cura",
-        "zh-CN": "治愈之印"
+        "zh-CN": "大师经验印章"
       },
       "tags": ["cashShop"],
       "description": [
@@ -3921,7 +3921,7 @@
         "de": "Siegel der Göttlichkeit",
         "es": "Sello de Divinidad",
         "pt": "Selo da divindade",
-        "zh-CN": "神圣之印"
+        "zh-CN": "大师神圣印章"
       },
       "tags": ["cashShop"],
       "description": [
@@ -4003,7 +4003,7 @@
         "de": "Dämon",
         "es": "Demonio",
         "pt": "Demônio",
-        "zh-CN": "恶魔"
+        "zh-CN": "强化恶魔"
       },
       "tags": ["guardianPet", "cashShop", "valuable"],
       "description": [
@@ -4067,7 +4067,7 @@
         "de": "Schutzgeist",
         "es": "Espír. Guardián",
         "pt": "Espír. Guardião",
-        "zh-CN": "守护精灵"
+        "zh-CN": "强化天使"
       },
       "tags": ["guardianPet", "cashShop", "valuable"],
       "description": [
@@ -5266,7 +5266,7 @@
         "de": "Meistersiegel des Aufstiegs",
         "es": "Sello Maestro de Ascensión",
         "pt": "Selo Mestre da Ascensão",
-        "zh-CN": "大师晋升之印"
+        "zh-CN": "大师等级经验印章"
       },
       "tags": ["cashShop"],
       "description": [
@@ -5310,7 +5310,7 @@
         "de": "Meistersiegel des Wohlstands",
         "es": "Sello Maestro de Riqueza",
         "pt": "Selo Mestre da Riqueza",
-        "zh-CN": "大师财富之印"
+        "zh-CN": "大师等级神圣印章"
       },
       "tags": ["cashShop"],
       "description": [
@@ -5641,7 +5641,7 @@
         "de": "Ring des tödlichen Zauberers",
         "es": "Anillo Letal de Mago",
         "pt": "Anel do Mago Letal",
-        "zh-CN": "巫师致命指环"
+        "zh-CN": "致命魔法指环"
       },
       "tags": ["cashShop"],
       "description": [
@@ -5685,7 +5685,7 @@
         "de": "Saphirring",
         "es": "Anillo de Zafiro",
         "pt": "Anel de safira",
-        "zh-CN": "蓝宝石指环"
+        "zh-CN": "蓝宝石戒指"
       },
       "tags": ["cashShop", "gemJewelry", "valuable"],
       "description": [
@@ -5736,7 +5736,7 @@
         "de": "Rubinring",
         "es": "Anillo de Rubí",
         "pt": "Anel de rubi",
-        "zh-CN": "红宝石指环"
+        "zh-CN": "红宝石戒指"
       },
       "tags": ["cashShop", "gemJewelry", "valuable"],
       "description": [
@@ -5787,7 +5787,7 @@
         "de": "Topasring",
         "es": "Anillo de Topacio",
         "pt": "Anel de topázio",
-        "zh-CN": "黄宝石指环"
+        "zh-CN": "黄宝石戒指"
       },
       "tags": ["cashShop", "gemJewelry", "valuable"],
       "description": [
@@ -5838,7 +5838,7 @@
         "de": "Amethystring",
         "es": "Anillo de Amatista",
         "pt": "Anel de ametista",
-        "zh-CN": "紫水晶指环"
+        "zh-CN": "紫水晶戒指"
       },
       "tags": ["cashShop", "gemJewelry", "valuable"],
       "description": [
@@ -6223,7 +6223,7 @@
         "de": "Skelett-Verwandlungsring",
         "es": "Aro Mutación de Esqueleto",
         "pt": "Anel Transf. de Esqueleto",
-        "zh-CN": "骨架变身指环"
+        "zh-CN": "骷髅变身戒指"
       },
       "tags": ["pandaOrSkeleton", "transformationRing", "valuable"],
       "description": [
@@ -7095,7 +7095,7 @@
         "de": "1. Glücksticket: Rüstung",
         "es": "1er Boleto Armadura de la Suerte",
         "pt": "1º Bilhete de Armadura da Sorte",
-        "zh-CN": "一阶幸运铠甲券"
+        "zh-CN": "幸运盔甲一级兑换券"
       },
       "tags": ["luckyItemTicket"],
       "description": [
@@ -7137,7 +7137,7 @@
         "de": "1. Glücksticket: Hose",
         "es": "1er Boleto Pantalones de la Suerte",
         "pt": "1º Bilhete de Calças da Sorte",
-        "zh-CN": "一阶幸运护腿券"
+        "zh-CN": "幸运裤子一级兑换券"
       },
       "tags": ["luckyItemTicket"],
       "description": [
@@ -7179,7 +7179,7 @@
         "de": "1. Glücksticket: Helm",
         "es": "1er Boleto Yelmo de la Suerte",
         "pt": "1º Bilhete de Elmo da Sorte",
-        "zh-CN": "一阶幸运头盔券"
+        "zh-CN": "幸运头盔一级兑换券"
       },
       "tags": ["luckyItemTicket"],
       "description": [
@@ -7221,7 +7221,7 @@
         "de": "1. Glücksticket: Handschuhe",
         "es": "1er Boleto Guantes de la Suerte",
         "pt": "1º Bilhete de Luvas da Sorte",
-        "zh-CN": "一阶幸运护手券"
+        "zh-CN": "幸运手套一级兑换券"
       },
       "tags": ["luckyItemTicket"],
       "description": [
@@ -7263,7 +7263,7 @@
         "de": "1. Glücksticket: Stiefel",
         "es": "1er Boleto Botas de la Suerte",
         "pt": "1º Bilhete de Botas da Sorte",
-        "zh-CN": "一阶幸运靴子券"
+        "zh-CN": "幸运鞋子一级兑换券"
       },
       "tags": ["luckyItemTicket"],
       "description": [
@@ -7305,7 +7305,7 @@
         "de": "2. Glücksticket: Rüstung",
         "es": "2º Boleto Armadura de la Suerte",
         "pt": "2º Bilhete de Armadura da Sorte",
-        "zh-CN": "二阶幸运铠甲券"
+        "zh-CN": "幸运盔甲二级兑换券"
       },
       "tags": ["luckyItemTicket"],
       "description": [
@@ -7347,7 +7347,7 @@
         "de": "2. Glücksticket: Hose",
         "es": "2º Boleto Pantalones de la Suerte",
         "pt": "2º Bilhete de Calças da Sorte",
-        "zh-CN": "二阶幸运护腿券"
+        "zh-CN": "幸运裤子二级兑换券"
       },
       "tags": ["luckyItemTicket"],
       "description": [
@@ -7389,7 +7389,7 @@
         "de": "2. Glücksticket: Helm",
         "es": "2º Boleto Yelmo de la Suerte",
         "pt": "2º Bilhete de Elmo da Sorte",
-        "zh-CN": "二阶幸运头盔券"
+        "zh-CN": "幸运头盔二级兑换券"
       },
       "tags": ["luckyItemTicket"],
       "description": [
@@ -7431,7 +7431,7 @@
         "de": "2. Glücksticket: Handschuhe",
         "es": "2º Boleto Guantes de la Suerte",
         "pt": "2º Bilhete de Luvas da Sorte",
-        "zh-CN": "二阶幸运护手券"
+        "zh-CN": "幸运手套二级兑换券"
       },
       "tags": ["luckyItemTicket"],
       "description": [
@@ -7473,7 +7473,7 @@
         "de": "2. Glücksticket: Stiefel",
         "es": "2º Boleto Botas de la Suerte",
         "pt": "2º Bilhete de Botas da Sorte",
-        "zh-CN": "二阶幸运靴子券"
+        "zh-CN": "幸运鞋子二级兑换券"
       },
       "tags": ["luckyItemTicket"],
       "description": [

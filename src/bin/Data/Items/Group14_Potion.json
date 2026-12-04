@@ -1048,7 +1048,7 @@
         "de": "Einladung des Teufels",
         "es": "Invitación del Diablo",
         "pt": "Convite do diabo",
-        "zh-CN": "恶魔广场入场券"
+        "zh-CN": "恶魔广场通行证"
       },
       "description": [
         {
@@ -1088,7 +1088,7 @@
         "de": "Rena",
         "es": "Rena",
         "pt": "Rena",
-        "zh-CN": "蕾娜"
+        "zh-CN": "奇迹通宝"
       },
       "description": [
         {
@@ -1473,7 +1473,7 @@
         "de": "Verlorene Karte",
         "es": "Mapa Perdido",
         "pt": "Mapa perdido",
-        "zh-CN": "失落地图"
+        "zh-CN": "失落的地图"
       },
       "nameLines": [
         {
@@ -1568,7 +1568,7 @@
         "de": "Rosa Pralinenschachtel",
         "es": "Caja de Chocolate Rosa",
         "pt": "Caixa de chocolate rosa",
-        "zh-CN": "粉色巧克力盒"
+        "zh-CN": "粉红色宝箱"
       },
       "description": [
         {
@@ -1618,7 +1618,7 @@
         "de": "Rote Pralinenschachtel",
         "es": "Caja de Chocolate Roja",
         "pt": "Caixa de chocolate vermelha",
-        "zh-CN": "红色巧克力盒"
+        "zh-CN": "红色宝箱"
       },
       "description": [
         {
@@ -1668,7 +1668,7 @@
         "de": "Blaue Pralinenschachtel",
         "es": "Caja de Chocolate Azul",
         "pt": "Caixa de chocolate azul",
-        "zh-CN": "蓝色巧克力盒"
+        "zh-CN": "蓝色宝箱"
       },
       "description": [
         {
@@ -1784,7 +1784,7 @@
         "de": "Kleiner Komplextrank",
         "es": "Pócima Compleja Pequeña",
         "pt": "Pequena poção complexa",
-        "zh-CN": "小瓶复合药水"
+        "zh-CN": "小生命圣水"
       },
       "tags": ["complexPotion"],
       "description": [
@@ -1830,7 +1830,7 @@
         "de": "Großer Komplextrank",
         "es": "Pócima Compleja Grande",
         "pt": "Grande poção complexa",
-        "zh-CN": "大瓶复合药水"
+        "zh-CN": "大生命圣水"
       },
       "tags": ["complexPotion"],
       "description": [
@@ -2542,7 +2542,7 @@
         "de": "Knallkörper",
         "es": "Petardo",
         "pt": "Fogos de artifício",
-        "zh-CN": "烟花"
+        "zh-CN": "爆竹"
       },
       "description": [
         {
@@ -2561,7 +2561,7 @@
         "de": "Verfluchtes Burgwasser",
         "es": "Agua de Castillo Maldito",
         "pt": "Água do Castelo Amaldiçoado",
-        "zh-CN": "诅咒城堡之水"
+        "zh-CN": "诅咒之礼"
       },
       "description": [
         {
@@ -2825,7 +2825,7 @@
         "de": "Schriftrolle der Schnelligkeit",
         "es": "Rollo de Rapidez",
         "pt": "Pergaminho da rapidez",
-        "zh-CN": "迅捷卷轴"
+        "zh-CN": "加速卷轴"
       },
       "tags": ["buffScroll", "cashShop"],
       "description": [
@@ -2997,7 +2997,7 @@
         "de": "Schriftrolle des Lebens",
         "es": "Rollo de Salud",
         "pt": "Pergaminho de vida",
-        "zh-CN": "生命卷轴"
+        "zh-CN": "体力卷轴"
       },
       "tags": ["buffScroll", "cashShop"],
       "description": [
@@ -3040,7 +3040,7 @@
         "de": "Schriftrolle des Manas",
         "es": "Rollo de Maná",
         "pt": "Pergaminho de mana",
-        "zh-CN": "法力卷轴"
+        "zh-CN": "魔法卷轴"
       },
       "tags": ["buffScroll", "cashShop"],
       "description": [
@@ -3083,7 +3083,7 @@
         "de": "Elixier der Stärke",
         "es": "Elixir de Fuerza",
         "pt": "Elixir da força",
-        "zh-CN": "力量秘药"
+        "zh-CN": "力量圣水"
       },
       "tags": ["elixir", "cashShop"],
       "description": [
@@ -3143,7 +3143,7 @@
         "de": "Elixier der Beweglichkeit",
         "es": "Elixir de Agilidad",
         "pt": "Elixir da agilidade",
-        "zh-CN": "敏捷秘药"
+        "zh-CN": "敏捷圣水"
       },
       "tags": ["elixir", "cashShop"],
       "description": [
@@ -3203,7 +3203,7 @@
         "de": "Elixier der Vitalität",
         "es": "Elixir de Salud",
         "pt": "Elixir da vida",
-        "zh-CN": "体力秘药"
+        "zh-CN": "体力圣水"
       },
       "tags": ["elixir", "cashShop"],
       "description": [
@@ -3263,7 +3263,7 @@
         "de": "Elixier der Energie",
         "es": "Elixir de Energía",
         "pt": "Elixir da energia",
-        "zh-CN": "智力秘药"
+        "zh-CN": "智力圣水"
       },
       "tags": ["elixir", "cashShop"],
       "description": [
@@ -3323,7 +3323,7 @@
         "de": "Elixier der Führung",
         "es": "Elixir de Control",
         "pt": "Elixir do controle",
-        "zh-CN": "统率秘药"
+        "zh-CN": "统率圣水"
       },
       "tags": ["elixir", "cashShop"],
       "description": [
@@ -3478,7 +3478,7 @@
         "de": "Kirschblüten-Reiskuchen",
         "es": "Pastel Arroz Flor de Cerezo",
         "pt": "Bolo de Arroz Flor de Cereja",
-        "zh-CN": "樱花年糕"
+        "zh-CN": "樱花饼"
       },
       "description": [
         {
@@ -3700,7 +3700,7 @@
         "de": "Mittlerer Elite-Heiltrank",
         "es": "Pócima Curación Élite Media",
         "pt": "Poção média de cura de elite",
-        "zh-CN": "中瓶精华治疗药水"
+        "zh-CN": "中型精华治疗药水"
       },
       "tags": ["cashShop"],
       "description": [
@@ -3769,7 +3769,7 @@
         "de": "Talisman der Chaos-Kombination",
         "es": "Ensamble Talismán del Caos",
         "pt": "Talismã do Agrup. do Caos",
-        "zh-CN": "混沌合成符咒"
+        "zh-CN": "合成保护符咒"
       },
       "tags": ["cashShop"],
       "description": [
@@ -3842,7 +3842,7 @@
         "de": "Schriftrolle des Kampfes",
         "es": "Rollo de Batalla",
         "pt": "Pergaminho da batalha",
-        "zh-CN": "战斗卷轴"
+        "zh-CN": "幸运一击卷轴"
       },
       "tags": ["battleOrStrengthScroll", "cashShop"],
       "description": [
@@ -3885,7 +3885,7 @@
         "de": "Schriftrolle der Stärke",
         "es": "Rollo de Fuerza",
         "pt": "Pergaminho da força",
-        "zh-CN": "强化卷轴"
+        "zh-CN": "卓越一击卷轴"
       },
       "tags": ["battleOrStrengthScroll", "cashShop"],
       "description": [
@@ -3984,7 +3984,7 @@
         "de": "Verdächtiger Papierfetzen",
         "es": "Trozo de Papel Sospechoso",
         "pt": "Pedaço de papel suspeito",
-        "zh-CN": "奇怪的小纸条"
+        "zh-CN": "奇怪的纸条"
       },
       "description": [
         {
@@ -4882,7 +4882,7 @@
         "de": "Elite-SD-Trank",
         "es": "Pócima de SD de Élite",
         "pt": "Poção de SD de elite",
-        "zh-CN": "精华SD药水"
+        "zh-CN": "精华防护值药水"
       },
       "tags": ["cashShop"],
       "description": [
@@ -5068,7 +5068,7 @@
         "de": "Schriftrolle der Heilung",
         "es": "Rollo de Curación",
         "pt": "Pergaminho da cura",
-        "zh-CN": "治疗卷轴"
+        "zh-CN": "恢复卷轴"
       },
       "tags": ["cashShop"],
       "description": [
@@ -5548,7 +5548,7 @@
         "de": "Juwel der Erhebung",
         "es": "Joya de Elevación",
         "pt": "Jóia de Elevação",
-        "zh-CN": "提升宝石"
+        "zh-CN": "提高宝石"
       },
       "description": [
         {

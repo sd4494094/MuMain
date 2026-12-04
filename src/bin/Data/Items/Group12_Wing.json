@@ -9,7 +9,7 @@
         "de": "Elfenflügel",
         "es": "Alas de Elfa",
         "pt": "Asas do elfo",
-        "zh-CN": "精灵翅膀"
+        "zh-CN": "精灵之翼"
       },
       "tags": ["valuable"],
       "description": [
@@ -47,7 +47,7 @@
         "de": "Himmelsflügel",
         "es": "Alas de Cielo",
         "pt": "Asas do paraíso",
-        "zh-CN": "天使翅膀"
+        "zh-CN": "天使之翼"
       },
       "tags": ["valuable"],
       "description": [
@@ -86,7 +86,7 @@
         "de": "Satansflügel",
         "es": "Alas de Satán",
         "pt": "Asas de Satã",
-        "zh-CN": "恶魔翅膀"
+        "zh-CN": "恶魔之翼"
       },
       "tags": ["valuable"],
       "description": [
@@ -505,7 +505,7 @@
         "de": "Kugel: Summoning",
         "es": "Orbe de Invocación",
         "pt": "Orbe da invocação",
-        "zh-CN": "召唤魔石"
+        "zh-CN": "召唤之石"
       },
       "nameLines": [
         {
@@ -1926,7 +1926,7 @@
         "de": "Umhang der Herrschaft",
         "es": "Capa Reinante",
         "pt": "Manto Reinante",
-        "zh-CN": "斗皇披风"
+        "zh-CN": "君临披风"
       },
       "tags": ["cape", "valuable"],
       "description": [
@@ -2197,7 +2197,7 @@
         "de": "Sphäre (Mono)",
         "es": "Esfera (Mono)",
         "pt": "Esfera (Mono)",
-        "zh-CN": "光之石（1阶）"
+        "zh-CN": "光之石（一）"
       },
       "tags": ["socketSphere"],
       "nameLines": [
@@ -2230,7 +2230,7 @@
         "de": "Sphäre (Di)",
         "es": "Esfera (Di)",
         "pt": "Esfera (Di)",
-        "zh-CN": "光之石（2阶）"
+        "zh-CN": "光之石（二）"
       },
       "tags": ["socketSphere"],
       "nameLines": [
@@ -2263,7 +2263,7 @@
         "de": "Sphäre (Tri)",
         "es": "Esfera (Tri)",
         "pt": "Esfera (Tri)",
-        "zh-CN": "光之石（3阶）"
+        "zh-CN": "光之石（三）"
       },
       "tags": ["socketSphere"],
       "nameLines": [

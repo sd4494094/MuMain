@@ -191,7 +191,7 @@
         "de": "Sphinxrüstung",
         "es": "Armadura Esfinge",
         "pt": "Armadura da esfinge",
-        "zh-CN": "魔王铠"
+        "zh-CN": "魔王之铠"
       },
       "width": 2,
       "height": 3,
@@ -294,7 +294,7 @@
         "de": "Seidenrüstung",
         "es": "Armadura de Seda",
         "pt": "Armadura de seda",
-        "zh-CN": "天蚕铠"
+        "zh-CN": "天蚕之铠"
       },
       "width": 2,
       "height": 2,
@@ -419,7 +419,7 @@
         "de": "Schwarzdrachenrüstung",
         "es": "Armadura Dragón Negro",
         "pt": "Armadura do dragão negro",
-        "zh-CN": "黑龙王铠"
+        "zh-CN": "黑龙王之铠"
       },
       "width": 2,
       "height": 3,
@@ -1478,7 +1478,7 @@
         "de": "Seidenrüstung",
         "es": "Armadura de Seda",
         "pt": "Armadura de seda",
-        "zh-CN": "天蚕铠"
+        "zh-CN": "天蚕之铠"
       },
       "tags": ["luckyItem"],
       "width": 2,
@@ -1509,7 +1509,7 @@
         "de": "Sphinxrüstung",
         "es": "Armadura Esfinge",
         "pt": "Armadura de Esfinge",
-        "zh-CN": "魔王铠"
+        "zh-CN": "魔王之铠"
       },
       "tags": ["luckyItem"],
       "width": 2,
@@ -1760,7 +1760,7 @@
         "de": "Sturm-Jahad-Rüstung",
         "es": "Armadura de Tormenta Zahard",
         "pt": "Armadura de Tempestade Zahard",
-        "zh-CN": "暴风扎哈德之铠"
+        "zh-CN": "暴风毁灭之铠"
       },
       "tags": ["luckyItem"],
       "width": 2,

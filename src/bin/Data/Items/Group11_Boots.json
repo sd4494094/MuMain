@@ -197,7 +197,7 @@
         "de": "Sphinxstiefel",
         "es": "Botas Esfinge",
         "pt": "Botas da esfinge",
-        "zh-CN": "魔王靴"
+        "zh-CN": "魔王之靴"
       },
       "width": 2,
       "height": 2,
@@ -481,7 +481,7 @@
         "de": "Großseelenstiefel",
         "es": "Botas Gran Alma",
         "pt": "Botas da grande alma",
-        "zh-CN": "火麒麟靴"
+        "zh-CN": "火麒麟之靴"
       },
       "width": 2,
       "height": 2,
@@ -1523,7 +1523,7 @@
         "de": "Sphinxstiefel",
         "es": "Botas Esfinge",
         "pt": "Botas de Esfinge",
-        "zh-CN": "魔王靴"
+        "zh-CN": "魔王之靴"
       },
       "tags": ["luckyItem"],
       "width": 2,
@@ -1777,7 +1777,7 @@
         "de": "Sturm-Jahad-Stiefel",
         "es": "Botas de Tormenta Zahard",
         "pt": "Botas de Tempestade Zahard",
-        "zh-CN": "暴风扎哈德之靴"
+        "zh-CN": "暴风毁灭之靴"
       },
       "tags": ["luckyItem"],
       "width": 2,

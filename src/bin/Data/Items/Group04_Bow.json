@@ -561,7 +561,7 @@
         "de": "Göttliche Armbrust des Erzengels",
         "es": "Ballesta Divina de Arcángel",
         "pt": "Besta divina do arcanjo",
-        "zh-CN": "大天使之弓"
+        "zh-CN": "大天使之弩"
       },
       "tags": ["divineArchangelWeapon", "valuable"],
       "nameLines": [
@@ -697,7 +697,7 @@
         "de": "Albatrosbogen",
         "es": "Arco Albatros",
         "pt": "Arco do albatroz",
-        "zh-CN": "神羽之弓"
+        "zh-CN": "碧影魔弓"
       },
       "width": 2,
       "height": 4,
