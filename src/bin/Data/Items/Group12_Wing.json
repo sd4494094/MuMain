@@ -2291,11 +2291,45 @@
     },
     {
       "number": 73,
+      "name": {
+        "en": "Sphere (4)",
+        "de": "Sphäre (4)",
+        "es": "Esfera (4)",
+        "pt": "Esfera (4)",
+        "zh-CN": "光之石（四）"
+      },
+      "tags": ["socketSphere"],
+      "nameLines": [
+        {
+          "text": {
+            "en": "{name}"
+          },
+          "color": "violet"
+        }
+      ],
+      "groundLabels": [{"style": "seedsAndSpheres"}],
       "width": 1,
       "height": 1
     },
     {
       "number": 74,
+      "name": {
+        "en": "Sphere (5)",
+        "de": "Sphäre (5)",
+        "es": "Esfera (5)",
+        "pt": "Esfera (5)",
+        "zh-CN": "光之石（五）"
+      },
+      "tags": ["socketSphere"],
+      "nameLines": [
+        {
+          "text": {
+            "en": "{name}"
+          },
+          "color": "violet"
+        }
+      ],
+      "groundLabels": [{"style": "seedsAndSpheres"}],
       "width": 1,
       "height": 1
     },
