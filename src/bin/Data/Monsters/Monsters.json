@@ -1957,7 +1957,7 @@
     },
     {
       "number": 277,
-      "name": {"en": "Castle Gate", "es": "Puerta del Castillo", "pt": "Portão do castelo", "zh-CN": "城门"},
+      "name": {"en": "Castle Gate", "es": "Puerta del Castillo", "pt": "Portão do castelo", "zh-CN": "城门1"},
       "kind": "monster",
       "model": "MONSTER_MODEL_CASTLE_GATE1",
       "soundSet": "Castle Gate"

@@ -173,6 +173,7 @@ TEST_CASE("Shipped monster list: MuEx names agree with the server's Chinese name
     CHECK(std::wstring(Data::Monsters::GetMonsterName(241)) == L"战盟使者罗兰斯");
     CHECK(std::wstring(Data::Monsters::GetMonsterName(246)) == L"武器商人苏菲");
     CHECK(std::wstring(Data::Monsters::GetMonsterName(250)) == L"流浪商人海罗德");
+    CHECK(std::wstring(Data::Monsters::GetMonsterName(277)) == L"城门1");
     CHECK(std::wstring(Data::Monsters::GetMonsterName(294)) == L"巨斧战士");
     CHECK(std::wstring(Data::Monsters::GetMonsterName(313)) == L"暗黑血狼人");
     CHECK(std::wstring(Data::Monsters::GetMonsterName(406)) == L"弟子黛彬");
