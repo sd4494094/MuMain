@@ -469,7 +469,7 @@ void CLoginWin::SyncRmlModel()
     if (!m_RmlView.Document()) return;
 
     SyncField(m_RmlView.Binder(), &LoginRmlModel::useOriginalButtons, "original_buttons",
-                             std::string_view(I18N::GetCurrentLocale()) == "zh-CN");
+              std::string_view(I18N::GetCurrentLocale()) == "zh-CN");
 
     const bool rememberChecked = m_bRememberMeChecked;
     if (m_RmlView.GetModel().rememberMeChecked != rememberChecked)
