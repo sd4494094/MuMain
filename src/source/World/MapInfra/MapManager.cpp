@@ -892,9 +892,28 @@ int CMapManager::GetLoadedWorld(int serverMap)
     return serverMap == SecondDevilSquareMapId ? WD_9DEVILSQUARE : serverMap;
 }
 
+namespace
+{
+constexpr int ArcaWarMapId = 92;
+
+void LoadMiniMap(int world, int terrainFolder)
+{
+    if (terrainFolder == 74 || terrainFolder == 75)
+    {
+        return;
+    }
+
+    // Arca War shares Acheron's terrain, but has its own map markers.
+    const int miniMapFolder = world == ArcaWarMapId ? ArcaWarMapId + 1 : terrainFolder;
+    wchar_t worldName[32];
+    mu_swprintf(worldName, L"World%d", miniMapFolder);
+    g_pNewUIMiniMap->UnloadImages();
+    g_pNewUIMiniMap->LoadImages(worldName);
+}
+} // namespace
+
 int CMapManager::GetFilesFolder(int serverMap)
 {
-    constexpr int ArcaWarMapId = 92;
     const int world = GetLoadedWorld(serverMap);
     if (world == ArcaWarMapId)
     {
@@ -1231,11 +1250,7 @@ void CMapManager::LoadWorld(int Map)
         }
     }
 
-    if (iMapWorld != 74 && iMapWorld != 75)
-    {
-        g_pNewUIMiniMap->UnloadImages();
-        g_pNewUIMiniMap->LoadImages(WorldName);
-    }
+    LoadMiniMap(this->WorldActive, iMapWorld);
 
     Bitmaps.LogTextureFilteringSummary("world loaded");
 }
