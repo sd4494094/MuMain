@@ -2050,6 +2050,11 @@
       "textureFolders": ["Monster"]
     },
     {
+      "slot": "MONSTER_MODEL_ARCA_JINN",
+      "file": "Data/NPC/Akeron/jinn.bmd",
+      "textureFolders": ["NPC/Akeron"]
+    },
+    {
       "slot": "MODEL_MERCHANT_FEMALE",
       "file": "Data/NPC/Female01.bmd",
       "textureFolders": ["NPC"],

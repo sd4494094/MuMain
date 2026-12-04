@@ -4234,6 +4234,12 @@
       "model": "MONSTER_MODEL_ACHERON_HILASHA"
     },
     {
+      "number": 604,
+      "name": {"en": "Jinn", "zh-CN": "真"},
+      "kind": "npc",
+      "model": "MONSTER_MODEL_ARCA_JINN"
+    },
+    {
       "number": 658,
       "name": {"en": "Cursed Statue", "zh-CN": "诅咒雕像"},
       "kind": "monster",

@@ -13882,6 +13882,12 @@ CHARACTER* CreateMonster(EMonsterType Type, int PositionX, int PositionY, int Ke
         return c;
     }
 
+    if (auto* npc = Engine::Object::ServiceNpcs::CreateAcheronNpc(Type, Key, PositionX, PositionY))
+    {
+        Setting_Monster(npc, Type, PositionX, PositionY);
+        return npc;
+    }
+
     switch (Type)
     {
     case MONSTER_GUARDSMAN:
@@ -15198,21 +15204,6 @@ CHARACTER* CreateMonster(EMonsterType Type, int PositionX, int PositionY, int Ke
         c->Object.Scale = 1.1f;
         c->Object.EnableShadow = false;
         c->Object.m_bRenderShadow = false;
-        break;
-    case MONSTER_ACHERON_SLOPER:
-        c = Engine::Object::ServiceNpcs::Create(Key, MONSTER_MODEL_ACHERON_SLOPER, PositionX, PositionY);
-        break;
-    case MONSTER_ACHERON_DERUVISH:
-        c = Engine::Object::ServiceNpcs::Create(Key, MONSTER_MODEL_ACHERON_DERUVISH, PositionX, PositionY);
-        break;
-    case MONSTER_ACHERON_ADNIEL:
-        c = Engine::Object::ServiceNpcs::Create(Key, MONSTER_MODEL_ACHERON_ADNIEL, PositionX, PositionY);
-        break;
-    case MONSTER_ACHERON_JINN:
-        c = Engine::Object::ServiceNpcs::Create(Key, MONSTER_MODEL_ACHERON_JINN, PositionX, PositionY);
-        break;
-    case MONSTER_ACHERON_LESNAR:
-        c = Engine::Object::ServiceNpcs::Create(Key, MONSTER_MODEL_ACHERON_LESNAR, PositionX, PositionY);
         break;
     case MONSTER_CREATOR_GODDESS_ARIA:
         c = Engine::Object::ServiceNpcs::CreateAria(Key, PositionX, PositionY);

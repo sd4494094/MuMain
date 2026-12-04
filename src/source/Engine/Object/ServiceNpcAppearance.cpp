@@ -31,6 +31,28 @@ CHARACTER* Create(int key, EMonsterModelType model, unsigned char x, unsigned ch
     character->NotRotateOnMagicHit = true;
     return character;
 }
+
+CHARACTER* CreateAcheronNpc(EMonsterType type, int key, unsigned char x, unsigned char y)
+{
+    switch (type)
+    {
+    case MONSTER_ACHERON_SLOPER:
+        return Create(key, MONSTER_MODEL_ACHERON_SLOPER, x, y);
+    case MONSTER_ACHERON_DERUVISH:
+        return Create(key, MONSTER_MODEL_ACHERON_DERUVISH, x, y);
+    case MONSTER_ACHERON_ADNIEL:
+        return Create(key, MONSTER_MODEL_ACHERON_ADNIEL, x, y);
+    case MONSTER_ACHERON_JINN:
+        return Create(key, MONSTER_MODEL_ACHERON_JINN, x, y);
+    case MONSTER_ACHERON_LESNAR:
+        return Create(key, MONSTER_MODEL_ACHERON_LESNAR, x, y);
+    case MONSTER_ARCA_JINN:
+        return Create(key, MONSTER_MODEL_ARCA_JINN, x, y);
+    default:
+        return nullptr;
+    }
+}
+
 bool HasTownHover(const CHARACTER* character)
 {
     return character->Object.Kind == KIND_NPC && character->MonsterIndex == MONSTER_LEO_THE_HELPER;
