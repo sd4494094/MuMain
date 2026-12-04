@@ -1330,7 +1330,7 @@
         "de": "Zerbrochenes Schwert",
         "es": "Espada Quebrada",
         "pt": "Espada quebrada",
-        "zh-CN": "断剑"
+        "zh-CN": "断魂之剑"
       },
       "tags": ["secondClassQuestItem"],
       "description": [
@@ -1718,7 +1718,7 @@
         "de": "Kleiner SD-Trank",
         "es": "Pócima de SD Pequeña",
         "pt": "Pequena poção de SD",
-        "zh-CN": "小 SD 药水"
+        "zh-CN": "小防护药水"
       },
       "tags": ["shieldPotion"],
       "description": [
@@ -1740,7 +1740,7 @@
         "de": "SD-Trank",
         "es": "Pócima de SD",
         "pt": "Poção de SD",
-        "zh-CN": "SD 药水"
+        "zh-CN": "中防护药水"
       },
       "tags": ["shieldPotion"],
       "description": [
@@ -1762,7 +1762,7 @@
         "de": "Großer SD-Trank",
         "es": "Pócima de SD Grande",
         "pt": "Grande poção de SD",
-        "zh-CN": "大 SD 药水"
+        "zh-CN": "大防护药水"
       },
       "tags": ["shieldPotion"],
       "description": [
@@ -1807,7 +1807,7 @@
         "de": "Komplextrank",
         "es": "Pócima Compleja",
         "pt": "Poção complexa",
-        "zh-CN": "复合药水"
+        "zh-CN": "中生命圣水"
       },
       "tags": ["complexPotion"],
       "description": [
@@ -1926,7 +1926,7 @@
         "de": "Niederer Verfeinerungsstein",
         "es": "Piedra de Más Baja Refinación",
         "pt": "Pedra refinada inferior",
-        "zh-CN": "下级炼化石"
+        "zh-CN": "初级进化宝石"
       },
       "tags": ["refineStone", "valuable"],
       "description": [
@@ -5109,7 +5109,7 @@
         "de": "Glänzendes Schmuckkästchen",
         "es": "Joyero Brillante",
         "pt": "Estojo de joias brilhante",
-        "zh-CN": "闪亮首饰盒"
+        "zh-CN": "闪耀的宝石盒"
       },
       "description": [
         {
@@ -5133,7 +5133,7 @@
         "de": "Elegantes Schmuckkästchen",
         "es": "Joyero Elegante",
         "pt": "Estojo de joias elegante",
-        "zh-CN": "优雅首饰盒"
+        "zh-CN": "精炼的宝石盒"
       },
       "description": [
         {
@@ -5157,7 +5157,7 @@
         "de": "Stählernes Schmuckkästchen",
         "es": "Joyero de Acero",
         "pt": "Estojo de joias de aço",
-        "zh-CN": "钢质首饰盒"
+        "zh-CN": "铁制宝石盒"
       },
       "description": [
         {
@@ -5181,7 +5181,7 @@
         "de": "Altes Schmuckkästchen",
         "es": "Joyero Antiguo",
         "pt": "Estojo de joias antigo",
-        "zh-CN": "旧首饰盒"
+        "zh-CN": "陈旧的宝石盒"
       },
       "description": [
         {

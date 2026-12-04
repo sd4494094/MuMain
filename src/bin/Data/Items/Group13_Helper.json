@@ -570,7 +570,7 @@
         "de": "Befehl (Wächter/Lebensstein)",
         "es": "Orden (Guardián/Roca de Vida)",
         "pt": "Ordem (Guard./Pedra da Vida)",
-        "zh-CN": "守护之石/生命之石令"
+        "zh-CN": "复活石"
       },
       "description": [
         {
@@ -2696,7 +2696,7 @@
         "de": "Jack-O'Lantern-Verwandlungsring",
         "es": "Anillo de Jack O'Lantern",
         "pt": "Anel do Jack Olantern",
-        "zh-CN": "杰克灯笼戒指"
+        "zh-CN": "南瓜灯变身指环"
       },
       "tags": ["transformationRing"],
       "description": [
@@ -3423,7 +3423,7 @@
         "de": "Schriftrolle des Blutes",
         "es": "Rollo de Sangre",
         "pt": "Pergaminho de sangue",
-        "zh-CN": "血色入场券"
+        "zh-CN": "血的卷纸"
       },
       "description": [
         {
@@ -3560,7 +3560,7 @@
         "de": "Rücksetzfrucht: Beweglichkeit",
         "es": "Reiniciar Fruto de Rapidez",
         "pt": "Reiniciar rapidez da fruta",
-        "zh-CN": "重置水果速度"
+        "zh-CN": "敏捷洗点果实"
       },
       "tags": ["cashShop"],
       "groundLabels": [{"style": "resetFruit"}],
@@ -3590,7 +3590,7 @@
         "de": "Rücksetzfrucht: Vitalität",
         "es": "Reiniciar Fruto de Salud",
         "pt": "Reiniciar saúde da Fruta",
-        "zh-CN": "重置水果健康"
+        "zh-CN": "体力洗点果实"
       },
       "tags": ["cashShop"],
       "groundLabels": [{"style": "resetFruit"}],
@@ -3650,7 +3650,7 @@
         "de": "Rücksetzfrucht: Führung",
         "es": "Reiniciar Fruto de Control",
         "pt": "Reiniciar controle da fruta",
-        "zh-CN": "重置水果控制"
+        "zh-CN": "统率洗点果实"
       },
       "tags": ["cashShop"],
       "groundLabels": [{"style": "resetFruit"}],
