@@ -21,6 +21,8 @@
 #include "Data/GameData/ItemData/ItemModelJsonFormat.h"
 #include "Render/Characters/ServiceNpcEffects.h"
 #include "Render/Characters/ServiceNpcRendering.h"
+#include "Render/Models/Gltf/SkinnedModel.h"
+#include "Render/Models/SkinnedVertexPacking.h"
 #include "Render/Models/ModelDraw.h"
 #include "Render/Effects/ZzzEffect.h"
 #include "Render/Items/ItemGlow.h"
@@ -591,8 +593,21 @@ TEST_CASE("Service NPC animation: Eon flexes in the player hover loop and moves 
         CHECK(bones[head][2][3] - bones[neck][2][3] > 12.f);
         CHECK(bones[head][1][3] - bones[neck][1][3] < -3.f);
         CHECK(std::abs(bones[head][0][3] - bones[neck][0][3]) < 0.1f);
-        // Eon's head-local Z axis runs between the ears and should stay level and across the torso.
-        CHECK(bones[head][0][2] > 0.995f);
+        if (const auto* skinned = Render::Models::Gltf::SkinnedModelOf(model))
+        {
+            // Test the palette sent to the renderer. In GLB bind space the face's width is along X.
+            std::vector<float> palette;
+            Render::Models::BuildWeightedSkinPalette(*skinned, bones.get(), 1.f, 0.f, palette);
+            const float* headSkin = &palette[static_cast<std::size_t>(head) * 12];
+            CHECK(headSkin[0] > 0.995f);
+            CHECK(std::abs(headSkin[4]) < 0.01f);
+            CHECK(std::abs(headSkin[8]) < 0.01f);
+        }
+        else
+        {
+            // In the native BMD the head joint's local Z runs between the ears.
+            CHECK(bones[head][0][2] > 0.995f);
+        }
 
         float lowest = std::numeric_limits<float>::max();
         for (int vertex = 0; vertex < model.Meshs[Presentation::EonArmorMesh].NumVertices; ++vertex)
