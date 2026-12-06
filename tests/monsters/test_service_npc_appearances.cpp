@@ -590,6 +590,9 @@ TEST_CASE("Service NPC animation: Eon flexes in the player hover loop and moves 
         CHECK(bones[leftToe][2][3] - bones[rightToe][2][3] > 12.f);
         CHECK(bones[head][2][3] - bones[neck][2][3] > 12.f);
         CHECK(bones[head][1][3] - bones[neck][1][3] < -3.f);
+        CHECK(std::abs(bones[head][0][3] - bones[neck][0][3]) < 0.1f);
+        // Eon's head-local Z axis runs between the ears and should stay level and across the torso.
+        CHECK(bones[head][0][2] > 0.995f);
 
         float lowest = std::numeric_limits<float>::max();
         for (int vertex = 0; vertex < model.Meshs[Presentation::EonArmorMesh].NumVertices; ++vertex)
