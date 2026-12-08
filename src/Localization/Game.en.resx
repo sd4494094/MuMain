@@ -8865,6 +8865,9 @@
   <data name="You cannot enter because you don't have a Spirit Map." xml:space="preserve">
     <value>You cannot enter because you don't have a Spirit Map.</value>
   </data>
+  <data name="Use the Spirit Map to enter Acheron." xml:space="preserve">
+    <value>Use the Spirit Map to enter Acheron.</value>
+  </data>
   <data name="You need a Spirit Map to enter Acheron." xml:space="preserve">
     <value>You need a Spirit Map to enter Acheron.</value>
   </data>

@@ -6447,6 +6447,31 @@ void ReceiveModifyItemExtended(std::span<const BYTE> ReceiveBuffer)
     }
 }
 
+namespace
+{
+constexpr BYTE AcheronPassageWindow = 0x27;
+constexpr BYTE ArcaWarNpcWindow = 0x28;
+constexpr WORD ArcaWarNpc = 584;
+
+void ShowAcheronPassageConfirmation()
+{
+    UI::Dialogs::ConfirmRequest request;
+    request.lines.push_back({I18N::Game::UseTheSpiritMapToEnterAcheron});
+    request.cancellable = true;
+    request.tag = "acheron-entry";
+    request.onAccept = []
+    {
+        if (SocketClient != nullptr)
+        {
+            // C1, length, Acheron event opcode, entry request.
+            BYTE packet[] = {0xC1, 0x04, 0xF8, 0x20};
+            SocketClient->Send(packet, sizeof(packet));
+        }
+    };
+    UI::Dialogs::ShowConfirm(std::move(request));
+}
+} // namespace
+
 BOOL ReceiveTalk(const BYTE* ReceiveBuffer, BOOL bEncrypted)
 {
     auto Data = (LPPHEADER_DEFAULT)ReceiveBuffer;
@@ -6592,6 +6617,13 @@ BOOL ReceiveTalk(const BYTE* ReceiveBuffer, BOOL bEncrypted)
         mu::ui::window::ShowLuckyTradeMenuDialog();
     }
     break;
+    case AcheronPassageWindow:
+        ShowAcheronPassageConfirmation();
+        break;
+    case ArcaWarNpcWindow:
+        g_QuestMng.SetNPC(ArcaWarNpc);
+        UI::Npc::OpenDialogue(0);
+        break;
     default:
     {
         // Data->Value
