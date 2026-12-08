@@ -296,6 +296,22 @@ class MuExAssemblyTests(unittest.TestCase):
         self.assertEqual(items[0]["slot"], entry["slot"])
         self.assertEqual(items[0]["classRequirements"], entry["classRequirements"])
 
+    def test_reviewed_item_presentation_preserves_equipment_render_style(self):
+        path = self.item_presentation_input(number=350)
+        manifest = json.loads(path.read_text())
+        manifest["items"][0].update(
+            group=17, slot="flag", classRequirements={"darkKnight": 1}, renderStyle="skillParchment")
+        path.write_text(json.dumps(manifest))
+        result = self.run_presentation_import(path)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+        catalogs = self.output / "Data/Items"
+        item, = json.loads((catalogs / "Group17_Extended.json").read_text())["items"]
+        model, = json.loads((catalogs / "Models/Group17_Extended.json").read_text())["models"]
+        self.assertEqual(item["slot"], "flag")
+        self.assertNotIn("renderStyle", item)
+        self.assertEqual(model["renderStyle"], "skillParchment")
+
     def test_reviewed_item_presentation_rejects_invalid_additional_equipment(self):
         for group, slot, classes in (
             (0, "mount", {"darkKnight": 1}),

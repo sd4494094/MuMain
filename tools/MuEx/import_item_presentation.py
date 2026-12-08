@@ -57,7 +57,7 @@ def valid_inventory(inventory):
 def prepare_entry(entry, merged):
     required = {"group", "number", "name", "width", "height", "model", "textures", "inventory"}
     equipment = {"slot", "classRequirements"}
-    if not isinstance(entry, dict) or set(entry) not in (required, required | equipment):
+    if not isinstance(entry, dict) or set(entry) - {"renderStyle"} not in (required, required | equipment):
         raise ValueError("Invalid item presentation entry fields")
     group, number = entry["group"], entry["number"]
     if not integer(group, 0, GROUP_LIMIT - 1) or not integer(number, 0, NUMBER_LIMIT - 1):
@@ -80,6 +80,11 @@ def prepare_entry(entry, merged):
             raise ValueError(f"Invalid additional equipment configuration for {group}:{number}")
         item.update(slot=slot, classRequirements=classes)
     model = prepare_model(number, entry["model"], entry["textures"], inventory, merged)
+    if "renderStyle" in entry:
+        style = entry["renderStyle"]
+        if not isinstance(style, str) or not re.fullmatch(r"[a-z][a-zA-Z0-9]*", style):
+            raise ValueError(f"Invalid render style for {group}:{number}")
+        model["renderStyle"] = style
     return group, item, model
 
 

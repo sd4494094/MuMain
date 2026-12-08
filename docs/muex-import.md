@@ -73,7 +73,9 @@ reviewed against the asset set used for assembly.
 
 List texture files in search order. The assembler derives the ordered folders
 from the supplied paths and checks the asset hashes after resolving input
-overlaps. Groups 0 through 15 require matching base item and model catalogs.
+overlaps. A reviewed entry may include a `renderStyle` naming a style
+registered by the client. The assembler writes the style to the model catalog.
+Groups 0 through 15 require matching base item and model catalogs.
 For groups 16 through 31, the assembler creates missing catalogs as
 `GroupNN_Extended.json`. Use JSON for extended items in the editor. Legacy
 `item.bmd` import preserves existing extended entries and export reports when
