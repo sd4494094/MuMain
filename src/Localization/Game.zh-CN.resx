@@ -8874,7 +8874,7 @@
     <value>你无法进入，因为你没有灵图。</value>
   </data>
   <data name="You need a Spirit Map to enter Acheron." xml:space="preserve">
-    <value>你需要一张灵图才能进入阿卡伦。</value>
+    <value>需要精灵地图才可进入阿卡伦。</value>
   </data>
   <data name="Need more guild members to register for the Arca War." xml:space="preserve">
     <value>需要更多战盟成员来注册参加阿卡战争。</value>

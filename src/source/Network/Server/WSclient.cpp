@@ -13430,6 +13430,40 @@ void ReceiveDarkside(const BYTE* ReceiveBuffer)
     }
 }
 
+#ifdef ASG_ADD_GENS_SYSTEM
+static void ReceiveGensPacket(std::span<const BYTE> packet, bool shortHeader)
+{
+    constexpr BYTE AcheronSpiritMapRequired = 0x21;
+    const std::size_t subcodeOffset = shortHeader ? 3 : 4;
+    if (packet.size() <= subcodeOffset)
+        return;
+
+    switch (packet[subcodeOffset])
+    {
+    case 0x02:
+        ReceiveGensJoining(packet.data());
+        break;
+    case 0x04:
+        ReceiveGensSecession(packet.data());
+        break;
+    case 0x07:
+        ReceivePlayerGensInfluence(packet.data());
+        break;
+    case 0x05:
+        ReceiveOtherPlayerGensInfluenceViewport(packet.data());
+        break;
+#ifdef PBG_ADD_GENSRANKING
+    case 0x0A:
+        ReceiveReward(packet.data());
+        break;
+#endif // PBG_ADD_GENSRANKING
+    case AcheronSpiritMapRequired:
+        mu::ui::window::CreateOkMessageBox(I18N::Game::YouNeedASpiritMapToEnterAcheron);
+        break;
+    }
+}
+#endif // ASG_ADD_GENS_SYSTEM
+
 static void ProcessPacket(const BYTE* ReceiveBuffer, int32_t Size)
 {
     if (Size < 3 || (Size < 4 && ReceiveBuffer[0] % 2 == 0))
@@ -14186,42 +14220,8 @@ static void ProcessPacket(const BYTE* ReceiveBuffer, int32_t Size)
     break;
 #ifdef ASG_ADD_GENS_SYSTEM
     case 0xF8:
-    {
-        BYTE bySubcode;
-
-        if (bIsC1C3)
-        {
-            auto Data = (LPPHEADER_DEFAULT_SUBCODE)ReceiveBuffer;
-            bySubcode = Data->SubCode;
-        }
-        else
-        {
-            auto Data = (LPPHEADER_DEFAULT_SUBCODE_WORD)ReceiveBuffer;
-            bySubcode = Data->SubCode;
-        }
-
-        switch (bySubcode)
-        {
-        case 0x02:
-            ReceiveGensJoining(ReceiveBuffer);
-            break;
-        case 0x04:
-            ReceiveGensSecession(ReceiveBuffer);
-            break;
-        case 0x07:
-            ReceivePlayerGensInfluence(ReceiveBuffer);
-            break;
-        case 0x05:
-            ReceiveOtherPlayerGensInfluenceViewport(ReceiveBuffer);
-            break;
-#ifdef PBG_ADD_GENSRANKING
-        case 0x0A:
-            ReceiveReward(ReceiveBuffer);
-            break;
-#endif // PBG_ADD_GENSRANKING
-        }
-    }
-    break;
+        ReceiveGensPacket(received_span, bIsC1C3);
+        break;
 #endif // ASG_ADD_GENS_SYSTEM
     case 0xF9:
     {
