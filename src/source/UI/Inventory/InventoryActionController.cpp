@@ -654,6 +654,23 @@ bool CInventoryActionController::TryStackItems(CInventoryCtrl* targetControl, IT
     return false;
 }
 
+static bool CanRequestSkillBookUse(const ITEM& item)
+{
+    if (item.Type == ITEM_SCROLL_OF_WIZARDRY_ENHANCE || item.Type == ITEM_CRYSTAL_OF_MULTI_SHOT ||
+        item.Type == ITEM_CRYSTAL_OF_RECOVERY || item.Type == ITEM_CRYSTAL_OF_DESTRUCTION)
+    {
+        if (g_csQuest.getQuestState2(QUEST_CHANGE_UP_3) != QUEST_END)
+            return false;
+    }
+    if (item.Type == ITEM_SCROLL_OF_CHAOTIC_DISEIER && CharacterAttribute->Level < 220)
+        return false;
+
+    const int energy = CharacterAttribute->Energy + CharacterAttribute->AddEnergy;
+    const int strength = CharacterAttribute->Strength + CharacterAttribute->AddStrength;
+    return CharacterAttribute->Level >= ItemAttribute[item.Type].RequireLevel &&
+           energy >= item.RequireEnergy && strength >= item.RequireStrength;
+}
+
 bool CInventoryActionController::TryConsumeItem(CInventoryCtrl* targetControl, ITEM* pItem, int iIndex) const
 {
     if (pItem == nullptr)
@@ -880,41 +897,11 @@ bool CInventoryActionController::TryConsumeItem(CInventoryCtrl* targetControl, I
         (pItem->Type == ITEM_CRYSTAL_OF_MULTI_SHOT) || (pItem->Type == ITEM_SCROLL_OF_CHAOTIC_DISEIER) ||
         (pItem->Type == ITEM_SCROLL_OF_GIGANTIC_STORM) || (pItem->Type == ITEM_SCROLL_OF_WIZARDRY_ENHANCE))
     {
-        bool bReadBookGem = true;
+        if (CanRequestSkillBookUse(*pItem))
+            SendRequestUse(iIndex, 0);
 
-        if (pItem->Type == ITEM_SCROLL_OF_NOVA || pItem->Type == ITEM_SCROLL_OF_WIZARDRY_ENHANCE ||
-            pItem->Type == ITEM_CRYSTAL_OF_MULTI_SHOT || pItem->Type == ITEM_CRYSTAL_OF_RECOVERY ||
-            pItem->Type == ITEM_CRYSTAL_OF_DESTRUCTION)
-        {
-            if (g_csQuest.getQuestState2(QUEST_CHANGE_UP_3) != QUEST_END)
-            {
-                bReadBookGem = false;
-            }
-        }
-
-        if (pItem->Type == ITEM_SCROLL_OF_CHAOTIC_DISEIER)
-        {
-            if (CharacterAttribute->Level < 220)
-            {
-                bReadBookGem = false;
-            }
-        }
-
-        if (bReadBookGem)
-        {
-            const WORD wStrength = CharacterAttribute->Strength + CharacterAttribute->AddStrength;
-            const WORD wEnergy = CharacterAttribute->Energy + CharacterAttribute->AddEnergy;
-
-            if (CharacterAttribute->Level >= ItemAttribute[pItem->Type].RequireLevel &&
-                wEnergy >= pItem->RequireEnergy && wStrength >= pItem->RequireStrength)
-            {
-                SendRequestUse(iIndex, 0);
-            }
-
-            return true;
-        }
-
-        return false;
+        // A rejected learning attempt still handles the click. Falling through would drop the book.
+        return true;
     }
 
     if (pItem->Type == ITEM_FRUITS)

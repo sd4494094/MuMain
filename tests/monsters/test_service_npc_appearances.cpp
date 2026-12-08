@@ -590,6 +590,13 @@ TEST_CASE("Service NPC animation: Eon flexes in the player hover loop and moves 
         Engine::Object::Pose::Build(&object, &model);
         CHECK(bones[leftFoot][2][3] - bones[rightFoot][2][3] > 18.f);
         CHECK(bones[leftToe][2][3] - bones[rightToe][2][3] > 12.f);
+        vec3_t anchor{};
+        REQUIRE(Engine::Object::ServiceNpcs::TryGetEonNameAnchor(object, anchor));
+        for (int axis = 0; axis < 2; ++axis)
+            CHECK(anchor[axis] == doctest::Approx(object.Position[axis] + object.Scale * bones[head][axis][3]));
+        const float headHeight = object.Position[2] + object.Scale * bones[head][2][3];
+        CHECK(anchor[2] > headHeight + object.Scale * 26.f);
+        CHECK(anchor[2] < headHeight + object.Scale * 36.f);
         CHECK(bones[head][2][3] - bones[neck][2][3] > 12.f);
         CHECK(bones[head][1][3] - bones[neck][1][3] < -3.f);
         CHECK(std::abs(bones[head][0][3] - bones[neck][0][3]) < 0.1f);

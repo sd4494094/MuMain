@@ -14,6 +14,7 @@ CHARACTER* Create(int key, EMonsterModelType model, unsigned char x, unsigned ch
 bool HasTownHover(const CHARACTER* character);
 CHARACTER* CreateLeo(int key, unsigned char x, unsigned char y);
 CHARACTER* CreateAria(int key, unsigned char x, unsigned char y);
+bool TryGetEonNameAnchor(const OBJECT& object, vec3_t position);
 void UpdateEonHover(CHARACTER& character);
 void ApplyEonPose(const OBJECT& object, const BMD& model, vec34_t* bones);
 bool HasDisplayWing(const CHARACTER* character);

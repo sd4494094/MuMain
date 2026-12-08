@@ -75,6 +75,22 @@ CHARACTER* Create(int key, EMonsterModelType model, unsigned char x, unsigned ch
     character->NotRotateOnMagicHit = true;
     return character;
 }
+bool TryGetEonNameAnchor(const OBJECT& object, vec3_t position)
+{
+    if (object.Kind != KIND_NPC || object.Type != Data::Monsters::ServiceNpcPresentation::EonBodyModel ||
+        object.Pose.Type != object.Type || object.BoneTransform == nullptr)
+        return false;
+
+    // Both private models share the head pivot. The topknot reaches 26 units above it.
+    constexpr int HeadBone = 20;
+    constexpr float TopknotAndGap = 31.f;
+    const auto& head = object.BoneTransform[HeadBone];
+    for (int axis = 0; axis < 3; ++axis)
+        position[axis] = object.Pose.World ? head[axis][3] : object.Position[axis] + head[axis][3] * object.Scale;
+    position[2] += TopknotAndGap * object.Scale;
+    return true;
+}
+
 void UpdateEonHover(CHARACTER& character)
 {
     OBJECT& object = character.Object;

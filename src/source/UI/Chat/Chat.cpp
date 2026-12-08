@@ -14,6 +14,7 @@
 #include "Engine/Object/ZzzObject.h"
 #include "Engine/Object/ZzzCharacter.h"
 #include "Engine/Object/PlayerActionState.h"
+#include "Engine/Object/ServiceNpcAppearance.h"
 #include "Render/Textures/ZzzTexture.h"
 #include "Engine/AI/ZzzAI.h"
 #include "Engine/Object/ZzzInterface.h"
@@ -585,6 +586,18 @@ void MoveChat()
 }
 
 
+static void GetOwnerNameAnchor(const OBJECT& owner, vec3_t position)
+{
+    if (Engine::Object::ServiceNpcs::TryGetEonNameAnchor(owner, position))
+        return;
+
+    const bool shortLabel = (owner.Type >= MODEL_LITTLESANTA && owner.Type <= MODEL_LITTLESANTA_END) ||
+                            owner.Type == MODEL_MERCHANT_MAN;
+    const float gap = shortLabel ? 20.f : 60.f;
+    VectorCopy(owner.Position, position);
+    position[2] += owner.BoundingBoxMax[2] + gap;
+}
+
 void RenderBooleans()
 {
     g_pRenderText->SetFont(g_hFont);
@@ -599,16 +612,7 @@ void RenderBooleans()
             if (ci->Owner != NULL)
             {
                 const OBJECT* o = &ci->Owner->Object;
-                Vector(o->Position[0], o->Position[1], o->Position[2] + o->BoundingBoxMax[2] + 60.f, Position);
-
-                if (o->Type >= MODEL_LITTLESANTA && o->Type <= MODEL_LITTLESANTA_END)
-                {
-                    Vector(o->Position[0], o->Position[1], o->Position[2] + o->BoundingBoxMax[2] + 20.f, Position);
-                }
-                if (o->Type == MODEL_MERCHANT_MAN)
-                {
-                    Vector(o->Position[0], o->Position[1], o->Position[2] + o->BoundingBoxMax[2] + 20.f, Position);
-                }
+                GetOwnerNameAnchor(*o, Position);
                 CameraProjection::WorldToScreen(g_Camera, Position, &ScreenX, &ScreenY);
             }
             else
