@@ -486,8 +486,10 @@ static std::uint8_t g_tabBar = 0;
             }
 
             SocketClient->ToGameServer()->SendPetInfoRequest(static_cast<::PetType>(PetType), iInvenType,
-                iInvenType == StorageType::Inventory || iInvenType == StorageType::PersonalShop
-                    ? Network::Items::ToWireSlot(iItemIndex) : static_cast<BYTE>(iItemIndex));
+                                                             iInvenType == StorageType::Inventory ||
+                                                                     iInvenType == StorageType::PersonalShop
+                                                                 ? Network::Items::ToWireSlot(iItemIndex)
+                                                                 : static_cast<BYTE>(iItemIndex));
 
             return true;
         }

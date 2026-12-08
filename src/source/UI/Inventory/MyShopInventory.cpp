@@ -43,8 +43,8 @@ void SendItemPrice(int itemSlot, const GameLogic::PersonalShop::ItemPrice& price
     }
 
     const auto encoded = GameLogic::PersonalShop::EncodeExtendedPrice(price);
-    SocketClient->ToGameServer()->SendPlayerShopSetItemPriceExtended(encoded.MoneyPrice, encoded.PriceItemType,
-                                                                     encoded.RequiredItemAmount, Network::Items::ToWireSlot(itemSlot));
+    SocketClient->ToGameServer()->SendPlayerShopSetItemPriceExtended(
+        encoded.MoneyPrice, encoded.PriceItemType, encoded.RequiredItemAmount, Network::Items::ToWireSlot(itemSlot));
 }
 
 // Sends the price of the item which is moved into or within the own shop, or whose price is

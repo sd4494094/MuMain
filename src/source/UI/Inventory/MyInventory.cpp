@@ -899,7 +899,8 @@ void CMyInventory::SyncRmlModel()
         syncText(field, boundName, StringUtils::WideToNarrow(text));
     };
 
-    syncBool(&MyInventoryRmlModel::additionalEquipment, "additional_equipment", Network::Items::HasAdditionalEquipment());
+    syncBool(&MyInventoryRmlModel::additionalEquipment, "additional_equipment",
+             Network::Items::HasAdditionalEquipment());
     syncWide(&MyInventoryRmlModel::title, "title", I18N::Game::Inventory);
 
     const DWORD dwZen = CharacterMachine->Gold;

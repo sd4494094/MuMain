@@ -8907,7 +8907,8 @@ void ReceiveEventZoneOpenTime(const BYTE* ReceiveBuffer)
                 if (ITEM* pItem = UI::Inventory::StandbyItem())
                 {
                     int iSrcIndex = UI::Inventory::StandbyItemIndex();
-                    SocketClient->ToGameServer()->SendChaosCastleEnterRequest(pItem->Level, Network::Items::ToWireSlot(iSrcIndex));
+                    SocketClient->ToGameServer()->SendChaosCastleEnterRequest(pItem->Level,
+                                                                              Network::Items::ToWireSlot(iSrcIndex));
                 }
             };
             UI::Dialogs::ShowConfirm(std::move(cfg));
@@ -8934,7 +8935,8 @@ void ReceiveEventZoneOpenTime(const BYTE* ReceiveBuffer)
                 if (ITEM* pItem = UI::Inventory::StandbyItem())
                 {
                     int iSrcIndex = UI::Inventory::StandbyItemIndex();
-                    SocketClient->ToGameServer()->SendChaosCastleEnterRequest(pItem->Level, Network::Items::ToWireSlot(iSrcIndex));
+                    SocketClient->ToGameServer()->SendChaosCastleEnterRequest(pItem->Level,
+                                                                              Network::Items::ToWireSlot(iSrcIndex));
                 }
             };
             UI::Dialogs::ShowConfirm(std::move(cfg));
@@ -9537,7 +9539,7 @@ void ReceivePersonalShopItemList(std::span<const BYTE> ReceiveBuffer)
             const auto price = DecodeShopItemPrice(*pShopItem);
             if (price.Amount > 0)
             {
-                UI::Shop::AddBrowsedShopItem({ Network::Items::ToLocalSlot(pShopItem->ItemSlot), itemData });
+                UI::Shop::AddBrowsedShopItem({Network::Items::ToLocalSlot(pShopItem->ItemSlot), itemData});
                 AddPersonalItemPrice(Network::Items::ToLocalSlot(pShopItem->ItemSlot), price, PSHOPWNDTYPE_PURCHASE);
             }
             else
@@ -9610,8 +9612,9 @@ void ReceiveRefreshItemList(std::span<const BYTE> ReceiveBuffer)
             int length = CalcItemLength(itemData);
             itemData = itemData.subspan(0, length);
 
-            items.push_back({ Network::Items::ToLocalSlot(pShopItem->ItemSlot), itemData });
-            AddPersonalItemPrice(Network::Items::ToLocalSlot(pShopItem->ItemSlot), DecodeShopItemPrice(*pShopItem), PSHOPWNDTYPE_SALE);
+            items.push_back({Network::Items::ToLocalSlot(pShopItem->ItemSlot), itemData});
+            AddPersonalItemPrice(Network::Items::ToLocalSlot(pShopItem->ItemSlot), DecodeShopItemPrice(*pShopItem),
+                                 PSHOPWNDTYPE_SALE);
 
             Offset += length;
         }
@@ -9641,8 +9644,9 @@ void ReceiveRefreshItemList(std::span<const BYTE> ReceiveBuffer)
             int length = CalcItemLength(itemData);
             itemData = itemData.subspan(0, length);
 
-            items.push_back({ Network::Items::ToLocalSlot(pShopItem->ItemSlot), itemData });
-            AddPersonalItemPrice(Network::Items::ToLocalSlot(pShopItem->ItemSlot), DecodeShopItemPrice(*pShopItem), PSHOPWNDTYPE_PURCHASE);
+            items.push_back({Network::Items::ToLocalSlot(pShopItem->ItemSlot), itemData});
+            AddPersonalItemPrice(Network::Items::ToLocalSlot(pShopItem->ItemSlot), DecodeShopItemPrice(*pShopItem),
+                                 PSHOPWNDTYPE_PURCHASE);
 
             Offset += length;
         }
@@ -10938,7 +10942,9 @@ void ReceivePetInfo(const BYTE* ReceiveBuffer)
 
     const auto storage = static_cast<StorageType>(Data->m_byInvType);
     const auto slot = storage == StorageType::Inventory || storage == StorageType::InventoryPetSlot ||
-        storage == StorageType::PersonalShop ? Network::Items::ToLocalSlot(Data->m_byPos) : Data->m_byPos;
+                              storage == StorageType::PersonalShop
+                          ? Network::Items::ToLocalSlot(Data->m_byPos)
+                          : Data->m_byPos;
     giPetManager::SetPetInfo(Data->m_byInvType, static_cast<BYTE>(slot), &Petinfo);
 }
 

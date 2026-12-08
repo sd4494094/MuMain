@@ -259,12 +259,12 @@ public:
 };
 } // namespace
 
-// Every item's tooltip at every level 0 to 15, in the eleven variants of WriteItemTooltipSnapshot (plain, full, ancient,
-// harmony, each option alone, worn, broken and expired),
-// for the two heroes, against the hashes recorded in item_tooltip_snapshot.txt: a tooltip that changes shows here.
-// After a change that is meant, run the test with MU_TOOLTIP_SNAPSHOT_UPDATE=1 to record the new hashes; the control
-// socket's `tooltip-snapshot` writes the full lines in the game to compare with.
-// Set MU_TOOLTIP_SNAPSHOT_FILE to a separate baseline when testing a different asset catalog.
+// Every item's tooltip at every level 0 to 15, in the eleven variants of WriteItemTooltipSnapshot (plain, full,
+// ancient, harmony, each option alone, worn, broken and expired), for the two heroes, against the hashes recorded in
+// item_tooltip_snapshot.txt: a tooltip that changes shows here. After a change that is meant, run the test with
+// MU_TOOLTIP_SNAPSHOT_UPDATE=1 to record the new hashes; the control socket's `tooltip-snapshot` writes the full lines
+// in the game to compare with. Set MU_TOOLTIP_SNAPSHOT_FILE to a separate baseline when testing a different asset
+// catalog.
 TEST_CASE("Every item's tooltip is as recorded [data][items][tooltip]")
 {
     ProcessLocaleScope locale;
@@ -275,8 +275,7 @@ TEST_CASE("Every item's tooltip is as recorded [data][items][tooltip]")
     SetItemTooltipTextMeasure(&FixedWidthMeasure);
 
     const char* catalogSnapshot = std::getenv("MU_TOOLTIP_SNAPSHOT_FILE");
-    const std::filesystem::path recordedFile =
-        catalogSnapshot != nullptr ? catalogSnapshot : MU_TEST_TOOLTIP_SNAPSHOT;
+    const std::filesystem::path recordedFile = catalogSnapshot != nullptr ? catalogSnapshot : MU_TEST_TOOLTIP_SNAPSHOT;
     const bool update = std::getenv("MU_TOOLTIP_SNAPSHOT_UPDATE") != nullptr;
     std::map<std::string, std::string> recorded;
     if (!update)

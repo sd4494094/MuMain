@@ -223,7 +223,8 @@ bool mu::ui::window::CPurchaseShopInventory::PurchaseShopInventoryProcess()
                     int sourceIndex = g_pPurchaseShopInventory->GetItemInventoryIndex(pItem);
                     if (sourceIndex >= 0)
                     {
-                        SocketClient->ToGameServer()->SendPlayerShopItemBuyRequest(pCha->Key, MU_C16(pCha->ID), Network::Items::ToWireSlot(sourceIndex));
+                        SocketClient->ToGameServer()->SendPlayerShopItemBuyRequest(
+                            pCha->Key, MU_C16(pCha->ID), Network::Items::ToWireSlot(sourceIndex));
                     }
                 }
             };

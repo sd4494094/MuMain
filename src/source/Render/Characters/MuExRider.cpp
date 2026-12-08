@@ -17,7 +17,14 @@ namespace Render::Characters::MuExRider
 {
 namespace
 {
-enum Motion { Stand, Walk, Run, Skill, Bend };
+enum Motion
+{
+    Stand,
+    Walk,
+    Run,
+    Skill,
+    Bend
+};
 struct RiderModel
 {
     const wchar_t* file;
@@ -72,8 +79,8 @@ float FrameForPlayerAction(const OBJECT& player, const BMD& rider, unsigned shor
 int RiderIndex(const CHARACTER& character)
 {
     const int item = &character == Hero && CharacterMachine != nullptr
-        ? CharacterMachine->Equipment[EQUIPMENT_MOUNT].Type
-        : character.AdditionalEquipment.front();
+                         ? CharacterMachine->Equipment[EQUIPMENT_MOUNT].Type
+                         : character.AdditionalEquipment.front();
     if (item < 0 || Data::Items::GetItemGroup(item) != RiderGroup)
         return -1;
     const int index = Data::Items::GetItemNumber(item) - FirstRiderItem;
@@ -88,7 +95,7 @@ void DrawShadow(BMD& model)
     model.RenderBodyShadow(-1, -1, -1, -1, nullptr, 0, shadowAlpha);
     model.BodyOrigin[2] = height;
 }
-}
+} // namespace
 
 void LoadModels()
 {
@@ -103,16 +110,16 @@ void LoadModels()
         gLoadData.OpenTexture(slot, folders, problems);
         for (const auto& problem : problems)
         {
-            MU_LOG_WARN(mu::log::Get("data"), "MuEx rider {} texture {} could not be loaded from Data/Rider",
-                        index, mu_wchar_to_utf8(problem.fileName.c_str()));
+            MU_LOG_WARN(mu::log::Get("data"), "MuEx rider {} texture {} could not be loaded from Data/Rider", index,
+                        mu_wchar_to_utf8(problem.fileName.c_str()));
         }
     }
 }
 
 void Draw(const CHARACTER& character, const OBJECT& player)
 {
-    if (SceneFlag != MAIN_SCENE || player.Kind != KIND_PLAYER || character.Dead > 0
-        || player.Alpha < 0.01f || gMapManager.InChaosCastle())
+    if (SceneFlag != MAIN_SCENE || player.Kind != KIND_PLAYER || character.Dead > 0 || player.Alpha < 0.01f ||
+        gMapManager.InChaosCastle())
         return;
     const int index = RiderIndex(character);
     if (index < 0)
@@ -145,8 +152,8 @@ void Draw(const CHARACTER& character, const OBJECT& player)
         return;
     Draw_RenderObject(&rider, false, 0, extra);
 
-    if (definition.castsShadow && !character.HideShadow && !cloaked && player.Alpha >= 0.5f
-        && gMapManager.WorldActive != WD_10HEAVEN && !gMapManager.InHellas())
+    if (definition.castsShadow && !character.HideShadow && !cloaked && player.Alpha >= 0.5f &&
+        gMapManager.WorldActive != WD_10HEAVEN && !gMapManager.InHellas())
         DrawShadow(model);
 }
-}
+} // namespace Render::Characters::MuExRider

@@ -46,7 +46,8 @@ bool RequestInventoryEffectToggle(const ITEM& item, int slot)
     }
 
     const auto state = item.Durability == InventoryEffectInactive ? InventoryEffectActive : InventoryEffectInactive;
-    SocketClient->ToGameServer()->SendInventoryItemEquipRequest(Network::Items::ToWireSlot(slot), static_cast<BYTE>(state));
+    SocketClient->ToGameServer()->SendInventoryItemEquipRequest(Network::Items::ToWireSlot(slot),
+                                                                static_cast<BYTE>(state));
     return true;
 }
 }
