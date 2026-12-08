@@ -1,5 +1,6 @@
 ﻿
 #include "stdafx.h"
+#include "Network/Server/InventorySlots.h"
 #include "UI/Inventory/MyInventory.h"
 #include "UI/Core/WindowSystem.h"
 #include "I18N/All.h"
@@ -90,6 +91,10 @@ constexpr SlotAnchor SlotAnchors[] = {
     {EQUIPMENT_RING_LEFT, "slot_ring_left"},
     {EQUIPMENT_AMULET, "slot_amulet"},
     {EQUIPMENT_RING_RIGHT, "slot_ring_right"},
+    {EQUIPMENT_MOUNT, "slot_mount"},
+    {EQUIPMENT_EARRING_LEFT, "slot_earring_left"},
+    {EQUIPMENT_EARRING_RIGHT, "slot_earring_right"},
+    {EQUIPMENT_FLAG, "slot_flag"},
 };
 } // namespace
 
@@ -166,6 +171,8 @@ void CMyInventory::BindRmlModel(Rml::DataModelConstructor& c, MyInventoryRmlMode
     c.Bind("socket_option_active", &model.socketOptionActive);
     c.RegisterArray<std::vector<Rml::String>>();
     c.Bind("slot_states", &model.slotStates);
+    model.additionalEquipment = Network::Items::HasAdditionalEquipment();
+    c.Bind("additional_equipment", &model.additionalEquipment);
     UI::Items::RegisterItemGridCells(c);
     c.Bind("grid_cells", &model.gridCells);
 
@@ -347,7 +354,7 @@ void CMyInventory::UnequipAllItems()
 
 bool CMyInventory::IsEquipable(int iIndex, ITEM* pItem) const
 {
-    if (pItem == nullptr)
+    if (pItem == nullptr || (iIndex >= EQUIPMENT_MOUNT && !Network::Items::HasAdditionalEquipment()))
         return false;
 
     const ITEM_ATTRIBUTE* pItemAttr = &ItemAttribute[pItem->Type];
@@ -572,7 +579,7 @@ void CMyInventory::SyncNativeLayout()
         const std::string itemId = std::string(anchor.id) + "_item";
         Rml::Element* item = document != nullptr ? document->GetElementById(itemId) : nullptr;
         if (item == nullptr || !UI::RmlBridge::DrawnBox(*item, Rml::BoxArea::Border, offset, size))
-            continue;
+            offset = size = Rml::Vector2f(0.f, 0.f);
         slot.itemX = offset.x;
         slot.itemY = offset.y;
         slot.itemWidth = size.x;
@@ -701,13 +708,13 @@ bool CMyInventory::UpdateMouseEvent()
             {
                 if (Hero->Dead == 0)
                 {
-                    SocketClient->ToGameServer()->SendDropItemRequest(tx, ty, iSourceIndex);
+                    SocketClient->ToGameServer()->SendDropItemRequest(tx, ty, Network::Items::ToWireSlot(iSourceIndex));
                     SendDropItem = iSourceIndex;
                 }
             }
             else if (pItemObj && pItemObj->ex_src_type == ITEM_EX_SRC_EQUIPMENT)
             {
-                SocketClient->ToGameServer()->SendDropItemRequest(tx, ty, iSourceIndex);
+                SocketClient->ToGameServer()->SendDropItemRequest(tx, ty, Network::Items::ToWireSlot(iSourceIndex));
                 SendDropItem = iSourceIndex;
             }
             MouseUpdateTime = 0;
@@ -892,6 +899,7 @@ void CMyInventory::SyncRmlModel()
         syncText(field, boundName, StringUtils::WideToNarrow(text));
     };
 
+    syncBool(&MyInventoryRmlModel::additionalEquipment, "additional_equipment", Network::Items::HasAdditionalEquipment());
     syncWide(&MyInventoryRmlModel::title, "title", I18N::Game::Inventory);
 
     const DWORD dwZen = CharacterMachine->Gold;
@@ -1025,7 +1033,7 @@ void CMyInventory::Render3D()
     for (int i = 0; i < MAX_EQUIPMENT_INDEX; i++)
     {
         const ITEM* pEquippedItem = &CharacterMachine->Equipment[i];
-        if (pEquippedItem->Type >= 0)
+        if (pEquippedItem->Type >= 0 && m_EquipmentSlots[i].itemWidth > 0.f)
         {
             float y = 0.f;
             if (i == EQUIPMENT_ARMOR)
@@ -1523,11 +1531,11 @@ bool CMyInventory::EquipmentWindowProcess()
 
                 if (g_pNewUISystem->IsVisible(INTERFACE_NPCSHOP) && g_pNPCShop->IsRepairShop())
                 {
-                    SocketClient->ToGameServer()->SendRepairItemRequest(m_iPointedSlot, 0);
+                    SocketClient->ToGameServer()->SendRepairItemRequest(Network::Items::ToWireSlot(m_iPointedSlot), 0);
                 }
                 else if (m_bRepairEnableLevel == true)
                 {
-                    SocketClient->ToGameServer()->SendRepairItemRequest(m_iPointedSlot, 1);
+                    SocketClient->ToGameServer()->SendRepairItemRequest(Network::Items::ToWireSlot(m_iPointedSlot), 1);
                 }
 
                 return true;

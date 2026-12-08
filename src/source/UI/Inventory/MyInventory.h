@@ -123,6 +123,7 @@ namespace mu::ui::window
 
             // Per EQUIPMENT_* slot: "no-art", or its tint ("broken", "durability-20/30/50",
             // "unequipable"), and "refused" while the item on the cursor cannot go in.
+            bool additionalEquipment = false;
             std::vector<Rml::String> slotStates = std::vector<Rml::String>(MAX_EQUIPMENT_INDEX);
             UI::Items::ItemGridCells gridCells;
         };

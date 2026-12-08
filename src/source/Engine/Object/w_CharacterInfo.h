@@ -265,6 +265,8 @@ public:
 #ifdef PBG_MOD_STRIFE_GENSMARKRENDER
     BYTE		GensContributionPoints;
 #endif //PBG_MOD_STRIFE_GENSMARKRENDER
+    std::array<int, MAX_EQUIPMENT - EQUIPMENT_MOUNT> AdditionalEquipment{};
+
     bool CheckAttackTime(int timeNumber) const
     {
         return static_cast<int>(AttackTime) == timeNumber && LastAttackEffectTime != timeNumber;

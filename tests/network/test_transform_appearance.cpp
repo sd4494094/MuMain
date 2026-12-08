@@ -1,11 +1,14 @@
 #include "stdafx.h"
 #include "doctest.h"
 
+#include "Data/GameData/ItemData/ItemModelSlots.h"
 #include "Engine/Object/ZzzCharacter.h"
 #include "Engine/Object/ZzzObject.h"
 #include "GameLogic/Pets/CompanionCleanup.h"
 #include "GameLogic/Pets/w_PetProcess.h"
 #include "Network/Server/TransformViewportEntry.h"
+#include "Network/Server/ItemIdentity.h"
+#include "Network/Server/InventorySlots.h"
 #include "../data/ClientDataScope.h"
 #include <memory>
 #include "World/MapInfra/MapManager.h"
@@ -63,6 +66,57 @@ PetObjectPtr AddPet(PetProcess::PetList& pets, CHARACTER& owner, int itemType)
     return pet;
 }
 } // namespace
+
+TEST_CASE("Equipment protocol preserves backpack and shop addresses [transform_appearance]")
+{
+    using namespace Network::Items;
+    CHECK(SelectVersion(LegacyVersion) == LegacyVersion);
+    CHECK(SelectVersion(ExpandedVersion) == ExpandedVersion);
+    CHECK(SelectVersion(EquipmentVersion) == EquipmentVersion);
+    CHECK(UsesExpandedGroups(EquipmentVersion));
+    for (int wire = 0; wire < InventoryAddressEnd; ++wire)
+    {
+        CAPTURE(wire);
+        CHECK(ToWireSlot(ToLocalSlot(wire, true), true) == wire);
+        if (wire < InventoryAddressEnd - AdditionalSlotCount)
+            CHECK(ToWireSlot(ToLocalSlot(wire, false), false) == wire);
+    }
+    for (int slot = FirstAdditionalSlot; slot < MAX_EQUIPMENT; ++slot)
+        CHECK(ToWireSlot(slot, false) == MissingSlot);
+    CHECK(ToLocalSlot(240, true) == MissingSlot);
+    CHECK(ToLocalSlot(236, false) == MissingSlot);
+    CHECK(ToWireSlot(240, true) == MissingSlot);
+    CHECK(ToLocalSlot(255, true) == MissingSlot);
+    CHECK(ToLocalSlot(255, false) == MissingSlot);
+    CHECK(ToWireSlot(255, true) == MissingSlot);
+    CHECK(ToWireSlot(255, false) == MissingSlot);
+}
+
+TEST_CASE("Expanded equipment preserves group, number and empty slots [transform_appearance]")
+{
+    AppearanceFixture fixture;
+    struct RestoreVersion
+    {
+        ~RestoreVersion()
+        {
+            std::ranges::copy(Network::Items::LegacyVersion, Version);
+        }
+    } restore;
+    std::ranges::copy(Network::Items::ExpandedVersion, Version);
+    fixture.entry.Equipment[0] = 0x09;
+    fixture.entry.Equipment[1] = 0xFF;
+    fixture.entry.Equipment[3] = 0xFF;
+    fixture.entry.Equipment[4] = 0xFF;
+    fixture.entry.Equipment[21] = 0xC9;
+    fixture.entry.Equipment[22] = 0xFF;
+    fixture.entry.Equipment[23] = 0xFF;
+    fixture.entry.Equipment[24] = 0xFF;
+    ReadEquipmentExtended(0, fixture.entry.Flags, fixture.entry.Equipment, &fixture.character);
+    CHECK(fixture.character.Weapon[0].Type == Data::Items::ToModelSlot(16 * MAX_ITEM_INDEX + 511));
+    CHECK(fixture.character.Weapon[1].Type == -1);
+    CHECK(fixture.character.Wing.Type == Data::Items::ToModelSlot(28 * MAX_ITEM_INDEX + 511));
+    CHECK(fixture.character.Helper.Type == -1);
+}
 
 TEST_CASE("Transformed extended equipment preserves body and decodes real equipment [transform_appearance]")
 {

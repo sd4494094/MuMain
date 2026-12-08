@@ -1,4 +1,5 @@
 #include "stdafx.h"
+#include "Network/Server/InventorySlots.h"
 #include "GameLogic/Automation/Attack.h"
 #include "GameLogic/Automation/HelperPickupFilter.h"
 #include "GameLogic/Automation/Movement.h"
@@ -806,7 +807,7 @@ namespace MUHelper
                     int64_t iGoldCost = CalcSelfRepairCost(ItemValue(pItem, 2), iDurability, iMaxDurability, pItem->Type);
                     if (iGoldCost <= CharacterMachine->Gold)
                     {
-                        SocketClient->ToGameServer()->SendRepairItemRequest(i, 1);
+                        SocketClient->ToGameServer()->SendRepairItemRequest(Network::Items::ToWireSlot(i), 1);
                     }
                 }
             }

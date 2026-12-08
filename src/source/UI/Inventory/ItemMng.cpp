@@ -5,6 +5,8 @@
 #include "GameLogic/Pets/GIPetManager.h"
 #include "Engine/Object/ZzzInfomation.h"
 #include "Network/Server/SocketSystem.h"
+#include "Network/Server/ItemIdentity.h"
+#include "Network/Server/WSclient.h"
 
 using namespace SEASON3B;
 using namespace mu::ui::window;
@@ -16,8 +18,10 @@ ItemCreationParams ParseItemData(std::span<const BYTE> itemData)
     if (itemData.size() < 5)
         return params;
 
-    params.Group = (itemData[0] >> 4) & 0xF;
-    params.Number = ((itemData[0] & 0xF) << 8) + itemData[1];
+    const auto identity =
+        Network::Items::ReadIdentity(itemData[0], itemData[1], Network::Items::UsesExpandedGroups(Version));
+    params.Group = identity.group;
+    params.Number = identity.number;
     params.Level = itemData[2];
     params.Durability = itemData[3];
     auto flags = static_cast<ItemOptionFlags>(itemData[4]);

@@ -17,6 +17,7 @@
 #define MAX_CHAT_SIZE 90
 #define SIZE_PROTOCOLVERSION	( 5)
 #define SIZE_PROTOCOLSERIAL		( 16)
+extern BYTE Version[SIZE_PROTOCOLVERSION];
 #define MAX_GUILDNAME			8
 
 #define	REQUEST_JOIN_SERVER      		        0

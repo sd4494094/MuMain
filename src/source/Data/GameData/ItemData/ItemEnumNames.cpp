@@ -9,7 +9,7 @@ namespace Data::Items
 namespace
 {
 // ItemSlot::None has no name: items that cannot be equipped have no slot.
-constexpr std::array<EnumName<ItemSlot>, 11> ItemSlotNames = {{
+constexpr std::array<EnumName<ItemSlot>, 15> ItemSlotNames = {{
     {ItemSlot::MainHand, "mainHand"},
     {ItemSlot::OffHand, "offHand"},
     {ItemSlot::Helm, "helm"},
@@ -21,6 +21,10 @@ constexpr std::array<EnumName<ItemSlot>, 11> ItemSlotNames = {{
     {ItemSlot::Pet, "pet"},
     {ItemSlot::Pendant, "pendant"},
     {ItemSlot::Ring, "ring"},
+    {ItemSlot::Mount, "mount"},
+    {ItemSlot::LeftEarring, "leftEarring"},
+    {ItemSlot::RightEarring, "rightEarring"},
+    {ItemSlot::Flag, "flag"},
 }};
 
 constexpr std::array<EnumName<WingTier>, 4> WingTierNames = {{

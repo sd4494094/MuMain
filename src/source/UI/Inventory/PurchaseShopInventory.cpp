@@ -1,5 +1,6 @@
 
 #include "stdafx.h"
+#include "Network/Server/InventorySlots.h"
 #include "UI/Inventory/PurchaseShopInventory.h"
 #include "UI/Core/WindowSystem.h"
 #include "UI/RmlBridge/RmlPointer.h"
@@ -222,7 +223,7 @@ bool mu::ui::window::CPurchaseShopInventory::PurchaseShopInventoryProcess()
                     int sourceIndex = g_pPurchaseShopInventory->GetItemInventoryIndex(pItem);
                     if (sourceIndex >= 0)
                     {
-                        SocketClient->ToGameServer()->SendPlayerShopItemBuyRequest(pCha->Key, MU_C16(pCha->ID), sourceIndex);
+                        SocketClient->ToGameServer()->SendPlayerShopItemBuyRequest(pCha->Key, MU_C16(pCha->ID), Network::Items::ToWireSlot(sourceIndex));
                     }
                 }
             };

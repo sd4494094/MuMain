@@ -2,6 +2,7 @@
 ///////////////////////////////////////////////////////////////////////////////
 
 #include "stdafx.h"
+#include "Network/Server/InventorySlots.h"
 #include "UI/Placement/WindowPlacement.h"
 #include "UI/Core/UIManager.h"
 #include "Render/Textures/ZzzOpenglUtil.h"
@@ -428,7 +429,7 @@ void SendRequestUse(int Index, int Target, bool addPoints)
     }
 
     EnableUse = 10;
-    SocketClient->ToGameServer()->SendConsumeItemRequest(Index, Target, addPoints ? FruitUsage::AddPoints : FruitUsage::RemovePoints);
+    SocketClient->ToGameServer()->SendConsumeItemRequest(Network::Items::ToWireSlot(Index), Network::Items::ToWireSlot(Target), addPoints ? FruitUsage::AddPoints : FruitUsage::RemovePoints);
     g_ConsoleDebug->Write(MCD_SEND, L"0x26 [SendRequestUse(%d)]", Index);
 }
 
@@ -466,7 +467,14 @@ bool SendRequestEquipmentItem(STORAGE_TYPE iSrcType, int iSrcIndex, ITEM* pItem,
         spareBits = (((BYTE)pItem->Jewel_Of_Harmony_Option) << 4) + ((BYTE)pItem->Jewel_Of_Harmony_OptionLevel);
     }
 
-    SocketClient->ToGameServer()->SendItemMoveRequestExtended(static_cast<ItemStorageKind>(iSrcType), iSrcIndex, static_cast<ItemStorageKind>(iDstType), iDstIndex);
+    const auto wireSlot = [](STORAGE_TYPE storage, int slot)
+    {
+        return storage == STORAGE_TYPE::INVENTORY || storage == STORAGE_TYPE::MYSHOP
+            ? Network::Items::ToWireSlot(slot)
+            : static_cast<BYTE>(slot);
+    };
+    SocketClient->ToGameServer()->SendItemMoveRequestExtended(static_cast<ItemStorageKind>(iSrcType),
+        wireSlot(iSrcType, iSrcIndex), static_cast<ItemStorageKind>(iDstType), wireSlot(iDstType, iDstIndex));
 
     g_ConsoleDebug->Write(MCD_SEND, L"0x24 [SendRequestEquipmentItem(%d %d %d %d %d %d %d)]", iSrcIndex, iDstIndex, iSrcType, iDstType, (pItem->Type & 0x1FFF), (BYTE)(pItem->Level), (BYTE)(pItem->Durability));
 
@@ -2424,7 +2432,9 @@ static void RenderItemInfo(const UI::Scaling::Transform& screen, int sx, int sy,
             if (const std::optional<PetInfoRequest> request =
                     GetPetInfoRequest(ip->Type, g_pMyInventory->GetPointedItemIndex(), Inventype))
             {
-                SocketClient->ToGameServer()->SendPetInfoRequest(request->pet, request->storage, request->slot);
+                SocketClient->ToGameServer()->SendPetInfoRequest(request->pet, request->storage,
+                    request->storage == StorageType::Inventory || request->storage == StorageType::PersonalShop
+                        ? Network::Items::ToWireSlot(request->slot) : request->slot);
             }
         }
 

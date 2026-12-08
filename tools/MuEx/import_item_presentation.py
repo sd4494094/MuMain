@@ -11,6 +11,8 @@ from pathlib import Path, PurePosixPath
 LEGACY_GROUP_LIMIT = 16
 GROUP_LIMIT = 32
 NUMBER_LIMIT = 512
+ADDITIONAL_EQUIPMENT_SLOTS = {"mount", "leftEarring", "rightEarring", "flag"}
+CHARACTER_CLASSES = {"darkWizard", "darkKnight", "fairyElf", "magicGladiator", "darkLord", "summoner", "rageFighter"}
 CATALOG_PATH = re.compile(r"data/items/(models/)?group([0-9]{2})_[^/]+\.json")
 
 
@@ -53,9 +55,9 @@ def valid_inventory(inventory):
 
 
 def prepare_entry(entry, merged):
-    if not isinstance(entry, dict) or set(entry) != {
-        "group", "number", "name", "width", "height", "model", "textures", "inventory"
-    }:
+    required = {"group", "number", "name", "width", "height", "model", "textures", "inventory"}
+    equipment = {"slot", "classRequirements"}
+    if not isinstance(entry, dict) or set(entry) not in (required, required | equipment):
         raise ValueError("Invalid item presentation entry fields")
     group, number = entry["group"], entry["number"]
     if not integer(group, 0, GROUP_LIMIT - 1) or not integer(number, 0, NUMBER_LIMIT - 1):
@@ -70,6 +72,13 @@ def prepare_entry(entry, merged):
     if not valid_inventory(inventory):
         raise ValueError(f"Invalid inventory transform for {group}:{number}")
     item = {key: entry[key] for key in ("number", "name", "width", "height")}
+    if equipment <= entry.keys():
+        slot, classes = entry["slot"], entry["classRequirements"]
+        if (group < LEGACY_GROUP_LIMIT or not isinstance(slot, str) or slot not in ADDITIONAL_EQUIPMENT_SLOTS
+                or not isinstance(classes, dict) or not classes or not classes.keys() <= CHARACTER_CLASSES
+                or any(not integer(stage, 1, 3) for stage in classes.values())):
+            raise ValueError(f"Invalid additional equipment configuration for {group}:{number}")
+        item.update(slot=slot, classRequirements=classes)
     model = prepare_model(number, entry["model"], entry["textures"], inventory, merged)
     return group, item, model
 

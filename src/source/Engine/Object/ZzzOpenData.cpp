@@ -1,4 +1,5 @@
 ﻿#include "stdafx.h"
+#include "Render/Characters/MuExRider.h"
 #include "Render/Models/ZzzBMD.h"
 #include "Core/Utilities/Random.h"
 #include "Engine/Object/ZzzInfomation.h"
@@ -744,6 +745,7 @@ void OpenSkills()
     gLoadData.AccessModel(MODEL_UNICON, L"Data\\Skill\\", L"Rider", 1);
     gLoadData.AccessModel(MODEL_PEGASUS, L"Data\\Skill\\", L"Rider", 2);
     gLoadData.AccessModel(MODEL_DARK_HORSE, L"Data\\Skill\\", L"DarkHorse");
+    Render::Characters::MuExRider::LoadModels();
 
     gLoadData.AccessModel(MODEL_FENRIR_BLACK, L"Data\\Skill\\", L"fenril_black");
     gLoadData.OpenTexture(MODEL_FENRIR_BLACK, L"Skill\\");

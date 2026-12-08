@@ -2,6 +2,7 @@
 //////////////////////////////////////////////////////////////////////////
 
 #include "stdafx.h"
+#include "Network/Server/InventorySlots.h"
 #include "I18N/All.h"
 
 #include "GIPetManager.h"
@@ -484,7 +485,9 @@ static std::uint8_t g_tabBar = 0;
                 iInvenType = StorageType::NpcShop;
             }
 
-            SocketClient->ToGameServer()->SendPetInfoRequest(static_cast<::PetType>(PetType), iInvenType, iItemIndex);
+            SocketClient->ToGameServer()->SendPetInfoRequest(static_cast<::PetType>(PetType), iInvenType,
+                iInvenType == StorageType::Inventory || iInvenType == StorageType::PersonalShop
+                    ? Network::Items::ToWireSlot(iItemIndex) : static_cast<BYTE>(iItemIndex));
 
             return true;
         }

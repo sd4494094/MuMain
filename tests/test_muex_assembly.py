@@ -284,6 +284,35 @@ class MuExAssemblyTests(unittest.TestCase):
         report = json.loads((self.output / "assembly-report.json").read_text())
         self.assertEqual([row["base_sha256"] for row in report["item_presentation"]["catalogs"]], [None, None])
 
+    def test_reviewed_item_presentation_configures_additional_equipment(self):
+        path = self.item_presentation_input(number=20)
+        manifest = json.loads(path.read_text())
+        entry = manifest["items"][0]
+        entry.update(group=18, slot="leftEarring", classRequirements={"darkKnight": 1, "summoner": 1})
+        path.write_text(json.dumps(manifest))
+        result = self.run_presentation_import(path)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        items = json.loads((self.output / "Data/Items/Group18_Extended.json").read_text())["items"]
+        self.assertEqual(items[0]["slot"], entry["slot"])
+        self.assertEqual(items[0]["classRequirements"], entry["classRequirements"])
+
+    def test_reviewed_item_presentation_rejects_invalid_additional_equipment(self):
+        for group, slot, classes in (
+            (0, "mount", {"darkKnight": 1}),
+            (17, "pet", {"darkKnight": 1}),
+            (18, "rightEarring", {"darkKnight": False}),
+            (17, "flag", {"unknownClass": 1}),
+        ):
+            with self.subTest(group=group, slot=slot, classes=classes):
+                path = self.item_presentation_input()
+                manifest = json.loads(path.read_text())
+                manifest["items"][0].update(group=group, slot=slot, classRequirements=classes)
+                path.write_text(json.dumps(manifest))
+                result = self.run_presentation_import(path)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("Invalid additional equipment configuration", result.stderr)
+                self.assertFalse(self.output.exists())
+
     def test_reviewed_item_presentation_preserves_hidden_inventory_model(self):
         manifest_path = self.item_presentation_input()
         manifest = json.loads(manifest_path.read_text())

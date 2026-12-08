@@ -2,6 +2,7 @@
 //////////////////////////////////////////////////////////////////////
 
 #include "stdafx.h"
+#include "Network/Server/InventorySlots.h"
 #include "UI/Inventory/InventoryActionController.h"
 #include "UI/Inventory/MyInventory.h"
 #include "UI/Inventory/InventoryCtrl.h"
@@ -45,7 +46,7 @@ bool RequestInventoryEffectToggle(const ITEM& item, int slot)
     }
 
     const auto state = item.Durability == InventoryEffectInactive ? InventoryEffectActive : InventoryEffectInactive;
-    SocketClient->ToGameServer()->SendInventoryItemEquipRequest(static_cast<BYTE>(slot), static_cast<BYTE>(state));
+    SocketClient->ToGameServer()->SendInventoryItemEquipRequest(Network::Items::ToWireSlot(slot), static_cast<BYTE>(state));
     return true;
 }
 }
@@ -307,7 +308,7 @@ bool CInventoryActionController::HandleSellToNPC(CInventoryCtrl* targetControl) 
             int iSourceIndex = pPickedItem ? pPickedItem->GetSourceLinealPos() : -1;
             if (iSourceIndex >= MAX_EQUIPMENT_INDEX && iSourceIndex < MAX_MY_INVENTORY_EX_INDEX)
             {
-                SocketClient->ToGameServer()->SendSellItemToNpcRequest(iSourceIndex);
+                SocketClient->ToGameServer()->SendSellItemToNpcRequest(Network::Items::ToWireSlot(iSourceIndex));
                 g_pNPCShop->SetSellingItem(true);
             }
             else
@@ -323,7 +324,7 @@ bool CInventoryActionController::HandleSellToNPC(CInventoryCtrl* targetControl) 
         return true;
     }
 
-    SocketClient->ToGameServer()->SendSellItemToNpcRequest(sourceIndex);
+    SocketClient->ToGameServer()->SendSellItemToNpcRequest(Network::Items::ToWireSlot(sourceIndex));
     g_pNPCShop->SetSellingItem(true);
     return true;
 }
@@ -494,7 +495,7 @@ bool CInventoryActionController::TryDropItem(CInventoryCtrl* targetControl, ITEM
     const int ty = Hero->PositionY;
     const int sourceIndex = pPickedItem->GetSourceLinealPos();
 
-    SocketClient->ToGameServer()->SendDropItemRequest(tx, ty, sourceIndex);
+    SocketClient->ToGameServer()->SendDropItemRequest(tx, ty, Network::Items::ToWireSlot(sourceIndex));
     SendDropItem = sourceIndex;
 
     return true;
@@ -517,11 +518,11 @@ bool CInventoryActionController::RepairItemAtMousePoint(CInventoryCtrl* targetCo
 
     if (g_pNewUISystem->IsVisible(INTERFACE_NPCSHOP) && g_pNPCShop->IsRepairShop())
     {
-        SocketClient->ToGameServer()->SendRepairItemRequest(iIndex, 0);
+        SocketClient->ToGameServer()->SendRepairItemRequest(Network::Items::ToWireSlot(iIndex), 0);
     }
     else
     {
-        SocketClient->ToGameServer()->SendRepairItemRequest(iIndex, 1);
+        SocketClient->ToGameServer()->SendRepairItemRequest(Network::Items::ToWireSlot(iIndex), 1);
     }
 
     return true;

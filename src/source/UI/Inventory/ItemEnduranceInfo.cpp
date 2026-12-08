@@ -298,6 +298,10 @@ void mu::ui::window::CItemEnduranceInfo::InitImageIndex()
     m_iItemDurImageIndex[EQUIPMENT_AMULET] = IMAGE_ITEM_DUR_NECKLACE;
     m_iItemDurImageIndex[EQUIPMENT_RING_RIGHT] = IMAGE_ITEM_DUR_RING;
     m_iItemDurImageIndex[EQUIPMENT_RING_LEFT] = IMAGE_ITEM_DUR_RING;
+    m_iItemDurImageIndex[EQUIPMENT_MOUNT] = -1;
+    m_iItemDurImageIndex[EQUIPMENT_EARRING_LEFT] = IMAGE_ITEM_DUR_RING;
+    m_iItemDurImageIndex[EQUIPMENT_EARRING_RIGHT] = IMAGE_ITEM_DUR_RING;
+    m_iItemDurImageIndex[EQUIPMENT_FLAG] = -1;
 }
 
 //---------------------------------------------------------------------------------------------
@@ -481,7 +485,7 @@ void mu::ui::window::CItemEnduranceInfo::SyncIcons()
 
             if ((pItem->bPeriodItem == true) && (pItem->bExpiredPeriod == false))
                 continue;
-            if (i == EQUIPMENT_HELPER || pItem->Type == -1)
+            if (iImageIndex < 0 || pItem->Type == -1)
                 continue;
             // Arrows (right hand) and bolts (left hand) have no durability icon.
             if (GameLogic::Items::IsAmmunition(pItem))

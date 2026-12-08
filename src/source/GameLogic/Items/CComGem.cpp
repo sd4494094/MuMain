@@ -1,4 +1,5 @@
 ﻿#include "stdafx.h"
+#include "Network/Server/InventorySlots.h"
 #include "GameLogic/Items/CComGem.h"
 #include "Render/Textures/ZzzOpenglUtil.h"
 #include "Render/Textures/ZzzTexture.h"
@@ -66,7 +67,7 @@ void COMGEM::SendReqUnMix()
 {
     if (!CheckInv())
         return;
-    SocketClient->ToGameServer()->SendLahapJewelMixRequest(MixType::Unmix, static_cast<ItemType>(m_cGemType / 2), static_cast<StackSize>(iUnMixLevel), iUnMixIndex);
+    SocketClient->ToGameServer()->SendLahapJewelMixRequest(MixType::Unmix, static_cast<ItemType>(m_cGemType / 2), static_cast<StackSize>(iUnMixLevel), Network::Items::ToWireSlot(iUnMixIndex));
 }
 
 void COMGEM::SendReqMix()

@@ -8,7 +8,7 @@
 <body data-model="my_inventory">
 	<!-- CMyInventory (MyInventory.h): the frame, the equipment slots, the item grid, the items
 	     C++ draws live into #item_view, the stack counts, the title, gold and buttons. -->
-	<div id="panel" data-style---text-px="text_px + 'px'">
+	<div id="panel" data-class-additional-equipment="additional_equipment" data-style---text-px="text_px + 'px'">
 		<div id="frame_corner_close" data-event-click="window_close"></div>
 		<!-- CMyInventory::RenderFrame()'s five pieces. -->
 		<div class="bg-fill"></div>
@@ -31,6 +31,10 @@
 		<div id="slot_ring_left" data-attr-class="'native-anchor equip-slot ' + slot_states[11]"><div id="slot_ring_left_item" class="equip-slot-item"></div></div>
 		<div id="slot_amulet" data-attr-class="'native-anchor equip-slot ' + slot_states[9]"><div id="slot_amulet_item" class="equip-slot-item"></div></div>
 		<div id="slot_ring_right" data-attr-class="'native-anchor equip-slot ' + slot_states[10]"><div id="slot_ring_right_item" class="equip-slot-item"></div></div>
+		<div id="slot_mount" data-if="additional_equipment" data-attr-class="'native-anchor equip-slot additional-slot ' + slot_states[12]"><div id="slot_mount_item" class="equip-slot-item"></div></div>
+		<div id="slot_earring_left" data-if="additional_equipment" data-attr-class="'native-anchor equip-slot additional-slot ' + slot_states[13]"><div id="slot_earring_left_item" class="equip-slot-item"></div></div>
+		<div id="slot_earring_right" data-if="additional_equipment" data-attr-class="'native-anchor equip-slot additional-slot ' + slot_states[14]"><div id="slot_earring_right_item" class="equip-slot-item"></div></div>
+		<div id="slot_flag" data-if="additional_equipment" data-attr-class="'native-anchor equip-slot additional-slot ' + slot_states[15]"><div id="slot_flag_item" class="equip-slot-item"></div></div>
 		<!-- The inventory grid: its cells, then its frame (UI/Inventory/ItemGridModel.h). -->
 		<div id="item_grid" class="native-anchor item-grid">
 			<div class="item-grid-cells">

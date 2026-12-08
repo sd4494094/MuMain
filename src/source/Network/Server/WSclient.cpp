@@ -1,4 +1,5 @@
 #include "stdafx.h"
+#include "Network/Server/InventorySlots.h"
 #include "UI/NPCs/StatAdvisorWindow.h"
 #include "UI/NPCs/RefiningDialogue.h"
 #include "Core/Utilities/Random.h"
@@ -126,6 +127,7 @@ using namespace mu::ui::window;
 #include "Network/Server/ServerMessageTexts.h"
 #include "GameLogic/Items/ItemCategories.h"
 #include "Data/GameData/ItemData/ItemModelSlots.h"
+#include "Network/Server/ItemIdentity.h"
 
 #define MAX_DEBUG_MAX 10
 
@@ -603,6 +605,10 @@ void ReceiveJoinServer(const BYTE* ReceiveBuffer)
 {
     auto Data2 = (LPPRECEIVE_JOIN_SERVER)ReceiveBuffer;
     mu::log::Get("network")->info("NET: Login response result=0x{:02X}", Data2->Result);
+
+    // Select the wire revision before normal login or cross-server reauthentication.
+    const auto& version = Network::Items::SelectVersion(Data2->Version);
+    std::ranges::copy(version, Version);
 
     // A login may follow: the server let the client in, and the client is new enough.
     bool readyForLogin = false;
@@ -1687,7 +1693,7 @@ void ReceiveDeleteInventory(const BYTE* ReceiveBuffer)
 {
     auto Data = (LPPHEADER_DEFAULT_SUBCODE)ReceiveBuffer;
     if (Data->SubCode != 0xff)
-        UI::Inventory::RemoveItem(Data->SubCode);
+        UI::Inventory::RemoveItem(Network::Items::ToLocalSlot(Data->SubCode));
 
     if (Data->Value)
     {
@@ -1765,7 +1771,7 @@ BOOL ReceiveInventoryExtended(std::span<const BYTE> ReceiveBuffer)
         }
 
         UI::Inventory::DiscardPickedItem();
-        int itemindex = itemStartData->Index;
+        int itemindex = Network::Items::ToLocalSlot(itemStartData->Index);
         Offset++;
 
         auto itemData = ReceiveBuffer.subspan(Offset);
@@ -1831,7 +1837,7 @@ void ReceiveTradeInventoryExtended(std::span<const BYTE> ReceiveBuffer)
             return;
         }
 
-        int itemindex = itemStartData->Index;
+        int itemindex = Network::Items::ToLocalSlot(itemStartData->Index);
         Offset++;
 
         auto itemData = ReceiveBuffer.subspan(Offset);
@@ -2392,20 +2398,35 @@ void ReceiveChangePlayer(std::span<const BYTE> ReceiveBuffer)
         return;
     }
 
-    int Key = Data->Key;
+    const int characterIndex = FindCharacterIndex(Data->Key);
+    if (characterIndex == MAX_CHARACTERS_CLIENT)
+        return;
 
-    CHARACTER* c = &CharactersClient[FindCharacterIndex(Key)];
+    CHARACTER* c = &CharactersClient[characterIndex];
     OBJECT* o = &c->Object;
 
-    int Type = ((Data->ItemGroup & 0xF) * MAX_ITEM_INDEX) | Data->ItemNumber;
-    // BYTE Level = Data->Item[1] & 0xf;
-    // BYTE Option = Data->Item[3] & 63;
-    // BYTE ExtOption = Data->Item[4];
+    const bool expandedGroups = Network::Items::UsesExpandedGroups(Version);
+    const int group = expandedGroups ? Data->ItemGroup : Data->ItemGroup & 0x0F;
+    if (Data->ItemGroup != 0xFF && !Data::Items::IsValidItemId(group, Data->ItemNumber))
+    {
+        return;
+    }
+    const int Type = Data::Items::MakeItemType(group, Data->ItemNumber);
 
     g_ConsoleDebug->Write(
         MCD_RECEIVE,
         L"0x25 ReceiveChangePlayer Key(0x%04X) Item Slot(0x%02X) Group(0x%02X) Number(0x%04X) Level(0x%02X)", Data->Key,
         Data->ItemSlot, Data->ItemGroup, Data->ItemNumber, Data->ItemLevel);
+
+    if (Data->ItemSlot >= EQUIPMENT_MOUNT && Data->ItemSlot < MAX_EQUIPMENT)
+    {
+        if (Network::Items::HasAdditionalEquipment())
+        {
+            c->AdditionalEquipment[Data->ItemSlot - EQUIPMENT_MOUNT] = Data->ItemGroup == 0xFF ? -1 : Type;
+            c->ExtendState = Data->IsAncientSetComplete > 0;
+        }
+        return;
+    }
 
     int maxClass = MAX_CLASS;
 
@@ -6229,6 +6250,7 @@ void ReceiveGetItem(std::span<const BYTE> ReceiveBuffer)
             auto itemIndex = Data->Value;
             if (itemIndex != GET_ITEM_MULTI)
             {
+                itemIndex = static_cast<BYTE>(Network::Items::ToLocalSlot(itemIndex));
                 if (safe_cast<PRECEIVE_GET_ITEM_EXTENDED>(ReceiveBuffer) == nullptr)
                 {
                     assert(false);
@@ -6287,7 +6309,7 @@ void ReceiveDropItem(const BYTE* ReceiveBuffer)
     auto Data = (LPPHEADER_DEFAULT_KEY)ReceiveBuffer;
     if (Data->KeyH)
     {
-        UI::Inventory::RemoveDroppedItem(Data->KeyL);
+        UI::Inventory::RemoveDroppedItem(Network::Items::ToLocalSlot(Data->KeyL));
         UI::Inventory::DiscardPickedItem();
     }
     else
@@ -6329,16 +6351,16 @@ BOOL ReceiveEquipmentItemExtended(std::span<const BYTE> ReceiveBuffer)
             if (GetPersonalItemPrice(iSourceIndex, price, g_IsPurchaseShop))
             {
                 RemovePersonalItemPrice(iSourceIndex, g_IsPurchaseShop);
-                if (Data->Index >= MAX_MY_INVENTORY_EX_INDEX)
+                if (storageType == STORAGE_TYPE::INVENTORY && IsMyShopSlot(Network::Items::ToLocalSlot(Data->Index)))
                 {
-                    AddPersonalItemPrice(Data->Index, price, g_IsPurchaseShop);
+                    AddPersonalItemPrice(Network::Items::ToLocalSlot(Data->Index), price, g_IsPurchaseShop);
                 }
             }
         }
 
         if (storageType == STORAGE_TYPE::INVENTORY)
         {
-            if (!UI::Inventory::ReceivePlayerTransfer(Data->Index, itemData))
+            if (!UI::Inventory::ReceivePlayerTransfer(Network::Items::ToLocalSlot(Data->Index), itemData))
             {
                 RequestInventorySync();
             }
@@ -6398,7 +6420,7 @@ void ReceiveModifyItemExtended(std::span<const BYTE> ReceiveBuffer)
         UI::Inventory::DiscardPickedItem();
     }
 
-    int itemindex = Data->Index;
+    int itemindex = Network::Items::ToLocalSlot(Data->Index);
     if (IsPlayerInventorySlot(itemindex) && UI::Inventory::FindPlayerItem(itemindex))
         UI::Inventory::RemoveItem(itemindex);
 
@@ -6625,8 +6647,9 @@ void ReceiveBuyExtended(const std::span<const BYTE> ReceiveBuffer)
     }
     else
     {
-        if (IsPlayerInventorySlot(Data->Index))
-            UI::Inventory::InsertItem(Data->Index, itemData);
+        const int slot = Network::Items::ToLocalSlot(Data->Index);
+        if (IsPlayerInventorySlot(slot))
+            UI::Inventory::InsertItem(slot, itemData);
 
         PlayBuffer(SOUND_GET_ITEM01);
     }
@@ -7032,12 +7055,12 @@ void ReceiveStatsExtended(const BYTE* ReceiveBuffer)
         break;
     default:
         // todo: is that ever used?
-        if (ITEM* pItem = UI::Inventory::FindMainInventoryItem(Data->Index))
+        if (ITEM* pItem = UI::Inventory::FindMainInventoryItem(Network::Items::ToLocalSlot(Data->Index)))
         {
             if (pItem->Durability > 0)
                 pItem->Durability--;
             if (pItem->Durability <= 0)
-                UI::Inventory::DeleteMainInventoryItem(Data->Index);
+                UI::Inventory::DeleteMainInventoryItem(Network::Items::ToLocalSlot(Data->Index));
         }
 
         break;
@@ -7105,16 +7128,17 @@ void ReceiveDurability(const BYTE* ReceiveBuffer)
 {
     auto Data = (LPPHEADER_DEFAULT_VALUE_KEY)ReceiveBuffer;
 
-    if (Data->Value < MAX_EQUIPMENT)
+    const int slot = Network::Items::ToLocalSlot(Data->Value);
+    if (slot < MAX_EQUIPMENT)
     {
-        CharacterMachine->Equipment[Data->Value].Durability = Data->KeyH;
+        CharacterMachine->Equipment[slot].Durability = Data->KeyH;
     }
     else
     {
-        ITEM* pItem = UI::Inventory::FindMainInventoryItem(Data->Value);
-        if (pItem == nullptr && IsInventoryExtensionSlot(Data->Value))
+        ITEM* pItem = UI::Inventory::FindMainInventoryItem(slot);
+        if (pItem == nullptr && IsInventoryExtensionSlot(slot))
         {
-            pItem = UI::Inventory::FindPlayerItem(Data->Value);
+            pItem = UI::Inventory::FindPlayerItem(slot);
         }
 
         if (pItem)
@@ -8883,7 +8907,7 @@ void ReceiveEventZoneOpenTime(const BYTE* ReceiveBuffer)
                 if (ITEM* pItem = UI::Inventory::StandbyItem())
                 {
                     int iSrcIndex = UI::Inventory::StandbyItemIndex();
-                    SocketClient->ToGameServer()->SendChaosCastleEnterRequest(pItem->Level, iSrcIndex);
+                    SocketClient->ToGameServer()->SendChaosCastleEnterRequest(pItem->Level, Network::Items::ToWireSlot(iSrcIndex));
                 }
             };
             UI::Dialogs::ShowConfirm(std::move(cfg));
@@ -8910,7 +8934,7 @@ void ReceiveEventZoneOpenTime(const BYTE* ReceiveBuffer)
                 if (ITEM* pItem = UI::Inventory::StandbyItem())
                 {
                     int iSrcIndex = UI::Inventory::StandbyItemIndex();
-                    SocketClient->ToGameServer()->SendChaosCastleEnterRequest(pItem->Level, iSrcIndex);
+                    SocketClient->ToGameServer()->SendChaosCastleEnterRequest(pItem->Level, Network::Items::ToWireSlot(iSrcIndex));
                 }
             };
             UI::Dialogs::ShowConfirm(std::move(cfg));
@@ -9390,7 +9414,7 @@ void ReceiveSetPriceResult(const BYTE* ReceiveBuffer)
 
     if (Header->byResult == 0x01)
     {
-        UI::Shop::ForgetReplacedOwnShopPrice(Header->byItemPos);
+        UI::Shop::ForgetReplacedOwnShopPrice(Network::Items::ToLocalSlot(Header->byItemPos));
         return;
     }
 
@@ -9400,7 +9424,7 @@ void ReceiveSetPriceResult(const BYTE* ReceiveBuffer)
         UI::Inventory::DiscardPickedItem();
     }
 
-    if (!UI::Shop::RestoreReplacedOwnShopPrice(Header->byItemPos))
+    if (!UI::Shop::RestoreReplacedOwnShopPrice(Network::Items::ToLocalSlot(Header->byItemPos)))
     {
         RemovePersonalItemPrice(UI::Shop::OwnShopPriceTargetIndex(), PSHOPWNDTYPE_SALE);
     }
@@ -9513,8 +9537,8 @@ void ReceivePersonalShopItemList(std::span<const BYTE> ReceiveBuffer)
             const auto price = DecodeShopItemPrice(*pShopItem);
             if (price.Amount > 0)
             {
-                UI::Shop::AddBrowsedShopItem({ pShopItem->ItemSlot, itemData });
-                AddPersonalItemPrice(pShopItem->ItemSlot, price, PSHOPWNDTYPE_PURCHASE);
+                UI::Shop::AddBrowsedShopItem({ Network::Items::ToLocalSlot(pShopItem->ItemSlot), itemData });
+                AddPersonalItemPrice(Network::Items::ToLocalSlot(pShopItem->ItemSlot), price, PSHOPWNDTYPE_PURCHASE);
             }
             else
             {
@@ -9586,8 +9610,8 @@ void ReceiveRefreshItemList(std::span<const BYTE> ReceiveBuffer)
             int length = CalcItemLength(itemData);
             itemData = itemData.subspan(0, length);
 
-            items.push_back({ pShopItem->ItemSlot, itemData });
-            AddPersonalItemPrice(pShopItem->ItemSlot, DecodeShopItemPrice(*pShopItem), PSHOPWNDTYPE_SALE);
+            items.push_back({ Network::Items::ToLocalSlot(pShopItem->ItemSlot), itemData });
+            AddPersonalItemPrice(Network::Items::ToLocalSlot(pShopItem->ItemSlot), DecodeShopItemPrice(*pShopItem), PSHOPWNDTYPE_SALE);
 
             Offset += length;
         }
@@ -9617,8 +9641,8 @@ void ReceiveRefreshItemList(std::span<const BYTE> ReceiveBuffer)
             int length = CalcItemLength(itemData);
             itemData = itemData.subspan(0, length);
 
-            items.push_back({ pShopItem->ItemSlot, itemData });
-            AddPersonalItemPrice(pShopItem->ItemSlot, DecodeShopItemPrice(*pShopItem), PSHOPWNDTYPE_PURCHASE);
+            items.push_back({ Network::Items::ToLocalSlot(pShopItem->ItemSlot), itemData });
+            AddPersonalItemPrice(Network::Items::ToLocalSlot(pShopItem->ItemSlot), DecodeShopItemPrice(*pShopItem), PSHOPWNDTYPE_PURCHASE);
 
             Offset += length;
         }
@@ -9660,7 +9684,7 @@ void ReceivePurchaseItem(std::span<const BYTE> ReceiveBuffer)
             RemoveAllPerosnalItemPrice(PSHOPWNDTYPE_PURCHASE);
         }
 
-        auto itemindex = Header->ItemSlot;
+        auto itemindex = Network::Items::ToLocalSlot(Header->ItemSlot);
         auto offset = sizeof(PURCHASEITEM_RESULTINFO);
         auto itemData = ReceiveBuffer.subspan(offset);
 
@@ -10912,7 +10936,10 @@ void ReceivePetInfo(const BYTE* ReceiveBuffer)
     Petinfo.m_wLife = Data->m_byLife;
     Petinfo.m_dwExp1 = Data->m_iExp;
 
-    giPetManager::SetPetInfo(Data->m_byInvType, Data->m_byPos, &Petinfo);
+    const auto storage = static_cast<StorageType>(Data->m_byInvType);
+    const auto slot = storage == StorageType::Inventory || storage == StorageType::InventoryPetSlot ||
+        storage == StorageType::PersonalShop ? Network::Items::ToLocalSlot(Data->m_byPos) : Data->m_byPos;
+    giPetManager::SetPetInfo(Data->m_byInvType, static_cast<BYTE>(slot), &Petinfo);
 }
 
 void ReceiveWTTimeLeft(const BYTE* ReceiveBuffer)
@@ -13276,7 +13303,7 @@ static void ReceiveEquippingInventoryItem(std::span<const BYTE> packet)
         return;
     }
 
-    const auto slot = packet[SlotOffset];
+    const auto slot = Network::Items::ToLocalSlot(packet[SlotOffset]);
     const auto state = packet[StateOffset];
     if (!IsInventoryEffectSlot(slot) || !IsInventoryEffectMarker(state))
     {
@@ -13307,13 +13334,14 @@ bool ReceivePeriodItemList(const BYTE* pReceiveBuffer)
 {
     auto Data = (LPPMSG_PERIODITEMEX_ITEMLIST)pReceiveBuffer;
 
-    if (Data->wItemSlotIndex < MAX_EQUIPMENT_INDEX)
+    const int slot = Network::Items::ToLocalSlot(Data->wItemSlotIndex);
+    if (slot < MAX_EQUIPMENT_INDEX)
     {
-        CharacterMachine->Equipment[Data->wItemSlotIndex].lExpireTime = (long)Data->lExpireDate;
+        CharacterMachine->Equipment[slot].lExpireTime = (long)Data->lExpireDate;
     }
     else
     {
-        ITEM* pItem = UI::Inventory::FindMainInventoryItem(Data->wItemSlotIndex);
+        ITEM* pItem = UI::Inventory::FindMainInventoryItem(slot);
 
         if (pItem == nullptr)
             return false;

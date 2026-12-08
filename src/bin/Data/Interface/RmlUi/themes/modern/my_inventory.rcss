@@ -195,3 +195,16 @@
 /* The grid's clicks are native (CInventoryCtrl), so the placed panel takes no pointer events; its
    controls take their own. */
 #panel.slot-placed { pointer-events: none; }
+
+/* The four MuEx accessories occupy a separate row between the paperdoll and bag. */
+#panel.additional-equipment { height: 453px; }
+.additional-slot { top: 198px; width: 22px; height: 22px; }
+#slot_mount { left: 31px; }
+#slot_earring_left { left: 66px; }
+#slot_earring_right { left: 101px; }
+#slot_flag { left: 136px; }
+.additional-equipment #item_grid, .additional-equipment #item_grid_counts { top: 224px; }
+
+.additional-equipment .bg-panel { height: 453px; }
+.additional-equipment #gold_bg { top: 390px; }
+.additional-equipment #gold_text { top: 395px; }

@@ -1,5 +1,6 @@
 
 #include "stdafx.h"
+#include "Network/Server/InventorySlots.h"
 #include "UI/NPCs/NPCShop.h"
 #include "I18N/All.h"
 
@@ -401,7 +402,7 @@ bool mu::ui::window::CNPCShop::InventoryProcess()
                 int iSourceIndex = pPickedItem ? pPickedItem->GetSourceLinealPos() : -1;
                 if (iSourceIndex >= MAX_EQUIPMENT_INDEX && iSourceIndex < MAX_MY_INVENTORY_EX_INDEX)
                 {
-                    SocketClient->ToGameServer()->SendSellItemToNpcRequest(iSourceIndex);
+                    SocketClient->ToGameServer()->SendSellItemToNpcRequest(Network::Items::ToWireSlot(iSourceIndex));
                     g_pNPCShop->SetSellingItem(true);
                 }
                 else
@@ -424,7 +425,7 @@ bool mu::ui::window::CNPCShop::InventoryProcess()
             const int iSourceIndex = pPickedItem->GetSourceLinealPos();
             if (iSourceIndex >= MAX_EQUIPMENT_INDEX && iSourceIndex < MAX_MY_INVENTORY_EX_INDEX)
             {
-                SocketClient->ToGameServer()->SendSellItemToNpcRequest(iSourceIndex);
+                SocketClient->ToGameServer()->SendSellItemToNpcRequest(Network::Items::ToWireSlot(iSourceIndex));
                 g_pNPCShop->SetSellingItem(true);
                 return true;
             }

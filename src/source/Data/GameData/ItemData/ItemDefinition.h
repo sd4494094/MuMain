@@ -32,6 +32,10 @@ enum class ItemSlot : BYTE
     Pet = 8,
     Pendant = 9,
     Ring = 10,
+    Mount = 12,
+    LeftEarring = 13,
+    RightEarring = 14,
+    Flag = 15,
     None = 255,
 };
 

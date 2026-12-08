@@ -8,6 +8,7 @@
 #include "Engine/Object/ZzzCharacter.h"
 #include "Engine/Object/ZzzObject.h"
 #include "Engine/Physics/PhysicsManager.h"
+#include "Render/Characters/MuExRider.h"
 #include "Render/Drawing/DeferredDraws.h"
 #include "Render/Drawing/DrawCallLog.h"
 #include "Render/Drawing/LegacyCalls.h"
@@ -16,6 +17,9 @@
 #include "Render/Models/Gltf/SkinnedModel.h"
 #include "Render/Renderer/MuRenderer.h"
 #include "Render/Textures/ZzzOpenglUtil.h"
+#include "Scenes/MainScene.h"
+#include "World/MapInfra/MapManager.h"
+#include "World/MapInfra/w_MapProcess.h"
 
 #include <array>
 #include <algorithm>
@@ -319,6 +323,57 @@ TEST_CASE("Shadows of objects posed into the shared bones and drawn later fall i
         }
     };
     CheckDrawnLaterAsAtOnce(scene, "Triangles");
+}
+
+TEST_CASE("MuEx rider shadows follow the equipped mount and the character's shadow visibility [draw-parity]")
+{
+    struct WorldScope
+    {
+        decltype(SceneFlag) scene = SceneFlag;
+        int map = gMapManager.WorldActive;
+        MapProcessPtr mapProcess = g_MapProcess;
+
+        WorldScope()
+        {
+            g_MapProcess = MapProcess::Make();
+            SceneFlag = MAIN_SCENE;
+            gMapManager.WorldActive = WD_0LORENCIA;
+        }
+
+        ~WorldScope()
+        {
+            gMapManager.WorldActive = map;
+            SceneFlag = scene;
+            g_MapProcess = mapProcess;
+        }
+    } world;
+
+    PlayerModels models;
+    const auto skillFolder = (PlayerFolder.parent_path() / "Skill").wstring() + L"/";
+    // The shipped Fenrir uses the same skeleton and idle attachment pose as the MuEx wolf.
+    REQUIRE(Models[MODEL_MUEX_RIDER].Open2(skillFolder.c_str(), L"fenril_red.bmd"));
+
+    CHARACTER character;
+    Place(character.Object, 100.f, 2.5f, nullptr);
+    character.Object.Kind = KIND_PLAYER;
+    character.AdditionalEquipment.front() = 17 * 512 + 200;
+    const auto scene = [&] { Render::Characters::MuExRider::Draw(character, character.Object); };
+    const auto castsShadow = [](const std::vector<std::string>& calls)
+    {
+        return std::any_of(calls.begin(), calls.end(),
+                           [](const std::string& call) { return call.rfind("CachedShadow", 0) == 0; });
+    };
+
+    CheckDrawnLaterAsAtOnce(scene, "CachedShadow", true);
+    CheckDrawnLaterAsAtOnce(scene, "Triangles");
+    character.HideShadow = true;
+    const auto hidden = CallsOf(scene, false, true);
+    CHECK_FALSE(castsShadow(hidden));
+    CHECK(std::any_of(hidden.begin(), hidden.end(),
+                      [](const std::string& call) { return call.rfind("CachedSkinned", 0) == 0; }));
+    character.HideShadow = false;
+    character.AdditionalEquipment.front() = -1;
+    CHECK_FALSE(castsShadow(CallsOf(scene, false, true)));
 }
 
 TEST_CASE("Shadows of meshes the cloth wrote cast what the cloth wrote, drawn at once or later [draw-parity]")

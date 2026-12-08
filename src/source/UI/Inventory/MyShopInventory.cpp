@@ -1,5 +1,6 @@
 
 #include "stdafx.h"
+#include "Network/Server/InventorySlots.h"
 #include "UI/Inventory/MyShopInventory.h"
 #include "Audio/DSPlaySound.h"
 #include "UI/Core/WindowSystem.h"
@@ -37,13 +38,13 @@ void SendItemPrice(int itemSlot, const GameLogic::PersonalShop::ItemPrice& price
 {
     if (price.Kind == GameLogic::PersonalShop::PriceKind::Zen)
     {
-        SocketClient->ToGameServer()->SendPlayerShopSetItemPrice(itemSlot, price.Amount);
+        SocketClient->ToGameServer()->SendPlayerShopSetItemPrice(Network::Items::ToWireSlot(itemSlot), price.Amount);
         return;
     }
 
     const auto encoded = GameLogic::PersonalShop::EncodeExtendedPrice(price);
     SocketClient->ToGameServer()->SendPlayerShopSetItemPriceExtended(encoded.MoneyPrice, encoded.PriceItemType,
-                                                                     encoded.RequiredItemAmount, itemSlot);
+                                                                     encoded.RequiredItemAmount, Network::Items::ToWireSlot(itemSlot));
 }
 
 // Sends the price of the item which is moved into or within the own shop, or whose price is

@@ -24,6 +24,8 @@
 #include "Engine/Object/ZzzInfomation.h"
 #include "Engine/Object/ZzzObject.h"
 #include "Engine/Object/ZzzCharacter.h"
+#include "Network/Server/ItemIdentity.h"
+#include "Network/Server/WSclient.h"
 #include "Engine/Object/AnimationTaskPool.h"
 #include "Engine/Object/CharacterAttachments.h"
 #include "Engine/Object/PlayerActionState.h"
@@ -59,6 +61,7 @@
 #include "Engine/Object/MonsterModelBody.h"
 #include "Engine/Object/ServiceNpcAppearance.h"
 #include "Data/GameData/MonsterData/ServiceNpcPresentation.h"
+#include "Render/Characters/MuExRider.h"
 #include "Render/Characters/ServiceNpcEffects.h"
 #include "Render/Characters/ServiceNpcHalo.h"
 #include "Render/Characters/ServiceNpcRendering.h"
@@ -9632,7 +9635,10 @@ void RenderCharacter(const CHARACTER* c, const OBJECT* o, int Select)
     }
 
     if (byRender == CHARACTER_ANIMATION)
+    {
+        Render::Characters::MuExRider::Draw(*c, *o);
         Calc_ObjectAnimation(o, Translate, Select);
+    }
 
     if (o->Alpha >= 0.5f && c->HideShadow == false)
     {
@@ -12706,6 +12712,7 @@ void CreateCharacterPointer(CHARACTER* c, int Type, unsigned char PositionX, uns
     c->Wing.Type = -1;
     c->Helper.Type = -1;
     c->Flag.Type = -1;
+    c->AdditionalEquipment.fill(-1);
 
     c->LongRangeAttack = -1;
     c->CollisionTime = 0;
@@ -13504,7 +13511,7 @@ void ChangeCharacterExt(int Key, BYTE* Equipment, CHARACTER* pCharacter, OBJECT*
 
 namespace
 {
-int ReadBodyEquipmentExtended(CHARACTER* c, BYTE* Equipment)
+int ReadBodyEquipmentExtended(CHARACTER* c, BYTE* Equipment, bool expandedGroups)
 {
     constexpr int BytesPerBodyPart = 3;
     constexpr int BodyEquipmentLength = (MAX_BODYPART - 1) * BytesPerBodyPart;
@@ -13521,15 +13528,15 @@ int ReadBodyEquipmentExtended(CHARACTER* c, BYTE* Equipment)
         c->BodyPart[i].AncientDiscriminator = 0;
         c->BodyPart[i].Level = 0;
 
-        if (Equipment[offset] != 0xFF && Equipment[offset + 1] != 0xFF)
+        if (Network::Items::HasEquipment(Equipment[offset], Equipment[offset + 1], expandedGroups))
         {
-            short number = MAKEWORD(Equipment[offset + 1], Equipment[offset] & 0xF);
-            BYTE group = (Equipment[offset] & 0xF0) >> 4;
+            const auto [group, number] =
+                Network::Items::ReadIdentity(Equipment[offset], Equipment[offset + 1], expandedGroups);
             BYTE glowLevel = (Equipment[offset + 2] & 0xF0) >> 4;
             bool isAncient = Equipment[offset + 2] & 0x04;
             bool isExcellent = Equipment[offset + 2] & 0x08;
 
-            if (number > MAX_ITEM_INDEX)
+            if (number >= MAX_ITEM_INDEX)
             {
                 // not supported
             }
@@ -13561,6 +13568,7 @@ void ReadEquipmentExtended(int Key, BYTE flags, BYTE* Equipment, CHARACTER* pCha
     if (o->Type != MODEL_PLAYER)
         return;
 
+    const bool expandedGroups = Network::Items::UsesExpandedGroups(Version);
     c->ExtendState = (flags & 0x10) > 0;
     int offset = 0;
     for (int i = 0; i < 2; i++)
@@ -13568,14 +13576,14 @@ void ReadEquipmentExtended(int Key, BYTE flags, BYTE* Equipment, CHARACTER* pCha
         c->Weapon[i].Type = -1;
         c->Weapon[i].ExcellentFlags = 0;
         c->Weapon[i].AncientDiscriminator = 0;
-        if (Equipment[offset] != 0xFF && Equipment[offset + 1] != 0xFF)
+        if (Network::Items::HasEquipment(Equipment[offset], Equipment[offset + 1], expandedGroups))
         {
-            short number = MAKEWORD(Equipment[offset + 1], Equipment[offset] & 0xF);
-            BYTE group = (Equipment[offset] & 0xF0) >> 4;
+            const auto [group, number] =
+                Network::Items::ReadIdentity(Equipment[offset], Equipment[offset + 1], expandedGroups);
             bool isAncient = Equipment[offset + 2] & 0x04;
             bool isExcellent = Equipment[offset + 2] & 0x08;
             BYTE glowLevel = (Equipment[offset + 2] & 0xF0) >> 4;
-            if (number > MAX_ITEM_INDEX)
+            if (number >= MAX_ITEM_INDEX)
             {
                 // not supported yet!
             }
@@ -13600,18 +13608,20 @@ void ReadEquipmentExtended(int Key, BYTE flags, BYTE* Equipment, CHARACTER* pCha
     }
 
     DeleteParts(c);
-    offset += ReadBodyEquipmentExtended(c, Equipment + offset);
+    offset += ReadBodyEquipmentExtended(c, Equipment + offset, expandedGroups);
 
     // Wings:
     {
         c->Wing.Type = -1;
         c->Wing.Level = 0;
-        
-        if (Equipment[offset] != 0xFF && Equipment[offset + 1] != 0xFF)
+
+        if (Network::Items::HasEquipment(Equipment[offset], Equipment[offset + 1], expandedGroups))
         {
-            short number = Equipment[offset + 1] + ((Equipment[offset] & 0xF) << 4);
-            BYTE group = (Equipment[offset] & 0xF0) >> 4;
-            if (number > MAX_ITEM_INDEX)
+            const auto [group, decodedNumber] =
+                Network::Items::ReadIdentity(Equipment[offset], Equipment[offset + 1], expandedGroups);
+            const int number =
+                expandedGroups ? decodedNumber : Equipment[offset + 1] + ((Equipment[offset] & 0xF) << 4);
+            if (number >= MAX_ITEM_INDEX)
             {
                 // not supported
             }
@@ -13639,12 +13649,13 @@ void ReadEquipmentExtended(int Key, BYTE flags, BYTE* Equipment, CHARACTER* pCha
         c->Helper.Type = -1;
         c->Helper.Level = 0;
 
-        if (Equipment[offset] != 0xFF && Equipment[offset + 1] != 0xFF)
+        if (Network::Items::HasEquipment(Equipment[offset], Equipment[offset + 1], expandedGroups))
         {
-            short number = Equipment[offset + 1] + ((Equipment[offset] & 0xF) << 8);
+            const auto [group, number] =
+                Network::Items::ReadIdentity(Equipment[offset], Equipment[offset + 1], expandedGroups);
             short itemNumber = number & (MAX_ITEM_INDEX-1);
-            HelperVariant = (Equipment[offset] & 0xE) >> 1;
-            BYTE group = (Equipment[offset] & 0xF0) >> 4;
+            const int variantMask = expandedGroups ? 0x06 : 0x0E;
+            HelperVariant = (Equipment[offset] & variantMask) >> 1;
             c->Helper.Type = Data::Items::ToModelSlot(Data::Items::MakeItemType(group, itemNumber));
         }
 
