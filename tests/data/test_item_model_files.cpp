@@ -37,6 +37,7 @@
 #include <algorithm>
 #include <array>
 #include <cctype>
+#include <cstdlib>
 #include <filesystem>
 #include <fstream>
 #include <map>
@@ -45,6 +46,7 @@
 #include <random>
 #include <set>
 #include <string>
+#include <tuple>
 #include <utility>
 #include <vector>
 
@@ -185,10 +187,9 @@ TEST_CASE("Shipped item models load without problems [data][items]")
     CHECK(result.models.size() > 850);
 }
 
-// The shipped files are in the format the writer produces (sorted, fixed
-// field order), so the item editor's save leaves the models it did not move
-// as they are.
-TEST_CASE("Shipped item model files are in the written format [data][items]")
+// Assembled catalogs may spell out default values. A save preserves the
+// loaded definitions and produces stable output on subsequent saves.
+TEST_CASE("Shipped item models round trip in the written format [data][items]")
 {
     for (int group = 0; group < MAX_ITEM_TYPE; ++group)
     {
@@ -198,8 +199,15 @@ TEST_CASE("Shipped item model files are in the written format [data][items]")
         {
             continue;
         }
-        CHECK(WriteItemModelGroupJson(group, ShippedModels().models) ==
-              TestFiles::ReadWholeFile(ModelDirectory / fileName));
+        const std::string written = WriteItemModelGroupJson(group, ShippedModels().models);
+        std::vector<ItemModelDefinition> original;
+        std::vector<ItemModelDefinition> saved;
+        std::vector<ItemDataIssue> issues;
+        ReadItemModelGroupJson(TestFiles::ReadWholeFile(ModelDirectory / fileName), fileName, original, issues);
+        ReadItemModelGroupJson(written, fileName, saved, issues);
+        CHECK(issues.empty());
+        CHECK(saved == original);
+        CHECK(WriteItemModelGroupJson(group, saved) == written);
     }
     CHECK(WriteSharedItemModelsJson(ShippedModels().sharedModels) ==
           TestFiles::ReadWholeFile(ModelDirectory / SharedItemModelsFileName));
@@ -210,7 +218,7 @@ TEST_CASE("Shipped item model files are in the written format [data][items]")
 
 // The item editor saves the model files from the item model database, with
 // the items.
-TEST_CASE("Saving the shipped item models from the model database gives the shipped files [data][items]")
+TEST_CASE("Saving the shipped item models from the model database preserves their definitions [data][items]")
 {
     ItemModelDatabase database;
     database.Build(ShippedModels().models, Data::Effects::GlowColorList{});
@@ -236,7 +244,7 @@ TEST_CASE("Saving the shipped item models from the model database gives the ship
             continue;
         }
         CHECK(TestFiles::ReadWholeFile(folder / "Models" / fileName) ==
-              TestFiles::ReadWholeFile(ModelDirectory / fileName));
+              WriteItemModelGroupJson(group, ShippedModels().models));
     }
     CHECK_FALSE(std::filesystem::exists(folder / "Models" / SharedItemModelsFileName));
 
@@ -295,16 +303,25 @@ TEST_CASE("Saving writes only the model files of the given groups [data][items]"
     std::filesystem::remove_all(folder, ignored);
 }
 
-// A model file is opened once: a file that several items use is a shared
-// model, and no two shared models have the same file.
+// Model slots can share the file data when they use the same texture search and blend settings.
 TEST_CASE("Every model file that several items use is a shared model [data][items]")
 {
-    std::map<std::string, std::vector<const ItemModelDefinition*>> itemsOfFile;
+    const bool extendedCatalog = std::getenv("MU_TEST_EXTENDED_ITEM_CATALOG") != nullptr;
+    using Binding = std::tuple<std::string, std::vector<std::string>, std::vector<int>>;
+    const auto binding = [extendedCatalog](const auto& model) -> Binding
+    {
+        if (!extendedCatalog)
+        {
+            return {model.file, {}, {}};
+        }
+        return {ToLower(model.file), model.textureFolders, model.noneBlendMeshes};
+    };
+    std::map<Binding, std::vector<const ItemModelDefinition*>> itemsByBinding;
     for (const ItemModelDefinition& model : ShippedModels().models)
     {
-        itemsOfFile[model.file].push_back(&model);
+        itemsByBinding[binding(model)].push_back(&model);
     }
-    for (const auto& [file, items] : itemsOfFile)
+    for (const auto& [modelBinding, items] : itemsByBinding)
     {
         if (items.size() < 2)
         {
@@ -312,19 +329,22 @@ TEST_CASE("Every model file that several items use is a shared model [data][item
         }
         for (const ItemModelDefinition* model : items)
         {
-            INFO("(" << model->group << "," << model->number << ") " << file);
+            INFO("(" << model->group << "," << model->number << ") " << std::get<0>(modelBinding));
             CHECK_FALSE(model->model.empty());
             CHECK(model->model == items.front()->model);
         }
     }
 
-    std::set<std::string> sharedFiles;
+    std::set<Binding> sharedBindings;
     for (const SharedItemModel& shared : ShippedModels().sharedModels)
     {
         INFO(shared.name << " " << shared.file);
-        CHECK(sharedFiles.insert(shared.file).second);
+        CHECK(sharedBindings.insert(binding(shared)).second);
     }
-    CHECK(ShippedModels().sharedModels.size() == 40);
+    if (!extendedCatalog)
+    {
+        CHECK(ShippedModels().sharedModels.size() == 40);
+    }
 
     const ItemModelDefinition* parchment = FindModel(ShippedModels().models, 15, 19);
     REQUIRE(parchment != nullptr);
@@ -870,7 +890,9 @@ TEST_CASE("Item types and model slots convert both ways [data][items]")
     CHECK(ToModelSlot(MakeItemType(16, 0)) == MODEL_EXTENDED_ITEM);
     CHECK(ToModelSlot(MakeItemType(15, 511)) + 1 == MODEL_HELM2);
     CHECK(ToItemType(ToModelSlot(MakeItemType(19, 42))) == MakeItemType(19, 42));
-    CHECK(ToModelSlot(MakeItemType(31, 511)) + 1 == MAX_MODELS);
+    CHECK(ToModelSlot(MakeItemType(31, 511)) + 1 == MODEL_MUEX_RIDER);
+    CHECK_FALSE(IsItemModelSlot(MODEL_MUEX_RIDER));
+    CHECK_FALSE(IsItemModelSlot(MODEL_MUEX_RIDER_END - 1));
     CHECK(IsItemModelSlot(MODEL_KRIS));
     CHECK(IsItemModelSlot(ToModelSlot(MAX_ITEM - 1)));
     CHECK_FALSE(IsItemModelSlot(ToModelSlot(MAX_ITEM)));

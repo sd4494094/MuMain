@@ -289,7 +289,6 @@ TEST_CASE("The items each shipped profile rule gives its profile [data][items]")
     const std::vector<int> expected = {2, 10, 3, 22, 115, 332, 6, 4, 2, 5, 7, 0, 12, 36, 33};
     REQUIRE(profiles.GetRules().size() == expected.size());
     std::vector<int> counts(expected.size());
-    int withoutRule = 0;
     for (const ItemDefinition& definition : g_ItemDatabase.GetAllSlots())
     {
         if (!definition.Exists())
@@ -299,13 +298,13 @@ TEST_CASE("The items each shipped profile rule gives its profile [data][items]")
         const int rule = profiles.FindRule(definition);
         if (rule == NoStatProfileRule)
         {
-            ++withoutRule;
+            INFO("(" << definition.group << "," << definition.number << ")");
+            CHECK(DeriveStatProfile(profiles, definition).empty());
             continue;
         }
         ++counts[static_cast<size_t>(rule)];
     }
     CHECK(counts == expected);
-    CHECK(withoutRule == 374);
 }
 
 // The fixed excellent bonus of the three chaos weapons is item data.

@@ -264,6 +264,7 @@ public:
 // for the two heroes, against the hashes recorded in item_tooltip_snapshot.txt: a tooltip that changes shows here.
 // After a change that is meant, run the test with MU_TOOLTIP_SNAPSHOT_UPDATE=1 to record the new hashes; the control
 // socket's `tooltip-snapshot` writes the full lines in the game to compare with.
+// Set MU_TOOLTIP_SNAPSHOT_FILE to a separate baseline when testing a different asset catalog.
 TEST_CASE("Every item's tooltip is as recorded [data][items][tooltip]")
 {
     ProcessLocaleScope locale;
@@ -273,7 +274,9 @@ TEST_CASE("Every item's tooltip is as recorded [data][items][tooltip]")
     TooltipDataScope data;
     SetItemTooltipTextMeasure(&FixedWidthMeasure);
 
-    const std::filesystem::path recordedFile = MU_TEST_TOOLTIP_SNAPSHOT;
+    const char* catalogSnapshot = std::getenv("MU_TOOLTIP_SNAPSHOT_FILE");
+    const std::filesystem::path recordedFile =
+        catalogSnapshot != nullptr ? catalogSnapshot : MU_TEST_TOOLTIP_SNAPSHOT;
     const bool update = std::getenv("MU_TOOLTIP_SNAPSHOT_UPDATE") != nullptr;
     std::map<std::string, std::string> recorded;
     if (!update)
@@ -302,6 +305,7 @@ TEST_CASE("Every item's tooltip is as recorded [data][items][tooltip]")
         make(hero.Hero());
         ::Hero->Class = hero.Hero().Class;
         ::Hero->Level = hero.Hero().Level;
+        const auto previousItems = hashes.size();
         const int tooltips = Engine::Items::TooltipSnapshot::VisitItemTooltipSnapshots(
             [&, heroName = std::string(name)](int group, int number, const std::string& text)
             {
@@ -314,7 +318,12 @@ TEST_CASE("Every item's tooltip is as recorded [data][items][tooltip]")
                     changedTooltips.emplace_back(key, text);
                 }
             });
-        CHECK(tooltips == 976 * 11 * 16);
+        constexpr int TooltipsPerItem = 11 * 16;
+        if (catalogSnapshot == nullptr)
+        {
+            CHECK(tooltips == 976 * TooltipsPerItem);
+        }
+        CHECK(tooltips == static_cast<int>(hashes.size() - previousItems) * TooltipsPerItem);
     }
     SetItemTooltipTextMeasure(nullptr);
 

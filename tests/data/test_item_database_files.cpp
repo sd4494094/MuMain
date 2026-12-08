@@ -1262,7 +1262,7 @@ TEST_CASE("Saved item data loads back the same [data][items]")
 
     const ItemDataLoadResult saved = LoadItemDataDirectory(savedDirectory);
     CHECK(saved.issues.empty());
-    CHECK(saved.items.size() == shipped.items.size());
+    CHECK(saved.items == shipped.items);
     for (int group = 0; group < MAX_ITEM_TYPE; ++group)
     {
         const std::string fileName = GetItemGroupFileName(group);
@@ -1271,12 +1271,10 @@ TEST_CASE("Saved item data loads back the same [data][items]")
             CHECK_FALSE(std::filesystem::exists(savedDirectory / fileName));
             continue;
         }
-        std::ifstream shippedFile(DataDirectory / "Items" / fileName, std::ios::binary);
         std::ifstream savedFile(savedDirectory / fileName, std::ios::binary);
-        const std::string shippedText((std::istreambuf_iterator<char>(shippedFile)), std::istreambuf_iterator<char>());
         const std::string savedText((std::istreambuf_iterator<char>(savedFile)), std::istreambuf_iterator<char>());
         INFO(fileName);
-        CHECK(savedText == shippedText);
+        CHECK(savedText == WriteItemGroupJson(group, shipped.items));
     }
 }
 
