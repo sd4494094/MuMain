@@ -21,7 +21,6 @@
 #include "GameLogic/Items/ChangeRingManager.h"
 #include "GameLogic/Items/ItemCategories.h"
 #include "World/MapInfra/PortalMgr.h"
-#include "GameLogic/Quests/CSQuest.h"
 #include "I18N/All.h"
 #include "GameLogic/Items/ShopRestrictions.h"
 #include "GameLogic/Items/TradeRestrictions.h"
@@ -307,13 +306,22 @@ bool CInventoryActionController::HandleSellToNPC(CInventoryCtrl* targetControl) 
     return true;
 }
 
+namespace
+{
+bool IsSkillLearningItem(int type)
+{
+    return (type >= ITEM_SCROLL_OF_POISON && type <= ITEM_SLEEP_PARCHMENT) ||
+           (type >= ITEM_WEAKNESS_PARCHMENT && type <= ITEM_INCREASE_BLOCK_PARCHMENT) ||
+           (type >= ITEM_ORB_OF_TWISTING_SLASH && type <= ITEM_ORB_OF_GREATER_FORTITUDE) ||
+           (type >= ITEM_ORB_OF_FIRE_SLASH && type <= ITEM_ORB_OF_DEATH_STAB) ||
+           (type >= ITEM_SCROLL_OF_FIREBURST && type <= ITEM_SCROLL_OF_ELECTRIC_SPARK) ||
+           type == ITEM_SCROLL_OF_FIRE_SCREAM ||
+           (type >= ITEM_CRYSTAL_OF_DESTRUCTION && type <= ITEM_SCROLL_OF_CHAOTIC_DISEIER);
+}
+} // namespace
+
 bool CInventoryActionController::HandleInventoryRightClickActions(CInventoryCtrl* targetControl) const
 {
-    if (g_pNewUISystem->IsVisible(INTERFACE_INVENTORY_EXT))
-    {
-        return TryTransferBetweenInventorySections(targetControl);
-    }
-
     ITEM* pItem = targetControl->FindItemAtPointer();
     if (pItem == nullptr)
     {
@@ -321,6 +329,21 @@ bool CInventoryActionController::HandleInventoryRightClickActions(CInventoryCtrl
     }
 
     const int iIndex = targetControl->GetIndexByItem(pItem);
+    if (IsSkillLearningItem(pItem->Type))
+    {
+        // The server checks class, attributes, quests and whether the skill is already known.
+        // Keep the right-click on the use path, including when an extended bag is open.
+        if (iIndex >= 0)
+        {
+            SendRequestUse(iIndex, 0);
+        }
+        return true;
+    }
+
+    if (g_pNewUISystem->IsVisible(INTERFACE_INVENTORY_EXT))
+    {
+        return TryTransferBetweenInventorySections(targetControl);
+    }
 
     if (iIndex >= 0 && TryConsumeItem(targetControl, pItem, iIndex))
     {
@@ -654,23 +677,6 @@ bool CInventoryActionController::TryStackItems(CInventoryCtrl* targetControl, IT
     return false;
 }
 
-static bool CanRequestSkillBookUse(const ITEM& item)
-{
-    if (item.Type == ITEM_SCROLL_OF_WIZARDRY_ENHANCE || item.Type == ITEM_CRYSTAL_OF_MULTI_SHOT ||
-        item.Type == ITEM_CRYSTAL_OF_RECOVERY || item.Type == ITEM_CRYSTAL_OF_DESTRUCTION)
-    {
-        if (g_csQuest.getQuestState2(QUEST_CHANGE_UP_3) != QUEST_END)
-            return false;
-    }
-    if (item.Type == ITEM_SCROLL_OF_CHAOTIC_DISEIER && CharacterAttribute->Level < 220)
-        return false;
-
-    const int energy = CharacterAttribute->Energy + CharacterAttribute->AddEnergy;
-    const int strength = CharacterAttribute->Strength + CharacterAttribute->AddStrength;
-    return CharacterAttribute->Level >= ItemAttribute[item.Type].RequireLevel &&
-           energy >= item.RequireEnergy && strength >= item.RequireStrength;
-}
-
 bool CInventoryActionController::TryConsumeItem(CInventoryCtrl* targetControl, ITEM* pItem, int iIndex) const
 {
     if (pItem == nullptr)
@@ -884,23 +890,6 @@ bool CInventoryActionController::TryConsumeItem(CInventoryCtrl* targetControl, I
             SocketClient->ToGameServer()->SendMiniGameOpeningStateRequest(MiniGameType::BloodCastle, pItem->Level - 1);
         }
 
-        return true;
-    }
-
-    if ((pItem->Type >= ITEM_SCROLL_OF_POISON && pItem->Type < ITEM_ETC + MAX_ITEM_INDEX) ||
-        (pItem->Type >= ITEM_ORB_OF_TWISTING_SLASH && pItem->Type <= ITEM_ORB_OF_GREATER_FORTITUDE) ||
-        (pItem->Type >= ITEM_ORB_OF_FIRE_SLASH && pItem->Type <= ITEM_ORB_OF_DEATH_STAB) ||
-        (pItem->Type == ITEM_WING + 20) ||
-        (pItem->Type >= ITEM_SCROLL_OF_FIREBURST && pItem->Type <= ITEM_SCROLL_OF_ELECTRIC_SPARK) ||
-        (pItem->Type == ITEM_SCROLL_OF_FIRE_SCREAM) || (pItem->Type == ITEM_CRYSTAL_OF_DESTRUCTION) ||
-        (pItem->Type == ITEM_CRYSTAL_OF_FLAME_STRIKE) || (pItem->Type == ITEM_CRYSTAL_OF_RECOVERY) ||
-        (pItem->Type == ITEM_CRYSTAL_OF_MULTI_SHOT) || (pItem->Type == ITEM_SCROLL_OF_CHAOTIC_DISEIER) ||
-        (pItem->Type == ITEM_SCROLL_OF_GIGANTIC_STORM) || (pItem->Type == ITEM_SCROLL_OF_WIZARDRY_ENHANCE))
-    {
-        if (CanRequestSkillBookUse(*pItem))
-            SendRequestUse(iIndex, 0);
-
-        // A rejected learning attempt still handles the click. Falling through would drop the book.
         return true;
     }
 
