@@ -1,4 +1,4 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
 #include "UI/NPCs/StatAdvisorWindow.h"
 #include "UI/NPCs/RefiningDialogue.h"
 #include "Core/Utilities/Random.h"
@@ -4406,6 +4406,7 @@ BOOL ReceiveMagic(const BYTE* ReceiveBuffer, int Size, BOOL bEncrypted)
         break;
 
     case AT_SKILL_TELEPORT:
+    case AT_SKILL_TIME_SPACE_FLASH:
         if (gMapManager.WorldActive == WD_39KANTURU_3RD && so->Type == MODEL_DARK_SKULL_SOLDIER_5)
         {
             vec3_t Light;

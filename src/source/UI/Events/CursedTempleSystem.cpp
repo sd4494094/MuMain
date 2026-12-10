@@ -1211,7 +1211,8 @@ void mu::ui::window::CCursedTempleSystem::ResolveSkill(const UI::CursedTemple::S
         return;
     }
 
-    if (sc != Hero && magNumber != AT_SKILL_TELEPORT && magNumber != AT_SKILL_TELEPORT_ALLY && tco->Visible)
+    if (sc != Hero && magNumber != AT_SKILL_TELEPORT && magNumber != AT_SKILL_TIME_SPACE_FLASH &&
+        magNumber != AT_SKILL_TELEPORT_ALLY && tco->Visible)
     {
         sco->Angle[2] = CreateAngle2D(sco->Position, tco->Position);
     }

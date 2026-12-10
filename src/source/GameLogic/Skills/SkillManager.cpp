@@ -288,7 +288,8 @@ void CSkillManager::RebuildSkillAttributeRequirementsCache()
     for (int skillType = 0; skillType < MAX_SKILLS; ++skillType)
     {
         ActionSkillType baseSkill = MasterSkillToBaseSkillIndex(static_cast<ActionSkillType>(skillType));
-        if (isGuardian && (baseSkill == AT_SKILL_TELEPORT_ALLY || baseSkill == AT_SKILL_TELEPORT))
+        if (isGuardian && (baseSkill == AT_SKILL_TELEPORT_ALLY || baseSkill == AT_SKILL_TELEPORT ||
+                           baseSkill == AT_SKILL_TIME_SPACE_FLASH))
         {
             m_aSkillAttributeRequirementsMet[skillType] = false;
             continue;

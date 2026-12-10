@@ -211,6 +211,8 @@ enum
     MESSAGE_SERVER_LOST_RECONNECT, // the login screen can't reach the server: Reconnect or Exit
 };
 
+inline constexpr unsigned short TimeSpaceFlashRequestMarker = 0xFFFF;
+
 enum ActionSkillType
 {
     AT_SKILL_UNDEFINED = 0,
@@ -350,6 +352,7 @@ enum ActionSkillType
     AT_SKILL_MULTI_SHOT = 235,
     AT_SKILL_CHAOTIC_DISEIER = 238,
     AT_SKILL_DOPPELGANGER_SELFDESTRUCTION = 239,
+    AT_SKILL_TIME_SPACE_FLASH = 240,
     AT_SKILL_KILLING_BLOW = 260,     // Rage fighter
     AT_SKILL_BEAST_UPPERCUT = 261,   // Rage fighter
     AT_SKILL_CHAIN_DRIVE = 262,      // Rage fighter
@@ -3053,6 +3056,7 @@ enum
     ITEM_IGNORE_DEFENSE_PARCHMENT = ITEM_ETC + 34,
     ITEM_INCREASE_HEALTH_PARCHMENT = ITEM_ETC + 35,
     ITEM_INCREASE_BLOCK_PARCHMENT = ITEM_ETC + 36,
+    ITEM_SCROLL_OF_TIME_SPACE_FLASH = ITEM_ETC + 37,
 };
 
 // inventory start

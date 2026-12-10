@@ -244,7 +244,7 @@ void EmitMagicalDamage(Model& m, int skillType, const DamageContext& ctx)
     const WORD s = skillType;
     if ((AT_SKILL_STUN <= s && s <= AT_SKILL_MANA)
         || (AT_SKILL_ALICE_THORNS <= s && s <= AT_SKILL_ALICE_ENERVATION)
-        || s == AT_SKILL_TELEPORT || s == AT_SKILL_TELEPORT_ALLY) return;
+        || s == AT_SKILL_TELEPORT || s == AT_SKILL_TIME_SPACE_FLASH || s == AT_SKILL_TELEPORT_ALLY) return;
 
     if (AT_SKILL_SUMMON_EXPLOSION <= s && s <= AT_SKILL_SUMMON_POLLUTION)
     {
@@ -268,6 +268,7 @@ void EmitPhysicalDamage(Model& m, int skillType, const DamageContext& ctx)
     switch (skillType)
     {
     case AT_SKILL_TELEPORT:
+    case AT_SKILL_TIME_SPACE_FLASH:
     case AT_SKILL_TELEPORT_ALLY:
     case AT_SKILL_SOUL_BARRIER:
     case AT_SKILL_SOUL_BARRIER_STR:

@@ -1493,7 +1493,9 @@ void AttackWizard(CHARACTER* c, int Skill, float Distance)
             return;
 
         case AT_SKILL_TELEPORT:
+        case AT_SKILL_TIME_SPACE_FLASH:
         {
+            const bool isTimeSpaceFlash = Skill == AT_SKILL_TIME_SPACE_FLASH;
             if (mu::ui::window::CInventoryCtrl::GetPickedItem()
                 || g_isCharacterBuff(o, eDeBuff_Stun)
                 || g_isCharacterBuff(o, eDeBuff_Sleep)
@@ -1503,7 +1505,7 @@ void AttackWizard(CHARACTER* c, int Skill, float Distance)
             }
 
             WORD byHeroPriorSkill = g_pSkillList->GetHeroPriorSkill();
-            if (c == Hero && byHeroPriorSkill == AT_SKILL_NOVA)
+            if (c == Hero && !isTimeSpaceFlash && byHeroPriorSkill == AT_SKILL_NOVA)
             {
                 g_pSkillList->SetHeroPriorSkill(AT_SKILL_TELEPORT);
                 SendRequestMagic(byHeroPriorSkill, HeroKey);
@@ -1516,8 +1518,8 @@ void AttackWizard(CHARACTER* c, int Skill, float Distance)
             bool Success = false;
             if (o->Type == MODEL_PLAYER)
             {
-                if (o->CurrentAction != PLAYER_SKILL_TELEPORT)
-                    Success = true;
+                Success = o->CurrentAction != PLAYER_SKILL_TELEPORT ||
+                          (isTimeSpaceFlash && (o->Teleport == TELEPORT_END || o->Teleport == TELEPORT_NONE));
             }
             else
             {
@@ -1541,7 +1543,8 @@ void AttackWizard(CHARACTER* c, int Skill, float Distance)
                     }
                     else
                     {
-                        SocketClient->ToGameServer()->SendEnterGateRequest(0, TargetX, TargetY);
+                        const std::uint16_t requestMarker = isTimeSpaceFlash ? TimeSpaceFlashRequestMarker : 0;
+                        SocketClient->ToGameServer()->SendEnterGateRequest(requestMarker, TargetX, TargetY);
                         bResult = true;
                     }
 
@@ -1557,6 +1560,8 @@ void AttackWizard(CHARACTER* c, int Skill, float Distance)
                             UnRegisterBuff(eDeBuff_Sleep, o);
                         }
 
+                        if (isTimeSpaceFlash && o->CurrentAction == PLAYER_SKILL_TELEPORT)
+                            SetPlayerStop(c);
                         SetPlayerTeleport(c);
                     }
                 }

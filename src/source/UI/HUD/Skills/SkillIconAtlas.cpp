@@ -1,4 +1,4 @@
-#include "UI/HUD/Skills/SkillIconAtlas.h"
+﻿#include "UI/HUD/Skills/SkillIconAtlas.h"
 
 #include "Core/Platform/WinCompat.h" // BYTE, used by _enum.h
 #include "Core/Globals/_enum.h"
@@ -57,6 +57,8 @@ SkillIcon ResolveSkillIcon(const SkillIconSource& skill)
     }
     if (skillType == AT_SKILL_PLASMA_STORM_FENRIR)
         return Cell(Atlas::Command, 4, 0, usable);
+    if (skillType == AT_SKILL_TIME_SPACE_FLASH)
+        return Cell(Atlas::Skill1, 5, 0, usable);
     if (skillType >= AT_SKILL_ALICE_DRAINLIFE && skillType <= AT_SKILL_ALICE_THORNS)
         return Cell(Atlas::Skill2, (skillType - AT_SKILL_ALICE_DRAINLIFE) % 8, 3, usable);
     if (skillType >= AT_SKILL_ALICE_SLEEP && skillType <= AT_SKILL_ALICE_BLIND)
