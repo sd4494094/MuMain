@@ -299,6 +299,16 @@
         "scale": 0.0023
       },
       "renderStyle": "skillParchment"
+    },
+    {
+      "number": 37,
+      "model": "skillParchment",
+      "inventory": {
+        "offset": [0.03, 0.03],
+        "rotation": [270, 0, 0],
+        "scale": 0.0023
+      },
+      "renderStyle": "skillParchment"
     }
   ]
 }

@@ -890,6 +890,30 @@
       "classRequirements": {
         "rageFighter": 1
       }
+    },
+    {
+      "number": 37,
+      "name": {
+        "en": "Scroll of Time-Space Flash",
+        "de": "Schriftrolle: Zeitsprung",
+        "es": "Pergamino Destello Espaciotemporal",
+        "pt": "Pergaminho de Brilho Espaço-Temporal",
+        "zh-CN": "时空闪现术"
+      },
+      "width": 1,
+      "height": 2,
+      "statProfile": "scroll",
+      "level": 280,
+      "damageMin": 0,
+      "damageMax": 0,
+      "buyPrice": 1200000,
+      "repairable": false,
+      "requirements": {
+        "energy": 1207
+      },
+      "classRequirements": {
+        "darkWizard": 2
+      }
     }
   ]
 }
