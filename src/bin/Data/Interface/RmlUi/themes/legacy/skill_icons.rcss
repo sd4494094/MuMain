@@ -911,12 +911,12 @@
 
 @spritesheet skill-icon-time-space-flash-lit-sheet
 {
-    src: "../../../time-space-flash-icon-lit.png";
+    src: "../../../time-space-flash-icon-lit.tga";
     skill-icon-time-space-flash-lit: 0px 0px 20px 28px;
 }
 
 @spritesheet skill-icon-time-space-flash-grey-sheet
 {
-    src: "../../../time-space-flash-icon-grey.png";
+    src: "../../../time-space-flash-icon-grey.tga";
     skill-icon-time-space-flash-grey: 0px 0px 20px 28px;
 }
