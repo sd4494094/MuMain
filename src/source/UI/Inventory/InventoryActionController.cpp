@@ -315,7 +315,7 @@ bool IsSkillLearningItem(int type)
            (type >= ITEM_ORB_OF_TWISTING_SLASH && type <= ITEM_ORB_OF_GREATER_FORTITUDE) ||
            (type >= ITEM_ORB_OF_FIRE_SLASH && type <= ITEM_ORB_OF_DEATH_STAB) ||
            (type >= ITEM_SCROLL_OF_FIREBURST && type <= ITEM_SCROLL_OF_ELECTRIC_SPARK) ||
-           type == ITEM_SCROLL_OF_FIRE_SCREAM ||
+           type == ITEM_SCROLL_OF_FIRE_SCREAM || type == ITEM_SCROLL_OF_TIME_SPACE_FLASH ||
            (type >= ITEM_CRYSTAL_OF_DESTRUCTION && type <= ITEM_SCROLL_OF_CHAOTIC_DISEIER);
 }
 } // namespace

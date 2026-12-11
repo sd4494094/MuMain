@@ -894,11 +894,11 @@
     {
       "number": 37,
       "name": {
-        "en": "Scroll of Time-Space Flash",
-        "de": "Schriftrolle: Zeitsprung",
-        "es": "Pergamino Destello Espaciotemporal",
-        "pt": "Pergaminho de Brilho Espaço-Temporal",
-        "zh-CN": "时空闪现术"
+        "en": "Book of Time-Space Flash",
+        "de": "Buch des Zeitsprungs",
+        "es": "Libro Destello Espaciotemporal",
+        "pt": "Livro de Brilho Espaço-Temporal",
+        "zh-CN": "时空闪现技能书"
       },
       "width": 1,
       "height": 2,
