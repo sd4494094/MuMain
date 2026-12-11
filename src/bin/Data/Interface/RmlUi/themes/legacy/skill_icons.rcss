@@ -908,3 +908,15 @@
 	skill-icon-command-grey-10-8: 200px 224px 20px 28px;
 	skill-icon-command-grey-11-8: 220px 224px 20px 28px;
 }
+
+@spritesheet skill-icon-time-space-flash-lit-sheet
+{
+    src: "../../../time-space-flash-icon-lit.png";
+    skill-icon-time-space-flash-lit: 0px 0px 20px 28px;
+}
+
+@spritesheet skill-icon-time-space-flash-grey-sheet
+{
+    src: "../../../time-space-flash-icon-grey.png";
+    skill-icon-time-space-flash-grey: 0px 0px 20px 28px;
+}

@@ -58,7 +58,7 @@ SkillIcon ResolveSkillIcon(const SkillIconSource& skill)
     if (skillType == AT_SKILL_PLASMA_STORM_FENRIR)
         return Cell(Atlas::Command, 4, 0, usable);
     if (skillType == AT_SKILL_TIME_SPACE_FLASH)
-        return Cell(Atlas::Skill1, 5, 0, usable);
+        return Cell(Atlas::TimeSpaceFlash, 0, 0, usable);
     if (skillType >= AT_SKILL_ALICE_DRAINLIFE && skillType <= AT_SKILL_ALICE_THORNS)
         return Cell(Atlas::Skill2, (skillType - AT_SKILL_ALICE_DRAINLIFE) % 8, 3, usable);
     if (skillType >= AT_SKILL_ALICE_SLEEP && skillType <= AT_SKILL_ALICE_BLIND)
@@ -107,6 +107,10 @@ std::string IconSpriteName(const SkillIcon& icon)
     if (icon.atlas == Atlas::Master)
     {
         return UI::Skills::MasterTree::IconSpriteName(icon.row * kMasterAtlasColumns + icon.column, icon.usable);
+    }
+    if (icon.atlas == Atlas::TimeSpaceFlash)
+    {
+        return icon.usable ? "skill-icon-time-space-flash-lit" : "skill-icon-time-space-flash-grey";
     }
     return std::string("skill-icon-") + AtlasSpritePrefix(icon.atlas) + (icon.usable ? "-lit-" : "-grey-") +
            std::to_string(icon.column) + "-" + std::to_string(icon.row);

@@ -15,6 +15,7 @@ enum class Atlas
     Skill1,
     Skill2,
     Skill3,
+    TimeSpaceFlash,
     Command,
     Master,
 };

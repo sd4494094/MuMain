@@ -99,3 +99,14 @@ TEST_CASE("skills from Spiral Slash on use the second atlas eight per row [ui][s
     CheckCell(ResolveSkillIcon(Plain(AT_SKILL_SPIRAL_SLASH)), Atlas::Skill2, 0, 0);
     CheckCell(ResolveSkillIcon(Plain(AT_SKILL_SPIRAL_SLASH + 10)), Atlas::Skill2, 2, 1);
 }
+
+TEST_CASE("Time-Space Flash has its own temporal rift icon in lit and grey states [ui][skills]")
+{
+    const SkillIcon lit = ResolveSkillIcon(Plain(AT_SKILL_TIME_SPACE_FLASH));
+    const SkillIcon grey = ResolveSkillIcon(Grey(AT_SKILL_TIME_SPACE_FLASH));
+
+    CHECK(lit.atlas == Atlas::TimeSpaceFlash);
+    CHECK(grey.atlas == Atlas::TimeSpaceFlash);
+    CHECK(IconSpriteName(lit) == "skill-icon-time-space-flash-lit");
+    CHECK(IconSpriteName(grey) == "skill-icon-time-space-flash-grey");
+}
