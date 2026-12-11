@@ -24,8 +24,8 @@ struct StatAdvisorPacket
     static std::optional<StatAdvisorPacket> Parse(std::span<const std::uint8_t> bytes);
 };
 // Stable layout is defined in OpenMU ClientToServerPackets.xml / StatAdvisorRequestExtended.
-std::optional<std::array<std::uint8_t, 91>> MakeStatAdvisorRequest(
-    std::uint8_t operation, const std::string& sessionId, const std::string& token,
-    const std::array<std::string, 5>& amounts);
+std::optional<std::array<std::uint8_t, 91>> MakeStatAdvisorRequest(std::uint8_t operation, const std::string& sessionId,
+                                                                   const std::string& token,
+                                                                   const std::array<std::string, 5>& amounts);
 bool ReadStatAdvisorAmount(const std::string& text, std::uint32_t& amount);
 } // namespace Network

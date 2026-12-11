@@ -10695,8 +10695,8 @@ namespace
 void ReceiveResetNpcDialog(std::span<const BYTE> bytes)
 {
     if (const auto dialog = Network::ResetNpcDialogPacket::Parse(bytes))
-        UI::Npc::ShowResetDialogue(dialog->confirmationToken, dialog->title, dialog->text,
-                                   dialog->queryLabel, dialog->applyLabel, dialog->closeLabel);
+        UI::Npc::ShowResetDialogue(dialog->confirmationToken, dialog->title, dialog->text, dialog->queryLabel,
+                                   dialog->applyLabel, dialog->closeLabel);
 }
 
 namespace
@@ -10727,8 +10727,7 @@ void ReceiveExtendedNpcDialog(std::span<const BYTE> bytes)
 }
 } // namespace
 
-
-}
+} // namespace
 
 void ReceiveNPCDlgUIStart(const BYTE* ReceiveBuffer)
 {

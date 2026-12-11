@@ -127,8 +127,8 @@ void ApplyEonPose(const OBJECT& object, const BMD& model, vec34_t* bones)
     for (std::size_t joint = 0; joint < cape.size(); ++joint)
     {
         const float phase = wave - static_cast<float>(joint) * EonCapeWaveLag;
-        const vec3_t angles = {windPitch + EonCapePitch[joint] * std::sin(phase),
-                              EonCapeTwist[joint] * std::cos(phase), 0.f};
+        const vec3_t angles = {windPitch + EonCapePitch[joint] * std::sin(phase), EonCapeTwist[joint] * std::cos(phase),
+                               0.f};
         RotateBoneChain(cape.subspan(joint), angles);
     }
 }

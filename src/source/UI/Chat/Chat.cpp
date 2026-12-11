@@ -585,14 +585,13 @@ void MoveChat()
     }
 }
 
-
 static void GetOwnerNameAnchor(const OBJECT& owner, vec3_t position)
 {
     if (Engine::Object::ServiceNpcs::TryGetEonNameAnchor(owner, position))
         return;
 
-    const bool shortLabel = (owner.Type >= MODEL_LITTLESANTA && owner.Type <= MODEL_LITTLESANTA_END) ||
-                            owner.Type == MODEL_MERCHANT_MAN;
+    const bool shortLabel =
+        (owner.Type >= MODEL_LITTLESANTA && owner.Type <= MODEL_LITTLESANTA_END) || owner.Type == MODEL_MERCHANT_MAN;
     const float gap = shortLabel ? 20.f : 60.f;
     VectorCopy(owner.Position, position);
     position[2] += owner.BoundingBoxMax[2] + gap;

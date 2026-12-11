@@ -13,8 +13,8 @@ constexpr int MaximumBaseStat = UINT16_MAX;
 bool IsToken(const std::string& value, bool optional = false)
 {
     return (optional && value.empty()) ||
-           (value.size() == 32 && std::all_of(value.begin(), value.end(), [](char c)
-                                                           { return (c >= '0' && c <= '9') || (c >= 'a' && c <= 'f'); }));
+           (value.size() == 32 && std::all_of(value.begin(), value.end(),
+                                              [](char c) { return (c >= '0' && c <= '9') || (c >= 'a' && c <= 'f'); }));
 }
 bool ValidText(const std::string& value, std::size_t maximum)
 {
@@ -35,9 +35,9 @@ bool ReadStatAdvisorAmount(const std::string& text, std::uint32_t& amount)
     return parsed.ec == std::errc{} && amount <= MaximumBaseStat;
 }
 
-std::optional<std::array<std::uint8_t, 91>> MakeStatAdvisorRequest(
-    std::uint8_t operation, const std::string& sessionId, const std::string& token,
-    const std::array<std::string, 5>& amounts)
+std::optional<std::array<std::uint8_t, 91>> MakeStatAdvisorRequest(std::uint8_t operation, const std::string& sessionId,
+                                                                   const std::string& token,
+                                                                   const std::array<std::string, 5>& amounts)
 {
     if (operation > 6 || !IsToken(sessionId, operation == 0) || !IsToken(token, true))
         return std::nullopt;
@@ -96,8 +96,8 @@ std::optional<StatAdvisorPacket> StatAdvisorPacket::Parse(std::span<const std::u
         result.available = static_cast<int>(points);
         result.canConfirm = json.at("CanConfirm").get<bool>();
         result.clearInputs = json.at("ClearInputs").get<bool>();
-        if (!IsToken(result.sessionId) || !IsToken(result.token, true) ||
-            result.canConfirm != !result.token.empty() || !ValidText(result.title, 192) || !ValidText(result.message, 4096))
+        if (!IsToken(result.sessionId) || !IsToken(result.token, true) || result.canConfirm != !result.token.empty() ||
+            !ValidText(result.title, 192) || !ValidText(result.message, 4096))
             return std::nullopt;
         const auto& rows = json.at("Stats");
         if (!rows.is_array() || rows.size() < 4 || rows.size() > 5)
@@ -118,9 +118,9 @@ std::optional<StatAdvisorPacket> StatAdvisorPacket::Parse(std::span<const std::u
         for (int id : {0, 1, 2, 3})
             if (!ids.contains(id))
                 return std::nullopt;
-        for (const auto* key : {"Reset", "Allocate", "Leave", "Back", "Clear", "Next", "ConfirmReset", "ConfirmAllocation",
-                                "Attribute", "Current", "Increase", "Result", "Available", "Total", "Remaining",
-                                "InvalidInput", "Waiting"})
+        for (const auto* key :
+             {"Reset", "Allocate", "Leave", "Back", "Clear", "Next", "ConfirmReset", "ConfirmAllocation", "Attribute",
+              "Current", "Increase", "Result", "Available", "Total", "Remaining", "InvalidInput", "Waiting"})
         {
             const auto value = json.at("Labels").at(key).get<std::string>();
             if (value.empty() || !ValidText(value, 256))

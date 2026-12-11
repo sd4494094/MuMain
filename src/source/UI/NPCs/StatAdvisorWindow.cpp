@@ -65,27 +65,28 @@ void CStatAdvisorWindow::Bind(Rml::DataModelConstructor& c, Model& m)
     c.Bind("current_label", &m.currentLabel);
     c.Bind("increase_label", &m.increaseLabel);
     c.Bind("result_label", &m.resultLabel);
-    c.BindEventCallback("advisor_action", [this](Rml::DataModelHandle, Rml::Event&, const Rml::VariantList& args)
-    {
-        if (args.size() != 1 || !m_Active)
-            return;
-        const int action = args[0].Get<int>(-1);
-        if (action == 7)
-            Close();
-        else if (action >= 10 && action < 15 && !m_View.GetModel().pending)
-            SelectAttribute(action - 10);
-        else if (action == 8 && !m_View.GetModel().pending)
-            Clear();
-        else if (action >= 1 && action <= 6 && !m_View.GetModel().pending)
-        {
-            Recalculate();
-            if (action == 4 && !m_View.GetModel().valid)
-                return;
-            if ((action == 2 || action == 5) && !m_View.GetModel().canConfirm)
-                return;
-            Send(static_cast<std::uint8_t>(action));
-        }
-    });
+    c.BindEventCallback("advisor_action",
+                        [this](Rml::DataModelHandle, Rml::Event&, const Rml::VariantList& args)
+                        {
+                            if (args.size() != 1 || !m_Active)
+                                return;
+                            const int action = args[0].Get<int>(-1);
+                            if (action == 7)
+                                Close();
+                            else if (action >= 10 && action < 15 && !m_View.GetModel().pending)
+                                SelectAttribute(action - 10);
+                            else if (action == 8 && !m_View.GetModel().pending)
+                                Clear();
+                            else if (action >= 1 && action <= 6 && !m_View.GetModel().pending)
+                            {
+                                Recalculate();
+                                if (action == 4 && !m_View.GetModel().valid)
+                                    return;
+                                if ((action == 2 || action == 5) && !m_View.GetModel().canConfirm)
+                                    return;
+                                Send(static_cast<std::uint8_t>(action));
+                            }
+                        });
 }
 void CStatAdvisorWindow::Begin()
 {
@@ -167,10 +168,15 @@ void CStatAdvisorWindow::Receive(Network::StatAdvisorPacket reply)
     UpdateAllocationLabels();
     m.reset = l.at("Reset");
     m.leave = l.at("Leave");
-    m.back = l.at("Back"); m.clear = l.at("Clear"); m.next = l.at("Next");
-    m.confirmReset = l.at("ConfirmReset"); m.confirmAllocation = l.at("ConfirmAllocation");
-    m.attributeLabel = l.at("Attribute"); m.currentLabel = l.at("Current");
-    m.increaseLabel = l.at("Increase"); m.resultLabel = l.at("Result");
+    m.back = l.at("Back");
+    m.clear = l.at("Clear");
+    m.next = l.at("Next");
+    m.confirmReset = l.at("ConfirmReset");
+    m.confirmAllocation = l.at("ConfirmAllocation");
+    m.attributeLabel = l.at("Attribute");
+    m.currentLabel = l.at("Current");
+    m.increaseLabel = l.at("Increase");
+    m.resultLabel = l.at("Result");
     for (const auto* key :
          {"rows", "page", "title", "message", "can_confirm", "reset", "leave", "back", "clear", "next", "confirm_reset",
           "confirm_allocation", "attribute_label", "current_label", "increase_label", "result_label"})
@@ -246,7 +252,8 @@ void CStatAdvisorWindow::Recalculate()
     sync(m.valid, valid && total > 0 && total <= m.available, "valid");
     sync(m.availableText, l.at("Available") + ": " + std::to_string(m.available), "available");
     sync(m.totalText, l.at("Total") + ": " + std::to_string(total), "total");
-    sync(m.remainingText, l.at("Remaining") + ": " + std::to_string(static_cast<std::int64_t>(m.available) - total), "remaining");
+    sync(m.remainingText, l.at("Remaining") + ": " + std::to_string(static_cast<std::int64_t>(m.available) - total),
+         "remaining");
     UpdateFeedback((m.page == 2 || m.page == 3) && (!valid || total > m.available));
     if (rowsChanged)
         m_View.MarkDirty("rows");
@@ -296,7 +303,8 @@ bool CStatAdvisorWindow::Update()
 {
     if (!m_Active)
         return true;
-    if (SceneFlag != MAIN_SCENE || !SocketClient || !SocketClient->IsConnected() || SocketClient->GetId() != m_ConnectionId)
+    if (SceneFlag != MAIN_SCENE || !SocketClient || !SocketClient->IsConnected() ||
+        SocketClient->GetId() != m_ConnectionId)
     {
         m_Active = m_AwaitingOpen = false;
         m_View.Hide();

@@ -295,8 +295,7 @@ void SetPlayerStop(CHARACTER* c)
     c->Run = 0;
 
     OBJECT* o = &c->Object;
-    if (o->Type == Data::Monsters::ServiceNpcPresentation::EonBodyModel &&
-        Models[o->Type].NumActions > MONSTER01_STOP2)
+    if (o->Type == Data::Monsters::ServiceNpcPresentation::EonBodyModel && Models[o->Type].NumActions > MONSTER01_STOP2)
     {
         SetAction(o, MONSTER01_STOP2);
         return;

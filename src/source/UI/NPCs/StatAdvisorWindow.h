@@ -21,13 +21,28 @@ public:
     {
         return m_View.Document();
     }
-    bool Render() override { return true; }
+    bool Render() override
+    {
+        return true;
+    }
     bool Update() override;
-    bool UpdateMouseEvent() override { return !IsVisible(); }
+    bool UpdateMouseEvent() override
+    {
+        return !IsVisible();
+    }
     bool UpdateKeyEvent() override;
-    bool IsVisible() const override { return m_Active; }
-    float GetLayerDepth() override { return 60.f; }
-    float GetKeyEventOrder() override { return 110.f; }
+    bool IsVisible() const override
+    {
+        return m_Active;
+    }
+    float GetLayerDepth() override
+    {
+        return 60.f;
+    }
+    float GetKeyEventOrder() override
+    {
+        return 110.f;
+    }
     bool TakesTypingFrom(const Rml::ElementDocument* document) const override
     {
         return document && document == m_View.Document();
@@ -67,11 +82,11 @@ private:
     bool m_FocusAllocationInput = false;
     DWORD m_SentAt = 0;
     int m_ConnectionId = 0;
-    UI::RmlBridge::ThemedView<Model> m_View{"stat_advisor",
+    UI::RmlBridge::ThemedView<Model> m_View{
+        "stat_advisor",
         [this](Rml::DataModelConstructor& c, Model& model) { Bind(c, model); },
         {{"Data/Interface/RmlUi/stat_advisor.rml"}},
-        {.modal = Rml::ModalFlag::Modal, .focus = Rml::FocusFlag::Document,
-         .afterBuild = [this] { Built(); }}};
+        {.modal = Rml::ModalFlag::Modal, .focus = Rml::FocusFlag::Document, .afterBuild = [this] { Built(); }}};
 };
 extern CStatAdvisorWindow* g_pStatAdvisorWindow;
 } // namespace mu::ui::window

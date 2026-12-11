@@ -242,9 +242,9 @@ void EmitMagicalDamage(Model& m, int skillType, const DamageContext& ctx)
         || skillType == AT_SKILL_ALICE_SLEEP_STR) return;
 
     const WORD s = skillType;
-    if ((AT_SKILL_STUN <= s && s <= AT_SKILL_MANA)
-        || (AT_SKILL_ALICE_THORNS <= s && s <= AT_SKILL_ALICE_ENERVATION)
-        || s == AT_SKILL_TELEPORT || s == AT_SKILL_TIME_SPACE_FLASH || s == AT_SKILL_TELEPORT_ALLY) return;
+    if ((AT_SKILL_STUN <= s && s <= AT_SKILL_MANA) || (AT_SKILL_ALICE_THORNS <= s && s <= AT_SKILL_ALICE_ENERVATION) ||
+        s == AT_SKILL_TELEPORT || s == AT_SKILL_TIME_SPACE_FLASH || s == AT_SKILL_TELEPORT_ALLY)
+        return;
 
     if (AT_SKILL_SUMMON_EXPLOSION <= s && s <= AT_SKILL_SUMMON_POLLUTION)
     {

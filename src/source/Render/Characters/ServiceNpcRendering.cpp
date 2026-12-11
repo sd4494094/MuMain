@@ -44,8 +44,7 @@ constexpr int ExcellentMask = 0x3F;
 class LightScope
 {
 public:
-    explicit LightScope(BMD* model)
-        : model_(model), enabled_(model->LightEnable), specular_(model->SpecularStrength)
+    explicit LightScope(BMD* model) : model_(model), enabled_(model->LightEnable), specular_(model->SpecularStrength)
     {
         VectorCopy(model->BodyLight, light_);
     }
@@ -140,8 +139,8 @@ void DrawEonBody(BMD* model, const DrawLook& look)
         model->SpecularStrength = mesh == Presentation::EonArmorMesh ? ArmorSpecular : 0.f;
         SetLight(model, isCape ? capeFill : bodyFill);
         const int flags = isCape ? RENDER_TEXTURE | RENDER_TWOSIDED : RENDER_TEXTURE;
-        model->RenderScriptedMesh(mesh, flags, look.alpha, look.blendMesh, look.blendMeshLight,
-                                  look.blendMeshU, look.blendMeshV, -1);
+        model->RenderScriptedMesh(mesh, flags, look.alpha, look.blendMesh, look.blendMeshLight, look.blendMeshU,
+                                  look.blendMeshV, -1);
     }
     model->EndRender();
 }

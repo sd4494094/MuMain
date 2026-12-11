@@ -411,10 +411,10 @@ void CGenericMenuDialog::SyncRmlModel()
     {
         const auto& a = newButtons[i];
         const auto& b = model.buttons[i];
-        buttonsChanged = a.label != b.label || a.tooltip != b.tooltip || a.description != b.description || a.details != b.details ||
-                         a.enabled != b.enabled || a.compact != b.compact || a.cols2 != b.cols2 ||
-                         a.narrow != b.narrow ||
-                         a.linesBelow != b.linesBelow || a.dismiss != b.dismiss || a.lines.size() != b.lines.size();
+        buttonsChanged = a.label != b.label || a.tooltip != b.tooltip || a.description != b.description ||
+                         a.details != b.details || a.enabled != b.enabled || a.compact != b.compact ||
+                         a.cols2 != b.cols2 || a.narrow != b.narrow || a.linesBelow != b.linesBelow ||
+                         a.dismiss != b.dismiss || a.lines.size() != b.lines.size();
         for (size_t j = 0; j < a.lines.size() && !buttonsChanged; ++j)
             buttonsChanged = !SameLine(a.lines[j], b.lines[j]);
     }
